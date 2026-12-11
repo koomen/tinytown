@@ -145,6 +145,7 @@ export function createLighting({ scene, renderer, sun, hemi, skyUniforms, enviro
     colors[key] = [new THREE.Color(DAY[key]), new THREE.Color(NIGHT_SCENE[key])];
   }
   let fixtures = null, lamps = [], emitters = [];
+  const lampFocus = new THREE.Vector3();
   const spotlights=createNightSpotlights(scene);
   const mix = key => THREE.MathUtils.lerp(DAY[key], NIGHT_SCENE[key], NIGHT.value);
   const tint = (color, key) => color.copy(colors[key][0]).lerp(colors[key][1], NIGHT.value);
@@ -191,6 +192,7 @@ export function createLighting({ scene, renderer, sun, hemi, skyUniforms, enviro
       if (fixtures) { scene.remove(fixtures.group); fixtures.dispose(); }
       spotlights.clear();
       lamps = street.lamps;
+      lampFocus.setScalar(Infinity);
       fixtures = streetLighting(street, quality.memoryOptimized ? 3 : 6);
       scene.add(fixtures.group);
       refreshMaterials(street);
@@ -233,8 +235,13 @@ export function createLighting({ scene, renderer, sun, hemi, skyUniforms, enviro
       if (fixtures) {
         fixtures.pools.visible = fixtures.halos.visible = n > 0;
         fixtures.haloScale.value = renderer.domElement.height*camera.projectionMatrix.elements[5]*1.6;
-        const nearest = [...lamps].sort((a,b) => a.distanceToSquared(focus)-b.distanceToSquared(focus));
-        fixtures.lights.forEach((light,i) => { light.position.copy(nearest[i]); light.intensity = n*42; });
+        // Only the orbit target changes which lamps illuminate nearby walls.
+        if (n > 0 && !lampFocus.equals(focus)) {
+          lampFocus.copy(focus);
+          const nearest = [...lamps].sort((a,b) => a.distanceToSquared(focus)-b.distanceToSquared(focus));
+          fixtures.lights.forEach((light,i) => light.position.copy(nearest[i]));
+        }
+        for (const light of fixtures.lights) light.intensity = n*42;
       }
     },
   };

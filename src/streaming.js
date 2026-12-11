@@ -114,17 +114,23 @@ export async function loadStreamedSite(manifest,directory,{mobile=false,changed,
     surfaces:{grade:groundSampler(info)},smokes:[],prof:[]};
   const coarse=base.group.getObjectByName('stream-coarse');
   const coarseById=new Map(coarse.children.map(group=>[group.name,group]));
-  const tiles=manifest.tiles.map(t=>({...t,box:new THREE.Box3(new THREE.Vector3().fromArray(t.bounds[0]),new THREE.Vector3().fromArray(t.bounds[1]))}));
+  const tiles=manifest.tiles.map(t=>{
+    const box=new THREE.Box3(new THREE.Vector3().fromArray(t.bounds[0]),new THREE.Vector3().fromArray(t.bounds[1]));
+    // Include nearby offscreen shadow casters in every frustum test.
+    return {...t,box,cullBox:box.clone().expandByScalar(40),center:box.getCenter(new THREE.Vector3()),
+      extent:box.getSize(new THREE.Vector3()).multiplyScalar(.5),weight:t.area?(t.area[2]/100)**2:1};
+  });
   const byId=new Map(tiles.map(t=>[t.id,t]));
   const regions=manifest.regions||[],regionBySector=new Map(),loadedRegions=new Set();
   for(const region of regions)for(const id of region.sectors)regionBySector.set(id,region);
   const resident=new Map(),cache=new Map(),failures=new Map();
   const budgetBytes=(mobile?40:80)*MiB,cacheBudgetBytes=(mobile?4:8)*MiB,maxTiles=mobile?6:12;
   let desired=[],visibleSectors=[],inflight=null,disposed=false,detailEnabled=true,cacheBytes=0,loads=0,evictions=0,downloadBytes=manifest.base.bytes,cacheHits=0;
-  let desiredRegions=[],preparing=false;
+  let desiredRegions=[],preparing=false,selectionDirty=true;
   let retryTimer;
   const residentBytes=()=>[...resident.keys()].reduce((n,id)=>n+byId.get(id).memoryBytes,0);
   function refreshed() {
+    selectionDirty=true; // residency affects detail thresholds and priority
     street.smokes=[...resident.values()].flatMap(t=>t.smokes);
     changed();
   }
@@ -174,7 +180,8 @@ export async function loadStreamedSite(manifest,directory,{mobile=false,changed,
         const fallback=coarseById.get(id);if(fallback)fallback.visible=false;
         loads++;
       }
-      failures.delete(id);refreshed();
+      failures.delete(id);
+      refreshed();
     } catch(error) {
       if(error.name!=='AbortError'&&!disposed){
         const attempts=(failures.get(id)?.attempts||0)+1;
@@ -186,10 +193,11 @@ export async function loadStreamedSite(manifest,directory,{mobile=false,changed,
     } finally {
       if(tile)disposeStreamScene(tile.group,sharedGeometrySet);
       inflight=null;
-      if(!disposed){changed();pump();}
+      if(!disposed)pump();
     }
   }
-  const frustum=new THREE.Frustum(),projection=new THREE.Matrix4(),box=new THREE.Box3(),point=new THREE.Vector3(),extent=new THREE.Vector3();
+  const frustum=new THREE.Frustum(),projection=new THREE.Matrix4(),point=new THREE.Vector3();
+  const lastView=new THREE.Matrix4(),lastProjection=new THREE.Matrix4(),lastFocus=new THREE.Vector3();
   const streaming={
     // Wait only for the opening camera's landscape. Regions stay resident once
     // visited, so revisiting or zooming out cannot evict a landmark's silhouette.
@@ -211,45 +219,55 @@ export async function loadStreamedSite(manifest,directory,{mobile=false,changed,
         onProgress(1);
       } finally {preparing=false;}
     },
-    setDetailEnabled(enabled) { detailEnabled=!!enabled; changed(); },
+    setDetailEnabled(enabled) { detailEnabled=!!enabled; selectionDirty=true; changed(); },
     update(camera,focus) {
       if(disposed)return;
+      camera.updateMatrixWorld();
+      // Smoke, grain and lighting keep rendering while the view is stationary.
+      // Still resume pending downloads after preparation or a hidden tab.
+      if(!selectionDirty && lastView.equals(camera.matrixWorldInverse)
+        && lastProjection.equals(camera.projectionMatrix) && lastFocus.equals(focus)) {
+        pump();
+        return;
+      }
+      selectionDirty=false;
+      lastView.copy(camera.matrixWorldInverse);
+      lastProjection.copy(camera.projectionMatrix);
+      lastFocus.copy(focus);
       const distance=camera.position.distanceTo(focus);
       const focusTileId=`${Math.floor(focus.x/100)}_${Math.floor(focus.z/100)}`;
       // Split tiles name their nominal square; older manifests only have 100 m ids.
       const focused=t=>t.area ? focus.x>=t.area[0] && focus.x<t.area[0]+t.area[2] && focus.z>=t.area[1] && focus.z<t.area[1]+t.area[2] : t.id===focusTileId;
-      camera.updateMatrixWorld();
       frustum.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
       visibleSectors=[];
       let visibilityChanged=false;
-      const candidates=tiles.map(t=>{
-        // Cull a whole sector before traversing its buildings, trees and
-        // surface batches, including during shadow passes. The margin keeps
-        // nearby offscreen canopies available to cast shadows into the view.
-        const inView=frustum.intersectsBox(box.copy(t.box).expandByScalar(40));
-        if(inView)visibleSectors.push(t.id);
+      const candidates=[];
+      const view=camera.matrixWorldInverse.elements;
+      for(const t of tiles) {
+        const inView=frustum.intersectsBox(t.cullBox);
         const fallback=coarseById.get(t.id);
         if(fallback) {
           const visible=inView && !resident.has(t.id);
           if(fallback.visible!==visible)visibilityChanged=true;
           fallback.visible=visible;
         }
+        if(!inView)continue;
+        visibleSectors.push(t.id);
         t.box.clampPoint(focus,point);
         const near=Math.hypot(point.x-focus.x,point.z-focus.z);
-        t.box.getCenter(point);
-        const centerDistance=Math.hypot(point.x-focus.x,point.z-focus.z);
-        point.applyMatrix4(camera.matrixWorldInverse);
-        t.box.getSize(extent).multiplyScalar(.5);
-        const view=camera.matrixWorldInverse.elements;
+        const {center,extent}=t;
+        const centerDistance=Math.hypot(center.x-focus.x,center.z-focus.z);
+        point.copy(center).applyMatrix4(camera.matrixWorldInverse);
         const depthRadius=Math.abs(view[2])*extent.x+Math.abs(view[6])*extent.y+Math.abs(view[10])*extent.z;
-        const visible=detailEnabled && inView && detailVisible({
+        const visible=detailEnabled && detailVisible({
           cameraDepth:-point.z,depthRadius,projectionScale:camera.projectionMatrix.elements[5],
           focusDistance:near,viewDistance:distance,resident:resident.has(t.id),
         });
-        return {...t,visible,distance:near,centerDistance,focused:focused(t),weight:t.area?(t.area[2]/100)**2:1,resident:resident.has(t.id)};
-      });
+        candidates.push({id:t.id,memoryBytes:t.memoryBytes,weight:t.weight,visible,distance:near,
+          centerDistance,focused:focused(t),resident:resident.has(t.id)});
+      }
       desired=selectDetailTiles(candidates,{budgetBytes,maxTiles});
-      desiredRegions=[...new Set(candidates.filter(t=>visibleSectors.includes(t.id)).sort((a,b)=>a.distance-b.distance)
+      desiredRegions=[...new Set(candidates.sort((a,b)=>a.distance-b.distance)
         .map(t=>regionBySector.get(t.id)).filter(Boolean))];
       if(inflight && !(inflight.region?desiredRegions.includes(inflight.record):desired.includes(inflight.id)))inflight.controller.abort();
       let removed=false;

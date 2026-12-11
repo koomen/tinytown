@@ -15,7 +15,7 @@ import { viewNearPlane } from './camera-depth.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
-import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { SharedDepthBokehPass } from './shared-depth-bokeh.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
@@ -48,8 +48,7 @@ if (quality.pixelated) renderer.domElement.style.imageRendering = 'pixelated';
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.VSMShadowMap;
 // Cache shadows between changes to geometry, lighting, or the covered region.
-// Each frame renders the scene several times (main, GTAO normals, bokeh depth);
-// those passes can all reuse the same shadow map.
+// The color and GTAO passes can reuse the same shadow map.
 renderer.shadowMap.autoUpdate = false;
 // Neutral keeps the pastel hues of a painted toy; ACES pushed greens toward
 // neon and roofs toward black.
@@ -250,23 +249,20 @@ if (quality.postprocessing) {
   gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4, radiusExponent: 1, rings: 2, samples: 16 });
   composer.addPass(gtao);
 
-  // Tilt-shift: focus follows the orbit target; things nearer/farther soften
-  bokeh = new BokehPass(scene, camera, { focus: 60, aperture: 0.00022, maxblur: 0.006 });
+  bokeh = new SharedDepthBokehPass(camera, gtao.depthTexture);
   composer.addPass(bokeh);
 
   bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.22, 0.7, 0.85);
   composer.addPass(bloom);
 
   // Light pools and shader-positioned crop sprites cannot use the plain
-  // override materials. Keep their underlying ground's AO and focus depth.
-  for (const pass of [gtao, bokeh]) {
-    const render = pass.render.bind(pass);
-    pass.render = (...args) => {
-      const mask = camera.layers.mask;
-      camera.layers.disable(1);
-      try { return render(...args); } finally { camera.layers.mask = mask; }
-    };
-  }
+  // override material. Keep their underlying ground's AO and focus depth.
+  const renderAO = gtao.render.bind(gtao);
+  gtao.render = (...args) => {
+    const mask = camera.layers.mask;
+    camera.layers.disable(1);
+    try { return renderAO(...args); } finally { camera.layers.mask = mask; }
+  };
 }
 
 composer.addPass(new OutputPass());

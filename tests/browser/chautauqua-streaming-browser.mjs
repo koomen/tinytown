@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {withBrowser,waitFor} from '../../tinytown/browser.mjs';
+import {checkBokeh} from './checks/bokeh.mjs';
 
 const root=new URL('../../',import.meta.url).pathname;
 const manifest=JSON.parse(await readFile(root+'data/chautauqua/stream/manifest.json'));
@@ -44,6 +45,7 @@ for(const mobile of [false,true]) {
     };
     await page.go('/?site=chautauqua');await ready();
     const opening=await check();
+    if(!mobile) await checkBokeh(page);
     assert.equal(await page.evaluate('__town.siteData.buildings.length'),scene.buildings.length);
     assert.ok(opening.loadedRegions.length<manifest.regions.length/2,'opening does not fetch most of the grounds');
     const startupBytes=manifest.base.bytes+manifest.regions.filter(r=>opening.loadedRegions.includes(r.id)).reduce((n,r)=>n+r.bytes,0);
