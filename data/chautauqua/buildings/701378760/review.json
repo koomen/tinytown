@@ -1,20 +1,79 @@
 {
- "verdict": "insufficient-evidence",
- "summary": "The authored miniature was not rendered; the last two images are generic fallback views and cannot support a silhouette, style, feature, defect, or entrance-placement review.",
- "orientation": {
-  "status": "uncertain",
-  "summary": "Geolocated SV3 identifies the characteristic colonnaded, multi-door elevation as +v (SE), while SV4 shows the opposite -v (NW) elevation with a central entrance grouping; SV1 and SV2 document the +u and -u ends. However, the rendered blueprint reports no actual doors, so the model\u2019s principal-entry placement\u2014and whether it duplicates portals\u2014cannot be verified. The road hint is not used as entrance evidence."
- },
- "issues": [
-  {
-   "severity": "broken",
-   "problem": "The authoring call timed out and produced no valid rendered draft.",
-   "fix": "Generate and submit a valid render of the authored miniature, including overview and all four labeled faces."
+ "draft_hash": "add555cbf8e364e609b36857016667675f989cc4ebaca89c7136f56e527382a6",
+ "frame": "8a8596b7a250d7775f505d58399b3f9dafc585caca88a116acb006d35920a3f0",
+ "passed": true,
+ "findings": [],
+ "geometry": [],
+ "report": {
+  "verdict": "ready",
+  "summary": "Immediately recognizable as the Pier Building beside the Miller Bell Tower. The long low mass, broad hipped roof with white-edged flat top, lower flat-roofed end wings, white-columned porches and clerestory ribbon all match the photos and aerial. The dark walls with white trim, glazed patio end, pergola and coloured lawn chairs add charm. No broken geometry is visible. The remaining edits are minor polish. The supplied door inventory is empty, so doors were checked visually in the renders. No photo identifies a single signed main entrance.",
+  "orientation": {
+   "status": "correct",
+   "summary": "The building has several genuine public fronts, and each is on the right face. SV1 (camera NE of the building, looking 213\u00b0) shows the +u/NE wing with a glazed band and central French doors; the +u render matches, with the patio outside. SV4 (looking 146\u00b0) shows the -v/NW colonnaded porch with glazed doors facing the gravel arrival court; the -v render matches. SV3 (looking 320\u00b0) shows the corresponding +v/SE lakeside porch with French doors and a path, so the two porches are real and not an erroneous duplication. SV2 and SV5 show the plain door-window-door group and a separate door on -u/SW, also matched. The wings are not mirrored: the triple window is at the SW end of -v and the glazed patio wing is at NE. The tower stands correctly off the north corner. South Lake Drive was not used to infer the entrance."
   },
-  {
-   "severity": "major",
-   "problem": "The actual door inventory is empty, leaving principal-entry orientation unresolved.",
-   "fix": "Provide the computed door inventory by face and clearly model one principal entrance consistent with the geolocated facade evidence; avoid duplicated principal portals."
-  }
- ]
+  "scores": {
+   "silhouette": 5,
+   "roof": 5,
+   "materials": 4,
+   "entrance": 4,
+   "details": 4,
+   "overall": 5
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "In sunlight, especially on +v, the walls read as reddish brick and come too close to the bell tower's masonry. The photos show very dark brown shingles.",
+    "fix": "On the main volume and both end wings, change the wall colour to a deep, desaturated chocolate brown (about #3a2a26) and use a fine horizontal shingle texture instead of a brick pattern. Leave the tower brick unchanged."
+   },
+   {
+    "severity": "minor",
+    "problem": "The porch columns on +v and -v look slender and classical, with pronounced bases and caps. The real ones are plain, sturdy square white posts running up to the eaves.",
+    "fix": "On both porch colonnades, replace the columns with plain square white piers about 20-30% wider, remove the flared bases and capitals, and run them unbroken from the porch floor to the soffit in front of the clerestory."
+   },
+   {
+    "severity": "minor",
+    "problem": "The exposed white rafter tails under the broad main eaves, clear in SV1, SV3 and SV5, barely register in the renders.",
+    "fix": "On the main hipped roof, add evenly spaced, slightly oversized white rafter-tail blocks under all four eaves, projecting just below a thin dark roof edge. Leave the end wings with their smooth white cornices."
+   }
+  ]
+ },
+ "renderer_signature": "c0910d0e7813c63a1aab64361144cedf4aa1955a34865ef2b95ec3a0641ff8a8",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "strict",
+ "timestamp": 1797925907.97725,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/701378760/20261221-235128-6577a6-review",
+  "usage": {
+   "input_tokens": 14809,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1851,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 16660
+  },
+  "usage_complete": true,
+  "duration": 19.340675115585327,
+  "run": "20261221-234922-32490d",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/701378760/renders/initial-pairs.jpg",
+  "overview": "data/chautauqua/buildings/701378760/renders/initial-overview.png"
+ },
+ "phase": "initial",
+ "scene_review": {
+  "id": "701378760",
+  "verdict": "ready",
+  "summary": "The long hipped roof, clerestory ribbon, white porch posts and low end wings match the photos closely, and the patio chairs add charm. Optional: darken the reddish walls to chocolate shingle and use sturdier square posts.",
+  "orientation": {
+   "status": "correct",
+   "summary": "The glazed NE patio end, the NW and SE porches and the plain SW service doors each match their photographs. The two porches are real, not an erroneous duplicate. The doors were checked visually because the inventory is empty."
+  },
+  "draft_hash": "add555cbf8e364e609b36857016667675f989cc4ebaca89c7136f56e527382a6",
+  "model": "claude-opus-5-6",
+  "run": "20261221-234922-32490d",
+  "timestamp": 1797926322.575896
+ }
 }

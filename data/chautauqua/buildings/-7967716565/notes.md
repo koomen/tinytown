@@ -1,3 +1,16 @@
+# Bestor Plaza fountain — 2026-12-21 rebuild
+
+The basin is now the 28 ft (8.53 m) square of the published August 1946
+drawing, 13 ft (3.96 m) high, and matches the NY State orthoimagery. It has two
+tiers: a brick band between stone corner piers with a "BESTOR PLAZA" panel, a
+broad stone ledge people sit on, and a raised inner basin. The pylon has a
+pedestal block, chamfered fluted corners, a palmette frieze and a stepped cap.
+The four figures, their attributes, the carved fish and the water arcs are kept
+as described below. Pylon width, band heights and colours are estimated from
+photographs. Sources are in `sites/chautauqua/web-references.json`.
+
+The dimensions in the 2026-09-13 notes below are superseded.
+
 # Bestor Plaza fountain reliefs — 2026-09-13
 
 The user supplied three photographs of the central memorial pylon: the Art /

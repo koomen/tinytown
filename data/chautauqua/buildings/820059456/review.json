@@ -1,15 +1,79 @@
 {
- "verdict": "ready",
- "summary": "The miniature is recognizable: cream siding, dark layered gables, two front dormers, chimney, broad divided-window frontage, and an offset covered entry form a coherent, charming cottage caricature. The taller rear mass is somewhat visually dominant but remains compatible with the aerial\u2019s layered roof form.",
- "orientation": {
-  "status": "correct",
-  "summary": "SV3 is geolocated ENE of the building and looks southwest onto the +v face; it clearly shows the principal door left of the broad window group beneath the covered porch. The rendered blueprint inventory has its sole door on that same +v/ENE face toward Pratt Avenue. The +v panel likewise presents this entrance frontage, with no duplicated principal portal on another face."
+ "draft_hash": "77c865665a3929b028a479c2a3162d8085027e0cc93c5a03b6835e739a98a135",
+ "frame": "692f7c392c41ba495b4ef9353b3397d3a4247d271604964bc271223bcf197fb9",
+ "passed": true,
+ "findings": [],
+ "geometry": [],
+ "report": {
+  "verdict": "ready",
+  "summary": "The miniature reads clearly as the low white Pratt Avenue cottage. It has the broad gable facing Center Avenue, a long roof slope toward Pratt, two small gabled dormers, a large multi-pane front window, paired ribbon windows and a single attic window. White clapboard and a dark shingle roof suit the photos and the surrounding miniature style. No floating, intersecting or broken parts are evident. The -u and -v elevations are not clearly shown: SV2 is filled by the neighboring porch house, SV4 is blurred, and the matching renders are blocked by other buildings. Their treatment is accepted as reasonable approximation. The remaining edits are small refinements to the front entry, eave and gable vent.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV3 looks WSW (243 deg) from the park across Pratt Avenue, almost square to +v (outward 61 deg ENE). It shows the railed entry approach left of the large multi-pane window. Image-left on this face is SSE, toward -u. The only modeled door is on +v at u=-1.14, also left of the large window, so the entry is on the right face and not mirrored or duplicated. The door leaf is shaded in SV3, but the railed approach supports this location. SV1 shows no entrance on the visible part of the Center Avenue gable (+u)."
+  },
+  "scores": {
+   "silhouette": 4,
+   "roof": 4,
+   "materials": 4,
+   "entrance": 3,
+   "details": 4,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The entry porch on +v barely reads from Pratt Avenue. The railed approach visible in SV3 is lost against the white wall, leaving the pale door looking almost flush.",
+    "fix": "On the main volume's +v entry porch, add or thicken a simple handrail with a few chunky balusters beside the steps at u=-1.14. Keep the door opening clear, and darken the door or porch recess slightly for contrast."
+   },
+   {
+    "severity": "minor",
+    "problem": "The front eave lacks the bright horizontal band seen above the entry and large window in SV3, and also suggested by the pale strip along the aerial's northeast roof edge.",
+    "fix": "Add a slim, pale fascia or shallow eave strip along the main roof's +v edge, running from the entry porch across the large window. Keep it below the dormers and leave the roof pitch unchanged."
+   },
+   {
+    "severity": "minor",
+    "problem": "The vent at the +u gable peak reads as a small pale fitting, while SV1 shows a distinct dark triangular opening tucked under the rakes.",
+    "fix": "Replace the +u peak vent with a small dark triangular louver, centered above the attic window and framed by thin white trim that follows the roof slopes."
+   }
+  ]
  },
- "issues": [
-  {
-   "severity": "minor",
-   "problem": "The +v entrance reads more like a glazed box than the reference\u2019s open, left-offset porch with conspicuous timber rails and ramp.",
-   "fix": "Open up the porch sides and strengthen the pale rail/ramp silhouette while retaining the existing +v door."
-  }
- ]
+ "renderer_signature": "532929cde97905dadeca84e8d17d95d43281f14986ec0b86b4054160dc12f34b",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "lenient",
+ "timestamp": 1797898171.8323221,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/820059456/20261221-160906-a5ea08-review",
+  "usage": {
+   "input_tokens": 13874,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 2390,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 16264
+  },
+  "usage_complete": true,
+  "duration": 25.117915868759155,
+  "run": "20261221-160612-e10d17",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/820059456/renders/initial-pairs.jpg",
+  "overview": "data/chautauqua/buildings/820059456/renders/initial-overview.png"
+ },
+ "phase": "initial",
+ "scene_review": {
+  "id": "820059456",
+  "verdict": "ready",
+  "summary": "Reads clearly as the low white Pratt Avenue cottage, with a long roof slope toward the park, two small gabled dormers and a large multi-pane front window beside a modest entry. White clapboard and dark shingles suit the photos and the neighboring houses. The proposed repair was not applied, so minor polish remains: the entry railing barely reads, the front eave lacks a bright fascia band, and the Center Avenue gable vent could be darker. None of these harms recognition.",
+  "orientation": {
+   "status": "correct",
+   "summary": "The only modeled door is on +v, facing ENE to Pratt Avenue, at u=-1.14. SV3 shows the railed approach to the left of the large window, and the render places the door on that same side. The door leaf is shaded in the photo, but the approach supports the location. There is no mirrored or duplicate entrance."
+  },
+  "draft_hash": "77c865665a3929b028a479c2a3162d8085027e0cc93c5a03b6835e739a98a135",
+  "model": "claude-opus-5-6",
+  "run": "20261221-160612-e10d17",
+  "timestamp": 1797898600.697015
+ }
 }

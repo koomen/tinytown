@@ -1,25 +1,188 @@
 {
- "verdict": "repair",
- "summary": "The L-shaped brick massing and broad low roof are recognizable and stylistically coherent, but several signature elements have been reduced to generic forms, especially the glazed bookstore wing and the hall\u2019s tall multipane windows.",
- "orientation": {
-  "status": "correct",
-  "summary": "The geolocated SV2 camera west of the building looks ENE directly at the -u face and shows the long public entrance facade along Clark Brick Walk. The labeled -u render places both hall doorways and the bookstore door on that same face, matching the actual door inventory; the wing also returns at the +v/southeast end as supported by the north-up footprint and aerial. This is not an erroneous Roberts Avenue entrance, and the two separated hall portals are supported by SV2 rather than being an unsupported duplicate."
- },
- "issues": [
+ "draft_hash": "02c5452190640107625ff2bce6f20951b82e5952fa267301983021660fce1217",
+ "frame": "787762de8b18421c8fd2881f1919c10a5fa0eb9916105707cad7ce4c369d1974",
+ "passed": true,
+ "findings": [],
+ "geometry": [
   {
-   "severity": "major",
-   "problem": "The lower bookstore wing lacks the reference\u2019s defining shallow front gable and nearly continuous cream-framed, finely gridded glazing visible in SV3; it reads as a generic brick annex.",
-   "fix": "Give the +v wing a clear shallow gable and replace the sparse openings with a broad cream/white multipane window wall."
+   "id": "seal_panel/-u/door-0/support",
+   "finding": "Raised door has no local steps or porch; verify its external approach."
   },
   {
-   "severity": "major",
-   "problem": "The main hall facades omit much of the characteristic cream architectural framework: SV2 shows a strong cornice/colonnaded rhythm, while SV4 shows exceptionally tall arched multipane windows. The model uses thin strips and plain rectangular panes.",
-   "fix": "Strengthen the cream cornice and column/pilaster rhythm on -u, and model the tall arched, gridded window bays on -v and other prominent hall faces."
+   "id": "north_pavilion/loggia_wall/v-coplanar",
+   "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
   },
   {
-   "severity": "minor",
-   "problem": "The roof\u2019s large upper field is reddish-brown, whereas the aerial reads as a dark flat center enclosed by a red perimeter roof, weakening the distinctive truncated-roof silhouette.",
-   "fix": "Darken and flatten the central roof field while retaining the warm red sloped perimeter."
+   "id": "loggia_wall/south_pavilion/v-coplanar",
+   "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
   }
- ]
+ ],
+ "report": {
+  "verdict": "ready",
+  "summary": "This is a recognizable miniature of the long red-brick hall. The red hipped roof with its broad dark flat deck, the recessed white-columned plaza loggia between brick pavilions, the twin end stairs, and the central medallion panel over the lift door all read clearly. The low flat-roofed rear wing sits at the correct ENE/SSE corner, matching the footprint and aerial, and is not mirrored. The three large multi-pane windows on the Morris Avenue end match SV4. SV1 is blocked by trees and houses, so the rear window layout is a reasonable approximation. The +v bookstore door is not confirmed by any photo; it is treated as secondary and not counted as a defect. The remaining edits are optional polish.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV2 stands on the Clark Brick Walk side at uv (-22.8, 3.5) and looks 41 deg (NE), so it shows the -u face, whose outward bearing is 240 deg WSW. It shows the post office sign, the colonnade, the central lift panel, and stairs at both ends of the loggia. The actual door inventory matches: loggia_wall doors on -u at v=-9.75 and v=8.25, plus the seal_panel lift door on -u at v=-0.75. The paired end entrances are real features of this one facade, not a duplicated or mirrored portal. Roberts Avenue is the nearest road and the postal address, but the model correctly does not put the main entrance there."
+  },
+  "scores": {
+   "silhouette": 5,
+   "roof": 5,
+   "materials": 4,
+   "entrance": 4,
+   "details": 4,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The large windows on the -u faces of the brick end pavilions have flat rectangular heads. SV2 shows a shallow arched head on the north pavilion window, and SV6 shows a similar one on the +v end.",
+    "fix": "On the north and south pavilions, change the large -u windows to a shallow segmental-arch head with a white arched surround, keeping the multi-pane grid. Apply the same head to the large +v windows on the south pavilion."
+   },
+   {
+    "severity": "minor",
+    "problem": "In the overview, small red flecks break through the white eave fascia along the +u side, which looks like roof and trim surfaces overlapping.",
+    "fix": "On the main hipped roof, move the white +u fascia slightly outward or pull the red roof edge slightly inward so the surfaces no longer coincide and the eave reads as a clean white band."
+   }
+  ]
+ },
+ "renderer_signature": "c36576f8546b27d1d53acec6b50b206414bfccbea1d10950fa1c81cdd3a2c605",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 1,
+ "orientation_policy": "strict",
+ "timestamp": 1797906872.822735,
+ "history": [
+  {
+   "draft_hash": "35a74ddeca901f4b3b7cf10df928ee59049995dc42035e7a888c86c060908270",
+   "frame": "787762de8b18421c8fd2881f1919c10a5fa0eb9916105707cad7ce4c369d1974",
+   "passed": false,
+   "findings": [
+    "baseline comparison rejected the candidate"
+   ],
+   "geometry": [
+    {
+     "id": "seal_panel/-u/door-0/support",
+     "finding": "Raised door has no local steps or porch; verify its external approach."
+    },
+    {
+     "id": "north_pavilion/loggia_wall/v-coplanar",
+     "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
+    },
+    {
+     "id": "loggia_wall/south_pavilion/v-coplanar",
+     "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
+    }
+   ],
+   "report": {
+    "verdict": "ready",
+    "summary": "This is a recognizable, charming miniature: a long red-brick hall, continuous red hipped roof with a broad dark flat deck, pale eaves, white-columned plaza loggia with twin stairs, and a low flat-roofed southeast return. Massing and wing placement match the map and aerial, and the palette is coherent. Remaining points are minor polish. The Roberts Avenue elevation is hidden by trees in SV1 and only glimpsed obliquely in SV6, so its window pattern is a reasonable approximation. The secondary bookstore door on +v is not clearly shown in any photo and is unverified, but it does not compete with the plaza front.",
+    "orientation": {
+     "status": "correct",
+     "summary": "SV2 stands on the plaza by Clark Brick Walk at uv (-22.8, 3.5), looking 41 deg (NE), so it sees the outward WSW face, -u (240 deg). It shows the Post Office sign, white colonnade, central seal panel and a stair at each end of the loggia. The door inventory matches: two loggia_wall doors on -u at v=-9.75 and v=8.25, with the seal_panel door between them at v=-0.75. The paired stairs are real features of one portico, not a duplicated or mirrored portal. Roberts Avenue (+u) is only the nearest road and postal address, and no principal entry was placed there. The low return sits correctly at the +u/+v (east) corner, matching the footprint and aerial, so the plan is not mirrored."
+    },
+    "scores": {
+     "silhouette": 5,
+     "roof": 5,
+     "materials": 4,
+     "entrance": 4,
+     "details": 4,
+     "overall": 4
+    },
+    "issues": [
+     {
+      "severity": "minor",
+      "problem": "The large hall windows on the -v end and the -u end bays have flat rectangular heads, while SV2 and SV4 show gently arched tops with white trim, a characteristic feature.",
+      "fix": "On the hall's -v face and the two outer bays of the -u face, change the large windows to a shallow segmental-arch head with matching white arched trim, keeping the current width, sill and multi-pane grid."
+     },
+     {
+      "severity": "minor",
+      "problem": "The -u loggia reads as a pale mass: white columns merge with white-framed glazing, and the stairs look like plain white blocks without the dark railings seen in SV2.",
+      "fix": "On loggia_wall, narrow the glazing slightly so red-brick piers show behind and between the white columns, and add thin black handrails to both sides of the two -u stair flights."
+     },
+     {
+      "severity": "minor",
+      "problem": "In the overview, small red dashes show through the white eave fascia along the +u side of the hall, suggesting the roof surface is intersecting the cornice.",
+      "fix": "On the hall roof, move the +u cornice/fascia outward by about 0.05 m or trim the red roof edge back by the same amount so the white eave line is unbroken."
+     }
+    ]
+   },
+   "renderer_signature": "c36576f8546b27d1d53acec6b50b206414bfccbea1d10950fa1c81cdd3a2c605",
+   "model": "claude-opus-5-6",
+   "stage": "detail",
+   "repairs": 0,
+   "orientation_policy": "strict",
+   "timestamp": 1797906591.000709,
+   "call": {
+    "directory": "runs/model-calls/chautauqua/820059469/20261221-182930-88da06-review",
+    "usage": {
+     "input_tokens": 14590,
+     "cached_input_tokens": 0,
+     "cache_write_input_tokens": 1228,
+     "output_tokens": 1915,
+     "reasoning_output_tokens": 0,
+     "total_tokens": 16505
+    },
+    "usage_complete": true,
+    "duration": 20.82726502418518,
+    "run": "20261221-182800-9b2f0a",
+    "model": "claude-opus-5-6"
+   },
+   "renders": {
+    "pairs": "data/chautauqua/buildings/820059469/renders/initial-check-2-pairs.jpg",
+    "overview": "data/chautauqua/buildings/820059469/renders/initial-check-2-overview.png"
+   },
+   "phase": "initial-check-2",
+   "scene_review": {
+    "id": "820059469",
+    "verdict": "ready",
+    "summary": "The long red-brick hall, continuous red hipped roof, broad dark flat deck and pale eaves match the photographed silhouette well, especially from Morris Avenue. The plaza side has the white-columned loggia, central seal panel and twin stairs, with the sculpture fountain placed in front. The low flat-roofed return sits plausibly at the rear southeast corner. Materials and scale suit the neighboring buildings, and no floating, missing or badly intersecting masses are evident. Optional polish: the large end-wall and outer-bay windows have flat heads where the photos show gentle arches; the white columns blend into the white-framed glazing; and the stairs read as pale blocks without the dark railings seen in the plaza photo. The Roberts Avenue window pattern is a reasonable approximation, since trees hide that side in its photo.",
+    "orientation": {
+     "status": "correct",
+     "summary": "The plaza photo (SV2) shows the signed Post Office front, colonnade, seal panel and paired stairs on the WSW face, -u (240 deg), toward Clark Brick Walk. The final door inventory agrees: two loggia double doors on -u at v=-9.75 and v=8.25, with the seal-panel door between them at v=-0.75. The overview also shows the colonnade and stairs facing the fountain plaza. The two stair-and-door pairs are real parts of one portico, not a duplicated principal entrance. No door is placed on +u, so the Roberts Avenue address has not misdirected the front. The +v pavilion door is a secondary bookstore entry that the supplied photos do not clearly confirm, but it does not compete with the plaza front."
+    },
+    "draft_hash": "35a74ddeca901f4b3b7cf10df928ee59049995dc42035e7a888c86c060908270",
+    "model": "claude-opus-5-6",
+    "run": "20261221-182800-9b2f0a",
+    "timestamp": 1797906645.908261
+   },
+   "followup_review": {
+    "verdict": "repair",
+    "summary": "Preserved: the long hipped red roof with dark flat deck and roof equipment, white cornice, brick massing, and the flat-roofed Roberts Avenue wing with its windows. The three large multi-pane windows on the Morris Avenue end, the white colonnade, paired stair entrances, small left wall sign, flanking windows and forecourt fountain wall also match the baseline. The overview and the +u, +v and -v views show no visible regression. Changed: only the central bay of the principal -u facade. The candidate adds the dark Post Office fascia sign above the colonnade, which matches SV2 and is a real improvement, and it reworks the central brick panel and lower doorway area. However, the round medallion that is clearly legible in the baseline center bay, and is confirmed on the brick panel in SV2, can no longer be seen in the candidate, where the bay reads as a plain dark brick panel. It may be missing, hidden or toned down too far to read, and the supplied views do not show that it survives. Losing this characteristic facade artwork is a regression that the new sign does not offset, and uncertainty requires rejection. To pass, keep the new fascia sign and restore a legible circular medallion centered on the brick panel above the doorway, then supply an unobstructed close view of the -u face."
+   },
+   "scene_repair_requested": true
+  }
+ ],
+ "call": {
+  "directory": "runs/model-calls/chautauqua/820059469/20261221-183418-6dd6c2-review",
+  "usage": {
+   "input_tokens": 14627,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1396,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 16023
+  },
+  "usage_complete": true,
+  "duration": 14.776209831237793,
+  "run": "20261221-182800-9b2f0a",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/820059469/renders/repaired-pairs.jpg",
+  "overview": "data/chautauqua/buildings/820059469/renders/repaired-overview.png"
+ },
+ "phase": "repaired",
+ "scene_review": {
+  "id": "820059469",
+  "verdict": "ready",
+  "summary": "The silhouette is strong: a long brick hall, broad overhanging eaves, a red hipped roof and a dark raised deck, all consistent with SV2 and SV4. The plaza front has the recessed white-columned loggia between brick pavilions, white stairs at both ends, and the projecting centre panel with its round medallion. The three tall multi-pane windows on the Morris Avenue end match SV4 well. The low flat-roofed rear wing sits at the ENE/SSE corner, as the footprint requires, and is not mirrored. The curved fountain in front adds charm and helps identify the building. Minor polish only: the large plaza-side pavilion windows still appear flat-headed rather than shallow-arched as in SV2, so that earlier suggestion is not visibly confirmed. The roof red is a little more saturated than in the photos. The dark sign band is present, but its lettering cannot be read at this distance, and a foreground roof hides part of the loggia base in the -u render. None of these harms recognition.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV2 shows the post office sign, colonnade, medallion panel and twin stairs on the -u face, which points WSW (240 deg) toward Clark Brick Walk. The final door inventory agrees: loggia_wall has double doors on -u at v=-9.75 and v=8.25, and the seal_panel lift door is on -u at v=-0.75. The paired stair entrances are real features of this one facade, not a duplicated portal. The nearest road, Roberts Avenue on +u, correctly has no main entrance. The south_pavilion door on +v is unverified by the photos, but it is secondary and does not compete with the plaza front."
+  },
+  "draft_hash": "02c5452190640107625ff2bce6f20951b82e5952fa267301983021660fce1217",
+  "model": "claude-opus-5-6",
+  "run": "20261221-182800-9b2f0a",
+  "timestamp": 1797906930.0642219
+ }
 }

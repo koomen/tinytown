@@ -161,10 +161,13 @@ function music(c) {
 
 export const ALLEGORIES = ['ART','RELIGION','KNOWLEDGE','MUSIC'];
 
-export function buildAllegory(label, stone, tower, shaft, bottom) {
+export function buildAllegory(label, stone, {shaft, panel, bottom, plane}) {
   const group = new THREE.Group();group.name='fountain-relief';group.userData.allegory=label;
-  group.position.set(0,bottom+.035,tower/2);
-  group.scale.set(tower/1.5,shaft/3.524,tower/1.5);
+  // The figure stands about three units tall; it fills the panel's height and
+  // is broadened slightly, as in the sculptor's stocky robed figures.
+  const rise=shaft/3.42,breadth=Math.min(rise*1.28,panel/1.16);
+  group.position.set(0,bottom+.012,plane);
+  group.scale.set(breadth,rise,Math.max(.8,breadth));
   const material=mat(new THREE.Color(stone).multiplyScalar(.975));
   const c=carving(group,material);
   Object.assign(c,{group,material,dark:mat(new THREE.Color(stone).multiplyScalar(.61))});
@@ -191,6 +194,9 @@ const LETTERS={
   M:[[[0,0],[0,1],[.5,.38],[1,1],[1,0]]],
   U:[[[0,1],[0,.2],[.24,0],[.76,0],[1,.2],[1,1]]],
   S:[[[1,.85],[.75,1],[.25,1],[0,.8],[0,.65],[1,.35],[1,.2],[.75,0],[.25,0],[0,.15]]],
+  B:[[[0,0],[0,1],[.66,1],[.92,.87],[.92,.65],[.66,.53],[0,.53]],[[.66,.53],[1,.38],[1,.14],[.7,0],[0,0]]],
+  P:[[[0,0],[0,1],[.69,1],[1,.86],[1,.6],[.68,.47],[0,.47]]],
+  Z:[[[0,1],[1,1],[0,0],[1,0]]],
   C:[[[1,.85],[.75,1],[.25,1],[0,.78],[0,.22],[.25,0],[.75,0],[1,.15]]],
 };
 
@@ -207,7 +213,7 @@ export function buildInscription(label, width, height, color) {
     geometries.push(geometry);
   };
   [...label].forEach((letter,i)=>{
-    for(const points of LETTERS[letter]) {
+    for(const points of LETTERS[letter] ?? []) {
       for(let j=1;j<points.length;j++)segment(points[j-1],points[j],i*advance);
       for(const p of [points[0],points.at(-1)]) if(p[1]===0||p[1]===1) {
         segment([p[0]-.12,p[1]],[p[0]+.12,p[1]],i*advance);

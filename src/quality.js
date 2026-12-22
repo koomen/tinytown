@@ -13,6 +13,8 @@ export function renderQuality({ mobile = false, devicePixelRatio = 1, override, 
   return Object.freeze({
     name: light ? 'mobile' : 'desktop',
     pixelRatio,
+    // An explicit ?resolution= is a request, not a starting point.
+    adaptive: !light && (resolution == null || String(resolution).trim() === ''),
     pixelated,
     antialias: !light && !pixelated,
     postprocessing: !light,

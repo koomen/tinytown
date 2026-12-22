@@ -1,5 +1,5 @@
 {
- "source": "data/chautauqua--20260910-044859-38562b/satellite.jpg",
+ "source": "data/chautauqua/source/satellite.jpg",
  "source_metadata": {
   "z": 19,
   "px": [
@@ -15,10 +15,10 @@
   "source": "Esri World Imagery"
  },
  "crop_pixels": [
-  5581,
-  5990,
-  5740,
-  6149
+  5589,
+  5997,
+  5733,
+  6141
  ],
  "source_pixels": [
   11264,

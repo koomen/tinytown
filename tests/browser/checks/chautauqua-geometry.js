@@ -9,7 +9,8 @@ export function checkLakefront() {
   const grade=lakeGrade(features,()=>8);
   if(grade(0,0)>=2||grade(40,40)!==8)throw new Error('Lake bed grading failed');
   const root=buildLandmarks(features,{grade});
-  root.traverse(o=>{if(o.isMesh){const p=o.geometry.attributes.position;for(let i=0;i<p.count;i++)if(Math.abs(p.getY(i)-2.12)>1e-5)throw new Error('Lake water is not level');}});
+  // The gravel margin round the water follows the ground instead.
+  root.traverse(o=>{if(o.isMesh&&o.name==='landmark-surface'){const p=o.geometry.attributes.position;for(let i=0;i<p.count;i++)if(Math.abs(p.getY(i)-2.12)>1e-5)throw new Error('Lake water is not level');}});
   return true;
 }
 export function checkUpperPorches() {

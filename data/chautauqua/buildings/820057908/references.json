@@ -2,7 +2,7 @@
  "version": 3,
  "id": "820057908",
  "name": "Smith Wilkes Hall",
- "location": "Chautauqua Institution New York",
+ "location": "Chautauqua Institution, Chautauqua, New York",
  "address": "21 Foster Avenue",
  "source_tags": {
   "amenity": "events_venue",
@@ -10,7 +10,7 @@
  },
  "street_view_counts": {
   "directional": 4,
-  "additional": 0
+  "additional": 2
  },
  "frame": {
   "width_u": 25.338,
@@ -117,82 +117,262 @@
   {
    "id": "MAP",
    "kind": "orientation-map",
-   "path": "miniature/820057908/orientation.png",
+   "path": "images/orientation.png",
    "caption": "North-up map: footprint, blueprint face normals, named roads, numbered Street View camera positions and viewing arrows."
   },
   {
    "id": "STREET-VIEWS",
    "kind": "street-view-atlas",
-   "path": "miniature/820057908/street-views.jpg",
+   "path": "images/street-views.jpg",
    "caption": "Labeled camera views; SV numbers match the orientation map.",
    "members": [
     "SV1",
     "SV2",
     "SV3",
-    "SV4"
+    "SV4",
+    "SV5",
+    "SV6"
    ]
   },
   {
    "id": "AERIAL",
    "kind": "aerial",
-   "path": "miniature/820057908/reference-5.jpg",
+   "path": "images/reference-7.jpg",
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone."
   },
   {
    "id": "WEB1",
    "kind": "web-image",
-   "path": "miniature/820057908/reference-6.jpg",
-   "caption": "Smith Wilkes Hall: OPEN square pavilion, tan brick square piers and low walls, white classical cornice and green fabric entry awning. Do not model enclosed windows. Unlocated public photo: confirm face direction with geolocated street views. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
+   "path": "images/reference-8.jpg",
+   "caption": "Smith Wilkes Hall: open sided buff-brick hall, tall square piers, low walls, white cornice, green awning, benches and flower boxes. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
   }
  ],
  "images": [
   {
    "id": "SV1",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_820057908_+u.png",
+   "source_path": "fronts/+u.png",
    "kind": "street-view",
    "face": "+u",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2074303,
-    "lon": -79.4634617,
+    "lat": 42.2074185,
+    "lon": -79.4634904,
     "position_xz": [
-     220.84,
-     217.04
+     218.47,
+     218.35
     ],
     "position_uv": [
-     24.66,
-     -2.71
+     24.9,
+     -0.02
     ],
-    "looking_bearing": 323.0,
-    "looking_compass": "NW",
-    "image_left_bearing": 233.0,
-    "image_right_bearing": 53.0,
-    "target_center_offset_deg": 6.8,
+    "looking_bearing": 336.0,
+    "looking_compass": "NNW",
+    "image_left_bearing": 246.0,
+    "image_right_bearing": 66.0,
+    "target_center_offset_deg": 0.0,
     "geometrically_facing_camera": [
      "+u"
     ],
     "requested_face": "+u",
-    "off_axis_deg": 13,
+    "off_axis_deg": 0,
     "fov": 80,
     "tilt": 93,
     "near_road": {
      "name": "Foster Avenue",
      "circular": false,
-     "distance_m": 1.7
+     "distance_m": 1.5
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2074303,-79.4634617,417a,80y,323h,93t/data=!3m7!1e1!3m5!1sOMHl-uspwOukhcRkyOxzBg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3%26panoid%3DOMHl-uspwOukhcRkyOxzBg%26yaw%3D323!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "OMHl-uspwOukhcRkyOxzBg",
+   "capture_url": "https://www.google.com/maps/@42.2074185,-79.4634904,417a,80y,336h,93t/data=!3m7!1e1!3m5!1suhggNlHn55NNhHMYpzjyAw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3%26panoid%3DuhggNlHn55NNhHMYpzjyAw%26yaw%3D336!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "uhggNlHn55NNhHMYpzjyAw",
    "additional_view": false,
    "caption": "SV1: requested face +u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820057908/reference-1.jpg",
-   "sha256": "32233337c8554d45182ca77c6e8f1468221f91c798aab3efa63d00f8787cd549"
+   "path": "images/reference-1.jpg",
+   "sha256": "e4488df255083258aed2ca4b5acf4fb7f265c9049109b119da966c3e90394528"
   },
   {
    "id": "SV2",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_820057908_-u.png",
+   "source_path": "fronts/-u-2.png",
+   "kind": "street-view",
+   "face": "-u",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2080992,
+    "lon": -79.463697,
+    "position_xz": [
+     201.44,
+     142.58
+    ],
+    "position_uv": [
+     -51.27,
+     -15.19
+    ],
+    "looking_bearing": 178.0,
+    "looking_compass": "S",
+    "image_left_bearing": 88.0,
+    "image_right_bearing": 268.0,
+    "target_center_offset_deg": -5.4,
+    "geometrically_facing_camera": [
+     "-u",
+     "-v"
+    ],
+    "requested_face": "-u",
+    "off_axis_deg": 21,
+    "fov": 55,
+    "tilt": 91,
+    "near_road": {
+     "name": "South Terrace Avenue",
+     "circular": false,
+     "distance_m": 1.4
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2080992,-79.463697,415a,55y,178h,91t/data=!3m7!1e1!3m5!1sRgR_nO4CWoDzphNM9TqgrQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DRgR_nO4CWoDzphNM9TqgrQ%26yaw%3D178!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "RgR_nO4CWoDzphNM9TqgrQ",
+   "additional_view": false,
+   "caption": "SV2: requested face -u; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-2.jpg",
+   "sha256": "d92baab91a4775d1d85f57066696c68482a91bfa519aef053b86723b04297582"
+  },
+  {
+   "id": "SV3",
+   "source_path": "fronts/+v.png",
+   "kind": "street-view",
+   "face": "+v",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.207421,
+    "lon": -79.4641032,
+    "position_xz": [
+     167.94,
+     218.08
+    ],
+    "position_uv": [
+     4.14,
+     46.05
+    ],
+    "looking_bearing": 59.0,
+    "looking_compass": "ENE",
+    "image_left_bearing": 329.0,
+    "image_right_bearing": 149.0,
+    "target_center_offset_deg": 1.9,
+    "geometrically_facing_camera": [
+     "+v"
+    ],
+    "requested_face": "+v",
+    "off_axis_deg": 7,
+    "fov": 55,
+    "tilt": 91,
+    "near_road": {
+     "name": "Clark Brick Walk",
+     "circular": false,
+     "distance_m": 2.2
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.207421,-79.4641032,419a,55y,59h,91t/data=!3m7!1e1!3m5!1skhG6IApiSsS33jQn1J7dTA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DkhG6IApiSsS33jQn1J7dTA%26yaw%3D59!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "khG6IApiSsS33jQn1J7dTA",
+   "additional_view": false,
+   "caption": "SV3: requested face +v; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-3.jpg",
+   "sha256": "535525464c39a5cdf527801d0372dc673a3c0a80c6e6326f7cc442a76128e7f0"
+  },
+  {
+   "id": "SV4",
+   "source_path": "fronts/-v.png",
+   "kind": "street-view",
+   "face": "-v",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2076882,
+    "lon": -79.4632618,
+    "position_xz": [
+     237.32,
+     188.33
+    ],
+    "position_uv": [
+     5.1,
+     -29.43
+    ],
+    "looking_bearing": 263.0,
+    "looking_compass": "W",
+    "image_left_bearing": 173.0,
+    "image_right_bearing": 353.0,
+    "target_center_offset_deg": -7.1,
+    "geometrically_facing_camera": [
+     "-v"
+    ],
+    "requested_face": "-v",
+    "off_axis_deg": 17,
+    "fov": 80,
+    "tilt": 92,
+    "near_road": {
+     "name": "Fletcher Avenue",
+     "circular": false,
+     "distance_m": 0.2
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2076882,-79.4632618,413a,80y,263h,92t/data=!3m7!1e1!3m5!1stjZpAzJ2Sdg50b-mRBgQ6w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-2%26panoid%3DtjZpAzJ2Sdg50b-mRBgQ6w%26yaw%3D263!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "tjZpAzJ2Sdg50b-mRBgQ6w",
+   "additional_view": false,
+   "caption": "SV4: requested face -v; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-4.jpg",
+   "sha256": "ebfa7f463e7693634216c365a328114f5b7ce230339830cb27cd9ee151b6909a"
+  },
+  {
+   "id": "SV5",
+   "source_path": "fronts/-v-3.png",
+   "kind": "street-view",
+   "face": "-v",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2080034,
+    "lon": -79.4630895,
+    "position_xz": [
+     251.53,
+     153.24
+    ],
+    "position_uv": [
+     -21.2,
+     -56.65
+    ],
+    "looking_bearing": 222.0,
+    "looking_compass": "SW",
+    "image_left_bearing": 132.0,
+    "image_right_bearing": 312.0,
+    "target_center_offset_deg": 3.5,
+    "geometrically_facing_camera": [
+     "-u",
+     "-v"
+    ],
+    "requested_face": "-v",
+    "off_axis_deg": 24,
+    "fov": 55,
+    "tilt": 90,
+    "near_road": {
+     "name": "Janes Avenue",
+     "circular": false,
+     "distance_m": 2.3
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2080034,-79.4630895,410a,55y,222h,90t/data=!3m7!1e1!3m5!1sHCTdyQvyfaGkrZMJ2DS8Ww!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DHCTdyQvyfaGkrZMJ2DS8Ww%26yaw%3D222!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "vWplCWkg3C31bdd1bE-kZw",
+   "additional_view": true,
+   "caption": "SV5: additional oblique view; requested face -v; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-5.jpg",
+   "sha256": "c4d3c4c7f5f72b2457fda0a1e5536960a8bf3842c1748f4f3749179cce09153c"
+  },
+  {
+   "id": "SV6",
+   "source_path": "fronts/-u.png",
    "kind": "street-view",
    "face": "-u",
    "camera": {
@@ -228,133 +408,45 @@
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2080076,-79.4636371,415a,56y,186h,91t/data=!3m7!1e1!3m5!1saR6Pzuq3JbJyY4WnGMWKgA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DaR6Pzuq3JbJyY4WnGMWKgA%26yaw%3D186!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
+   "capture_url": "https://www.google.com/maps/@42.2080076,-79.4636371,415a,56y,186h,91t/data=!3m7!1e1!3m5!1saR6Pzuq3JbJyY4WnGMWKgA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DaR6Pzuq3JbJyY4WnGMWKgA%26yaw%3D186!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
    "pano": "aR6Pzuq3JbJyY4WnGMWKgA",
-   "additional_view": false,
-   "caption": "SV2: requested face -u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820057908/reference-2.jpg",
-   "sha256": "bd9bb26caa581a0550d4cc9218bfc4ac889f7f3fb5bd62f76edb461aa3f0a6d8"
-  },
-  {
-   "id": "SV3",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_820057908_+v.png",
-   "kind": "street-view",
-   "face": "+v",
-   "camera": {
-    "status": "located",
-    "source": "resolved-panorama-url",
-    "lat": 42.207421,
-    "lon": -79.4641032,
-    "position_xz": [
-     167.94,
-     218.08
-    ],
-    "position_uv": [
-     4.14,
-     46.05
-    ],
-    "looking_bearing": 59.0,
-    "looking_compass": "ENE",
-    "image_left_bearing": 329.0,
-    "image_right_bearing": 149.0,
-    "target_center_offset_deg": 1.9,
-    "geometrically_facing_camera": [
-     "+v"
-    ],
-    "requested_face": "+v",
-    "off_axis_deg": 7,
-    "fov": 55,
-    "tilt": 91,
-    "near_road": {
-     "name": "Clark Brick Walk",
-     "circular": false,
-     "distance_m": 2.2
-    },
-    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
-   },
-   "capture_url": "https://www.google.com/maps/@42.207421,-79.4641032,419a,55y,59h,91t/data=!3m7!1e1!3m5!1skhG6IApiSsS33jQn1J7dTA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DkhG6IApiSsS33jQn1J7dTA%26yaw%3D59!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "khG6IApiSsS33jQn1J7dTA",
-   "additional_view": false,
-   "caption": "SV3: requested face +v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820057908/reference-3.jpg",
-   "sha256": "f2f733e8e587b2067a7623a4aaacf8d28d2e9e11983e4400ee833e3992fad68d"
-  },
-  {
-   "id": "SV4",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_820057908_-v.png",
-   "kind": "street-view",
-   "face": "-v",
-   "camera": {
-    "status": "located",
-    "source": "resolved-panorama-url",
-    "lat": 42.2076882,
-    "lon": -79.4632618,
-    "position_xz": [
-     237.32,
-     188.33
-    ],
-    "position_uv": [
-     5.1,
-     -29.43
-    ],
-    "looking_bearing": 263.0,
-    "looking_compass": "W",
-    "image_left_bearing": 173.0,
-    "image_right_bearing": 353.0,
-    "target_center_offset_deg": -7.1,
-    "geometrically_facing_camera": [
-     "-v"
-    ],
-    "requested_face": "-v",
-    "off_axis_deg": 17,
-    "fov": 80,
-    "tilt": 92,
-    "near_road": {
-     "name": "Fletcher Avenue",
-     "circular": false,
-     "distance_m": 0.2
-    },
-    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
-   },
-   "capture_url": "https://www.google.com/maps/@42.2076882,-79.4632618,413a,80y,263h,92t/data=!3m7!1e1!3m5!1stjZpAzJ2Sdg50b-mRBgQ6w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-2%26panoid%3DtjZpAzJ2Sdg50b-mRBgQ6w%26yaw%3D263!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "tjZpAzJ2Sdg50b-mRBgQ6w",
-   "additional_view": false,
-   "caption": "SV4: requested face -v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820057908/reference-4.jpg",
-   "sha256": "d1e8c56dfa717341f8bbda4bc914bdfd1e0a7f57e1117d753de2537b0ca68f7f"
+   "additional_view": true,
+   "caption": "SV6: additional oblique view; requested face -u; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-6.jpg",
+   "sha256": "b1ead6d2885d80b5a67acab6bd285ca2dfc55e98be4cb36a279039ced10ae0fc"
   },
   {
    "id": "AERIAL",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/aerial_820057908.png",
+   "source_path": "aerial.png",
    "kind": "aerial",
    "north_up": true,
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone.",
-   "path": "miniature/820057908/reference-5.jpg",
+   "path": "images/reference-7.jpg",
    "sha256": "12d8ae1c624313c15ec1b66a99eac121512ed9aa33afd893f25e6c6e24ea174e"
   },
   {
    "url": "https://www.chq.org/wp-content/uploads/2022/06/smith_wilkes.jpg",
-   "page_url": "https://www.chq.org/wp-content/uploads/2022/06/smith_wilkes.jpg",
-   "title": "Smith Wilkes Hall: OPEN square pavilion, tan brick square piers and low walls, white classical cornice and green fabric entry awning. Do not model enclosed windows. Unlocated public photo: confirm face direction with geolocated street views.",
+   "page_url": "https://www.chq.org/smith_wilkes/",
+   "title": "Smith Wilkes Hall: open sided buff-brick hall, tall square piers, low walls, white cornice, green awning, benches and flower boxes.",
    "provider": "Chautauqua Institution",
    "id": "WEB1",
-   "source_path": "data/chautauqua--20260910-044859-38562b/miniature/820057908/web-original-e2f943f40738b783",
+   "source_path": "images/web-original-0ab8c874811b3af4",
    "kind": "web-image",
    "camera": {
     "status": "unlocated",
     "reason": "Web photo has no verified capture pose."
    },
-   "caption": "Smith Wilkes Hall: OPEN square pavilion, tan brick square piers and low walls, white classical cornice and green fabric entry awning. Do not model enclosed windows. Unlocated public photo: confirm face direction with geolocated street views. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
-   "path": "miniature/820057908/reference-6.jpg",
+   "caption": "Smith Wilkes Hall: open sided buff-brick hall, tall square piers, low walls, white cornice, green awning, benches and flower boxes. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
+   "path": "images/reference-8.jpg",
    "sha256": "e2f943f40738b78318f7249241d0f31d9a3a2c28901c8f8b81293a502d46ec4e"
   }
  ],
- "search_query": "Smith Wilkes Hall Chautauqua Institution New York building exterior",
+ "search_query": "Smith Wilkes Hall Chautauqua Institution, Chautauqua, New York building exterior",
  "search_candidates": [
   {
    "url": "https://www.chq.org/wp-content/uploads/2022/06/smith_wilkes.jpg",
-   "page_url": "https://www.chq.org/wp-content/uploads/2022/06/smith_wilkes.jpg",
-   "title": "Smith Wilkes Hall: OPEN square pavilion, tan brick square piers and low walls, white classical cornice and green fabric entry awning. Do not model enclosed windows. Unlocated public photo: confirm face direction with geolocated street views.",
+   "page_url": "https://www.chq.org/smith_wilkes/",
+   "title": "Smith Wilkes Hall: open sided buff-brick hall, tall square piers, low walls, white cornice, green awning, benches and flower boxes.",
    "provider": "Chautauqua Institution"
   }
  ],

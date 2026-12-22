@@ -27,7 +27,7 @@ ALLOWLIST = {
     'athenaeumFront', 'alumniHallBalcony', 'lennaHall', 'hultquistCenter', 'bunting', 'radius',
     'annexOutline', 'porchDepth', 'eave', 'foundationDepth', 'stringLightSpacing', 'interiorLighting',
     'rearWingChamfer', 'bowlDepth', 'audienceChamfer', 'railingStyle', 'entranceStairs', 'bottomY',
-    'girderHeight', 'approaches',
+    'girderHeight', 'approaches', 'composite',
     # Schema example placeholders, not keys.
     'center', 'size', 'edge2',
 }

@@ -1,20 +1,92 @@
 {
- "verdict": "ready",
- "summary": "A charming, readily recognizable Lenna Hall caricature. The broad steep truncated hip roof, deep eaves, reddish walls, clerestory strip, paired pale buttresses, central entrance, and flanking arches carry the identity well; the simplified annexes remain coherent at miniature scale.",
- "orientation": {
-  "status": "correct",
-  "summary": "The principal facade is correctly assigned to +u (outward ENE). Located SV1 views inward from east toward +u and shows the distinctive central entrance framed by two buttresses with dark arched portals at both sides, matching the +u render. SV2 views the opposite -u side and supports it being the comparatively plain rear. The actual inventory contains one central double door and two flanking arched doors only on +u, with no duplicated principal portal on the other faces."
- },
- "issues": [
+ "draft_hash": "ef8fb63b9f9db66b5e7aaec0450061a2dce0142e6e7e55b030b67f8094320d51",
+ "frame": "876c2506e8b8af3c15a128a0f2d2ffa51a95d25a0fa2ae2ef69f478227f6751e",
+ "passed": true,
+ "findings": [],
+ "geometry": [
   {
-   "severity": "minor",
-   "problem": "The large flattened roof crown reads as a smooth, pale slab in the overview, unlike the continuously shingled gray roof in the references.",
-   "fix": "Apply the same shingle material and compatible gray tone to the crown, retaining only a subtle change in roof pitch."
+   "id": "hall/edge0/door-0/support",
+   "finding": "Raised door has no local steps or porch; verify its external approach."
   },
   {
-   "severity": "minor",
-   "problem": "The principal entrance is recognizable but its steps, landing, and railings are simplified enough to weaken the welcoming pavilion-like character visible in WEB1.",
-   "fix": "Add a clearer broad stair/landing and short dark railings beneath the central doors while keeping the forms chunky and miniature-friendly."
+   "id": "hall/edge1/door-0/support",
+   "finding": "Raised door has no local steps or porch; verify its external approach."
+  },
+  {
+   "id": "hall/edge7/door-0/support",
+   "finding": "Raised door has no local steps or porch; verify its external approach."
   }
- ]
+ ],
+ "report": {
+  "verdict": "ready",
+  "summary": "Immediately recognizable as Lenna Hall. The steep flared roof with its cropped crown, deep dark eaves, warm timber walls, oversized tan buttresses, name sign, balustrades and offset western annex with walled service yard all read clearly at diorama scale. The faceted roof plan agrees well with the aerial. Remaining points are small polish items. The +v and -v elevations cannot be verified: SV3 shows only a close-up of siding and SV4 is blocked by vegetation and the neighboring Fletcher Music Hall, so their simplified treatment is accepted.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV1 stands ENE of the hall across Palestine Avenue and looks WSW (257 deg), so it sees the +u face (outward 73 deg). It shows the two tan buttresses, timber front, sign band and central opening that also appear in WEB1, which locates the principal front on +u. The render places the same composition, with its central approach, on +u. The door inventory agrees: one door on edge0 facing 69 deg, with secondary double doors on the adjoining angled faces at 111 and 22 deg, matching the flanking bays of the same frontage. SV2, looking ENE at -u, shows only the low rear roof and enclosure wall, with no competing portal. The annex sits on the WSW side as in the map and aerial, so it is not mirrored, and there is no duplicated principal entrance."
+  },
+  "scores": {
+   "silhouette": 5,
+   "roof": 4,
+   "materials": 4,
+   "entrance": 4,
+   "details": 4,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The clerestory band under the front eave is almost lost in shadow in the +u render, while WEB1 shows a clear row of small panes above the sign.",
+    "fix": "On the hall's +u face and its two adjoining angled faces, enlarge the clerestory strip slightly, lower it just clear of the eave shadow, and use lighter warm glass with timber mullions."
+   },
+   {
+    "severity": "minor",
+    "problem": "The roof reads as dark brown-gray, whereas SV1, SV2 and the aerial show pale, weathered silvery-gray shingles.",
+    "fix": "Lighten the hall and annex roof color to a weathered warm light gray, keeping the dark fascia for contrast at the eaves."
+   },
+   {
+    "severity": "minor",
+    "problem": "The central front steps are hard to read in the +u render; WEB1 shows a broad flight filling much of the bay between the buttresses.",
+    "fix": "On the +u porch, widen the central stair to about two thirds of the clear span between the buttresses, use 3-4 chunky treads in a contrasting stone tone, and end the balustrades at its sides."
+   }
+  ]
+ },
+ "renderer_signature": "c0910d0e7813c63a1aab64361144cedf4aa1955a34865ef2b95ec3a0641ff8a8",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "strict",
+ "timestamp": 1797925877.170839,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/820059627/20261221-235101-d1b6fa-review",
+  "usage": {
+   "input_tokens": 11953,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1537,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 13490
+  },
+  "usage_complete": true,
+  "duration": 15.88218903541565,
+  "run": "20261221-234922-32490d",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/820059627/renders/initial-pairs.jpg",
+  "overview": "data/chautauqua/buildings/820059627/renders/initial-overview.png"
+ },
+ "phase": "initial",
+ "scene_review": {
+  "id": "820059627",
+  "verdict": "ready",
+  "summary": "The flared, flat-crowned roof, deep eaves, orange timber walls and oversized tan buttresses are instantly recognizable. Optional: use a more silvery shingle, a brighter clerestory and a wider front stair.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV1 and the +u render agree on the ENE buttressed front. The inventory has its central door at 69 degrees, with flanking double doors at 22 and 111 degrees on adjoining angled faces. The rear shows no competing portal."
+  },
+  "draft_hash": "ef8fb63b9f9db66b5e7aaec0450061a2dce0142e6e7e55b030b67f8094320d51",
+  "model": "claude-opus-5-6",
+  "run": "20261221-234922-32490d",
+  "timestamp": 1797926322.572135
+ }
 }

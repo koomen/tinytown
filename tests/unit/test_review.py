@@ -4,6 +4,7 @@ import copy
 import io
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -41,6 +42,22 @@ class LintBasics(unittest.TestCase):
                      {'storeys': [{'y': 1, 'windows': {'at': [.5], 'divisions': {'vertical': [.8, .2]}}}]}):
             bp = copy.deepcopy(self.bp); bp['volumes'][0]['faces'] = {'-v': spec}
             self.assertTrue(lint_blueprint(bp, self.b, '1').errors)
+
+    def test_spire_roofs_need_a_polygon_and_pediments_need_a_gable(self):
+        octagon = [[2, 0], [1.4, 1.4], [0, 2], [-1.4, 1.4], [-2, 0], [-1.4, -1.4], [0, -2], [1.4, -1.4]]
+        spire = {'type': 'spire', 'h': 3, 'overhang': .4, 'apex': [0, 0], 'finial': '#445544', 'finialH': .8}
+        main = self.bp['volumes'][0]
+        turret = {'id': 'turret', 'polygon': octagon, 'height': 7, 'roof': spire}
+        self.assertEqual(lint_blueprint({'volumes': [main, turret]}, self.b, 'x').errors, [])
+        gable = {'type': 'gable', 'ridge': 'u', 'pediment': '#ffffff'}
+        self.assertEqual(lint_blueprint({'volumes': [{**main, 'roof': gable}]}, self.b, 'x').errors, [])
+        for volume, message in ((dict(main, roof=spire), 'a spire roof requires a polygon volume'),
+                                (dict(turret, roof={**spire, 'apex': [0]}), 'apex must be [u, v] metres'),
+                                (dict(turret, roof={'type': 'gable'}), 'polygon volumes require a flat or spire roof'),
+                                (dict(main, roof={'type': 'hip', 'finial': '#445544'}), 'apex and finial belong to a spire roof'),
+                                (dict(main, roof={'type': 'hip', 'pediment': '#ffffff'}), 'a pediment needs a gable roof')):
+            errors = lint_blueprint({'volumes': [volume]}, self.b, 'x').errors
+            self.assertTrue(any(message in e for e in errors), (message, errors))
 
     def test_error_and_warning_texts_are_preserved(self):
         bp = {'wall': 'mauve', 'volumes': [{'id': 'main', 'u': [5, -5], 'v': [-4, 4], 'height': 6, 'colour': 1}]}
@@ -85,6 +102,37 @@ class LintBasics(unittest.TestCase):
         poly = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
         self.assertTrue(review._point_in_poly(poly, 0, 0))
         self.assertFalse(review._point_in_poly(poly, 2, 0))
+
+
+class LandmarkComposites(unittest.TestCase):
+    DOOR = {'at': [6, 0], 'n': [1, 0], 'width': 2, 'depth': 1}
+
+    def lint(self, **spec):
+        return lint_blueprint({'volumes': [], 'composite': {'form': 'bell-tower', 'width': 4, 'entrances': [self.DOOR], **spec}}, SQUARE, 'x')
+
+    def test_a_composite_stands_without_volumes(self):
+        L = self.lint()
+        self.assertEqual((L.errors, L.warnings), ([], []))
+
+    def test_form_doors_and_colours_are_checked(self):
+        self.assertTrue(self.lint(form='castle').errors)
+        self.assertTrue(self.lint(brick='mauve').errors)
+        for door in [{'at': [6, 0]}, {**self.DOOR, 'n': [1, 1]}, {**self.DOOR, 'at': [6]}]:
+            with self.subTest(door=door):
+                self.assertTrue(self.lint(entrances=[door]).errors)
+        self.assertTrue(any('unknown key `pergola`' in w for w in self.lint(pergola={}).warnings))
+
+    def test_renderer_and_lint_know_the_same_forms(self):
+        source = (Path(__file__).parents[2] / 'src/composites.js').read_text()
+        self.assertEqual(set(re.findall(r"'([a-z-]+)':build", source)), set(review.COMPOSITE_FORMS))
+
+    def test_nave_roof_fields_have_ranges(self):
+        b = {**SQUARE, 'obb': {'cx': 0, 'cz': 0, 'angle': 0, 'w': 60, 'd': 90}, 'pts': [[-30, -45], [30, -45], [30, 45], [-30, 45]]}
+        spec = {'axis': 'v', 'stageEnd': 'positive', 'height': 6.2, 'roofRise': 7.4, 'roofForm': 'nave', 'skirtRise': 2.4, 'gableRise': 6}
+        self.assertEqual(lint_blueprint({'amphitheater': spec, 'volumes': []}, b, 'x').errors, [])
+        for change in [{'roofForm': 'dome'}, {'skirtRise': 9}, {'gableRise': 0}, {'concourseWidth': 20}]:
+            with self.subTest(change=change):
+                self.assertTrue(lint_blueprint({'amphitheater': {**spec, **change}, 'volumes': []}, b, 'x').errors)
 
 
 class ArcadeSchemaTests(unittest.TestCase):

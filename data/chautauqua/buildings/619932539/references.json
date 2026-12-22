@@ -10,7 +10,7 @@
  },
  "street_view_counts": {
   "directional": 4,
-  "additional": 0
+  "additional": 2
  },
  "frame": {
   "width_u": 63.576,
@@ -197,261 +197,365 @@
   {
    "id": "MAP",
    "kind": "orientation-map",
-   "path": "miniature/619932539/orientation.png",
+   "path": "images/orientation.png",
    "caption": "North-up map: footprint, blueprint face normals, named roads, numbered Street View camera positions and viewing arrows."
   },
   {
    "id": "STREET-VIEWS",
    "kind": "street-view-atlas",
-   "path": "miniature/619932539/street-views.jpg",
+   "path": "images/street-views.jpg",
    "caption": "Labeled camera views; SV numbers match the orientation map.",
    "members": [
     "SV1",
     "SV2",
     "SV3",
-    "SV4"
+    "SV4",
+    "SV5",
+    "SV6"
    ]
   },
   {
    "id": "AERIAL",
    "kind": "aerial",
-   "path": "miniature/619932539/reference-5.jpg",
+   "path": "images/reference-7.jpg",
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone."
   },
   {
    "id": "WEB1",
    "kind": "web-image",
-   "path": "miniature/619932539/reference-6.jpg",
-   "caption": "Current Chautauqua Amphitheater at its 2017 opening. Most cached Street Views date to July 2012, BEFORE replacement: use those only for geographic orientation. May 2023 view and current aerial establish the replacement exterior. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
+   "path": "images/reference-8.jpg",
+   "caption": "Current Amphitheater from the audience end: a tall steel-grey standing-seam nave roof with a clapboard gable and one small window, a low skirt roof on slender posts below it, string lights, and a small open entry canopy at the brick approach. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
   },
   {
    "id": "WEB2",
    "kind": "web-image",
-   "path": "miniature/619932539/reference-7.jpg",
-   "caption": "Current 2017 Amphitheater: open sides, cream seating tiers, tall slender supports, stage and organ. Use integrated amphitheater component and resolve stage end from geolocated evidence. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
+   "path": "images/reference-9.jpg",
+   "caption": "Current Amphitheater at dusk: long nave roof above the low skirt, open sides, string-light eaves. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
   }
  ],
  "images": [
   {
    "id": "SV1",
-   "source_path": "data/chautauqua--20260909-215503-9a84fd/research/front_619932539_+u.png",
+   "source_path": "fronts/+u-2.png",
    "kind": "street-view",
    "face": "+u",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2088851,
-    "lon": -79.4648299,
+    "lat": 42.2090691,
+    "lon": -79.4651248,
     "position_xz": [
-     108.02,
-     55.09
+     83.71,
+     34.61
     ],
     "position_uv": [
-     63.99,
-     11.85
+     94.29,
+     2.23
     ],
-    "looking_bearing": 168.0,
+    "looking_bearing": 150.0,
     "looking_compass": "SSE",
-    "image_left_bearing": 78.0,
-    "image_right_bearing": 258.0,
-    "target_center_offset_deg": -9.8,
+    "image_left_bearing": 60.0,
+    "image_right_bearing": 240.0,
+    "target_center_offset_deg": -0.9,
     "geometrically_facing_camera": [
      "+u"
     ],
     "requested_face": "+u",
-    "off_axis_deg": 20,
+    "off_axis_deg": 2,
     "fov": 80,
-    "tilt": 91,
+    "tilt": 90,
     "near_road": {
-     "name": "Roberts Avenue",
+     "name": "Miller Avenue",
      "circular": false,
-     "distance_m": 0.1
+     "distance_m": 0.6
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2088851,-79.4648299,419a,80y,168h,91t/data=!3m7!1e1!3m5!1shwLWdgYhJAjxKH75ZMLMTQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DhwLWdgYhJAjxKH75ZMLMTQ%26yaw%3D168!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "hwLWdgYhJAjxKH75ZMLMTQ",
+   "capture_url": "https://www.google.com/maps/@42.2090691,-79.4651248,418a,80y,150h,90t/data=!3m7!1e1!3m5!1s8UkhdXhyLzLzbvxZ3AxvvQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D8UkhdXhyLzLzbvxZ3AxvvQ%26yaw%3D150!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "8UkhdXhyLzLzbvxZ3AxvvQ",
    "additional_view": false,
    "caption": "SV1: requested face +u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/619932539/reference-1.jpg",
-   "sha256": "710951893ba141c2338d170ec4482a60a12557fec4fd0db7b53106bb7727b3b6"
+   "path": "images/reference-1.jpg",
+   "sha256": "779c26932a81b8d9582988d926e46e5e93dd687131b34e0728388ff41ccd4ea4"
   },
   {
    "id": "SV2",
-   "source_path": "data/chautauqua--20260909-215503-9a84fd/research/front_619932539_-u.png",
+   "source_path": "fronts/-u-2.png",
    "kind": "street-view",
    "face": "-u",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2076243,
-    "lon": -79.4638155,
+    "lat": 42.207343,
+    "lon": -79.4637162,
     "position_xz": [
-     191.66,
-     195.44
+     199.85,
+     226.76
     ],
     "position_uv": [
-     -99.34,
-     7.64
+     -130.19,
+     -2.15
     ],
-    "looking_bearing": 321.0,
-    "looking_compass": "NW",
-    "image_left_bearing": 231.0,
-    "image_right_bearing": 51.0,
-    "target_center_offset_deg": 2.3,
+    "looking_bearing": 329.0,
+    "looking_compass": "NNW",
+    "image_left_bearing": 239.0,
+    "image_right_bearing": 59.0,
+    "target_center_offset_deg": -0.3,
     "geometrically_facing_camera": [
      "-u"
     ],
     "requested_face": "-u",
-    "off_axis_deg": 6,
-    "fov": 79,
+    "off_axis_deg": 1,
+    "fov": 61,
     "tilt": 90,
     "near_road": {
-     "name": "Janes Avenue",
+     "name": "Foster Avenue",
      "circular": false,
-     "distance_m": 10.6
+     "distance_m": 1.7
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2076243,-79.4638155,417a,79y,321h,90t/data=!3m7!1e1!3m5!1sS_-GEmQeo4gpTPYiHWA1Mg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DS_-GEmQeo4gpTPYiHWA1Mg%26yaw%3D321!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "S_-GEmQeo4gpTPYiHWA1Mg",
+   "capture_url": "https://www.google.com/maps/@42.207343,-79.4637162,418a,61y,329h,90t/data=!3m7!1e1!3m5!1sJd6Z48FHOLZKQUfLw-2-OQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DJd6Z48FHOLZKQUfLw-2-OQ%26yaw%3D329!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "Jd6Z48FHOLZKQUfLw-2-OQ",
    "additional_view": false,
    "caption": "SV2: requested face -u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/619932539/reference-2.jpg",
-   "sha256": "6d2e64a792f7c17806ba504d3718431e67d22ce45b660ae19fccda4581db22b6"
+   "path": "images/reference-2.jpg",
+   "sha256": "59037942b70226316969ab24bc7f3d31fcd1f090c8ddf64e10bbb57dc533d8df"
   },
   {
    "id": "SV3",
-   "source_path": "data/chautauqua--20260909-215503-9a84fd/research/front_619932539_+v.png",
+   "source_path": "fronts/+v-3.png",
    "kind": "street-view",
    "face": "+v",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2086892,
-    "lon": -79.4638144,
+    "lat": 42.2090369,
+    "lon": -79.4630317,
     "position_xz": [
-     191.76,
-     76.9
+     256.29,
+     38.19
     ],
     "position_uv": [
-     0.85,
-     71.01
+     -0.88,
+     146.25
     ],
-    "looking_bearing": 236.0,
-    "looking_compass": "SW",
-    "image_left_bearing": 146.0,
-    "image_right_bearing": 326.0,
-    "target_center_offset_deg": 1.0,
+    "looking_bearing": 238.0,
+    "looking_compass": "WSW",
+    "image_left_bearing": 148.0,
+    "image_right_bearing": 328.0,
+    "target_center_offset_deg": 0.1,
     "geometrically_facing_camera": [
      "+v"
     ],
     "requested_face": "+v",
-    "off_axis_deg": 2,
-    "fov": 80,
-    "tilt": 91,
+    "off_axis_deg": 0,
+    "fov": 55,
+    "tilt": 90,
     "near_road": {
-     "name": "South Terrace Avenue",
+     "name": "Promenade",
      "circular": false,
-     "distance_m": 0.4
+     "distance_m": 1.6
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2086892,-79.4638144,410a,80y,236h,91t/data=!3m7!1e1!3m5!1sU9s1aUFgs5w11yiLSS-VkQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DU9s1aUFgs5w11yiLSS-VkQ%26yaw%3D236!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "U9s1aUFgs5w11yiLSS-VkQ",
+   "capture_url": "https://www.google.com/maps/@42.2090369,-79.4630317,404a,55y,238h,90t/data=!3m7!1e1!3m5!1s5jqBe5GyNx_zQgyfovk0kw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D5jqBe5GyNx_zQgyfovk0kw%26yaw%3D238!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "5jqBe5GyNx_zQgyfovk0kw",
    "additional_view": false,
    "caption": "SV3: requested face +v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/619932539/reference-3.jpg",
-   "sha256": "07c584f78009eed0c3c4567be35aa7537ad774e7cbe4c470cc97f0a6efdc255f"
+   "path": "images/reference-3.jpg",
+   "sha256": "a8b3611f00d27031844965027035def24a5f5004f8be5f90456c7b8ad89004db"
   },
   {
    "id": "SV4",
-   "source_path": "data/chautauqua--20260909-215503-9a84fd/research/front_619932539_-v.png",
+   "source_path": "fronts/-v-2.png",
    "kind": "street-view",
    "face": "-v",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2080822,
-    "lon": -79.4654648,
+    "lat": 42.2077453,
+    "lon": -79.4657566,
     "position_xz": [
-     55.67,
-     144.47
+     31.61,
+     181.97
     ],
     "position_uv": [
-     16.37,
-     -80.13
+     -2.5,
+     -120.5
     ],
-    "looking_bearing": 83.0,
-    "looking_compass": "E",
-    "image_left_bearing": 353.0,
-    "image_right_bearing": 173.0,
-    "target_center_offset_deg": -13.7,
+    "looking_bearing": 56.0,
+    "looking_compass": "NE",
+    "image_left_bearing": 326.0,
+    "image_right_bearing": 146.0,
+    "target_center_offset_deg": 0.5,
     "geometrically_facing_camera": [
      "-v"
     ],
     "requested_face": "-v",
-    "off_axis_deg": 25,
-    "fov": 80,
-    "tilt": 91,
+    "off_axis_deg": 2,
+    "fov": 58,
+    "tilt": 90,
     "near_road": {
-     "name": "Waugh Avenue",
+     "name": "Wythe Avenue",
      "circular": false,
-     "distance_m": 1.3
+     "distance_m": 2.5
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2080822,-79.4654648,420a,80y,83h,91t/data=!3m7!1e1!3m5!1szpANyPdfMEB6d1I4dGOKAw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DzpANyPdfMEB6d1I4dGOKAw%26yaw%3D83!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "zpANyPdfMEB6d1I4dGOKAw",
+   "capture_url": "https://www.google.com/maps/@42.2077453,-79.4657566,421a,58y,56h,90t/data=!3m7!1e1!3m5!1sutryiGJi8j_PnHkRr6Eprw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DutryiGJi8j_PnHkRr6Eprw%26yaw%3D56!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "utryiGJi8j_PnHkRr6Eprw",
    "additional_view": false,
    "caption": "SV4: requested face -v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/619932539/reference-4.jpg",
-   "sha256": "288d3ade316b511dcecf337423b23b488da7d021812807dfbe156c17e3f17fc6"
+   "path": "images/reference-4.jpg",
+   "sha256": "6436e68d215be7d6d4c7e3b4047e3b5d24990e8027794a9c40134442627a8e5e"
+  },
+  {
+   "id": "SV5",
+   "source_path": "fronts/oblique-1.png",
+   "kind": "street-view",
+   "face": "+v",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2090157,
+    "lon": -79.4643172,
+    "position_xz": [
+     150.3,
+     40.55
+    ],
+    "position_uv": [
+     53.72,
+     55.36
+    ],
+    "looking_bearing": 194.0,
+    "looking_compass": "SSW",
+    "image_left_bearing": 104.0,
+    "image_right_bearing": 284.0,
+    "target_center_offset_deg": -0.4,
+    "geometrically_facing_camera": [
+     "+u",
+     "+v"
+    ],
+    "requested_face": "+v",
+    "off_axis_deg": null,
+    "fov": 80,
+    "tilt": 90,
+    "near_road": {
+     "name": "South Terrace Avenue",
+     "circular": false,
+     "distance_m": 0.8
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2090157,-79.4643172,415a,80y,194h,90t/data=!3m7!1e1!3m5!1skUn8vzCOML_Vnj5NUh2BEA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DkUn8vzCOML_Vnj5NUh2BEA%26yaw%3D194!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "kUn8vzCOML_Vnj5NUh2BEA",
+   "additional_view": true,
+   "caption": "SV5: additional oblique view; requested face +v; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-5.jpg",
+   "sha256": "9b1cd37f311edfecb95795181e685e2b69d70ba8c8021cf9f1508616c2a413d4"
+  },
+  {
+   "id": "SV6",
+   "source_path": "fronts/oblique-2.png",
+   "kind": "street-view",
+   "face": "-v",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2084897,
+    "lon": -79.4657494,
+    "position_xz": [
+     32.21,
+     99.11
+    ],
+    "position_uv": [
+     67.25,
+     -75.75
+    ],
+    "looking_bearing": 99.0,
+    "looking_compass": "E",
+    "image_left_bearing": 9.0,
+    "image_right_bearing": 189.0,
+    "target_center_offset_deg": 0.3,
+    "geometrically_facing_camera": [
+     "+u",
+     "-v"
+    ],
+    "requested_face": "-v",
+    "off_axis_deg": null,
+    "fov": 69,
+    "tilt": 90,
+    "near_road": {
+     "name": "Pratt Avenue",
+     "circular": false,
+     "distance_m": 0.8
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2084897,-79.4657494,420a,69y,99h,90t/data=!3m7!1e1!3m5!1siriDMd0LxJp8T9T3IsSgrA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DiriDMd0LxJp8T9T3IsSgrA%26yaw%3D99!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "iriDMd0LxJp8T9T3IsSgrA",
+   "additional_view": true,
+   "caption": "SV6: additional oblique view; requested face -v; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-6.jpg",
+   "sha256": "aecb300239529337a3f60f0f76567afa66f1eee83c8b0739b227e89190f29edd"
   },
   {
    "id": "AERIAL",
-   "source_path": "data/chautauqua--20260909-215503-9a84fd/research/aerial_619932539.png",
+   "source_path": "aerial.png",
    "kind": "aerial",
    "north_up": true,
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone.",
-   "path": "miniature/619932539/reference-5.jpg",
+   "path": "images/reference-7.jpg",
    "sha256": "cb3423131df018882d840d2dcc48f52f69fbc40785aee2a48d0f3a666b5c1da1"
   },
   {
-   "url": "https://chqdaily.com/wp-content/uploads/2017/06/062417_AMP_ec_06.jpg",
-   "page_url": "https://chqdaily.com/2017/06/new-amp-welcomes-chautauquas-2017-season/",
-   "title": "Current Chautauqua Amphitheater at its 2017 opening. Most cached Street Views date to July 2012, BEFORE replacement: use those only for geographic orientation. May 2023 view and current aerial establish the replacement exterior.",
-   "provider": "Chautauquan Daily",
+   "url": "https://www.chq.org/wp-content/uploads/2021/09/072321_JohnnyMathis_AmpFeat_DM_01.jpg",
+   "page_url": "https://www.chq.org/visit/plan-your-visit/attachment/072321_johnnymathis_ampfeat_dm_01/",
+   "title": "Current Amphitheater from the audience end: a tall steel-grey standing-seam nave roof with a clapboard gable and one small window, a low skirt roof on slender posts below it, string lights, and a small open entry canopy at the brick approach.",
+   "provider": "Chautauqua Institution",
    "id": "WEB1",
-   "source_path": "data/chautauqua--20260909-215503-9a84fd/miniature/619932539/web-original-00dc4a1038d2101e",
+   "source_path": "images/web-original-b56eabea0821779d",
    "kind": "web-image",
    "camera": {
     "status": "unlocated",
     "reason": "Web photo has no verified capture pose."
    },
-   "caption": "Current Chautauqua Amphitheater at its 2017 opening. Most cached Street Views date to July 2012, BEFORE replacement: use those only for geographic orientation. May 2023 view and current aerial establish the replacement exterior. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
-   "path": "miniature/619932539/reference-6.jpg",
-   "sha256": "00dc4a1038d2101e741b0e71a84688ce4a90e5110a2fb2e4fbf5353efb269d99"
+   "caption": "Current Amphitheater from the audience end: a tall steel-grey standing-seam nave roof with a clapboard gable and one small window, a low skirt roof on slender posts below it, string lights, and a small open entry canopy at the brick approach. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
+   "path": "images/reference-8.jpg",
+   "sha256": "dcb8fcdace45e7c1fc80d3d07f3705d1f0ece29b8ce49bc8d36739c567e9dd1e"
   },
   {
-   "url": "https://chqdaily.com/wp-content/uploads/2017/07/070117_AmpArtsSpecial_DM_03.jpg",
-   "page_url": "https://chqdaily.com/2017/07/chautauqua-institutions-amphitheater-opens-with-a-ribbon-cutting-and-performances/",
-   "title": "Current 2017 Amphitheater: open sides, cream seating tiers, tall slender supports, stage and organ. Use integrated amphitheater component and resolve stage end from geolocated evidence.",
-   "provider": "Chautauquan Daily",
+   "url": "https://www.chq.org/wp-content/uploads/2026/03/02_Amphitheater_Entertainment.jpg",
+   "page_url": "https://www.chq.org/blog/institution-news/community-update-continuing-our-amphitheater-pilot-in-2026/attachment/02_amphitheater_entertainment/",
+   "title": "Current Amphitheater at dusk: long nave roof above the low skirt, open sides, string-light eaves.",
+   "provider": "Chautauqua Institution",
    "id": "WEB2",
-   "source_path": "data/chautauqua--20260909-215503-9a84fd/miniature/619932539/web-original-0cd77bedadb76347",
+   "source_path": "images/web-original-af9488a173f8d511",
    "kind": "web-image",
    "camera": {
     "status": "unlocated",
     "reason": "Web photo has no verified capture pose."
    },
-   "caption": "Current 2017 Amphitheater: open sides, cream seating tiers, tall slender supports, stage and organ. Use integrated amphitheater component and resolve stage end from geolocated evidence. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
-   "path": "miniature/619932539/reference-7.jpg",
-   "sha256": "0cd77bedadb763476773e92cbfd12291936e37f25d9934447d0333b12870aba3"
+   "caption": "Current Amphitheater at dusk: long nave roof above the low skirt, open sides, string-light eaves. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
+   "path": "images/reference-9.jpg",
+   "sha256": "dc0d2f413971feb5525f794924cfc2f8755fd4315a13391084b1ed1c67b0c0c3"
   }
  ],
  "search_query": "Chautauqua Amphitheater Chautauqua Institution, Chautauqua, New York building exterior",
  "search_candidates": [
+  {
+   "url": "https://www.chq.org/wp-content/uploads/2021/09/072321_JohnnyMathis_AmpFeat_DM_01.jpg",
+   "page_url": "https://www.chq.org/visit/plan-your-visit/attachment/072321_johnnymathis_ampfeat_dm_01/",
+   "title": "Current Amphitheater from the audience end: a tall steel-grey standing-seam nave roof with a clapboard gable and one small window, a low skirt roof on slender posts below it, string lights, and a small open entry canopy at the brick approach.",
+   "provider": "Chautauqua Institution"
+  },
+  {
+   "url": "https://www.chq.org/wp-content/uploads/2026/03/02_Amphitheater_Entertainment.jpg",
+   "page_url": "https://www.chq.org/blog/institution-news/community-update-continuing-our-amphitheater-pilot-in-2026/attachment/02_amphitheater_entertainment/",
+   "title": "Current Amphitheater at dusk: long nave roof above the low skirt, open sides, string-light eaves.",
+   "provider": "Chautauqua Institution"
+  },
   {
    "url": "https://chqdaily.com/wp-content/uploads/2017/06/062417_AMP_ec_06.jpg",
    "page_url": "https://chqdaily.com/2017/06/new-amp-welcomes-chautauquas-2017-season/",

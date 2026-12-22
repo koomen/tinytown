@@ -1,0 +1,226 @@
+{
+ "version": 3,
+ "id": "1410926014",
+ "name": "Amphitheater entry canopy",
+ "location": "Chautauqua Institution, Chautauqua, New York",
+ "address": null,
+ "source_tags": {
+  "building": "roof"
+ },
+ "street_view_counts": {
+  "directional": 1,
+  "additional": 0
+ },
+ "frame": {
+  "width_u": 11.266,
+  "depth_v": 3.259,
+  "footprint_uv": [
+   [
+    -5.6,
+    -1.6
+   ],
+   [
+    5.6,
+    -1.6
+   ],
+   [
+    5.6,
+    1.6
+   ],
+   [
+    -5.6,
+    1.6
+   ]
+  ],
+  "faces": {
+   "+u": {
+    "bearing": 13,
+    "compass": "NNE",
+    "left_bearing": 103,
+    "right_bearing": 283,
+    "nearest_road_outward": {
+     "name": "Bowman Avenue",
+     "circular": false,
+     "distance_m": 5.0
+    },
+    "nearest_road_hint": false
+   },
+   "-u": {
+    "bearing": 193,
+    "compass": "SSW",
+    "left_bearing": 283,
+    "right_bearing": 103,
+    "nearest_road_outward": {
+     "name": "Odland Plaza",
+     "circular": false,
+     "distance_m": 23.5
+    },
+    "nearest_road_hint": false
+   },
+   "+v": {
+    "bearing": 103,
+    "compass": "ESE",
+    "left_bearing": 193,
+    "right_bearing": 13,
+    "nearest_road_outward": {
+     "name": "Palestine Avenue",
+     "circular": false,
+     "distance_m": 85.1
+    },
+    "nearest_road_hint": true
+   },
+   "-v": {
+    "bearing": 283,
+    "compass": "WNW",
+    "left_bearing": 13,
+    "right_bearing": 193,
+    "nearest_road_outward": {
+     "name": "Odland Plaza",
+     "circular": false,
+     "distance_m": 4.4
+    },
+    "nearest_road_hint": false
+   }
+  },
+  "rule": "Face names describe outward normals, camera heading looks inward. The nearest-road hint and postal address do not establish the principal entrance."
+ },
+ "attachments": [
+  {
+   "id": "MAP",
+   "kind": "orientation-map",
+   "path": "images/orientation.png",
+   "caption": "North-up map: footprint, blueprint face normals, named roads, numbered Street View camera positions and viewing arrows."
+  },
+  {
+   "id": "STREET-VIEWS",
+   "kind": "street-view-atlas",
+   "path": "images/street-views.jpg",
+   "caption": "Labeled camera views; SV numbers match the orientation map.",
+   "members": [
+    "SV1"
+   ]
+  },
+  {
+   "id": "AERIAL",
+   "kind": "aerial",
+   "path": "images/reference-2.jpg",
+   "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone."
+  },
+  {
+   "id": "WEB1",
+   "kind": "web-image",
+   "path": "images/reference-3.jpg",
+   "caption": "Current entry canopy (2017) in front of the Amphitheater: a small low-pitched metal roof on slim dark posts, open below. The July 2012 Street Views show its demolished brick-pier predecessor. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
+  },
+  {
+   "id": "WEB2",
+   "kind": "web-image",
+   "path": "images/reference-4.jpg",
+   "caption": "Current entry canopy at the lower left: low metal roof on slim posts, open below. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
+  }
+ ],
+ "images": [
+  {
+   "id": "SV1",
+   "source_path": "fronts/-u-2.png",
+   "kind": "street-view",
+   "face": "-u",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2081388,
+    "lon": -79.4653944,
+    "position_xz": [
+     61.48,
+     138.17
+    ],
+    "position_uv": [
+     -30.8,
+     -15.94
+    ],
+    "looking_bearing": 45.0,
+    "looking_compass": "NE",
+    "image_left_bearing": 315.0,
+    "image_right_bearing": 135.0,
+    "target_center_offset_deg": -4.9,
+    "geometrically_facing_camera": [
+     "-u",
+     "-v"
+    ],
+    "requested_face": "-u",
+    "off_axis_deg": 32,
+    "fov": 55,
+    "tilt": 91,
+    "near_road": {
+     "name": "Waugh Avenue",
+     "circular": false,
+     "distance_m": 1.6
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2081388,-79.4653944,419a,55y,45h,91t/data=!3m7!1e1!3m5!1s11sqJNs6wJvLUL-HGw_3dA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3D11sqJNs6wJvLUL-HGw_3dA%26yaw%3D45!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "11sqJNs6wJvLUL-HGw_3dA",
+   "additional_view": false,
+   "caption": "SV1: requested face -u; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-1.jpg",
+   "sha256": "d4de0f780dbdfcd7d7ec7af45ec21cee0e5608e829e22dd3b831c3368a4e6985"
+  },
+  {
+   "id": "AERIAL",
+   "source_path": "aerial.png",
+   "kind": "aerial",
+   "north_up": true,
+   "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone.",
+   "path": "images/reference-2.jpg",
+   "sha256": "1f90f806a9107a6d78e42f6dc805269e425b92b0985099d170e6b6d5f004fff5"
+  },
+  {
+   "url": "https://www.chq.org/wp-content/uploads/2021/09/072321_JohnnyMathis_AmpFeat_DM_01.jpg",
+   "page_url": "https://www.chq.org/visit/plan-your-visit/attachment/072321_johnnymathis_ampfeat_dm_01/",
+   "title": "Current entry canopy (2017) in front of the Amphitheater: a small low-pitched metal roof on slim dark posts, open below. The July 2012 Street Views show its demolished brick-pier predecessor.",
+   "provider": "Chautauqua Institution",
+   "id": "WEB1",
+   "source_path": "images/web-original-b56eabea0821779d",
+   "kind": "web-image",
+   "camera": {
+    "status": "unlocated",
+    "reason": "Web photo has no verified capture pose."
+   },
+   "caption": "Current entry canopy (2017) in front of the Amphitheater: a small low-pitched metal roof on slim dark posts, open below. The July 2012 Street Views show its demolished brick-pier predecessor. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
+   "path": "images/reference-3.jpg",
+   "sha256": "dcb8fcdace45e7c1fc80d3d07f3705d1f0ece29b8ce49bc8d36739c567e9dd1e"
+  },
+  {
+   "url": "https://www.chq.org/wp-content/uploads/2026/03/02_Amphitheater_Entertainment.jpg",
+   "page_url": "https://www.chq.org/blog/institution-news/community-update-continuing-our-amphitheater-pilot-in-2026/attachment/02_amphitheater_entertainment/",
+   "title": "Current entry canopy at the lower left: low metal roof on slim posts, open below.",
+   "provider": "Chautauqua Institution",
+   "id": "WEB2",
+   "source_path": "images/web-original-af9488a173f8d511",
+   "kind": "web-image",
+   "camera": {
+    "status": "unlocated",
+    "reason": "Web photo has no verified capture pose."
+   },
+   "caption": "Current entry canopy at the lower left: low metal roof on slim posts, open below. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
+   "path": "images/reference-4.jpg",
+   "sha256": "dc0d2f413971feb5525f794924cfc2f8755fd4315a13391084b1ed1c67b0c0c3"
+  }
+ ],
+ "search_query": "Amphitheater entry canopy Chautauqua Institution, Chautauqua, New York building exterior",
+ "search_candidates": [
+  {
+   "url": "https://www.chq.org/wp-content/uploads/2021/09/072321_JohnnyMathis_AmpFeat_DM_01.jpg",
+   "page_url": "https://www.chq.org/visit/plan-your-visit/attachment/072321_johnnymathis_ampfeat_dm_01/",
+   "title": "Current entry canopy (2017) in front of the Amphitheater: a small low-pitched metal roof on slim dark posts, open below. The July 2012 Street Views show its demolished brick-pier predecessor.",
+   "provider": "Chautauqua Institution"
+  },
+  {
+   "url": "https://www.chq.org/wp-content/uploads/2026/03/02_Amphitheater_Entertainment.jpg",
+   "page_url": "https://www.chq.org/blog/institution-news/community-update-continuing-our-amphitheater-pilot-in-2026/attachment/02_amphitheater_entertainment/",
+   "title": "Current entry canopy at the lower left: low metal roof on slim posts, open below.",
+   "provider": "Chautauqua Institution"
+  }
+ ],
+ "warnings": []
+}

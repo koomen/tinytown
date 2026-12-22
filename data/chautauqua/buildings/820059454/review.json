@@ -1,25 +1,88 @@
 {
- "verdict": "repair",
- "summary": "The pale clapboard, forest-green sash, gray-green roof palette, and elongated dormitory form are coherent and recognizable, but the model suppresses the building\u2019s most characteristic veranda architecture and oversimplifies its roof/annex silhouette.",
- "orientation": {
-  "status": "correct",
-  "summary": "The map assigns the NE/Pratt end to -u. Located SV2 views that face head-on from the NE and shows a centered walk and stairs rising to the sheltered porch; the -u render and door inventory correspond with one centered green principal door. Conversely, located SV1 shows the SW/Wythe +u end with multiple subordinate doors beneath the shared veranda, matching the inventory\u2019s two +u doors rather than a duplicated principal portal."
- },
- "issues": [
+ "draft_hash": "361defc25abde85a436c3d562a1b3e18a4536493824bc5acf973b9cf69147de6",
+ "frame": "1eb3d269acb9c3ca0486baa4e58c9a657bc305b84b5c771502bde2a73289bb3a",
+ "passed": true,
+ "findings": [],
+ "geometry": [
   {
-   "severity": "major",
-   "problem": "The signature two-level veranda is largely missing or reduced to tiny end balconies. SV1 shows prominent white posts, brackets, and dense upper rails at +u, while SV3 shows an extensive two-story porch along +v; the model instead presents broad, flat window walls.",
-   "fix": "Add a clearly legible two-level veranda wrapping the Wythe/+u end into the +v side, with white posts, decorative brackets, close-set railings, and doors sheltered below."
+   "id": "long_block/wythe_end/v-coplanar",
+   "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
   },
   {
-   "severity": "major",
-   "problem": "The long block\u2019s roof and end massing read as an overly plain bar with bulky clipped/hipped ends, losing the aerial\u2019s smaller roof breaks and low annex character.",
-   "fix": "Refine the silhouette with simpler gabled terminations, modest roof interruptions, and a visibly lower side annex while retaining caricature-scale proportions."
-  },
-  {
-   "severity": "minor",
-   "problem": "The +v and -v panels are heavily blocked by neighboring models, preventing a clean review of the target\u2019s long elevations and veranda continuity.",
-   "fix": "Regenerate the four-face sheet with isolated or hidden neighboring buildings so every labeled elevation is unobstructed."
+   "id": "wythe_end/low_side_annex/u-coplanar",
+   "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
   }
- ]
+ ],
+ "report": {
+  "verdict": "ready",
+  "summary": "This is a coherent, charming miniature. The long, pale two-storey clapboard block, muted grey gable roof, dark green trim, stacked galleries and raised Pratt Avenue porch suit the Chautauqua setting and the limited evidence. SV2 is the only useful close view of the building, and trees hide most of its upper facade. SV1 probably shows the neighbouring house nearer Wythe Avenue. SV3 and SV6 mainly show the large building to the northwest, and SV4 and SV5 show other houses. The +v, -v and +u elevations, including their galleries and secondary doors, are therefore unverified and are not counted as defects. The +u, +v and -v renders are blocked or dominated by neighbouring buildings, so this review relies on the -u render and the overview. The remaining edits are optional polish.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV2 stands on Pratt Avenue at uv (-29.7, 0.6), looking 229 deg almost straight at the -u face, whose outward bearing is 52 deg (NE). It shows a front walk leading to a central stair and raised porch. The model's -u door on long_block (at 0.5, outward 52 deg) sits behind matching central steps and a walk, so the entry faces the right way and is not mirrored. Foliage hides the door leaf, so its exact position and principal status are inferred. The +v door and the two +u doors are plain gallery doors without a competing portal or formal walk, so they do not duplicate the main entrance. They remain unconfirmed by photographs."
+  },
+  "scores": {
+   "silhouette": 4,
+   "roof": 3,
+   "materials": 4,
+   "entrance": 4,
+   "details": 3,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The roof's only strong cross-gable is at the Wythe end. The aerial, though partly obscured by trees, suggests a plainer grey gable to the southwest and a more broken roof with several facets toward Pratt Avenue.",
+    "fix": "On long_block, add a low cross-gable or hipped roof break in the Pratt-side third, near u -7, with its ridge at or just below the main ridge. Reduce the wythe_end cross-gable so that end reads as a simple gable."
+   },
+   {
+    "severity": "minor",
+    "problem": "The shrubs beside the Pratt Avenue steps are two tiny round balls, while SV2 shows broad, dense shrub masses almost hiding the porch base.",
+    "fix": "On the -u face of long_block, replace each ball with a cluster of two or three overlapping dark green shrubs. Spread them along the porch front on both sides of the stair, reaching about railing-base height and leaving the steps and walk clear."
+   },
+   {
+    "severity": "minor",
+    "problem": "The -u porch sits on a heavy, dark, solid-looking base, whereas SV2 shows a lighter raised timber porch with lattice visible beside the stair.",
+    "fix": "On the -u porch of long_block, replace the dark skirt with grey-green or pale lattice panels between short posts, matching the existing railing and stair colour."
+   }
+  ]
+ },
+ "renderer_signature": "532929cde97905dadeca84e8d17d95d43281f14986ec0b86b4054160dc12f34b",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "lenient",
+ "timestamp": 1797898114.234284,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/820059454/20261221-160814-c4f3a1-review",
+  "usage": {
+   "input_tokens": 14570,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 1228,
+   "output_tokens": 1896,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 16466
+  },
+  "usage_complete": true,
+  "duration": 19.315723180770874,
+  "run": "20261221-160611-6d02ce",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/820059454/renders/initial-pairs.jpg",
+  "overview": "data/chautauqua/buildings/820059454/renders/initial-overview.png"
+ },
+ "phase": "initial",
+ "scene_review": {
+  "id": "820059454",
+  "verdict": "ready",
+  "summary": "A modest, believable clapboard block with a gable roof, dark green trim, side galleries and a raised Pratt Avenue porch with central steps and walk. Scale and materials suit its neighbours, and no broken geometry is visible. Optional polish: replace the two small ball shrubs with broader planting, and lighten the heavy porch base with lattice. No repair was applied. Trees hide much of the real facade, so the upper front and other elevations remain approximate.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV2 shows a front walk, central stair and raised porch on the Pratt Avenue side. The model's central door is on long_block -u, outward 52\u00b0 (NE), directly behind matching steps. Foliage hides the actual door leaf, so its exact position is inferred, but the approach supports this face. The +v door and two +u doors are plain secondary doors, not duplicate portals."
+  },
+  "draft_hash": "361defc25abde85a436c3d562a1b3e18a4536493824bc5acf973b9cf69147de6",
+  "model": "claude-opus-5-6",
+  "run": "20261221-160611-6d02ce",
+  "timestamp": 1797898968.1113641
+ }
 }

@@ -1,25 +1,74 @@
 {
- "verdict": "repair",
- "summary": "Recognizable open-air Hall of Philosophy caricature with the right broad gable roof, white columns, raised terrace, balustrades, and bench banks. Its ceremonial stair and timber character need stronger differentiation before it is ready.",
- "orientation": {
-  "status": "correct",
-  "summary": "The model places the emphasized centered approach on +u, the east-facing gable. Located SV1 views the opposite -u west gable from the outdoor seating and supports treating that end as the secondary audience-aisle approach; SV2 and SV3 confirm +v and -v are the long sides. WEB1 establishes the grand-stair appearance but not direction. The actual inventory has no doors, appropriately, because this is an open pavilion; the two open gable ends should not both read as principal portals."
+ "draft_hash": "214a7c0495bb482b50150771e98b6dc25d9cf59afb6f43950f7735e44c74b5d7",
+ "frame": "b5e15324f8140fd7ca734bf9e11f4906f6fa05da2c57e1ae65bd6137efa4d8ce",
+ "passed": true,
+ "findings": [],
+ "geometry": [],
+ "report": {
+  "verdict": "ready",
+  "summary": "The Hall of Philosophy is immediately recognizable. It has a broad, shallow gable with its ridge running east-west, exposed timber trusses with a square-opening frieze, and white columns around a fully open hall. The pale pierced balustrades, east grand stair with pedestals, and two banks of white outdoor benches to the west also match the references. The remaining points are minor polish. The PHOTO|RENDER sheet has no +u row, so the east stair was checked only in the overview, and its frontal truss and stair composition could not be compared directly. SV2 and SV3 are blocked by neighboring houses and trees, so details of the north and south sides rest on the aerial, SV5 and the web photos.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV4 stands on Fletcher Avenue east of the hall and looks 250\u00b0 (WSW). It shows the open timber gable with the white balustraded stair and pedestals descending toward the camera, which places the grand stair on +u (outward 81\u00b0, E). WEB1 and WEB2 show the same stair and gable, but only confirm its appearance. SV5 and SV1, from the west and southwest, show columns and low pedestals at grade with no grand stair. The aerial places the white bench rows on the west side. The overview looks roughly south, with the curve of Haven/Clark Avenue at upper right, so image-left is east. The single grand stair is there, and the bench court is on -u. The -u render shows only a level open aisle, so the principal portal is neither duplicated nor mirrored. The empty door inventory is right for an open pavilion."
+  },
+  "scores": {
+   "silhouette": 5,
+   "roof": 5,
+   "materials": 4,
+   "entrance": 4,
+   "details": 4,
+   "overall": 5
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The perimeter columns read as plain, thick white posts, especially on the -u face. WEB1 and SV5 show tapered, fluted Doric shafts with distinct flared capitals.",
+    "fix": "On the pavilion's perimeter columns, slim the shafts slightly toward the top, add a few broad vertical flutes, and enlarge the round echinus and square abacus so the capitals read at diorama scale."
+   },
+   {
+    "severity": "minor",
+    "problem": "The gable trusses and frieze look reddish maroon in the -u, +v and -v renders. The photos show dark, weathered brown timber.",
+    "fix": "Change the pavilion's truss, bracket and frieze-beam color to a neutral dark umber brown. Keep the thin green roof edge as it is."
+   }
+  ]
  },
- "issues": [
-  {
-   "severity": "major",
-   "problem": "The +u principal entrance is only a modest straight approach and does not capture the landmark elevated grand stair with substantial white cheek walls, posts, and balustrades.",
-   "fix": "Enlarge and elevate the +u stair composition, adding the prominent flanking balustrades and masonry-like newel posts while keeping the -u seating approach visibly secondary."
+ "renderer_signature": "c0910d0e7813c63a1aab64361144cedf4aa1955a34865ef2b95ec3a0641ff8a8",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "strict",
+ "timestamp": 1797925876.912534,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/820060447/20261221-235056-4a2d88-review",
+  "usage": {
+   "input_tokens": 13896,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 1228,
+   "output_tokens": 1846,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 15742
   },
-  {
-   "severity": "minor",
-   "problem": "The dark exposed gable structure is too plain, making the miniature resemble a generic picnic pavilion.",
-   "fix": "Strengthen both gable ends with deeper brown trusswork, layered beams, and the characteristic row of small rectangular openings beneath the gable."
+  "usage_complete": true,
+  "duration": 20.251826763153076,
+  "run": "20261221-234922-32490d",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/820060447/renders/initial-pairs.jpg",
+  "overview": "data/chautauqua/buildings/820060447/renders/initial-overview.png"
+ },
+ "phase": "initial",
+ "scene_review": {
+  "id": "820060447",
+  "verdict": "ready",
+  "summary": "The shallow gable, exposed trusses, white columns, pierced balustrades and ordered benches make an excellent open-air temple. Optional: shift the reddish trusses toward dark umber and give the columns clearer taper and capitals.",
+  "orientation": {
+   "status": "correct",
+   "summary": "The prior source-to-face finding puts the single grand stair on +u (E). The -u render shows only the level bench-side approach, so the principal stair is not duplicated. The empty door inventory suits an open pavilion."
   },
-  {
-   "severity": "minor",
-   "problem": "The terrace railings use generic thin pickets rather than the conspicuous decorative white panels visible in the references.",
-   "fix": "Use simplified geometric cutout panels and heavier corner/newel posts, especially around the principal stair."
-  }
- ]
+  "draft_hash": "214a7c0495bb482b50150771e98b6dc25d9cf59afb6f43950f7735e44c74b5d7",
+  "model": "claude-opus-5-6",
+  "run": "20261221-234922-32490d",
+  "timestamp": 1797926322.5712771
+ }
 }

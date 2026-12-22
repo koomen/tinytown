@@ -144,20 +144,37 @@ export function buildBackstage(layout,spec,groundAt) {
     window(recess-.13,z,deck+3.15,porchHalf*.39,.55);
   }
 
+  // Shed dormers run back from the ridge, four to a side, with cream faces.
+  function dormers() {
+    const z0=roofHalf*.5,top=eave+apexH*.94,drop=apexH*.27,first=rear+4.6,pitch=(start-1.2-first)/4,w=pitch-1.05;
+    const metalMaterial=surfaceMaterial('standing-seam',roofColor);
+    for(const sign of [-1,1])for(let i=0;i<4;i++){
+      const x=first+pitch*(i+.5),low=roofY(z0)-.25,high=top-drop;
+      block(w-.3,high-low,.2,trim,x,(high+low)/2,sign*z0,'amphitheater-dormer-face');
+      for(const side of [-1,1]){
+        const xx=x+side*(w/2-.15),cheek=[[xx,low,sign*z0],[xx,high,sign*z0],[xx,top,sign*.6]];
+        triangles((sign*side>0?cheek:[cheek[0],cheek[2],cheek[1]]).flat(),mat(trim),'amphitheater-dormer-cheek');
+      }
+      const run=z0+.55,tilt=Math.atan2(drop+.1,run),lid=block(w,.12,run/Math.cos(tilt),roofColor,x,top-drop/2+.1,sign*run/2,'amphitheater-dormer-roof');
+      lid.material=metalMaterial;lid.rotation.x=sign*tilt;
+      for(const f of [-.3,0,.3])block(w*.22,.62,.06,glass,x+f*w,high-.55,sign*(z0+.1),'amphitheater-dormer-window',false);
+      block(w+.06,.2,.08,trim,x,high+.0,sign*(z0+.5),'amphitheater-dormer-fascia',false);
+    }
+  }
   // Broad swooping gable: a low outer slope to a knee, then a steeper,
   // gently concave centre. Wide eaves project past both wings.
-  const roofHalf=half+1.6,kneeT=.52,kneeH=rise*.24,apexH=rise*.95;
+  const roofHalf=half+1.6,kneeT=.52,kneeH=rise*.24,apexH=spec.gableRise??rise*.95,nave=spec.roofForm==='nave';
   const outer=kneeH/(1-kneeT),extra=apexH-kneeH-outer*kneeT;
   const roofY=z=>{const t=Math.min(1,Math.abs(z)/roofHalf);
     return eave+(t>=kneeT?outer*(1-t):kneeH+outer*(kneeT-t)+extra*(1-t/kneeT)**2);};
   const profile=[];
   for(let i=0;i<=16;i++){const z=-roofHalf+i*roofHalf/8;profile.push([z,roofY(z)]);}
-  const roofPositions=[],rings=[rear-.86,end-3.0,start+.12];
-  for(let r=0;r<2;r++)for(let i=0;i<profile.length-1;i++){
+  const roofPositions=[],rings=[rear-.86,nave?start+.05:end-3.0,start+.12];
+  for(let r=0;r<(nave?1:2);r++)for(let i=0;i<profile.length-1;i++){
     const [z0,y0]=profile[i],[z1,y1]=profile[i+1],next0=r===1?eave:y0,next1=r===1?eave:y1;
     roofPositions.push(rings[r],y0,z0,rings[r+1],next1,z1,rings[r+1],next0,z0,rings[r],y0,z0,rings[r],y1,z1,rings[r+1],next1,z1);
   }
-  triangles(roofPositions,surfaceMaterial('shingles',roofColor),'amphitheater-backstage-roof');
+  triangles(roofPositions,surfaceMaterial(nave?'standing-seam':'shingles',roofColor),'amphitheater-backstage-roof');
   // A pale soffit under the wide eaves, a little below the roof skin.
   const soffit=[];
   for(let i=0;i<roofPositions.length;i+=9)for(const j of [0,6,3])
@@ -172,7 +189,8 @@ export function buildBackstage(layout,spec,groundAt) {
   }
   triangles(gablePositions,gable,'amphitheater-rear-gable');
   polyline(profile,([z0,y0],[z1,y1])=>beam([rear-.88,y0+.04,z0],[rear-.88,y1+.04,z1],.26,.3,trim,'amphitheater-gable-trim'));
-  for(const sign of [-1,1])beam([rear-.88,eave+.04,sign*roofHalf],[end-3.0,eave+.04,sign*roofHalf],.26,.3,trim,'amphitheater-side-fascia');
+  for(const sign of [-1,1])beam([rear-.88,eave+.04,sign*roofHalf],[rings[1],eave+.04,sign*roofHalf],.26,.3,trim,'amphitheater-side-fascia');
+  if(nave)dormers();
   block(.18,.20,width+.2,trim,front-.16,eave-.02,0,'amphitheater-rear-eave-band');
   // Four panes form the low segmental arch above the balcony canopy.
   const glassHalf=porchHalf*.9,arch=z=>eave+.6+1.2*Math.sqrt(Math.max(0,1-(z/(glassHalf+.5))**2)),sill=eave+.04;

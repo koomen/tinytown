@@ -1,0 +1,79 @@
+{
+ "draft_hash": "1c38db375f2fdfa8eda28b5b59e304566f5025ec2f0dde131d4f729f41482c13",
+ "frame": "e0bfe3f9574a30d37c126aa75f7a6b2ba0d2af8b5843dd527837b4942fa88774",
+ "passed": true,
+ "findings": [],
+ "geometry": [],
+ "report": {
+  "verdict": "ready",
+  "summary": "The miniature reads clearly as the small open entry canopy in front of the Amphitheater: a shallow pale-metal gable on slim braced posts, open below, and suitably dwarfed by the big roof. Its low profile and wide overhang match both web photos, and it does not repeat the demolished brick-pier predecessor. No obvious floating or broken geometry is visible. The four face renders look over or past the canopy, so this review relies on the overview; the underside and north side could not be checked closely. The remaining points are small refinements to color, truss detail and paving.",
+  "orientation": {
+   "status": "uncertain",
+   "summary": "This is an open walk-through canopy, so the empty door inventory is expected and there is no duplicated or mirrored portal. The map and aerial place its long +v face (S, 188 deg) toward the Clark Brick Walk/Palestine Avenue junction and its -v face (N, 8 deg) toward the Amphitheater. The render matches this, with the path meeting the +v side and the Amphitheater behind. WEB1 shows the broad side with the Amphitheater beyond, which is consistent with a +v approach, but both web photos are unlocated and no geolocated Street View is supplied. The principal face is therefore plausible but unproven, which does not block approval under the lenient policy."
+  },
+  "scores": {
+   "silhouette": 4,
+   "roof": 4,
+   "materials": 3,
+   "entrance": 4,
+   "details": 3,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The posts and braces read as warm brown timber, while WEB1 and WEB2 show slim, dark metal-like framing that contrasts with the Amphitheater's cream and timber columns.",
+    "fix": "Recolor the canopy posts, diagonal braces and perimeter beams to matte charcoal or dark bronze, keeping the pale grey metal roof and the current slim proportions."
+   },
+   {
+    "severity": "minor",
+    "problem": "The long approach side lacks the characteristic flat frame line and small central sign visible under the shallow gable in WEB1.",
+    "fix": "On the +v long face, add a thin dark horizontal beam across the full roof width just below the eaves, with a small muted tan sign plaque centered on it beneath the gable peak."
+   },
+   {
+    "severity": "minor",
+    "problem": "The canopy stands on a dark brown slab that reads as a separate platform, whereas the photos show red brick paving running continuously beneath it.",
+    "fix": "Recolor the canopy base slab to the brick red used on the adjacent Clark Brick Walk, add a subtle paver texture, and set it flush with the connecting path."
+   }
+  ]
+ },
+ "renderer_signature": "c0910d0e7813c63a1aab64361144cedf4aa1955a34865ef2b95ec3a0641ff8a8",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "lenient",
+ "timestamp": 1797925930.785064,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/1410926017/20261221-235152-e22638-review",
+  "usage": {
+   "input_tokens": 8764,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1620,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 10384
+  },
+  "usage_complete": true,
+  "duration": 18.278345823287964,
+  "run": "20261221-234922-32490d",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "faces": "data/chautauqua/buildings/1410926017/renders/initial-faces.jpg",
+  "overview": "data/chautauqua/buildings/1410926017/renders/initial-overview.png"
+ },
+ "phase": "initial",
+ "scene_review": {
+  "id": "1410926017",
+  "verdict": "ready",
+  "summary": "The prior review found a shallow metal gable on slim braced posts, appropriately small beside the Amphitheater. The four current face views miss or obscure it, and none reveals a defect. Optional: use charcoal framing, a small central sign and continuous brick paving.",
+  "orientation": {
+   "status": "uncertain",
+   "summary": "A south-facing (+v) approach with the Amphitheater behind is plausible, but the web photos are unlocated. No wrong or duplicated portal is evident, and lenient policy allows approval."
+  },
+  "draft_hash": "1c38db375f2fdfa8eda28b5b59e304566f5025ec2f0dde131d4f729f41482c13",
+  "model": "claude-opus-5-6",
+  "run": "20261221-234922-32490d",
+  "timestamp": 1797926322.579425
+ }
+}

@@ -1,20 +1,79 @@
 {
- "verdict": "ready",
- "summary": "Recognizable and charming: the elongated brick caf\u00e9, broad hip roof, red awnings, cream trim, grouped glazing, Clark Brick Walk gable, and Roberts Avenue service doors read coherently at miniature scale.",
- "orientation": {
-  "status": "correct",
-  "summary": "The map places +v SSE toward Miller Avenue, and located SV3 looks NNW directly toward that public patio/frontage; the inventory assigns the sole double customer door to +v. Located SV1 faces +u from Roberts Avenue, matching the rendered garage and plain service door. The glazed/gabled -u Clark Brick Walk elevation has no duplicated principal portal, and -v also has none."
- },
- "issues": [
-  {
-   "severity": "minor",
-   "problem": "The main hip roof appears somewhat tall and visually dominant compared with the low, elongated silhouette in the street views and aerial.",
-   "fix": "Lower the ridge/eaves relationship slightly and simplify the roof transitions while retaining the broad muted hip form."
+ "draft_hash": "6b28ce66ed052ccc9bf778e43c51da9ea32c38dc1b51a5cd138692916a1965f2",
+ "frame": "19e43f54ba84048f08872907c9bc97b64642283221cf0a198494554dd86ae234",
+ "passed": true,
+ "findings": [],
+ "geometry": [],
+ "report": {
+  "verdict": "ready",
+  "summary": "The miniature reads clearly as the Brick Walk Caf\u00e9: a long, low red-brick pavilion under a broad grey hipped roof, with two pale pedimented cross gables facing the walk. The red plaza awning, pale green umbrellas, octagonal kiosk with cupola and timber side deck complete the scene. The roof layout agrees with the aerial, and the style is coherent with no obvious broken geometry. The remaining issues are small refinements to the walk front. The +u elevation is hidden by trees in SV1, and the +v and -v comparison renders are blocked by neighbouring buildings, so details there were judged only from the overview and oblique photos where visible.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV2 stands on the Clark Brick Walk side looking 67\u00b0 (ENE), so it sees the -u face, whose outward bearing is 243\u00b0 WSW. It shows the central opening beneath the red 'Brick Walk' sign awning, between the two gables. The actual door inventory has one double door on -u at 0.53, outward 243\u00b0, and the render places it under the red sign awning in the same position. The author's plan names +v as principal, but SV3 shows only an awning, windows and the kiosk there, with no clear main portal, and no +v door is modeled. The two +u doors are a plain service door and a garage door, unverified by photos but not duplicate principal portals. The gables and side deck are not mirrored."
   },
-  {
-   "severity": "minor",
-   "problem": "The +v and -v face-sheet views are heavily obscured by neighboring models, making the principal doorway difficult to inspect visually.",
-   "fix": "Reframe or temporarily hide foreground neighbors so the +v double door and opposite elevation are clearly visible."
-  }
- ]
+  "scores": {
+   "silhouette": 5,
+   "roof": 5,
+   "materials": 4,
+   "entrance": 4,
+   "details": 4,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The red sign awning over the -u central door is shallow and its lettering is tiny. In SV2 it is a tall, prominent red panel with large white 'Brick Walk' lettering, and it is the main identifier of the entrance.",
+    "fix": "On the cafe volume's -u face, make the central entrance awning/sign about 1.5 times taller, keep it centered on the double door at 0.53, and replace the small text with large two-line white 'BRICK WALK' lettering in a thin white outline."
+   },
+   {
+    "severity": "minor",
+    "problem": "The eaves between and beside the -u gables look thin and dark, so the roof meets the brick abruptly. SV2 and SV6 show a deep pale fascia and frieze tying the gables together.",
+    "fix": "Add a continuous cream fascia/frieze band about 0.4 m deep under the main eaves of the cafe volume on -u, returning around the +v and -v corners and matching the gable trim color."
+   },
+   {
+    "severity": "minor",
+    "problem": "The -u front reads as more solid dark brick than in SV2, where broad white multi-pane windows fill most of the bays between narrow brick piers.",
+    "fix": "On the cafe volume's -u face, widen the white gridded window groups on both sides of the central door and beneath the two gables, leaving only narrow brick piers between them, and lighten the brick slightly toward a warmer red."
+   }
+  ]
+ },
+ "renderer_signature": "c36576f8546b27d1d53acec6b50b206414bfccbea1d10950fa1c81cdd3a2c605",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "strict",
+ "timestamp": 1797905045.9085708,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/820059474/20261221-180347-9af727-review",
+  "usage": {
+   "input_tokens": 14412,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 1228,
+   "output_tokens": 1648,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 16060
+  },
+  "usage_complete": true,
+  "duration": 18.023943185806274,
+  "run": "20261221-180218-3a2e77",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/820059474/renders/initial-check-1-pairs.jpg",
+  "overview": "data/chautauqua/buildings/820059474/renders/initial-check-1-overview.png"
+ },
+ "phase": "initial-check-1",
+ "scene_review": {
+  "id": "820059474",
+  "verdict": "ready",
+  "summary": "The caf\u00e9 is recognizable at diorama scale as a long, low red-brick pavilion under a broad grey hipped roof, with two cross gables facing Clark Brick Walk. Red awnings, a row of pale green umbrellas, the plaza kiosk and the timber deck on the Roberts Avenue side add the right caf\u00e9 character. Scale and materials sit well beside the hedged gardens and the neighbouring red-roofed hall. Minor refinements remain because no repair was applied: the red entrance sign is shallower and its lettering much smaller than in SV2, the fascia between the gables looks thin, and the walk front has more dark solid brick and less white-framed glazing than the photo. None of these harms recognition or is a rendering defect. The +u photo is blocked by trees, and neighbouring buildings block the +v and -v comparison renders, so those sides were judged mainly from the overview.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV2 shows the central entrance under the red 'Brick Walk' sign, between the two gables on the Clark Brick Walk side. This is the -u face, outward 243\u00b0 WSW. The final door inventory has one double door on -u at 0.53, and the render shows it centred beneath the red sign awning. This agrees with the prior independent finding. The author's claim of a principal entrance on +v is not supported: SV3 shows an awning, windows and the kiosk but no clear main portal, and no +v door is modeled. The two +u doors, one garage and one plain service door, are unverified by photos but read as secondary, so the principal entrance is not duplicated."
+  },
+  "draft_hash": "6b28ce66ed052ccc9bf778e43c51da9ea32c38dc1b51a5cd138692916a1965f2",
+  "model": "claude-opus-5-6",
+  "run": "20261221-180218-3a2e77",
+  "timestamp": 1797905098.347696
+ }
 }

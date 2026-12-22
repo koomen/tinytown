@@ -1,25 +1,104 @@
 {
- "verdict": "repair",
- "summary": "Recognizable ivory cottage massing, dark intersecting gables, dormer, and porch detailing are present, but the principal entrance is assigned to the wrong face and the key veranda is weakened.",
- "orientation": {
-  "status": "incorrect",
-  "summary": "The located SV3 view establishes +v as the Pratt-facing show facade with the characteristic two-tier veranda; SV2 shows the Miller-facing -u end where the ground porch merely wraps around. The model\u2019s door inventory contains only one door, on -u, and none on +v, turning the secondary Miller side into the sole/principal portal. Place a clear principal doorway on +v; retain any -u door only as secondary."
- },
- "issues": [
+ "draft_hash": "833c73f160747f1dc7d42c1cea47036fba1faf31c117a8fe5ecceaf91f4095a4",
+ "frame": "ed6dae34792ca8a3c961fae0f0d95d3adda67674ade156043da5925d68cf8220",
+ "passed": true,
+ "findings": [],
+ "geometry": [
   {
-   "severity": "major",
-   "problem": "The sole modeled entrance is on -u rather than the Pratt-facing +v veranda facade evidenced by SV3.",
-   "fix": "Add the principal doorway within the +v veranda composition and make the -u opening secondary or remove it if unsupported."
+   "id": "main/-u/door-0/support",
+   "finding": "Raised door has no local steps or porch; verify its external approach."
   },
   {
-   "severity": "major",
-   "problem": "The characteristic two-tier open veranda reads as a largely enclosed, flat lower porch, diminishing the building\u2019s strongest identifying feature.",
-   "fix": "Emphasize two open stacked porch levels with slender posts, railings, decorative cornice trim, and a legible wrap onto -u."
+   "id": "main/corner_gable/u-coplanar",
+   "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
   },
   {
-   "severity": "broken",
-   "problem": "The +u labeled face render is almost completely blocked by a roof surface, preventing review and indicating camera/model clipping.",
-   "fix": "Move the face camera beyond the building bounds and regenerate an unobstructed +u elevation view."
+   "id": "main/north_wing/u-coplanar",
+   "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
+  },
+  {
+   "id": "main/rear_gable/u-coplanar",
+   "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
+  },
+  {
+   "id": "main/rear_gable/v-coplanar",
+   "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
+  },
+  {
+   "id": "north_wing/rear_gable/u-coplanar",
+   "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
   }
- ]
+ ],
+ "report": {
+  "verdict": "ready",
+  "summary": "The miniature reads as the white clapboard corner cottage. It has a peaked grey roof, gabled dormers, a wraparound Miller/Pratt porch and an upper Pratt-side gallery with white posts and railings. The +v render matches SV3 well: the porch corner and small gable sit on the Miller side, with the dormer beside them and the plainer wing toward Center Avenue. No broken geometry is visible on the target. The +u, -u and -v renders are blocked by neighbouring buildings or roofs, so those elevations, including the Miller porch roof and the west attic gable, could not be fully checked. SV1 and SV4 show neighbouring houses and were not used as evidence for this building. The remaining edits are optional polish.",
+  "orientation": {
+   "status": "uncertain",
+   "summary": "SV2 looks 354 deg from Miller Avenue at the -u face (outward 152 deg) and shows a door at the image-left end of the porch. Image-left on that face is WSW (-v), which matches the actual -u door at v=-2.44. SV3 looks 240 deg at the +v face (outward 62 deg) and confirms the Pratt porch and upper gallery, but trees and shade hide any door. In SV6 the lower porch is covered by a teal tarp, so it does not settle the main entry either. The modelled +v door at u=-0.1 is therefore plausible but unproven, and the ranking of the two doors is unknown. The porch wraps the correct Miller/Pratt (-u/+v) corner, the wing is not mirrored, and nothing shows a wrong or duplicated principal portal. Under the lenient policy this does not block approval."
+  },
+  "scores": {
+   "silhouette": 4,
+   "roof": 4,
+   "materials": 4,
+   "entrance": 3,
+   "details": 3,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The wraparound porch meets the Miller/Pratt corner as a hard square. SV2 and SV6 show the railing and porch roof turning that corner at an angle, which gives the cottage much of its character.",
+    "fix": "On the ground-floor wraparound porch, chamfer the -u/+v corner of the deck, railing and porch roof at about 45 degrees, with a post at each end of the angled bay."
+   },
+   {
+    "severity": "minor",
+    "problem": "The porch trim is generic. SV2, SV3 and SV5 show decorative cross-pattern railing panels, a lattice-like frieze and curved brackets, but the render has only plain balusters and posts.",
+    "fix": "On the lower porch along +v and -u, add a few cross-motif panels to the white railing, a thin openwork frieze below the eave and small curved brackets at the post tops."
+   },
+   {
+    "severity": "minor",
+    "problem": "The main roof and right wing render as very dark charcoal, turning navy in shade. SV5, SV6 and the aerial show softer, weathered mid-grey shingles.",
+    "fix": "Lighten the shingle colour on the main roof, wing, dormers and porch roofs to one neutral weathered mid-grey, keeping the white trim unchanged."
+   }
+  ]
+ },
+ "renderer_signature": "532929cde97905dadeca84e8d17d95d43281f14986ec0b86b4054160dc12f34b",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "lenient",
+ "timestamp": 1797898443.780263,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/820059478/20261221-161345-f6e82e-review",
+  "usage": {
+   "input_tokens": 14127,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1715,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 15842
+  },
+  "usage_complete": true,
+  "duration": 18.195369005203247,
+  "run": "20261221-160612-e10d17",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/820059478/renders/initial-check-2-pairs.jpg",
+  "overview": "data/chautauqua/buildings/820059478/renders/initial-check-2-overview.png"
+ },
+ "phase": "initial-check-2",
+ "scene_review": {
+  "id": "820059478",
+  "verdict": "ready",
+  "summary": "A charming, recognizable corner cottage with a peaked grey roof, gabled dormers, a wraparound Miller/Pratt porch and an upper Pratt gallery with white posts and railings. Massing matches SV3 well, with the porch corner toward Miller and the plainer wing toward Center Avenue. The proposed repair was not applied, so the porch corner is still square rather than angled, the trim lacks the cross-pattern panels and openwork frieze, and the shingles render darker than the weathered grey in the photos. These are optional refinements.",
+  "orientation": {
+   "status": "uncertain",
+   "summary": "The -u door facing Miller Avenue matches the porch door seen in SV2, near the WSW end. The +v door facing Pratt Avenue is plausible behind the porch, but trees and shade hide it in SV3, so which door is principal remains unproven. The porch wraps the correct corner, and nothing shows a wrong or duplicated principal entrance. The lenient policy allows approval."
+  },
+  "draft_hash": "833c73f160747f1dc7d42c1cea47036fba1faf31c117a8fe5ecceaf91f4095a4",
+  "model": "claude-opus-5-6",
+  "run": "20261221-160612-e10d17",
+  "timestamp": 1797898600.6980171
+ }
 }

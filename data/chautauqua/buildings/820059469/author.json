@@ -1,47 +1,532 @@
 {
- "blueprint_json": "{\"wall\":\"#a65f49\",\"trim\":\"#eee7d7\",\"roofColor\":\"#94665c\",\"volumes\":[{\"id\":\"hall\",\"u\":[-12.2,4.8],\"v\":[-19.7,13.5],\"height\":6.3,\"roof\":{\"type\":\"mansard\",\"h\":1.35,\"inset\":2.2,\"overhang\":0.35},\"cornice\":{\"height\":0.38,\"overhang\":0.25,\"color\":\"#eee7d7\",\"dentils\":false},\"plinth\":{\"height\":0.65,\"color\":\"#aaa493\"},\"faces\":{\"-u\":{\"storeys\":[{\"y\":1.15,\"windows\":{\"type\":\"rect\",\"w\":2.1,\"h\":4.3,\"at\":[0.09,0.31,0.48,0.69,0.92],\"trim\":\"#eee7d7\",\"glass\":\"#647776\",\"interior\":false}}],\"doors\":[{\"at\":0.23,\"type\":\"double\",\"w\":1.6,\"h\":2.9,\"color\":\"#43534e\",\"surround\":\"#eee7d7\",\"surroundW\":0.16,\"steps\":3},{\"at\":0.79,\"type\":\"double\",\"w\":1.6,\"h\":2.9,\"color\":\"#43534e\",\"surround\":\"#eee7d7\",\"surroundW\":0.16,\"steps\":3}],\"porches\":[{\"style\":\"open\",\"at\":0.51,\"w\":24,\"d\":1.4,\"height\":5.65,\"floorH\":0.45,\"posts\":6,\"postColor\":\"#eee7d7\",\"roof\":\"hip\",\"pitch\":0.15,\"roofColor\":\"#94665c\",\"railing\":false,\"steps\":2}],\"signs\":[{\"text\":\"POST OFFICE\",\"style\":\"bronze\",\"at\":0.12,\"y\":4.75,\"w\":2.8,\"h\":0.48}]},\"-v\":{\"storeys\":[{\"y\":1.2,\"windows\":{\"type\":\"rect\",\"w\":2.4,\"h\":4.3,\"at\":[0.23,0.5,0.77],\"trim\":\"#eee7d7\",\"glass\":\"#667874\",\"interior\":false}}],\"pilasters\":{\"at\":[0.04,0.96],\"w\":0.42,\"d\":0.15,\"height\":6.1,\"color\":\"#a65f49\",\"cap\":\"#eee7d7\"}},\"+u\":{\"storeys\":[{\"y\":1.4,\"windows\":{\"type\":\"rect\",\"w\":1.6,\"h\":3.6,\"at\":[0.13,0.34,0.55],\"trim\":\"#eee7d7\",\"glass\":\"#687a76\",\"interior\":false}}]}}},{\"id\":\"south_bookstore\",\"u\":[-12.1,12],\"v\":[13.3,19.7],\"height\":4.6,\"roof\":{\"type\":\"gable\",\"ridge\":\"v\",\"pitch\":0.15,\"maxH\":1.1,\"overhang\":0.3},\"cornice\":{\"height\":0.3,\"overhang\":0.2,\"color\":\"#eee7d7\",\"dentils\":false},\"plinth\":{\"height\":0.35,\"color\":\"#aaa493\"},\"faces\":{\"+v\":{\"storeys\":[{\"y\":0.65,\"windows\":{\"type\":\"rect\",\"w\":4,\"h\":3.35,\"at\":[0.12,0.36,0.64,0.88],\"trim\":\"#eee7d7\",\"glass\":\"#688381\",\"interior\":false}}],\"pilasters\":{\"at\":[0.015,0.245,0.5,0.755,0.985],\"w\":0.55,\"d\":0.15,\"height\":4.4,\"color\":\"#a65f49\",\"cap\":\"#eee7d7\"}},\"-u\":{\"doors\":[{\"at\":0.5,\"type\":\"double\",\"w\":1.7,\"h\":2.7,\"color\":\"#536960\",\"surround\":\"#eee7d7\",\"surroundW\":0.15,\"steps\":1}],\"awnings\":[{\"range\":[0.23,0.77],\"y\":3.15,\"depth\":1.1,\"color\":\"#9a514d\"}],\"signs\":[{\"text\":\"BOOKSTORE\",\"style\":\"board\",\"at\":0.5,\"y\":3.65,\"w\":3.5,\"h\":0.45}]},\"+u\":{\"storeys\":[{\"y\":0.7,\"windows\":{\"type\":\"rect\",\"w\":2.2,\"h\":3.1,\"at\":[0.28,0.73],\"trim\":\"#eee7d7\",\"glass\":\"#688381\",\"interior\":false}}]}}},{\"id\":\"east_return\",\"u\":[4.6,12.1],\"v\":[5,13.5],\"height\":4.4,\"roofColor\":\"#656b66\",\"roof\":{\"type\":\"flat\",\"lip\":false},\"cornice\":{\"height\":0.25,\"overhang\":0.18,\"color\":\"#eee7d7\",\"dentils\":false},\"faces\":{\"+u\":{\"storeys\":[{\"y\":0.8,\"windows\":{\"type\":\"rect\",\"w\":1.8,\"h\":2.8,\"at\":[0.25,0.75],\"trim\":\"#eee7d7\",\"glass\":\"#688381\",\"interior\":false}}]},\"-v\":{\"storeys\":[{\"y\":1,\"windows\":{\"type\":\"rect\",\"w\":1.6,\"h\":2.6,\"at\":[0.3,0.72],\"trim\":\"#eee7d7\",\"glass\":\"#688381\",\"interior\":false}}]}}}],\"details\":[]}",
- "patch_json": "",
- "cues": [
-  "Warm brick hall with a low, broad truncated roof.",
-  "Cream cornice and tall multipane windows.",
-  "Long columned entrance front facing Clark Brick Walk.",
-  "Lower glazed bookstore wing with a shallow gable.",
-  "L-shaped footprint with the return on the southeast end."
+ "response": {
+  "blueprint_json": "",
+  "patch_json": "{\"base_hash\":\"ff7fdac73af3fb8f5fb0e694df7b54e229a5666593c113a9ecdc5782d0655d70\",\"operations\":[{\"op\":\"replace\",\"path\":\"/wall\",\"value\":\"#9a5543\"},{\"op\":\"replace\",\"path\":\"/roofColor\",\"value\":\"#9c5547\"},{\"op\":\"remove\",\"path\":\"/volumes/@south_bookstore\"},{\"op\":\"replace\",\"path\":\"/volumes/@hall/v\",\"value\":[-19.7,19.6]},{\"op\":\"replace\",\"path\":\"/volumes/@hall/roof\",\"value\":{\"type\":\"mansard\",\"h\":1.9,\"inset\":4.2,\"overhang\":0.45,\"color\":\"#9c5547\",\"capColor\":\"#50565a\"}},{\"op\":\"replace\",\"path\":\"/volumes/@hall/faces/-u\",\"value\":{\"storeys\":[{\"y\":1.15,\"windows\":{\"type\":\"arch\",\"w\":2.6,\"h\":4.3,\"at\":[0.07,0.358,0.5,0.642,0.93],\"trim\":\"#eee7d7\",\"glass\":\"#647776\",\"frameW\":0.14,\"mullions\":true,\"interior\":false}}],\"doors\":[{\"at\":0.215,\"type\":\"double\",\"w\":1.7,\"h\":2.8,\"y\":0.45,\"color\":\"#43534e\",\"surround\":\"#eee7d7\",\"surroundW\":0.16},{\"at\":0.785,\"type\":\"double\",\"w\":1.7,\"h\":2.8,\"y\":0.45,\"color\":\"#43534e\",\"surround\":\"#eee7d7\",\"surroundW\":0.16}],\"porches\":[{\"style\":\"open\",\"at\":0.5,\"w\":28,\"d\":1.4,\"height\":5.3,\"floorH\":0.45,\"posts\":6,\"postStyle\":\"classical\",\"postW\":0.5,\"postColor\":\"#eee7d7\",\"fascia\":0.5,\"roof\":\"flat\",\"roofColor\":\"#eee7d7\",\"railing\":false,\"steps\":2,\"stepsAt\":0.5,\"stepsW\":26}],\"signs\":[{\"text\":\"POST OFFICE\",\"style\":\"bronze\",\"at\":0.215,\"y\":4.2,\"w\":2.8,\"h\":0.48}],\"pilasters\":{\"at\":[0.144,0.287,0.429,0.571,0.713,0.856],\"w\":0.35,\"d\":0.2,\"height\":5.7,\"color\":\"#eee7d7\",\"cap\":\"#eee7d7\"}}},{\"op\":\"replace\",\"path\":\"/volumes/@hall/faces/-v/storeys/0/windows/h\",\"value\":4.35},{\"op\":\"replace\",\"path\":\"/volumes/@hall/faces/-v/pilasters/color\",\"value\":\"#9a5543\"},{\"op\":\"add\",\"path\":\"/volumes/@hall/faces/+v\",\"value\":{\"storeys\":[{\"y\":1.2,\"windows\":{\"type\":\"arch\",\"w\":2.7,\"h\":4.35,\"at\":[0.5,0.77],\"trim\":\"#eee7d7\",\"glass\":\"#667874\",\"frameW\":0.14,\"mullions\":true,\"interior\":false}}],\"doors\":[{\"at\":0.22,\"type\":\"double\",\"w\":1.7,\"h\":2.6,\"color\":\"#536960\",\"surround\":\"#eee7d7\",\"surroundW\":0.15,\"steps\":1}],\"awnings\":[{\"range\":[0.13,0.31],\"y\":3.05,\"depth\":1.1,\"color\":\"#a9443d\"}],\"signs\":[{\"text\":\"BOOKSTORE\",\"style\":\"board\",\"at\":0.22,\"y\":3.85,\"w\":3,\"h\":0.45}],\"pilasters\":{\"at\":[0.04,0.96],\"w\":0.42,\"d\":0.15,\"height\":6.1,\"color\":\"#9a5543\",\"cap\":\"#eee7d7\"}}},{\"op\":\"replace\",\"path\":\"/volumes/@hall/faces/+u\",\"value\":{\"storeys\":[{\"y\":1.4,\"windows\":{\"type\":\"rect\",\"w\":1.7,\"h\":3.9,\"at\":[0.45,0.57,0.69,0.81,0.93],\"trim\":\"#eee7d7\",\"glass\":\"#687a76\",\"interior\":false}},{\"y\":4.1,\"windows\":{\"type\":\"rect\",\"w\":1.7,\"h\":1.3,\"at\":[0.07,0.16,0.25,0.34],\"trim\":\"#eee7d7\",\"glass\":\"#687a76\",\"interior\":false}}]}},{\"op\":\"replace\",\"path\":\"/volumes/@east_return/v\",\"value\":[5,19.7]},{\"op\":\"replace\",\"path\":\"/volumes/@east_return/height\",\"value\":3.5},{\"op\":\"replace\",\"path\":\"/volumes/@east_return/faces\",\"value\":{\"+u\":{\"storeys\":[{\"y\":0.9,\"windows\":{\"type\":\"rect\",\"w\":1.7,\"h\":1.9,\"at\":[0.18,0.5,0.82],\"trim\":\"#eee7d7\",\"glass\":\"#688381\",\"interior\":false}}]},\"-v\":{\"storeys\":[{\"y\":0.9,\"windows\":{\"type\":\"rect\",\"w\":1.6,\"h\":1.9,\"at\":[0.3,0.72],\"trim\":\"#eee7d7\",\"glass\":\"#688381\",\"interior\":false}}]},\"+v\":{\"storeys\":[{\"y\":0.9,\"windows\":{\"type\":\"rect\",\"w\":1.6,\"h\":1.9,\"at\":[0.5],\"trim\":\"#eee7d7\",\"glass\":\"#688381\",\"interior\":false}}]}}},{\"op\":\"add\",\"path\":\"/volumes/-\",\"value\":{\"id\":\"roof_deck_curb\",\"u\":[-7.8,0.4],\"v\":[-15.2,15.1],\"bottom\":8,\"height\":8.45,\"wall\":\"#50565a\",\"wallMaterial\":\"plaster\",\"roof\":{\"type\":\"flat\",\"lip\":true,\"color\":\"#50565a\"},\"faces\":{}}},{\"op\":\"add\",\"path\":\"/details/-\",\"value\":{\"type\":\"bush\",\"u\":-11,\"v\":-21.6,\"size\":1.4}},{\"op\":\"add\",\"path\":\"/details/-\",\"value\":{\"type\":\"bush\",\"u\":3.8,\"v\":-21.6,\"size\":1.5}}]}",
+  "cues": [
+   "One long red-brick hall under a continuous red hipped roof with a broad dark flat deck",
+   "White classical columns and pale entablature facing the plaza",
+   "Tall arched multi-pane windows with white trim on both end walls",
+   "Deep cream eaves cornice around the whole hall",
+   "Low dark flat-roofed return on the southeast side"
+  ],
+  "references_used": [
+   "MAP",
+   "AERIAL",
+   "SV2",
+   "SV4",
+   "SV5",
+   "SV6"
+  ],
+  "uncertainties": [
+   "The baseline's south cross-gable and large window wall appear to come from the neighbouring building in SV5; the aerial shows the red hipped roof running the full footprint length, so that volume is removed.",
+   "SV2 is distant and partly hidden by trees, so the column count, column shape and exact door positions are approximate. The aerial suggests the portico may be recessed under the main eave; it is modelled as a shallow flat-roofed porch.",
+   "The two plaza-side doors are retained from the baseline and roughly match footpaths on the map, but no door leaves are clearly visible.",
+   "The south bookstore door is inferred from a red awning glimpsed in SV5; the door and sign wording are not confirmed.",
+   "The east return's height and openings are mostly hidden behind the fence in SV6.",
+   "SV1 is blocked by trees and a house, and SV3 mainly shows the neighbouring cafe building; neither was used for facade detail."
+  ],
+  "entrance_plan": [
+   {
+    "volume": "hall",
+    "face": "-u",
+    "role": "principal: north plaza-side entry, signed Post Office",
+    "evidence": [
+     "SV2",
+     "MAP",
+     "AERIAL"
+    ],
+    "confidence": "inferred"
+   },
+   {
+    "volume": "hall",
+    "face": "-u",
+    "role": "secondary: south plaza-side entry under the same portico",
+    "evidence": [
+     "SV2",
+     "MAP"
+    ],
+    "confidence": "inferred"
+   },
+   {
+    "volume": "hall",
+    "face": "+v",
+    "role": "secondary: bookstore entry under red awning near the west corner",
+    "evidence": [
+     "SV5",
+     "MAP"
+    ],
+    "confidence": "inferred"
+   }
+  ]
+ },
+ "error": null,
+ "raw": "runs/model-calls/chautauqua/820059469/20261221-155228-748ad5-author/response.json",
+ "started_at": 1797897148.163279,
+ "finished_at": 1797897243.8353322,
+ "elapsed_seconds": 95.67205309867859,
+ "duration": 95.67205309867859,
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "directory": "runs/model-calls/chautauqua/820059469/20261221-155228-748ad5-author",
+ "thread_id": null,
+ "command": [
+  "anthropic.messages.stream",
+  "claude-opus-5-6"
  ],
- "references_used": [
-  "MAP",
-  "SV2",
-  "SV3",
-  "SV4",
-  "AERIAL"
+ "usage": {
+  "input_tokens": 29054,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 19868,
+  "output_tokens": 10792,
+  "reasoning_output_tokens": 0,
+  "total_tokens": 39846
+ },
+ "usage_complete": true,
+ "completed_turns": 1,
+ "failed": false,
+ "returncode": 0,
+ "role": "author",
+ "building": "820059469",
+ "model_alias": "claude-opus-5-6",
+ "run": "20261221-155228-ed9797",
+ "attempts": [],
+ "number": 0,
+ "packet_hash": "8f583e8786fcb7d40af3dc6a7e85c3cc3261edaa32afb721df56a3b40695d1c2",
+ "frame": "787762de8b18421c8fd2881f1919c10a5fa0eb9916105707cad7ce4c369d1974",
+ "timestamp": 1797897243.835762,
+ "blueprint": {
+  "wall": "#9a5543",
+  "trim": "#eee7d7",
+  "roofColor": "#9c5547",
+  "volumes": [
+   {
+    "id": "hall",
+    "u": [
+     -12.2,
+     4.8
+    ],
+    "v": [
+     -19.7,
+     19.6
+    ],
+    "height": 6.3,
+    "roof": {
+     "type": "mansard",
+     "h": 1.9,
+     "inset": 4.2,
+     "overhang": 0.45,
+     "color": "#9c5547",
+     "capColor": "#50565a"
+    },
+    "cornice": {
+     "height": 0.55,
+     "overhang": 0.35,
+     "color": "#eee7d7",
+     "dentils": false
+    },
+    "plinth": {
+     "height": 0.65,
+     "color": "#aaa493"
+    },
+    "faces": {
+     "-u": {
+      "storeys": [
+       {
+        "y": 1.15,
+        "windows": {
+         "type": "arch",
+         "w": 2.6,
+         "h": 4.3,
+         "at": [
+          0.07,
+          0.358,
+          0.5,
+          0.642,
+          0.93
+         ],
+         "trim": "#eee7d7",
+         "glass": "#647776",
+         "frameW": 0.14,
+         "mullions": true,
+         "interior": false
+        }
+       }
+      ],
+      "doors": [
+       {
+        "at": 0.215,
+        "type": "double",
+        "w": 1.7,
+        "h": 2.8,
+        "y": 0.45,
+        "color": "#43534e",
+        "surround": "#eee7d7",
+        "surroundW": 0.16
+       },
+       {
+        "at": 0.785,
+        "type": "double",
+        "w": 1.7,
+        "h": 2.8,
+        "y": 0.45,
+        "color": "#43534e",
+        "surround": "#eee7d7",
+        "surroundW": 0.16
+       }
+      ],
+      "porches": [
+       {
+        "style": "open",
+        "at": 0.5,
+        "w": 28,
+        "d": 1.4,
+        "height": 5.3,
+        "floorH": 0.45,
+        "posts": 6,
+        "postStyle": "classical",
+        "postW": 0.5,
+        "postColor": "#eee7d7",
+        "fascia": 0.5,
+        "roof": "flat",
+        "roofColor": "#eee7d7",
+        "railing": false,
+        "steps": 2,
+        "stepsAt": 0.5,
+        "stepsW": 26
+       }
+      ],
+      "signs": [
+       {
+        "text": "POST OFFICE",
+        "style": "bronze",
+        "at": 0.215,
+        "y": 4.2,
+        "w": 2.8,
+        "h": 0.48
+       }
+      ],
+      "pilasters": {
+       "at": [
+        0.144,
+        0.287,
+        0.429,
+        0.571,
+        0.713,
+        0.856
+       ],
+       "w": 0.35,
+       "d": 0.2,
+       "height": 5.7,
+       "color": "#eee7d7",
+       "cap": "#eee7d7"
+      }
+     },
+     "-v": {
+      "storeys": [
+       {
+        "y": 1.2,
+        "windows": {
+         "type": "arch",
+         "w": 2.7,
+         "h": 4.35,
+         "at": [
+          0.23,
+          0.5,
+          0.77
+         ],
+         "trim": "#eee7d7",
+         "glass": "#667874",
+         "frameW": 0.14,
+         "mullions": true,
+         "interior": false
+        }
+       }
+      ],
+      "pilasters": {
+       "at": [
+        0.04,
+        0.96
+       ],
+       "w": 0.42,
+       "d": 0.15,
+       "height": 6.1,
+       "color": "#9a5543",
+       "cap": "#eee7d7"
+      }
+     },
+     "+u": {
+      "storeys": [
+       {
+        "y": 1.4,
+        "windows": {
+         "type": "rect",
+         "w": 1.7,
+         "h": 3.9,
+         "at": [
+          0.45,
+          0.57,
+          0.69,
+          0.81,
+          0.93
+         ],
+         "trim": "#eee7d7",
+         "glass": "#687a76",
+         "interior": false
+        }
+       },
+       {
+        "y": 4.1,
+        "windows": {
+         "type": "rect",
+         "w": 1.7,
+         "h": 1.3,
+         "at": [
+          0.07,
+          0.16,
+          0.25,
+          0.34
+         ],
+         "trim": "#eee7d7",
+         "glass": "#687a76",
+         "interior": false
+        }
+       }
+      ]
+     },
+     "+v": {
+      "storeys": [
+       {
+        "y": 1.2,
+        "windows": {
+         "type": "arch",
+         "w": 2.7,
+         "h": 4.35,
+         "at": [
+          0.5,
+          0.77
+         ],
+         "trim": "#eee7d7",
+         "glass": "#667874",
+         "frameW": 0.14,
+         "mullions": true,
+         "interior": false
+        }
+       }
+      ],
+      "doors": [
+       {
+        "at": 0.22,
+        "type": "double",
+        "w": 1.7,
+        "h": 2.6,
+        "color": "#536960",
+        "surround": "#eee7d7",
+        "surroundW": 0.15,
+        "steps": 1
+       }
+      ],
+      "awnings": [
+       {
+        "range": [
+         0.13,
+         0.31
+        ],
+        "y": 3.05,
+        "depth": 1.1,
+        "color": "#a9443d"
+       }
+      ],
+      "signs": [
+       {
+        "text": "BOOKSTORE",
+        "style": "board",
+        "at": 0.22,
+        "y": 3.85,
+        "w": 3,
+        "h": 0.45
+       }
+      ],
+      "pilasters": {
+       "at": [
+        0.04,
+        0.96
+       ],
+       "w": 0.42,
+       "d": 0.15,
+       "height": 6.1,
+       "color": "#9a5543",
+       "cap": "#eee7d7"
+      }
+     }
+    }
+   },
+   {
+    "id": "east_return",
+    "u": [
+     4.6,
+     12.1
+    ],
+    "v": [
+     5,
+     19.7
+    ],
+    "height": 3.5,
+    "roof": {
+     "type": "flat",
+     "lip": false,
+     "color": "#656b66"
+    },
+    "cornice": {
+     "height": 0.25,
+     "overhang": 0.18,
+     "color": "#eee7d7",
+     "dentils": false
+    },
+    "faces": {
+     "+u": {
+      "storeys": [
+       {
+        "y": 0.9,
+        "windows": {
+         "type": "rect",
+         "w": 1.7,
+         "h": 1.9,
+         "at": [
+          0.18,
+          0.5,
+          0.82
+         ],
+         "trim": "#eee7d7",
+         "glass": "#688381",
+         "interior": false
+        }
+       }
+      ]
+     },
+     "-v": {
+      "storeys": [
+       {
+        "y": 0.9,
+        "windows": {
+         "type": "rect",
+         "w": 1.6,
+         "h": 1.9,
+         "at": [
+          0.3,
+          0.72
+         ],
+         "trim": "#eee7d7",
+         "glass": "#688381",
+         "interior": false
+        }
+       }
+      ]
+     },
+     "+v": {
+      "storeys": [
+       {
+        "y": 0.9,
+        "windows": {
+         "type": "rect",
+         "w": 1.6,
+         "h": 1.9,
+         "at": [
+          0.5
+         ],
+         "trim": "#eee7d7",
+         "glass": "#688381",
+         "interior": false
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "roof_deck_curb",
+    "u": [
+     -7.8,
+     0.4
+    ],
+    "v": [
+     -15.2,
+     15.1
+    ],
+    "bottom": 8,
+    "height": 8.45,
+    "wall": "#50565a",
+    "wallMaterial": "plaster",
+    "roof": {
+     "type": "flat",
+     "lip": true,
+     "color": "#50565a"
+    },
+    "faces": {}
+   }
+  ],
+  "details": [
+   {
+    "type": "bush",
+    "u": -11,
+    "v": -21.6,
+    "size": 1.4
+   },
+   {
+    "type": "bush",
+    "u": 3.8,
+    "v": -21.6,
+    "size": 1.5
+   }
+  ]
+ },
+ "validation_errors": [],
+ "cues": [
+  "One long red-brick hall under a continuous red hipped roof with a broad dark flat deck",
+  "White classical columns and pale entablature facing the plaza",
+  "Tall arched multi-pane windows with white trim on both end walls",
+  "Deep cream eaves cornice around the whole hall",
+  "Low dark flat-roofed return on the southeast side"
  ],
  "uncertainties": [
-  "SV1 shows an occluding timber building, not usable evidence for the target\u2019s east facade.",
-  "Southern roof junctions and wing heights are approximate.",
-  "Bookstore side-entry placement is inferred; exact tenant assignments of the two observed front entries are uncertain.",
-  "The aerial\u2019s dark flat roof center is simplified within the mansard component."
+  "The baseline's south cross-gable and large window wall appear to come from the neighbouring building in SV5; the aerial shows the red hipped roof running the full footprint length, so that volume is removed.",
+  "SV2 is distant and partly hidden by trees, so the column count, column shape and exact door positions are approximate. The aerial suggests the portico may be recessed under the main eave; it is modelled as a shallow flat-roofed porch.",
+  "The two plaza-side doors are retained from the baseline and roughly match footpaths on the map, but no door leaves are clearly visible.",
+  "The south bookstore door is inferred from a red awning glimpsed in SV5; the door and sign wording are not confirmed.",
+  "The east return's height and openings are mostly hidden behind the fence in SV6.",
+  "SV1 is blocked by trees and a house, and SV3 mainly shows the neighbouring cafe building; neither was used for facade detail."
  ],
  "entrance_plan": [
   {
    "volume": "hall",
    "face": "-u",
-   "role": "principal public entrance group; two separate doorways beneath the long colonnade",
+   "role": "principal: north plaza-side entry, signed Post Office",
    "evidence": [
+    "SV2",
     "MAP",
-    "SV2"
+    "AERIAL"
    ],
-   "confidence": "observed"
+   "confidence": "inferred"
   },
   {
-   "volume": "south_bookstore",
+   "volume": "hall",
    "face": "-u",
-   "role": "secondary bookstore entry near the terrace",
+   "role": "secondary: south plaza-side entry under the same portico",
    "evidence": [
-    "MAP",
     "SV2",
-    "SV3"
+    "MAP"
+   ],
+   "confidence": "inferred"
+  },
+  {
+   "volume": "hall",
+   "face": "+v",
+   "role": "secondary: bookstore entry under red awning near the west corner",
+   "evidence": [
+    "SV5",
+    "MAP"
    ],
    "confidence": "inferred"
   }
- ]
+ ],
+ "draft_hash": "37ad5c1b8f843b2878a43f96227f90c701567438041664811e7f8d770e5ef059"
 }

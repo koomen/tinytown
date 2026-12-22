@@ -26,8 +26,10 @@ function template(key) {
   const result={detail,coarse};templates.set(key,result);return result;
 }
 
-export function buildLandscapeTree(rng,{riparian=false}={}) {
-  const key=String(rng.int(0,15));
+export function buildLandscapeTree(rng,{riparian=false,broadleaf=false}={}) {
+  let key=String(rng.int(0,15));
+  // buildTree's first draw decides whether a template is a conifer.
+  if(broadleaf)while(makeRng('avon-canopy:'+key).chance(.22))key=String((Number(key)+1)%16);
   const tree=template(key).detail.clone();
   tree.userData.landscapeVariant=key;
   tree.rotation.y=rng.range(0,Math.PI*2);

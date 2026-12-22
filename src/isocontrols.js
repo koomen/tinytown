@@ -12,7 +12,10 @@
 //   rotate(radians)          turn around the point you're looking at (left/right arrows)
 //
 // State is (target on the ground, azimuth, distance); the elevation never
-// changes. Motion is smoothed toward goal values each frame.
+// changes. Motion is smoothed toward goal values each frame. Keeping the target
+// on the ground matters: a target floating above it meets the ground nearer the
+// camera than anything on screen once you zoom in, so turning swings the view
+// about a point behind the picture.
 
 import * as THREE from 'three';
 
@@ -186,7 +189,25 @@ export class IsoControls extends THREE.EventDispatcher {
     if (target) { this.target.copy(target); this._goal.target.copy(target); }
     if (theta !== undefined) { this.theta = theta; this._goal.theta = theta; }
     if (distance !== undefined) { this.distance = this._goal.distance = THREE.MathUtils.clamp(distance, this.minDistance, this.maxDistance); }
+    this._settleOnGround();
     this._apply();
+  }
+
+  // Slide the target along the view axis to the ground at the centre of the
+  // picture. The camera stays where it is, so the framing does not change.
+  _settleOnGround() {
+    if (!this.groundHeight) return;
+    const c = Math.cos(this.elevation), s = Math.sin(this.elevation), t = this.target;
+    for (let i = 0; i < 12; i++) {
+      const slide = (t.y - this.groundHeight(t.x, t.z)) / s;
+      if (!Number.isFinite(slide) || Math.abs(slide) < 1e-3 || this.distance + slide < 1) break;
+      t.x -= Math.sin(this.theta) * c * slide;
+      t.y -= s * slide;
+      t.z -= Math.cos(this.theta) * c * slide;
+      this.distance += slide;
+    }
+    this._goal.target.copy(t);
+    this._goal.distance = this.distance;
   }
 
   // Derive azimuth/distance from the camera's current position (e.g. after a restore)

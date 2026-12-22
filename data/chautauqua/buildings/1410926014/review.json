@@ -1,0 +1,63 @@
+{
+ "draft_hash": "1c38db375f2fdfa8eda28b5b59e304566f5025ec2f0dde131d4f729f41482c13",
+ "frame": "93d2e4e4d3ccf20c68986d10e260f1199a80bad8aa17877b0b025e853a38eb63",
+ "passed": true,
+ "findings": [],
+ "geometry": [],
+ "report": {
+  "verdict": "insufficient-evidence",
+  "summary": "The supplied renders do not show enough of the canopy to approve or repair it. The -u render is filled by an unrelated cream clapboard house with a slate-look gable roof, not the open entry canopy. In the overview, the large Amphitheater roof hides nearly all of the subject; only a thin strip of low, pale grey roof shows beyond its eave, beside the red-brick plaza. That strip fits the low-pitched metal roof in WEB1 and WEB2 and the long, narrow footprint on the map and aerial. The slim dark posts, diagonal braces, open underside, dark fascia and small central sign seen in WEB1 cannot be checked. No defect is demonstrable, so no blueprint edits are requested. Scores are provisional midpoints, not findings of mediocre quality. A clear, unobstructed view from the plaza (-v, WNW) at about eye level or slightly above, plus one end view, would settle the review.",
+  "orientation": {
+   "status": "uncertain",
+   "summary": "The map and aerial place the long -v face (outward 283 deg, WNW) on the brick plaza and the long +v face (103 deg, ESE) against the Amphitheater, so passage through the canopy is plausibly -v to +v. SV1 looks NE (45 deg) from the southwest and could see -u and -v, but trees and distance leave the canopy too indistinct to confirm its entry side. WEB1 and WEB2 show an open canopy but are unlocated, so they establish appearance only. The door inventory is empty, which suits an open post-supported structure, and no mirrored or duplicated portal is visible. The renders do not show the open sides, so orientation remains unverified; under the lenient policy this alone would not block approval."
+  },
+  "scores": {
+   "silhouette": 3,
+   "roof": 3,
+   "materials": 3,
+   "entrance": 3,
+   "details": 3,
+   "overall": 3
+  },
+  "issues": []
+ },
+ "renderer_signature": "c0910d0e7813c63a1aab64361144cedf4aa1955a34865ef2b95ec3a0641ff8a8",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "lenient",
+ "timestamp": 1797925919.561117,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/1410926014/20261221-235148-c6581e-review",
+  "usage": {
+   "input_tokens": 8350,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1089,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 9439
+  },
+  "usage_complete": true,
+  "duration": 11.543044090270996,
+  "run": "20261221-234922-32490d",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/1410926014/renders/initial-pairs.jpg",
+  "overview": "data/chautauqua/buildings/1410926014/renders/initial-overview.png"
+ },
+ "phase": "initial",
+ "scene_review": {
+  "id": "1410926014",
+  "verdict": "ready",
+  "summary": "The low, pale-roofed canopy is modest and suitably subordinate to the Amphitheater. Its dedicated render is blocked by a clapboard house, so the framing and underside remain unchecked. No blueprint defect is visible.",
+  "orientation": {
+   "status": "uncertain",
+   "summary": "Passage from the WNW plaza side (-v) toward the Amphitheater is plausible from the footprint, but no clear view confirms it. The structure is open, so no door is expected, and lenient policy does not block approval."
+  },
+  "draft_hash": "1c38db375f2fdfa8eda28b5b59e304566f5025ec2f0dde131d4f729f41482c13",
+  "model": "claude-opus-5-6",
+  "run": "20261221-234922-32490d",
+  "timestamp": 1797926322.578791
+ }
+}

@@ -18,7 +18,7 @@ await withBrowser(new URL('../../',import.meta.url).pathname,async page=>{
     const building=site.buildings.find(b=>b.id===619932539);
     const full=buildBlueprint(makeRng('amphitheater-lod'),building,building.blueprint,3,[]);
     full.userData.streamKind='building';full.updateMatrixWorld(true);
-    const simple=coarseModel(full),roofNames=['amphitheater-roof','amphitheater-backstage-roof','amphitheater-monitor-roof'];
+    const simple=coarseModel(full),roofNames=['amphitheater-roof','amphitheater-gable','amphitheater-backstage-roof'];
     const sources=[];full.traverse(o=>{if(roofNames.includes(o.name))sources.push(o);});
     const copies=sources.map(o=>({name:o.name,count:simple.children.filter(s=>s.geometry===o.geometry&&s.material===o.material).length}));
     const coarse=await bakeMobile(simple);
@@ -37,8 +37,8 @@ await withBrowser(new URL('../../',import.meta.url).pathname,async page=>{
     const profiles=new Set();coarse.traverse(o=>{for(const m of o.material?(Array.isArray(o.material)?o.material:[o.material]):[])if(m.userData.nightEmission)profiles.add(m);});
     return{copies,differences,nightProfiles:profiles.size};
   })()`);
-  assert.equal(report.copies.length,3);
-  assert.ok(report.copies.every(r=>r.count===1),'all three exterior roofs survive coarse export exactly once');
+  assert.deepEqual([...new Set(report.copies.map(c=>c.name))].sort(),['amphitheater-backstage-roof','amphitheater-gable','amphitheater-roof']);
+  assert.ok(report.copies.every(r=>r.count===1),'every exterior roof and gable survive coarse export exactly once');
   assert.ok(report.differences.length>=40);
   assert.ok(report.differences.every(d=>d!==null&&d<.12),'distant roof profiles match the full building after quantization');
   assert.ok(report.nightProfiles>=3,'night lighting profiles survive coarse batching');

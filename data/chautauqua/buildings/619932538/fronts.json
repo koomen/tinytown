@@ -11,7 +11,7 @@
    "photos": [
     {
      "face": "+u",
-     "file": "front_619932538_+u.png",
+     "file": "fronts/+u.png",
      "pano": "aC4A-n5-BJkKzgPeKLrShg",
      "dist": 28.0,
      "off_axis_deg": 4,
@@ -20,17 +20,34 @@
      "heading": 146,
      "date": "Jul 2012",
      "coverage": true,
-     "url": "https://www.google.com/maps/@42.2089677,-79.4657889,419a,68y,146h,95t/data=!3m7!1e1!3m5!1saC4A-n5-BJkKzgPeKLrShg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-5%26panoid%3DaC4A-n5-BJkKzgPeKLrShg%26yaw%3D146!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
+     "url": "https://www.google.com/maps/@42.2089677,-79.4657889,419a,68y,146h,95t/data=!3m7!1e1!3m5!1saC4A-n5-BJkKzgPeKLrShg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-5%26panoid%3DaC4A-n5-BJkKzgPeKLrShg%26yaw%3D146!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
      "position": {
       "lat": 42.2089677,
       "lon": -79.4657889
+     }
+    },
+    {
+     "face": "+u",
+     "file": "fronts/+u-2.png",
+     "pano": "sE8T2Ep1pLdb1YIQ7sGo9w",
+     "dist": 46.6,
+     "off_axis_deg": 2,
+     "fov": 55,
+     "tilt": 93,
+     "heading": 147,
+     "date": "Jul 2012",
+     "coverage": true,
+     "url": "https://www.google.com/maps/@42.2091114,-79.4659034,418a,55y,147h,93t/data=!3m7!1e1!3m5!1ssE8T2Ep1pLdb1YIQ7sGo9w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3%26panoid%3DsE8T2Ep1pLdb1YIQ7sGo9w%26yaw%3D147!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+     "position": {
+      "lat": 42.2091114,
+      "lon": -79.4659034
      }
     }
    ],
    "coverage": true,
    "status": "complete",
    "attempts": 3,
-   "photo_limit": 1
+   "photo_limit": null
   },
   "-u": {
    "bearing": 150,
@@ -39,7 +56,7 @@
    "photos": [
     {
      "face": "-u",
-     "file": "front_619932538_-u.png",
+     "file": "fronts/-u.png",
      "pano": "FJ61cXAmHqmCgz_A5pZJoA",
      "dist": 39.3,
      "off_axis_deg": 11,
@@ -48,7 +65,7 @@
      "heading": 318,
      "date": "Jul 2012",
      "coverage": true,
-     "url": "https://www.google.com/maps/@42.2083565,-79.4651706,419a,55y,318h,93t/data=!3m7!1e1!3m5!1sFJ61cXAmHqmCgz_A5pZJoA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3%26panoid%3DFJ61cXAmHqmCgz_A5pZJoA%26yaw%3D318!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
+     "url": "https://www.google.com/maps/@42.2083565,-79.4651706,419a,55y,318h,93t/data=!3m7!1e1!3m5!1sFJ61cXAmHqmCgz_A5pZJoA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3%26panoid%3DFJ61cXAmHqmCgz_A5pZJoA%26yaw%3D318!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
      "position": {
       "lat": 42.2083565,
       "lon": -79.4651706
@@ -58,7 +75,7 @@
    "coverage": true,
    "status": "complete",
    "attempts": 3,
-   "photo_limit": 1
+   "photo_limit": null
   },
   "+v": {
    "bearing": 60,
@@ -67,7 +84,7 @@
    "photos": [
     {
      "face": "+v",
-     "file": "front_619932538_+v.png",
+     "file": "fronts/+v.png",
      "pano": "XrnhSVON-QKnJiVR96qR_A",
      "dist": 9.8,
      "off_axis_deg": 9,
@@ -76,17 +93,51 @@
      "heading": 249,
      "date": "Jul 2012",
      "coverage": true,
-     "url": "https://www.google.com/maps/@42.2087893,-79.465276,418a,80y,249h,100t/data=!3m7!1e1!3m5!1sXrnhSVON-QKnJiVR96qR_A!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DXrnhSVON-QKnJiVR96qR_A%26yaw%3D249!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
+     "url": "https://www.google.com/maps/@42.2087893,-79.465276,418a,80y,249h,100t/data=!3m7!1e1!3m5!1sXrnhSVON-QKnJiVR96qR_A!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DXrnhSVON-QKnJiVR96qR_A%26yaw%3D249!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
      "position": {
       "lat": 42.2087893,
       "lon": -79.465276
+     }
+    },
+    {
+     "face": "+v",
+     "file": "fronts/+v-2.png",
+     "pano": "pbTQfaftagjkPFq1vcK_sA",
+     "dist": 33.1,
+     "off_axis_deg": 36,
+     "fov": 55,
+     "tilt": 94,
+     "heading": 204,
+     "date": "Jul 2012",
+     "coverage": true,
+     "url": "https://www.google.com/maps/@42.2090299,-79.4652345,419a,55y,204h,94t/data=!3m7!1e1!3m5!1scHHiHF2VyFrnT_QLDZlksw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-4%26panoid%3DcHHiHF2VyFrnT_QLDZlksw%26yaw%3D204!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+     "position": {
+      "lat": 42.2090291,
+      "lon": -79.4652243
+     }
+    },
+    {
+     "face": "+v",
+     "file": "fronts/+v-3.png",
+     "pano": "LRvUW1PxebBKauCnIcr61A",
+     "dist": 47.5,
+     "off_axis_deg": 1,
+     "fov": 55,
+     "tilt": 93,
+     "heading": 240,
+     "date": "May 2023",
+     "coverage": true,
+     "url": "https://www.google.com/maps/@42.20897,-79.4648874,419a,55y,240h,93t/data=!3m7!1e1!3m5!1sLRvUW1PxebBKauCnIcr61A!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3%26panoid%3DLRvUW1PxebBKauCnIcr61A%26yaw%3D240!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+     "position": {
+      "lat": 42.20897,
+      "lon": -79.4648874
      }
     }
    ],
    "coverage": true,
    "status": "complete",
    "attempts": 3,
-   "photo_limit": 1
+   "photo_limit": null
   },
   "-v": {
    "bearing": 240,
@@ -95,7 +146,7 @@
    "photos": [
     {
      "face": "-v",
-     "file": "front_619932538_-v.png",
+     "file": "fronts/-v.png",
      "pano": "ImiUy6K8XIl8HAheGVb16Q",
      "dist": 10.3,
      "off_axis_deg": 15,
@@ -104,7 +155,7 @@
      "heading": 45,
      "date": "May 2023",
      "coverage": true,
-     "url": "https://www.google.com/maps/@42.2085566,-79.4657869,419a,80y,45h,100t/data=!3m7!1e1!3m5!1sImiUy6K8XIl8HAheGVb16Q!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DImiUy6K8XIl8HAheGVb16Q%26yaw%3D45!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
+     "url": "https://www.google.com/maps/@42.2085566,-79.4657869,419a,80y,45h,100t/data=!3m7!1e1!3m5!1sImiUy6K8XIl8HAheGVb16Q!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DImiUy6K8XIl8HAheGVb16Q%26yaw%3D45!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
      "position": {
       "lat": 42.2085566,
       "lon": -79.4657869
@@ -114,8 +165,42 @@
    "coverage": true,
    "status": "complete",
    "attempts": 3,
-   "photo_limit": 1
+   "photo_limit": null
   }
  },
- "captured": "2026-09-09 17:59"
+ "captured": "2026-12-21 15:39",
+ "extra_views": {
+  "requested": 2,
+  "status": "complete",
+  "photos": [
+   {
+    "pano": "EdWBp0gwV_YXh1kYRVtLiw",
+    "position": {
+     "lat": 42.2087323,
+     "lon": -79.4659942
+    },
+    "heading": 97,
+    "file": "fronts/oblique-1.png",
+    "face": "-v",
+    "kind": "oblique",
+    "coverage": true,
+    "fov": 62,
+    "tilt": 93,
+    "url": "https://www.google.com/maps/@42.2087323,-79.4659942,419a,62y,97h,93t/data=!3m7!1e1!3m5!1sEdWBp0gwV_YXh1kYRVtLiw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3%26panoid%3DEdWBp0gwV_YXh1kYRVtLiw%26yaw%3D97!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "date": "Jul 2012",
+    "dist": 37.5
+   }
+  ],
+  "attempts": [
+   {
+    "requested_xz": [
+     10.87,
+     68.08
+    ],
+    "result": "captured",
+    "file": "fronts/oblique-1.png"
+   }
+  ],
+  "elapsed_seconds": 16.543029833002947
+ }
 }

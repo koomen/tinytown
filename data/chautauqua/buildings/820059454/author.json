@@ -1,30 +1,545 @@
 {
- "blueprint_json": "{\"wall\":\"#e0ddd3\",\"trim\":\"#f2eee3\",\"roofColor\":\"#626963\",\"volumes\":[{\"id\":\"long_block\",\"u\":[-12.6,8.8],\"v\":[-4.7,4.7],\"height\":6.5,\"roof\":{\"type\":\"gable\",\"ridge\":\"u\",\"pitch\":0.24,\"maxH\":2.1,\"overhang\":0.35},\"plinth\":{\"height\":0.45,\"color\":\"#aaa69a\"},\"faces\":{\"-u\":{\"storeys\":[{\"y\":1,\"windows\":{\"type\":\"rect\",\"w\":1.05,\"h\":1.7,\"at\":[0.2,0.8],\"trim\":\"#355249\",\"glass\":\"#788b87\"}},{\"y\":3.9,\"windows\":{\"type\":\"rect\",\"w\":1.05,\"h\":1.8,\"at\":[0.2,0.5,0.8],\"trim\":\"#355249\",\"glass\":\"#788b87\"}}],\"doors\":[{\"at\":0.5,\"w\":1.05,\"h\":2.25,\"color\":\"#3b554d\",\"surround\":\"#f2eee3\",\"steps\":4}],\"porches\":[{\"style\":\"open\",\"at\":0.5,\"w\":7.6,\"d\":1.8,\"height\":2.8,\"floorH\":0.6,\"posts\":4,\"postColor\":\"#eeeade\",\"roof\":\"hip\",\"pitch\":0.18,\"roofColor\":\"#626963\",\"railing\":true,\"steps\":4}]},\"+v\":{\"storeys\":[{\"y\":1,\"windows\":{\"type\":\"rect\",\"w\":1.05,\"h\":1.7,\"at\":[0.12,0.3,0.48,0.66,0.84],\"trim\":\"#355249\",\"glass\":\"#788b87\"}},{\"y\":3.9,\"windows\":{\"type\":\"rect\",\"w\":1.05,\"h\":1.8,\"at\":[0.12,0.3,0.48,0.66,0.84],\"trim\":\"#355249\",\"glass\":\"#788b87\"}}]},\"-v\":{\"storeys\":[{\"y\":1,\"windows\":{\"type\":\"rect\",\"w\":1,\"h\":1.7,\"at\":[0.15,0.36,0.59,0.82],\"trim\":\"#355249\",\"glass\":\"#788b87\"}},{\"y\":3.9,\"windows\":{\"type\":\"rect\",\"w\":1,\"h\":1.8,\"at\":[0.15,0.36,0.59,0.82],\"trim\":\"#355249\",\"glass\":\"#788b87\"}}]}}},{\"id\":\"wythe_end\",\"u\":[7.8,12.8],\"v\":[-4.7,5.9],\"height\":6.5,\"roof\":{\"type\":\"gable\",\"ridge\":\"v\",\"pitch\":0.3,\"maxH\":1.65,\"overhang\":0.4},\"plinth\":{\"height\":0.35,\"color\":\"#aaa69a\"},\"faces\":{\"+u\":{\"storeys\":[{\"y\":0.9,\"windows\":{\"type\":\"rect\",\"w\":1,\"h\":1.8,\"at\":[0.12,0.53],\"trim\":\"#294a3f\",\"glass\":\"#758780\"}},{\"y\":3.9,\"windows\":{\"type\":\"rect\",\"w\":1.05,\"h\":1.85,\"at\":[0.13,0.37,0.61,0.85],\"trim\":\"#294a3f\",\"glass\":\"#758780\"}}],\"doors\":[{\"at\":0.34,\"w\":1,\"h\":2.3,\"color\":\"#3d5045\",\"surround\":\"#294a3f\"},{\"at\":0.82,\"w\":1.05,\"h\":2.3,\"color\":\"#3d5045\",\"surround\":\"#294a3f\"}],\"porches\":[{\"style\":\"open\",\"at\":0.5,\"w\":10.4,\"d\":1.6,\"height\":2.9,\"floorH\":0.15,\"posts\":5,\"postColor\":\"#f2eee3\",\"roof\":\"flat\",\"roofColor\":\"#e2dfd4\",\"railing\":false,\"steps\":1},{\"style\":\"open\",\"at\":0.5,\"w\":10.4,\"d\":1.6,\"height\":2.85,\"floorH\":3.1,\"posts\":5,\"postColor\":\"#f2eee3\",\"roof\":\"flat\",\"roofColor\":\"#626963\",\"railing\":true,\"steps\":0}]},\"+v\":{\"storeys\":[{\"y\":1,\"windows\":{\"type\":\"rect\",\"w\":1,\"h\":1.7,\"at\":[0.5],\"trim\":\"#294a3f\"}},{\"y\":3.9,\"windows\":{\"type\":\"rect\",\"w\":1,\"h\":1.8,\"at\":[0.5],\"trim\":\"#294a3f\"}}]},\"-v\":{\"storeys\":[{\"y\":3.9,\"windows\":{\"type\":\"rect\",\"w\":1,\"h\":1.8,\"at\":[0.5],\"trim\":\"#294a3f\"}}]}}},{\"id\":\"low_side_annex\",\"u\":[8.5,12.8],\"v\":[-5.9,-3.9],\"height\":2.85,\"roof\":{\"type\":\"gable\",\"ridge\":\"v\",\"pitch\":0.18,\"maxH\":0.65,\"overhang\":0.25},\"faces\":{\"+u\":{\"storeys\":[{\"y\":0.9,\"windows\":{\"type\":\"rect\",\"w\":0.85,\"h\":1.35,\"at\":[0.5],\"trim\":\"#294a3f\"}}]},\"-v\":{\"storeys\":[{\"y\":0.9,\"windows\":{\"type\":\"rect\",\"w\":0.85,\"h\":1.35,\"at\":[0.5],\"trim\":\"#294a3f\"}}]}}}],\"details\":[]}",
- "patch_json": "",
- "cues": [
-  "Long, pale clapboard dormitory with muted gray-green roofs.",
-  "Two-level Wythe-end veranda with white posts and closely spaced balcony rails.",
-  "Tall sash windows framed in deep forest green.",
-  "Low side annex and sheltered, stepped Pratt-end porch."
+ "response": {
+  "blueprint_json": "",
+  "patch_json": "{\"base_hash\":\"47e620389d109adf3577c382a987fee5906338f9e4a4934affc6ce89459613de\",\"operations\":[{\"op\":\"replace\",\"path\":\"/volumes/@long_block/faces/-u/doors/0\",\"value\":{\"at\":0.5,\"y\":0.9,\"w\":1.05,\"h\":2.2,\"color\":\"#3b554d\",\"surround\":\"#f2eee3\"}},{\"op\":\"replace\",\"path\":\"/volumes/@long_block/faces/-u/porches/0\",\"value\":{\"style\":\"open\",\"at\":0.5,\"w\":7.6,\"d\":1.8,\"height\":2.6,\"floorH\":0.9,\"floorThickness\":0.22,\"floorColor\":\"#71857f\",\"posts\":4,\"postColor\":\"#9fb0a8\",\"roof\":\"hip\",\"pitch\":0.18,\"roofColor\":\"#626963\",\"railing\":true,\"stepsAt\":0.5,\"stepsW\":1.5,\"steps\":5}},{\"op\":\"replace\",\"path\":\"/volumes/@long_block/faces/-u/storeys/0/y\",\"value\":1.3},{\"op\":\"replace\",\"path\":\"/volumes/@long_block/faces/+v/doors/0\",\"value\":{\"at\":0.84,\"y\":0.35,\"w\":1.05,\"h\":2.25,\"color\":\"#3b554d\",\"surround\":\"#f2eee3\"}},{\"op\":\"replace\",\"path\":\"/details\",\"value\":[{\"type\":\"bush\",\"u\":-15.3,\"v\":-2.7,\"size\":1.3},{\"type\":\"bush\",\"u\":-15.3,\"v\":2.7,\"size\":1.3}]}]}",
+  "cues": [
+   "Long, pale two-storey clapboard block with a muted grey gable roof",
+   "Raised Pratt Avenue porch with grey-green railings and a narrow central stair",
+   "Leafy shrubs flanking the porch steps",
+   "Dark green door and window trim against pale siding",
+   "Stacked galleries retained from the baseline"
+  ],
+  "references_used": [
+   "MAP",
+   "SV1",
+   "SV2",
+   "SV3",
+   "SV4",
+   "SV5",
+   "SV6",
+   "AERIAL"
+  ],
+  "uncertainties": [
+   "SV1 probably shows the neighbouring house on Wythe Avenue, not this building: the map places a building between the camera and the +u end, and the photographed facade looks too close and too wide for this footprint. The baseline +u galleries, doors and low annex are kept only because no clear view of the real +u end is supplied.",
+   "SV2 is the only clear street view of the target. Trees hide its upper wall, roof and door, and the grey-green porch colour is read from shade.",
+   "SV3, SV4 and SV5 show other buildings, and the SV6 foreground is also a different building. None were used for facade detail.",
+   "The +v galleries and door are not confirmed by a clear photograph and are retained from the baseline.",
+   "The aerial hints at a more broken, darker roof over the northeast half, but tree cover and resolution do not support a specific cross-gable layout."
+  ],
+  "entrance_plan": [
+   {
+    "volume": "long_block",
+    "face": "-u",
+    "role": "Principal entrance candidate: raised porch with central steps and front walk toward Pratt Avenue; the porch and steps are visible, but the door position and principal status are inferred",
+    "evidence": [
+     "MAP",
+     "SV2"
+    ],
+    "confidence": "inferred"
+   },
+   {
+    "volume": "long_block",
+    "face": "+v",
+    "role": "Secondary entrance toward Vincent Brick Walk, retained from the baseline without photographic confirmation",
+    "evidence": [
+     "MAP"
+    ],
+    "confidence": "unknown"
+   },
+   {
+    "volume": "wythe_end",
+    "face": "+u",
+    "role": "Secondary gallery doors retained from the baseline; SV1 probably shows the neighbouring house",
+    "evidence": [
+     "MAP",
+     "SV1"
+    ],
+    "confidence": "unknown"
+   }
+  ]
+ },
+ "error": null,
+ "raw": "runs/model-calls/chautauqua/820059454/20261221-153935-e96bc4-author/response.json",
+ "started_at": 1797896375.389854,
+ "finished_at": 1797896454.659915,
+ "elapsed_seconds": 79.27006101608276,
+ "duration": 79.27006101608276,
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "directory": "runs/model-calls/chautauqua/820059454/20261221-153935-e96bc4-author",
+ "thread_id": null,
+ "command": [
+  "anthropic.messages.stream",
+  "claude-opus-5-6"
  ],
- "references_used": [
-  "MAP",
-  "SV1",
-  "SV2",
-  "SV4",
-  "AERIAL"
+ "usage": {
+  "input_tokens": 28548,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 19233,
+  "output_tokens": 8401,
+  "reasoning_output_tokens": 0,
+  "total_tokens": 36949
+ },
+ "usage_complete": true,
+ "completed_turns": 1,
+ "failed": false,
+ "returncode": 0,
+ "role": "author",
+ "building": "820059454",
+ "model_alias": "claude-opus-5-6",
+ "run": "20261221-153935-fcf85c",
+ "attempts": [],
+ "number": 0,
+ "packet_hash": "dd3e71456b646978700a96ab30b9c8c89ee0e93d258a1bec14550ec1dcb8a124",
+ "frame": "1eb3d269acb9c3ca0486baa4e58c9a657bc305b84b5c771502bde2a73289bb3a",
+ "timestamp": 1797896454.66167,
+ "blueprint": {
+  "wall": "#e0ddd3",
+  "trim": "#f2eee3",
+  "roofColor": "#626963",
+  "volumes": [
+   {
+    "id": "long_block",
+    "u": [
+     -12.6,
+     8.8
+    ],
+    "v": [
+     -4.7,
+     4.7
+    ],
+    "height": 6.5,
+    "roof": {
+     "type": "gable",
+     "ridge": "u",
+     "pitch": 0.24,
+     "maxH": 2.1,
+     "overhang": 0.35
+    },
+    "plinth": {
+     "height": 0.45,
+     "color": "#aaa69a"
+    },
+    "faces": {
+     "-u": {
+      "storeys": [
+       {
+        "y": 1.3,
+        "windows": {
+         "type": "rect",
+         "w": 1.05,
+         "h": 1.7,
+         "at": [
+          0.2,
+          0.8
+         ],
+         "trim": "#355249",
+         "glass": "#788b87"
+        }
+       },
+       {
+        "y": 3.9,
+        "windows": {
+         "type": "rect",
+         "w": 1.05,
+         "h": 1.8,
+         "at": [
+          0.2,
+          0.5,
+          0.8
+         ],
+         "trim": "#355249",
+         "glass": "#788b87"
+        }
+       }
+      ],
+      "doors": [
+       {
+        "at": 0.5,
+        "y": 0.9,
+        "w": 1.05,
+        "h": 2.2,
+        "color": "#3b554d",
+        "surround": "#f2eee3"
+       }
+      ],
+      "porches": [
+       {
+        "style": "open",
+        "at": 0.5,
+        "w": 7.6,
+        "d": 1.8,
+        "height": 2.6,
+        "floorH": 0.9,
+        "floorThickness": 0.22,
+        "floorColor": "#71857f",
+        "posts": 4,
+        "postColor": "#9fb0a8",
+        "roof": "hip",
+        "pitch": 0.18,
+        "roofColor": "#626963",
+        "railing": true,
+        "stepsAt": 0.5,
+        "stepsW": 1.5,
+        "steps": 5
+       }
+      ]
+     },
+     "+v": {
+      "storeys": [
+       {
+        "y": 1,
+        "windows": {
+         "type": "rect",
+         "w": 1.05,
+         "h": 1.7,
+         "at": [
+          0.12,
+          0.3,
+          0.48,
+          0.66
+         ],
+         "trim": "#355249",
+         "glass": "#788b87"
+        }
+       },
+       {
+        "y": 3.9,
+        "windows": {
+         "type": "rect",
+         "w": 1.05,
+         "h": 1.8,
+         "at": [
+          0.12,
+          0.3,
+          0.48,
+          0.66,
+          0.84
+         ],
+         "trim": "#355249",
+         "glass": "#788b87"
+        }
+       }
+      ],
+      "porches": [
+       {
+        "style": "open",
+        "at": 0.5,
+        "w": 21.4,
+        "d": 1.5,
+        "height": 3.05,
+        "floorH": 0.35,
+        "posts": 9,
+        "postColor": "#f2eee3",
+        "roof": "flat",
+        "roofColor": "#e2dfd4",
+        "railing": true,
+        "steps": 2
+       },
+       {
+        "style": "open",
+        "at": 0.5,
+        "w": 21.4,
+        "d": 1.5,
+        "height": 3.05,
+        "floorH": 3.1,
+        "posts": 9,
+        "postColor": "#f2eee3",
+        "roof": "flat",
+        "roofColor": "#626963",
+        "railing": true,
+        "steps": 0,
+        "floorThickness": 0.22
+       }
+      ],
+      "doors": [
+       {
+        "at": 0.84,
+        "y": 0.35,
+        "w": 1.05,
+        "h": 2.25,
+        "color": "#3b554d",
+        "surround": "#f2eee3"
+       }
+      ]
+     },
+     "-v": {
+      "storeys": [
+       {
+        "y": 1,
+        "windows": {
+         "type": "rect",
+         "w": 1,
+         "h": 1.7,
+         "at": [
+          0.15,
+          0.36,
+          0.59,
+          0.82
+         ],
+         "trim": "#355249",
+         "glass": "#788b87"
+        }
+       },
+       {
+        "y": 3.9,
+        "windows": {
+         "type": "rect",
+         "w": 1,
+         "h": 1.8,
+         "at": [
+          0.15,
+          0.36,
+          0.59,
+          0.82
+         ],
+         "trim": "#355249",
+         "glass": "#788b87"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "wythe_end",
+    "u": [
+     7.8,
+     12.8
+    ],
+    "v": [
+     -4.7,
+     5.9
+    ],
+    "height": 6.5,
+    "roof": {
+     "type": "gable",
+     "ridge": "v",
+     "pitch": 0.3,
+     "maxH": 1.65,
+     "overhang": 0.4
+    },
+    "plinth": {
+     "height": 0.35,
+     "color": "#aaa69a"
+    },
+    "faces": {
+     "+u": {
+      "storeys": [
+       {
+        "y": 0.9,
+        "windows": {
+         "type": "rect",
+         "w": 1,
+         "h": 1.8,
+         "at": [
+          0.12,
+          0.53
+         ],
+         "trim": "#294a3f",
+         "glass": "#758780"
+        }
+       },
+       {
+        "y": 3.9,
+        "windows": {
+         "type": "rect",
+         "w": 1.05,
+         "h": 1.85,
+         "at": [
+          0.13,
+          0.37,
+          0.61,
+          0.85
+         ],
+         "trim": "#294a3f",
+         "glass": "#758780"
+        }
+       }
+      ],
+      "doors": [
+       {
+        "at": 0.34,
+        "w": 1,
+        "h": 2.3,
+        "color": "#3d5045",
+        "surround": "#294a3f"
+       },
+       {
+        "at": 0.82,
+        "w": 1.05,
+        "h": 2.3,
+        "color": "#3d5045",
+        "surround": "#294a3f"
+       }
+      ],
+      "porches": [
+       {
+        "style": "open",
+        "at": 0.5,
+        "w": 10.4,
+        "d": 1.6,
+        "height": 2.9,
+        "floorH": 0.15,
+        "posts": 5,
+        "postColor": "#f2eee3",
+        "roof": "flat",
+        "roofColor": "#e2dfd4",
+        "railing": false,
+        "steps": 1
+       },
+       {
+        "style": "open",
+        "at": 0.5,
+        "w": 10.4,
+        "d": 1.6,
+        "height": 3.05,
+        "floorH": 3.1,
+        "posts": 5,
+        "postColor": "#f2eee3",
+        "roof": "flat",
+        "roofColor": "#626963",
+        "railing": true,
+        "steps": 0,
+        "floorThickness": 0.22
+       }
+      ]
+     },
+     "+v": {
+      "storeys": [
+       {
+        "y": 1,
+        "windows": {
+         "type": "rect",
+         "w": 1,
+         "h": 1.7,
+         "at": [
+          0.5
+         ],
+         "trim": "#294a3f"
+        }
+       },
+       {
+        "y": 3.9,
+        "windows": {
+         "type": "rect",
+         "w": 1,
+         "h": 1.8,
+         "at": [
+          0.5
+         ],
+         "trim": "#294a3f"
+        }
+       }
+      ]
+     },
+     "-v": {
+      "storeys": [
+       {
+        "y": 3.9,
+        "windows": {
+         "type": "rect",
+         "w": 1,
+         "h": 1.8,
+         "at": [
+          0.5
+         ],
+         "trim": "#294a3f"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "low_side_annex",
+    "u": [
+     8.5,
+     12.8
+    ],
+    "v": [
+     -5.9,
+     -3.9
+    ],
+    "height": 2.5,
+    "roof": {
+     "type": "gable",
+     "ridge": "u",
+     "pitch": 0.18,
+     "maxH": 0.4,
+     "overhang": 0.25
+    },
+    "faces": {
+     "+u": {
+      "storeys": [
+       {
+        "y": 0.9,
+        "windows": {
+         "type": "rect",
+         "w": 0.85,
+         "h": 1.35,
+         "at": [
+          0.5
+         ],
+         "trim": "#294a3f"
+        }
+       }
+      ]
+     },
+     "-v": {
+      "storeys": [
+       {
+        "y": 0.9,
+        "windows": {
+         "type": "rect",
+         "w": 0.85,
+         "h": 1.35,
+         "at": [
+          0.5
+         ],
+         "trim": "#294a3f"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "details": [
+   {
+    "type": "bush",
+    "u": -15.3,
+    "v": -2.7,
+    "size": 1.3
+   },
+   {
+    "type": "bush",
+    "u": -15.3,
+    "v": 2.7,
+    "size": 1.3
+   }
+  ]
+ },
+ "validation_errors": [],
+ "cues": [
+  "Long, pale two-storey clapboard block with a muted grey gable roof",
+  "Raised Pratt Avenue porch with grey-green railings and a narrow central stair",
+  "Leafy shrubs flanking the porch steps",
+  "Dark green door and window trim against pale siding",
+  "Stacked galleries retained from the baseline"
  ],
  "uncertainties": [
-  "SV3 appears to show the intervening building northwest of the target; its taupe facade and extensive galleries were excluded.",
-  "SV4 chiefly shows the neighboring brick church, not a church component of this miniature.",
-  "Pratt-end entrance placement is supported by the visible approach and steps; its principal status remains inferred.",
-  "Concealed long elevations, roof junctions and dimensions are simplified. The kit approximates the Wythe balcony and omits its curved brackets."
+  "SV1 probably shows the neighbouring house on Wythe Avenue, not this building: the map places a building between the camera and the +u end, and the photographed facade looks too close and too wide for this footprint. The baseline +u galleries, doors and low annex are kept only because no clear view of the real +u end is supplied.",
+  "SV2 is the only clear street view of the target. Trees hide its upper wall, roof and door, and the grey-green porch colour is read from shade.",
+  "SV3, SV4 and SV5 show other buildings, and the SV6 foreground is also a different building. None were used for facade detail.",
+  "The +v galleries and door are not confirmed by a clear photograph and are retained from the baseline.",
+  "The aerial hints at a more broken, darker roof over the northeast half, but tree cover and resolution do not support a specific cross-gable layout."
  ],
  "entrance_plan": [
   {
    "volume": "long_block",
    "face": "-u",
-   "role": "principal, provisionally",
+   "role": "Principal entrance candidate: raised porch with central steps and front walk toward Pratt Avenue; the porch and steps are visible, but the door position and principal status are inferred",
    "evidence": [
     "MAP",
     "SV2"
@@ -32,14 +547,24 @@
    "confidence": "inferred"
   },
   {
+   "volume": "long_block",
+   "face": "+v",
+   "role": "Secondary entrance toward Vincent Brick Walk, retained from the baseline without photographic confirmation",
+   "evidence": [
+    "MAP"
+   ],
+   "confidence": "unknown"
+  },
+  {
    "volume": "wythe_end",
    "face": "+u",
-   "role": "secondary entries beneath shared veranda",
+   "role": "Secondary gallery doors retained from the baseline; SV1 probably shows the neighbouring house",
    "evidence": [
     "MAP",
     "SV1"
    ],
-   "confidence": "observed"
+   "confidence": "unknown"
   }
- ]
+ ],
+ "draft_hash": "361defc25abde85a436c3d562a1b3e18a4536493824bc5acf973b9cf69147de6"
 }

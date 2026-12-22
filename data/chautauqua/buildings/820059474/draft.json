@@ -1,7 +1,7 @@
 {
- "wall": "#99543f",
+ "wall": "#7c5647",
  "trim": "#eee7d4",
- "roofColor": "#77756a",
+ "roofColor": "#737679",
  "volumes": [
   {
    "id": "cafe",
@@ -22,9 +22,9 @@
     "overhang": 0.45
    },
    "cornice": {
-    "height": 0.22,
-    "overhang": 0.16,
-    "color": "#eee7d4",
+    "height": 0.62,
+    "overhang": 0.22,
+    "color": "#f2ecdc",
     "dentils": false
    },
    "plinth": {
@@ -42,87 +42,121 @@
         "h": 2.1,
         "at": [
          0.13,
+         0.36,
          0.6,
          0.82
         ],
         "trim": "#eee7d4",
-        "glass": "#61716a",
-        "interior": false
+        "glass": "#74877f",
+        "interior": false,
+        "divisions": {
+         "vertical": [
+          0.3333,
+          0.6667
+         ],
+         "horizontal": [
+          0.25,
+          0.5,
+          0.75
+         ],
+         "width": 0.05
+        }
        }
-      }
-     ],
-     "doors": [
-      {
-       "at": 0.34,
-       "type": "double",
-       "w": 1.65,
-       "h": 2.5,
-       "color": "#445b4c",
-       "surround": "#eee7d4",
-       "surroundW": 0.12
       }
      ],
      "awnings": [
       {
        "range": [
         0.04,
+        0.46
+       ],
+       "y": 3.05,
+       "depth": 1.9,
+       "color": "#b74239"
+      },
+      {
+       "range": [
+        0.46,
         0.94
        ],
        "y": 3.05,
-       "depth": 1.8,
+       "depth": 1.05,
        "color": "#b74239"
-      }
-     ],
-     "signs": [
-      {
-       "text": "BRICK WALK CAF\u00c9",
-       "style": "green",
-       "at": 0.35,
-       "y": 2.72,
-       "w": 3.1,
-       "h": 0.35
       }
      ]
     },
     "-u": {
      "storeys": [
       {
-       "y": 0.75,
+       "y": 0.5,
        "windows": {
         "type": "rect",
-        "w": 1.55,
-        "h": 1.85,
+        "w": 0.95,
+        "h": 2.32,
         "at": [
-         0.09,
-         0.21,
-         0.34,
-         0.78,
-         0.9
+         0.3608,
+         0.3969,
+         0.4329,
+         0.6301,
+         0.6661,
+         0.7021
         ],
-        "trim": "#eee7d4",
-        "glass": "#62766e",
-        "interior": false
+        "trim": "#f1ece0",
+        "glass": "#6f8279",
+        "frameW": 0.07,
+        "sill": false,
+        "interior": false,
+        "divisions": {
+         "vertical": [
+          0.3333,
+          0.6667
+         ],
+         "horizontal": [
+          0.18,
+          0.36,
+          0.52,
+          0.68,
+          0.84
+         ],
+         "width": 0.045
+        }
        }
+      }
+     ],
+     "doors": [
+      {
+       "at": 0.5315,
+       "y": 0.38,
+       "type": "double",
+       "w": 2.0,
+       "h": 2.25,
+       "color": "#f1ece0",
+       "surround": "#f1ece0",
+       "surroundW": 0.14,
+       "steps": 2,
+       "lamp": false
       }
      ],
      "awnings": [
       {
        "range": [
-        0.03,
-        0.4
+        0.4633,
+        0.5997
        ],
-       "y": 3.02,
-       "depth": 1.45,
-       "color": "#b74239"
-      },
+       "y": 3.2,
+       "depth": 1.25,
+       "color": "#b23a35"
+      }
+     ],
+     "signs": [
       {
-       "range": [
-        0.72,
-        0.97
-       ],
-       "y": 3.02,
-       "depth": 1.45,
-       "color": "#b74239"
+       "text": "THE BRICK WALK CAF\u00c9",
+       "style": "red",
+       "at": 0.5315,
+       "y": 2.82,
+       "w": 3.3,
+       "h": 0.62,
+       "out": 1.28
       }
      ]
     },
@@ -139,8 +173,20 @@
          0.36
         ],
         "trim": "#ddd9cb",
-        "glass": "#69746d",
-        "interior": false
+        "glass": "#74877f",
+        "interior": false,
+        "divisions": {
+         "vertical": [
+          0.3333,
+          0.6667
+         ],
+         "horizontal": [
+          0.25,
+          0.5,
+          0.75
+         ],
+         "width": 0.05
+        }
        }
       }
      ],
@@ -159,6 +205,27 @@
        "h": 2.25,
        "color": "#7c8174"
       }
+     ],
+     "porches": [
+      {
+       "style": "open",
+       "range": [
+        0.02,
+        0.4
+       ],
+       "d": 3.4,
+       "height": 2.4,
+       "floorH": 0.45,
+       "posts": 5,
+       "postW": 0.16,
+       "postColor": "#a98455",
+       "floorColor": "#a27a52",
+       "roof": "flat",
+       "fascia": 0.16,
+       "roofColor": "#c0a57c",
+       "railing": false,
+       "steps": 0
+      }
      ]
     },
     "-v": {
@@ -175,8 +242,20 @@
          0.8
         ],
         "trim": "#eee7d4",
-        "glass": "#66756b",
-        "interior": false
+        "glass": "#74877f",
+        "interior": false,
+        "divisions": {
+         "vertical": [
+          0.3333,
+          0.6667
+         ],
+         "horizontal": [
+          0.25,
+          0.5,
+          0.75
+         ],
+         "width": 0.05
+        }
        }
       }
      ],
@@ -184,10 +263,10 @@
       {
        "range": [
         0.12,
-        0.9
+        0.98
        ],
-       "y": 2.95,
-       "depth": 1.35,
+       "y": 3.05,
+       "depth": 1.8,
        "color": "#b74239"
       }
      ]
@@ -197,45 +276,314 @@
   {
    "id": "walk_bay",
    "u": [
-    -7.3,
-    -3.5
+    -7.95,
+    -1.2
    ],
    "v": [
-    -0.8,
-    5.4
+    6.4,
+    11.4
    ],
    "height": 3.55,
    "roof": {
     "type": "gable",
     "ridge": "u",
-    "pitch": 0.23,
-    "maxH": 1.35,
-    "overhang": 0.3,
-    "gableColor": "#eee7d4"
+    "pitch": 0.26,
+    "maxH": 1.5,
+    "overhang": 0.16,
+    "gableColor": "#f4eedf",
+    "pediment": "#f4eedf"
    },
    "faces": {
     "-u": {
      "storeys": [
       {
-       "y": 0.75,
+       "y": 1.98,
        "windows": {
         "type": "rect",
-        "w": 1.35,
-        "h": 2.05,
+        "w": 0.68,
+        "h": 0.82,
         "at": [
-         0.2,
-         0.5,
-         0.8
+         0.29,
+         0.43,
+         0.57,
+         0.71
         ],
-        "trim": "#eee7d4",
-        "glass": "#62766e",
-        "interior": false
+        "trim": "#f1ece0",
+        "glass": "#6f8279",
+        "frameW": 0.06,
+        "sill": false,
+        "interior": false,
+        "divisions": {
+         "vertical": [
+          0.5
+         ],
+         "horizontal": [
+          0.5
+         ],
+         "width": 0.04
+        }
+       }
+      }
+     ],
+     "awnings": [
+      {
+       "range": [
+        0.19,
+        0.81
+       ],
+       "y": 1.95,
+       "depth": 0.55,
+       "color": "#9f322f"
+      }
+     ]
+    }
+   },
+   "cornice": {
+    "height": 0.65,
+    "overhang": 0.14,
+    "color": "#f2ecdc",
+    "dentils": false
+   }
+  },
+  {
+   "id": "north_bay",
+   "u": [
+    -7.95,
+    -1.2
+   ],
+   "v": [
+    -9.8,
+    -4.8
+   ],
+   "height": 3.55,
+   "roof": {
+    "type": "gable",
+    "ridge": "u",
+    "pitch": 0.26,
+    "maxH": 1.5,
+    "overhang": 0.16,
+    "gableColor": "#f4eedf",
+    "pediment": "#f4eedf"
+   },
+   "cornice": {
+    "height": 0.65,
+    "overhang": 0.14,
+    "color": "#f2ecdc",
+    "dentils": false
+   },
+   "faces": {
+    "-u": {
+     "storeys": [
+      {
+       "y": 1.98,
+       "windows": {
+        "type": "rect",
+        "w": 0.68,
+        "h": 0.82,
+        "at": [
+         0.29,
+         0.43,
+         0.57,
+         0.71
+        ],
+        "trim": "#f1ece0",
+        "glass": "#6f8279",
+        "frameW": 0.06,
+        "sill": false,
+        "interior": false,
+        "divisions": {
+         "vertical": [
+          0.5
+         ],
+         "horizontal": [
+          0.5
+         ],
+         "width": 0.04
+        }
        }
       }
      ]
     }
    }
+  },
+  {
+   "id": "roof_vent_a",
+   "u": [
+    0.8,
+    1.6
+   ],
+   "v": [
+    -1.2,
+    -0.4
+   ],
+   "bottom": 4.6,
+   "height": 5.5,
+   "wall": "#dedbd0",
+   "wallMaterial": "plaster",
+   "roof": {
+    "type": "flat",
+    "lip": false,
+    "color": "#e6e3d9"
+   },
+   "faces": {}
+  },
+  {
+   "id": "roof_vent_b",
+   "u": [
+    0.9,
+    1.6
+   ],
+   "v": [
+    4.2,
+    4.9
+   ],
+   "bottom": 4.6,
+   "height": 5.4,
+   "wall": "#dedbd0",
+   "wallMaterial": "plaster",
+   "roof": {
+    "type": "flat",
+    "lip": false,
+    "color": "#e6e3d9"
+   },
+   "faces": {}
+  },
+  {
+   "id": "vent_pipe_a",
+   "u": [
+    -1.62,
+    -1.38
+   ],
+   "v": [
+    -9.12,
+    -8.88
+   ],
+   "bottom": 4.5,
+   "height": 5.45,
+   "wall": "#8b8e8d",
+   "wallMaterial": "plaster",
+   "roof": {
+    "type": "flat",
+    "lip": false,
+    "color": "#8b8e8d"
+   },
+   "faces": {}
+  },
+  {
+   "id": "vent_pipe_b",
+   "u": [
+    0.48,
+    0.72
+   ],
+   "v": [
+    -8.12,
+    -7.88
+   ],
+   "bottom": 4.7,
+   "height": 5.65,
+   "wall": "#8b8e8d",
+   "wallMaterial": "plaster",
+   "roof": {
+    "type": "flat",
+    "lip": false,
+    "color": "#8b8e8d"
+   },
+   "faces": {}
+  },
+  {
+   "id": "walk_bay_panel",
+   "u": [
+    -8.02,
+    -7.9
+   ],
+   "v": [
+    7.48,
+    10.32
+   ],
+   "bottom": 0.35,
+   "height": 1.9,
+   "wall": "#ece8dc",
+   "wallMaterial": "plaster",
+   "roof": {
+    "type": "none"
+   },
+   "faces": {}
+  },
+  {
+   "id": "north_bay_panel",
+   "u": [
+    -8.02,
+    -7.9
+   ],
+   "v": [
+    -8.72,
+    -5.88
+   ],
+   "bottom": 0.35,
+   "height": 1.9,
+   "wall": "#ece8dc",
+   "wallMaterial": "plaster",
+   "roof": {
+    "type": "none"
+   },
+   "faces": {}
   }
  ],
- "details": []
+ "details": [
+  {
+   "type": "stair",
+   "u": 9,
+   "v": 14.53,
+   "dir": [
+    0,
+    -1
+   ],
+   "length": 0.9,
+   "height": 0.45,
+   "w": 2.6,
+   "y": 0,
+   "color": "#a27a52",
+   "railing": false
+  }
+ ],
+ "wallMaterial": "brick",
+ "porches": [
+  {
+   "style": "open",
+   "face": "+v",
+   "u": [
+    -10.4,
+    7.3
+   ],
+   "wall": 14.2,
+   "d": 5,
+   "height": 2.4,
+   "floorH": 0.08,
+   "floorColor": "#aaa8a1",
+   "posts": 2,
+   "postColor": "#aaa8a1",
+   "roof": "none",
+   "railing": false,
+   "steps": 0
+  },
+  {
+   "style": "open",
+   "face": "-u",
+   "v": [
+    -14.4,
+    14.2
+   ],
+   "wall": -7.2,
+   "d": 3.2,
+   "height": 2.4,
+   "floorH": 0.08,
+   "floorColor": "#aaa8a1",
+   "posts": 2,
+   "postColor": "#aaa8a1",
+   "roof": "none",
+   "railing": false,
+   "steps": 0
+  }
+ ],
+ "notes": "The Brick Walk Cafe. Located Street View on Clark Brick Walk (July 2012, panoramas O6sTlqIb and S84oz1lZ) shows the public entrance at the middle of -u: white glazed double doors up two steps under a red awning lettered THE BRICK WALK CAFE, tall white multi-pane windows either side, then two pedimented bays with transom windows over white panels. The Miller Avenue end has windows under an awning, with no visible door."
 }

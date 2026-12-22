@@ -2,8 +2,10 @@
 
 Memorial fountains may use a top-level `fountain` object instead of building
 volumes. See [the component catalog](MINIATURE_KIT.md#memorial-fountains) for its
-dimensions and color fields. It renders an open square basin, relief pylon,
-stepped crown and four corner jets. Fountains have no doors or enclosing walls.
+dimensions and color fields. It renders a brick and stone seat wall with a
+raised open basin, chamfered relief pylon, stepped crown and four corner jets.
+`rimHeight`, `ledgeWidth` and `plaque` control the basin rise, the ledge around
+it and the carved name in each side wall. Fountains have no doors or enclosing walls.
 
 A blueprint replaces the generic style for one building with an explicit,
 photo-grounded description of the real thing. Author it from photos.
@@ -46,6 +48,7 @@ outside the building.
   "roof": { "type": "flat"|"gable"|"hip", "ridge": "u"|"v", "pitch": 0.3–0.8 (ridge height = full span × pitch, capped by maxH; an ordinary house gable is ~0.3), "maxH": m,
             "color": ..., "overhang": m, "cross": true, "crossEnd": "+"|"-", "crossSize": m,   // cross = a crucifix ornament on the gable end (churches), NOT a cross gable; make wings with a second volume
             "gableColor": ..., "lip": false,
+            "parapet": { "height": 0.9, "color": ..., "cap": ..., "material": "brick", "faces": [...] },   // flat: a wall standing above the cornice
             "flatTop": true, "h": m, "run": m },              // hip: truncated to a flat deck; run = horizontal inset of the deck
   "roof": { "type": "gambrel", "ridge": "u"|"v", "h": ridge height m | "pitch", "kneeH": 0.62, "kneeIn": 0.28,   // Dutch Colonial: steep lower slope to a knee, shallow above
             "overhang": 0.4, "color": ..., "gableColor": ... },                                              // kneeH = knee height as a fraction of h; kneeIn = knee set in from the wall as a fraction of the half-span
@@ -56,6 +59,7 @@ outside the building.
                               "y": 0.5, "depth": m } },                                                  // y = sill above the eave; gable-end faces are skipped
   "cornice": { "height": m, "overhang": m, "dentils": true|false, "color": ... },   // eave band on flat, hip and mansard roofs
   "plinth": { "height": m, "color": ... },                // raised basement band
+  "quoins": { "color": ..., "w": 0.62, "h": 0.42, "y": m, "top": m, "corners": ["+u+v", ...] },   // bonded corner stones; rectangular volumes
   "beltCourses": [ { "y": m, "height": m, "color": ... } ],
   "cupola": { "width": m, "color": ..., "u": offset, "v": offset },
   "towers": [ { "u": , "v": , "w": m, "height": m, "wall": ..., "spire": true|false, "spireH": ratio, "cross": true, "windows": false, "windowType": "gothic"|"arch"|"rect" } ],
@@ -98,7 +102,10 @@ on edge i, fraction 0 is point i+1 and fraction 1 is point i. All facade
 elements follow the edge's actual angle. Use `edgeN` names, rather than `+u`
 and `+v`, for polygon volumes.
 
-Polygon volumes currently support flat roofs. Walls, plinths, belt courses,
+Polygon volumes support flat roofs and `spire` roofs (`{"type": "spire", "h": 3.5,
+"overhang": 0.3, "apex": [u, v], "finial": "#eee9d9", "finialH": 0.8}`), whose
+facets rise from every eave edge to one point; use them for turrets, octagonal
+kiosks and apses. Walls, plinths, belt courses,
 cornices, and roof decks follow the outline, including its concave corners.
 Keep trim overhangs/insets small relative to narrow parts of the footprint.
 The Wadsworth blueprint (`248274499`) is a worked example.
@@ -193,6 +200,14 @@ doors and garage doors do not receive pedestrian approaches.
 `floorH + height`. Optional `floorThickness` (0.05–1 m) creates a thin elevated
 deck instead of the default foundation reaching the ground. Use this for upper
 balconies.
+
+`postStyle: "classical"` replaces the square posts with round Tuscan columns
+(`postW` is the diameter, default 0.5; `fluted: true` adds flutes). `postW` also
+sets the width of square posts (default 0.2). `fascia` (0.1–2 m, default 0.24)
+is the band over the posts; above 0.4 m it is drawn as a frieze and projecting
+cornice. With `roof: "flat"`, `parapet: {height, color, cap, material}` stands a
+low wall on the three open edges. Together they make a giant-order portico; see
+the Colonnade (`641329576`).
 
 `roof: "none"` on an open porch creates an uncovered deck with slender posts
 supporting it from grade, and short railing posts when `railing: true`. Its
@@ -359,6 +374,8 @@ wings on a concrete base, a right-wing loading door, and a rockery with iron
 railings. Its colonnade floor, entry stairs and loading apron meet the sampled
 hillside.
 The scene excavates the same polygon and omits a generic building foundation.
+`roofForm: "nave"` draws the 2017 building's standing-seam nave roof above a low
+skirt (`src/amphitheater-roof.js`); see the kit for its fields.
 
 Clock facade elements use window `type: "clock"`, diameter `w`, and metal `trim`.
 They draw an open Roman-numeral dial and hands directly over the masonry.
@@ -370,6 +387,11 @@ Keep the lakefront and wing porch specifications as
 frontage metadata; this renderer replaces their geometry. The site supplies
 `athenaeumGround.heightAt(u,v)` in the building's local frame, relative to its
 unchanged floor base, to support the veranda and stair feet on the real terrain.
+`wallV` is the hotel's front wall; `main` (`from`, `to`, `depth`) and `wings` with
+`wingDepth` lay out the veranda, `tower` the central mansard, `portico` the
+street-side porch, `terraces` the round awninged dining decks and `chimneys`
+the brick stacks. The masonry foundation stops at the wall, because the veranda
+stands on open skirts.
 Optional `fountain: { "u": 1, "v": 35.25, "radius": 1.15 }` places the
 tiered fountain on the entrance axis between the lower flights. Its forecourt
 paving belongs in landmarks and must connect both stair feet.
@@ -380,7 +402,33 @@ cap's rear edge overlaps the main hip roof; omit the old elevated face porch.
 
 ### Lenna Hall veranda and roof
 
-The optional `lennaHall` composite supplies the roof and continuous covered porch for Lenna Hall's eight-sided main volume. Its `outline` is the counterclockwise outer eave in building-local metres; `porchDepth` sets the wall inset, `floorH` the veranda level, and `eave` the lower roof height. `annexOutline` describes the attached lower rear roof. Pair it with matching polygon wall volumes using `roof.type: "none"`. `src/lenna-hall.js` builds the flared polygon roof, corner arches, rails and main entrance stairs; the site supplies local terrain heights for the stair feet and veranda foundation. `wallMaterial: "vertical-wood"` gives the hall its vertical timber boarding.
+The optional `lennaHall` composite supplies the roof and continuous covered porch for Lenna Hall's eight-sided main volume. Its `outline` is the counterclockwise outer eave in building-local metres; `porchDepth` sets the wall inset, `floorH` the veranda level, and `eave` the lower roof height. `knee` and `cap` are the roof's break and crown outlines, with `capOf` naming the crown corner each knee corner rises to. `annexOutline` describes the attached lower rear roof at `annexEave`; `court` and `units` draw the walled plant yard behind it. Pair it with matching polygon wall volumes using `roof.type: "none"`. `src/lenna-hall.js` builds the flared polygon roof, corner arches, rails and main entrance stairs; the site supplies local terrain heights for the stair feet and veranda foundation. `wallMaterial: "vertical-wood"` gives the hall its vertical timber boarding.
+
+### Landmark composites
+
+Root `composite` hands a one-off landmark to its own renderer
+(`src/composites.js`). `form` picks it, and the other fields are that form's
+measurements in building-local metres. A composite may stand alone
+(`volumes: []`) or in front of plain volumes, as Norton Hall's does.
+
+| `form` | Building | Module |
+| --- | --- | --- |
+| `deco-concert-hall` | Norton Hall | `src/norton-hall.js` |
+| `bell-tower` | Miller Bell Tower | `src/bell-tower.js` |
+| `lakeside-pavilion` | Pier Building | `src/pier-building.js` |
+| `brick-lecture-hall` | Smith Wilkes Hall | `src/smith-wilkes-hall.js` |
+| `gate-canopy`, `gate-booths`, `welcome-center` | Main Gate | `src/main-gate.js` |
+
+`entrances: [{at: [u, v], n: [nu, nv], width, depth, doors}]` lists the doors:
+`at` is the middle of the opening, `n` its outward normal and `doors` the
+positions along it from 0 to 1. The site uses them for floor levels and paths.
+`terrace: true` sets the floor at the highest ground under the footprint and
+leaves the base wall to the renderer. `pit` lowers the terrain for raked
+seating (`src/composite-grade.js`). `lint` lists the keys each form reads
+(`COMPOSITE_FORMS` in `tinytown/review.py`).
+
+`pavilion.form` is `timber` (default), `temple` (the Hall of Philosophy,
+`src/temple-pavilion.js`) or `entry-canopy` (the Amphitheater's approaches).
 
 ### Hultquist Center veranda and roof
 

@@ -1,14 +1,74 @@
 {
- "draft_hash": "0f0dcfb8f26d89f15ef48912426d15f98e3b4d47e1391e6693bcd1ba6334a9a6",
+ "draft_hash": "5e0b4e4ff53d1fa68cfe9721ad2b05137bafe1a56553e53da6ea9fe5f54db033",
  "frame": "b89f1fc3fe9435957437dba713145d418b75e1da050c079854d70dc2e9c7bf23",
  "passed": true,
  "findings": [],
  "geometry": [],
- "report": null,
- "renderer_signature": "568f0e3eb4bd7f02c49967afe66477fb98635a9c3637dbf01a868c4ffbdf83db",
- "model": null,
+ "report": {
+  "verdict": "ready",
+  "summary": "This is a recognizable miniature of the current Amphitheater. It has the long steel-grey standing-seam nave, a low skirt roof on slender posts, open sides, a chamfered audience end and a narrower cream stage house with four roof monitors. The aerial supports the overall plan, the stepped stage wing and the monitors on the NNW slope. The web photos support the raised gable, string-light eaves and small open entry canopy. Trees and neighbouring houses largely hide the building in Street View, and those photos may predate the replacement, so they establish location only. The supplied renders show the WSW gable only distantly or foreshortened, so its window cannot be confirmed. The remaining suggestions are small refinements and do not block approval.",
+  "orientation": {
+   "status": "correct",
+   "summary": "The footprint map and north-up aerial place the narrow stepped wing with four roof monitors at +v (ENE, 58 deg) and the broad chamfered audience end at -v (WSW, 238 deg), beside the curved brick walk. The blueprint matches with axis v and stageEnd positive. The +v render shows the enclosed stage house, and the overview shows the open chamfered concourse at the opposite end. The entry canopy stands at the -v/+u (west) corner by the brick walk, matching a small canopy at the west corner in the aerial and the type shown in WEB1. The web photos are unlocated and support appearance only. The empty door inventory is expected for open perimeter gates. No mirrored wing or duplicated principal portal is visible."
+  },
+  "scores": {
+   "silhouette": 4,
+   "roof": 4,
+   "materials": 4,
+   "entrance": 4,
+   "details": 4,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The WSW nave gable reads as a shallow, dark triangle in the overview and -v render, so the tall gable-over-skirt step seen in WEB1 and WEB2 is understated.",
+    "fix": "On the integrated_amphitheater nave, raise gableRise from 6.0 to about 7.0 and roofRise by the same amount, keeping skirtRise at 2.4. Lighten gableColor from #7f8683 to a warm grey clapboard near #a09f94."
+   },
+   {
+    "severity": "minor",
+    "problem": "The perimeter posts look thin and pale from above, so the branching timber brackets that give the open sides their character in WEB2 are hard to read.",
+    "fix": "On the skirt-roof perimeter posts along +u, -u and the -v chamfers, thicken the posts slightly, enlarge the Y-shaped brackets under the eave, and tint both a warm honey-cream near #d2ae6c. Leave the stage-house walls unchanged."
+   }
+  ]
+ },
+ "renderer_signature": "c0910d0e7813c63a1aab64361144cedf4aa1955a34865ef2b95ec3a0641ff8a8",
+ "model": "claude-opus-5-6",
  "stage": "detail",
  "repairs": 0,
  "orientation_policy": "strict",
- "timestamp": 1790496774.2245078
+ "timestamp": 1797925889.896516,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/619932539/20261221-235105-07fa16-review",
+  "usage": {
+   "input_tokens": 16531,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 2294,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 18825
+  },
+  "usage_complete": true,
+  "duration": 24.030346155166626,
+  "run": "20261221-234922-32490d",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/619932539/renders/initial-pairs.jpg",
+  "overview": "data/chautauqua/buildings/619932539/renders/initial-overview.png"
+ },
+ "phase": "initial",
+ "scene_review": {
+  "id": "619932539",
+  "verdict": "ready",
+  "summary": "The broad pale-metal roof, open post-lined sides, chamfered audience end and cream stage house with roof monitors are unmistakable and dominate the village at the right scale. Optional: thicken the perimeter brackets and lighten the dark audience gable.",
+  "orientation": {
+   "status": "correct",
+   "summary": "The stage house is at +v (ENE) and the open chamfered audience end at -v (WSW), matching the footprint, the prior findings and stageEnd positive. No door leaves are expected at the open perimeter gates."
+  },
+  "draft_hash": "5e0b4e4ff53d1fa68cfe9721ad2b05137bafe1a56553e53da6ea9fe5f54db033",
+  "model": "claude-opus-5-6",
+  "run": "20261221-234922-32490d",
+  "timestamp": 1797926322.5704
+ }
 }

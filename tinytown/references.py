@@ -523,6 +523,17 @@ def entrance_inventory(bp, b, site):
                                'outward_bearing': round(bearing(nx, nz)), 'outward_compass': compass(bearing(nx, nz)),
                                'type': door.get('type', 'rect'), 'color': door.get('color', 'renderer default'),
                                'toward_road': nearest_road(site, (x, z), (nx, nz))})
+    # A landmark's own renderer draws its doors where `composite.entrances` puts them.
+    for i, spec in enumerate(((bp or {}).get('composite') or {}).get('entrances', [])):
+        o = b['obb']; c, s = math.cos(o['angle']), math.sin(o['angle']); n = spec['n']
+        nx, nz = n[0] * c - n[1] * s, n[0] * s + n[1] * c
+        for at in spec.get('doors', [.5]):
+            along = (at - .5) * spec.get('width', 3); u, v = spec['at'][0] - n[1] * along, spec['at'][1] + n[0] * along
+            x, z = uv_world(b, u, v)
+            result.append({'volume': 'composite', 'face': f'entrance {i + 1}', 'kind': 'door', 'at': at,
+                           'position_uv': [round(u, 2), round(v, 2)], 'position_xz': [round(x, 2), round(z, 2)],
+                           'outward_bearing': round(bearing(nx, nz)), 'outward_compass': compass(bearing(nx, nz)),
+                           'type': 'entrance', 'color': 'renderer default', 'toward_road': nearest_road(site, (x, z), (nx, nz))})
     return result
 
 

@@ -2,14 +2,14 @@
  "version": 3,
  "id": "820059536",
  "name": "Norton Hall",
- "location": "Chautauqua Institution New York",
+ "location": "Chautauqua Institution, Chautauqua, New York",
  "address": "33 Pratt Avenue",
  "source_tags": {
   "building": "yes"
  },
  "street_view_counts": {
   "directional": 4,
-  "additional": 0
+  "additional": 2
  },
  "frame": {
   "width_u": 66.771,
@@ -17,31 +17,51 @@
   "footprint_uv": [
    [
     33.4,
+    -12.7
+   ],
+   [
+    33.4,
     12.7
    ],
    [
-    -12.3,
-    12.1
+    29.0,
+    12.7
+   ],
+   [
+    29.0,
+    12.3
    ],
    [
     -12.7,
-    10.3
+    12.3
    ],
    [
-    -33.0,
+    -12.7,
+    9.0
+   ],
+   [
+    -19.0,
+    9.0
+   ],
+   [
+    -19.0,
+    6.7
+   ],
+   [
+    -26.0,
+    6.7
+   ],
+   [
+    -26.0,
+    4.9
+   ],
+   [
+    -33.4,
     4.9
    ],
    [
     -33.4,
     -12.7
-   ],
-   [
-    33.2,
-    -12.7
-   ],
-   [
-    33.3,
-    -1.8
    ]
   ],
   "faces": {
@@ -79,7 +99,7 @@
      "circular": false,
      "distance_m": 53.1
     },
-    "nearest_road_hint": true
+    "nearest_road_hint": false
    },
    "-v": {
     "bearing": 305,
@@ -91,7 +111,7 @@
      "circular": false,
      "distance_m": 15.3
     },
-    "nearest_road_hint": false
+    "nearest_road_hint": true
    }
   },
   "rule": "Face names describe outward normals, camera heading looks inward. The nearest-road hint and postal address do not establish the principal entrance."
@@ -100,38 +120,40 @@
   {
    "id": "MAP",
    "kind": "orientation-map",
-   "path": "miniature/820059536/orientation.png",
+   "path": "images/orientation.png",
    "caption": "North-up map: footprint, blueprint face normals, named roads, numbered Street View camera positions and viewing arrows."
   },
   {
    "id": "STREET-VIEWS",
    "kind": "street-view-atlas",
-   "path": "miniature/820059536/street-views.jpg",
+   "path": "images/street-views.jpg",
    "caption": "Labeled camera views; SV numbers match the orientation map.",
    "members": [
     "SV1",
     "SV2",
     "SV3",
-    "SV4"
+    "SV4",
+    "SV5",
+    "SV6"
    ]
   },
   {
    "id": "AERIAL",
    "kind": "aerial",
-   "path": "miniature/820059536/reference-5.jpg",
+   "path": "images/reference-7.jpg",
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone."
   },
   {
    "id": "WEB1",
    "kind": "web-image",
-   "path": "miniature/820059536/reference-6.jpg",
-   "caption": "Norton Hall: monumental pale masonry facade, five tall arched entrance bays and broad stairs. Unlocated public photo: confirm face direction with geolocated street views. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
+   "path": "images/reference-8.jpg",
+   "caption": "Norton Hall entrance front: five tall arches, relief panels, raised lettering, brick forecourt and stairs. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
   }
  ],
  "images": [
   {
    "id": "SV1",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_820059536_+u.png",
+   "source_path": "fronts/+u.png",
    "kind": "street-view",
    "face": "+u",
    "camera": {
@@ -166,178 +188,268 @@
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2110532,-79.4682931,415a,71y,209h,92t/data=!3m7!1e1!3m5!1shp9c000dEcLv5h6EG3gYSA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-2%26panoid%3Dhp9c000dEcLv5h6EG3gYSA%26yaw%3D209!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
+   "capture_url": "https://www.google.com/maps/@42.2110532,-79.4682931,415a,71y,209h,92t/data=!3m7!1e1!3m5!1shp9c000dEcLv5h6EG3gYSA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-2%26panoid%3Dhp9c000dEcLv5h6EG3gYSA%26yaw%3D209!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
    "pano": "hp9c000dEcLv5h6EG3gYSA",
    "additional_view": false,
    "caption": "SV1: requested face +u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820059536/reference-1.jpg",
-   "sha256": "2d257d069bd977d94033b041228d75cf595d3502808f525f8efaa109c6c88cdd"
+   "path": "images/reference-1.jpg",
+   "sha256": "25e5719e0d55078570b25a3326d13634b8e939ffa920fbcbf0d86e351cf46587"
   },
   {
    "id": "SV2",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_820059536_-u.png",
+   "source_path": "fronts/-u-3.png",
    "kind": "street-view",
    "face": "-u",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2103531,
-    "lon": -79.4692007,
+    "lat": 42.2102993,
+    "lon": -79.4693029,
     "position_xz": [
-     -252.37,
-     -108.33
+     -260.79,
+     -102.34
     ],
     "position_uv": [
-     -51.02,
-     -18.58
+     -60.78,
+     -22.0
     ],
-    "looking_bearing": 82.0,
-    "looking_compass": "E",
-    "image_left_bearing": 352.0,
-    "image_right_bearing": 172.0,
-    "target_center_offset_deg": -26.7,
+    "looking_bearing": 74.0,
+    "looking_compass": "ENE",
+    "image_left_bearing": 344.0,
+    "image_right_bearing": 164.0,
+    "target_center_offset_deg": -18.8,
     "geometrically_facing_camera": [
      "-u",
      "-v"
     ],
     "requested_face": "-u",
-    "off_axis_deg": 46,
-    "fov": 65,
+    "off_axis_deg": 39,
+    "fov": 55,
     "tilt": 91,
     "near_road": {
      "name": "Root Avenue",
      "circular": false,
-     "distance_m": 0.5
+     "distance_m": 0.9
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2103531,-79.4692007,419a,65y,82h,91t/data=!3m7!1e1!3m5!1saixrwV24mt2xd8vuHFkUKQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DaixrwV24mt2xd8vuHFkUKQ%26yaw%3D82!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "aixrwV24mt2xd8vuHFkUKQ",
+   "capture_url": "https://www.google.com/maps/@42.2102993,-79.4693029,419a,55y,74h,91t/data=!3m7!1e1!3m5!1s0lg1JAeZILi2fJnshoxRwQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3D0lg1JAeZILi2fJnshoxRwQ%26yaw%3D74!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "0lg1JAeZILi2fJnshoxRwQ",
    "additional_view": false,
    "caption": "SV2: requested face -u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820059536/reference-2.jpg",
-   "sha256": "0596426f2d5a72228f0a0b1d123226b5cfea601595a229d66109b12c48404705"
+   "path": "images/reference-2.jpg",
+   "sha256": "3edda5150fb28d7dd53541ef6c1acf5995f5f394a383d04aceb5798e00dfd53a"
   },
   {
    "id": "SV3",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_820059536_+v.png",
+   "source_path": "fronts/+v-2.png",
    "kind": "street-view",
    "face": "+v",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2103815,
-    "lon": -79.4682838,
+    "lat": 42.2102964,
+    "lon": -79.4680197,
     "position_xz": [
-     -176.77,
-     -111.49
+     -154.99,
+     -102.01
     ],
     "position_uv": [
-     -4.77,
-     41.31
+     0.07,
+     64.56
     ],
-    "looking_bearing": 315.0,
+    "looking_bearing": 306.0,
     "looking_compass": "NW",
-    "image_left_bearing": 225.0,
-    "image_right_bearing": 45.0,
-    "target_center_offset_deg": -3.1,
+    "image_left_bearing": 216.0,
+    "image_right_bearing": 36.0,
+    "target_center_offset_deg": -0.8,
     "geometrically_facing_camera": [
      "+v"
     ],
     "requested_face": "+v",
-    "off_axis_deg": 9,
-    "fov": 80,
-    "tilt": 91,
+    "off_axis_deg": 1,
+    "fov": 78,
+    "tilt": 90,
     "near_road": {
      "name": "Scott Avenue",
      "circular": false,
-     "distance_m": 21.3
+     "distance_m": 1.2
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2103815,-79.4682838,415a,80y,315h,91t/data=!3m7!1e1!3m5!1siTFrq4MvyPCCPd7BmiWJ5g!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DiTFrq4MvyPCCPd7BmiWJ5g%26yaw%3D315!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "iTFrq4MvyPCCPd7BmiWJ5g",
+   "capture_url": "https://www.google.com/maps/@42.2102964,-79.4680197,415a,78y,306h,90t/data=!3m7!1e1!3m5!1sXQXimnLIwTNLoEGvdYaETQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DXQXimnLIwTNLoEGvdYaETQ%26yaw%3D306!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "hcdJOQ6DIgJSo5Ikxi9wvg",
    "additional_view": false,
    "caption": "SV3: requested face +v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820059536/reference-3.jpg",
-   "sha256": "a51d9584b379dc11fbf2b7f7291ad8349dc8a20bd4176833c4bd638feb9f05a2"
+   "path": "images/reference-3.jpg",
+   "sha256": "ba62179b6d5cad2d61be980fb44b4a9eaddbfd31e5e470ef6485177403cbf163"
   },
   {
    "id": "SV4",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_820059536_-v.png",
+   "source_path": "fronts/-v-2.png",
    "kind": "street-view",
    "face": "-v",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2108491,
-    "lon": -79.4689886,
+    "lat": 42.2110844,
+    "lon": -79.4694359,
     "position_xz": [
-     -234.88,
-     -163.54
+     -271.76,
+     -189.73
     ],
     "position_uv": [
-     4.15,
-     -36.19
+     4.23,
+     -81.43
     ],
-    "looking_bearing": 140.0,
+    "looking_bearing": 129.0,
     "looking_compass": "SE",
-    "image_left_bearing": 50.0,
-    "image_right_bearing": 230.0,
-    "target_center_offset_deg": -8.2,
+    "image_left_bearing": 39.0,
+    "image_right_bearing": 219.0,
+    "target_center_offset_deg": -0.7,
     "geometrically_facing_camera": [
      "-v"
     ],
     "requested_face": "-v",
-    "off_axis_deg": 14,
-    "fov": 80,
-    "tilt": 91,
+    "off_axis_deg": 4,
+    "fov": 64,
+    "tilt": 90,
     "near_road": {
-     "name": "Wythe Avenue",
+     "name": "Hedding Avenue",
      "circular": false,
-     "distance_m": 0.8
+     "distance_m": 0.4
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2108491,-79.4689886,418a,80y,140h,91t/data=!3m7!1e1!3m5!1s-qBCG56Ak_vqlaPnP-XtlA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3D-qBCG56Ak_vqlaPnP-XtlA%26yaw%3D140!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "EEcIJoBIJ_O6jQOPhenFpA",
+   "capture_url": "https://www.google.com/maps/@42.2110844,-79.4694359,421a,64y,129h,90t/data=!3m7!1e1!3m5!1sRIlxPmLz2ZLFuc0Z7RjWyA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DRIlxPmLz2ZLFuc0Z7RjWyA%26yaw%3D129!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "RIlxPmLz2ZLFuc0Z7RjWyA",
    "additional_view": false,
    "caption": "SV4: requested face -v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820059536/reference-4.jpg",
-   "sha256": "f2261de6d7217b6355bc60176aeaf1aaef978535f00b7f10c701dd077921296e"
+   "path": "images/reference-4.jpg",
+   "sha256": "10b700976d5ccc23dcf10e77e02f861e4e4e223d589a372365819d55a785a4f8"
+  },
+  {
+   "id": "SV5",
+   "source_path": "fronts/+u-2.png",
+   "kind": "street-view",
+   "face": "+u",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2111186,
+    "lon": -79.467929,
+    "position_xz": [
+     -147.51,
+     -193.54
+    ],
+    "position_uv": [
+     79.11,
+     17.8
+    ],
+    "looking_bearing": 237.0,
+    "looking_compass": "WSW",
+    "image_left_bearing": 147.0,
+    "image_right_bearing": 327.0,
+    "target_center_offset_deg": -9.0,
+    "geometrically_facing_camera": [
+     "+u",
+     "+v"
+    ],
+    "requested_face": "+u",
+    "off_axis_deg": 21,
+    "fov": 55,
+    "tilt": 90,
+    "near_road": {
+     "name": "Root Avenue",
+     "circular": false,
+     "distance_m": 2.6
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2111186,-79.467929,415a,55y,237h,90t/data=!3m7!1e1!3m5!1s7VPbLlnBxBdXLTe8EV4UFA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D7VPbLlnBxBdXLTe8EV4UFA%26yaw%3D237!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "7VPbLlnBxBdXLTe8EV4UFA",
+   "additional_view": true,
+   "caption": "SV5: additional oblique view; requested face +u; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-5.jpg",
+   "sha256": "276d4a4ee7a4752ecd3d46478feb04755c000d13ae9b201586cf878e9db8eca8"
+  },
+  {
+   "id": "SV6",
+   "source_path": "fronts/-u.png",
+   "kind": "street-view",
+   "face": "-u",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2103622,
+    "lon": -79.4691827,
+    "position_xz": [
+     -250.88,
+     -109.34
+    ],
+    "position_uv": [
+     -49.34,
+     -17.95
+    ],
+    "looking_bearing": 84.0,
+    "looking_compass": "E",
+    "image_left_bearing": 354.0,
+    "image_right_bearing": 174.0,
+    "target_center_offset_deg": -28.7,
+    "geometrically_facing_camera": [
+     "-u",
+     "-v"
+    ],
+    "requested_face": "-u",
+    "off_axis_deg": 48,
+    "fov": 68,
+    "tilt": 91,
+    "near_road": {
+     "name": "Root Avenue",
+     "circular": false,
+     "distance_m": 0.0
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2103622,-79.4691827,418a,68y,84h,91t/data=!3m7!1e1!3m5!1sQi75CAfWyH2XM2KEj831Wg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DQi75CAfWyH2XM2KEj831Wg%26yaw%3D84!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "Qi75CAfWyH2XM2KEj831Wg",
+   "additional_view": true,
+   "caption": "SV6: additional oblique view; requested face -u; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-6.jpg",
+   "sha256": "ba1a8a66094f6a383f825cea03bdebb9070d158714e7e2bfd117ef10bb4dc162"
   },
   {
    "id": "AERIAL",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/aerial_820059536.png",
+   "source_path": "aerial.png",
    "kind": "aerial",
    "north_up": true,
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone.",
-   "path": "miniature/820059536/reference-5.jpg",
-   "sha256": "7e552064448af974f628ec2e47c37f61ad84450631479893e48a9ca042400225"
+   "path": "images/reference-7.jpg",
+   "sha256": "b4254608f4ad049dfb8dafad3bd6470e67faa45f88f552389cb4ac65c231859b"
   },
   {
    "url": "https://www.chq.org/wp-content/uploads/2014/08/norton_hall.jpg",
-   "page_url": "https://www.chq.org/wp-content/uploads/2014/08/norton_hall.jpg",
-   "title": "Norton Hall: monumental pale masonry facade, five tall arched entrance bays and broad stairs. Unlocated public photo: confirm face direction with geolocated street views.",
+   "page_url": "https://www.chq.org/chautauqua-opera-company/about-the-chautauqua-opera-company/attachment/attachment-norton-hall/",
+   "title": "Norton Hall entrance front: five tall arches, relief panels, raised lettering, brick forecourt and stairs.",
    "provider": "Chautauqua Institution",
    "id": "WEB1",
-   "source_path": "data/chautauqua--20260910-044859-38562b/miniature/820059536/web-original-53c38c20bf503bfe",
+   "source_path": "images/web-original-080c5b3a9eea6bfa",
    "kind": "web-image",
    "camera": {
     "status": "unlocated",
     "reason": "Web photo has no verified capture pose."
    },
-   "caption": "Norton Hall: monumental pale masonry facade, five tall arched entrance bays and broad stairs. Unlocated public photo: confirm face direction with geolocated street views. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
-   "path": "miniature/820059536/reference-6.jpg",
+   "caption": "Norton Hall entrance front: five tall arches, relief panels, raised lettering, brick forecourt and stairs. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
+   "path": "images/reference-8.jpg",
    "sha256": "53c38c20bf503bfea0a370f602003839a73ee0fdd49a2f786ac740a8f6785380"
   }
  ],
- "search_query": "Norton Hall Chautauqua Institution New York building exterior",
+ "search_query": "Norton Hall Chautauqua Institution, Chautauqua, New York building exterior",
  "search_candidates": [
   {
    "url": "https://www.chq.org/wp-content/uploads/2014/08/norton_hall.jpg",
-   "page_url": "https://www.chq.org/wp-content/uploads/2014/08/norton_hall.jpg",
-   "title": "Norton Hall: monumental pale masonry facade, five tall arched entrance bays and broad stairs. Unlocated public photo: confirm face direction with geolocated street views.",
+   "page_url": "https://www.chq.org/chautauqua-opera-company/about-the-chautauqua-opera-company/attachment/attachment-norton-hall/",
+   "title": "Norton Hall entrance front: five tall arches, relief panels, raised lettering, brick forecourt and stairs.",
    "provider": "Chautauqua Institution"
   }
  ],

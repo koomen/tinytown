@@ -1,35 +1,561 @@
 {
- "blueprint_json": "{\"wall\":\"#a8b2ae\",\"trim\":\"#f0eadb\",\"roofColor\":\"#595953\",\"volumes\":[{\"id\":\"house\",\"u\":[-4.2,2.8],\"v\":[-5.5,3.7],\"bottom\":0,\"height\":6.1,\"roof\":{\"type\":\"gable\",\"ridge\":\"v\",\"pitch\":0.42,\"maxH\":2.6,\"overhang\":0.35},\"plinth\":{\"height\":0.35,\"color\":\"#969589\"},\"beltCourses\":[{\"y\":3.1,\"height\":0.18,\"color\":\"#eee8dc\"}],\"faces\":{\"+v\":{\"storeys\":[{\"y\":0.85,\"windows\":{\"type\":\"rect\",\"w\":1.05,\"h\":1.7,\"at\":[0.48,0.77],\"trim\":\"#f0eadb\",\"glass\":\"#687a78\",\"planter\":true}},{\"y\":3.8,\"windows\":{\"type\":\"rect\",\"w\":0.95,\"h\":1.6,\"at\":[0.24,0.51,0.78],\"trim\":\"#f0eadb\",\"glass\":\"#687a78\"}},{\"y\":6.35,\"windows\":{\"type\":\"rect\",\"w\":0.7,\"h\":1.05,\"at\":[0.44,0.56],\"trim\":\"#f0eadb\",\"glass\":\"#687a78\"}}],\"doors\":[{\"at\":0.16,\"type\":\"rect\",\"w\":1,\"h\":2.25,\"color\":\"#59665e\",\"surround\":\"#f0eadb\",\"steps\":3}],\"porches\":[{\"style\":\"open\",\"at\":0.5,\"w\":7,\"d\":1.8,\"height\":3.05,\"floorH\":0.45,\"posts\":5,\"postColor\":\"#eee8da\",\"roof\":\"flat\",\"roofColor\":\"#62645c\",\"railing\":true,\"steps\":3},{\"style\":\"open\",\"at\":0.5,\"w\":7,\"d\":1.8,\"height\":5.95,\"floorH\":3.15,\"posts\":5,\"postColor\":\"#eee8da\",\"roof\":\"hip\",\"pitch\":0.15,\"roofColor\":\"#595953\",\"railing\":true,\"steps\":0}],\"awnings\":[{\"range\":[0.03,0.97],\"y\":2.95,\"depth\":1.85,\"color\":\"#aa4940\"}],\"signs\":[{\"text\":\"CHRISTIAN SCIENCE HOUSE\",\"style\":\"board\",\"at\":0.25,\"y\":2.7,\"w\":2.5,\"h\":0.3}]},\"+u\":{\"storeys\":[{\"y\":0.8,\"windows\":{\"type\":\"rect\",\"w\":1.4,\"h\":1.7,\"at\":[0.18,0.43,0.77],\"trim\":\"#f0eadb\",\"glass\":\"#687a78\"}},{\"y\":3.8,\"windows\":{\"type\":\"rect\",\"w\":0.95,\"h\":1.65,\"at\":[0.19,0.42,0.78],\"trim\":\"#f0eadb\",\"glass\":\"#687a78\"}}],\"porches\":[{\"style\":\"open\",\"at\":0.26,\"w\":4.8,\"d\":1.4,\"height\":3.05,\"floorH\":0.45,\"posts\":4,\"postColor\":\"#eee8da\",\"roof\":\"flat\",\"roofColor\":\"#62645c\",\"railing\":false,\"steps\":0},{\"style\":\"open\",\"at\":0.26,\"w\":4.8,\"d\":1.4,\"height\":5.95,\"floorH\":3.15,\"posts\":4,\"postColor\":\"#eee8da\",\"roof\":\"hip\",\"pitch\":0.15,\"roofColor\":\"#595953\",\"railing\":true,\"steps\":0}],\"awnings\":[{\"range\":[0.02,0.51],\"y\":2.95,\"depth\":1.45,\"color\":\"#aa4940\"}]},\"-v\":{\"storeys\":[{\"y\":0.9,\"windows\":{\"type\":\"rect\",\"w\":1,\"h\":1.6,\"at\":[0.25,0.73],\"glass\":\"#687a78\"}},{\"y\":3.8,\"windows\":{\"type\":\"rect\",\"w\":1,\"h\":1.6,\"at\":[0.25,0.73],\"glass\":\"#687a78\"}},{\"y\":6.35,\"windows\":{\"type\":\"arch\",\"w\":0.8,\"h\":1.15,\"at\":[0.5],\"glass\":\"#687a78\"}}],\"porches\":[{\"style\":\"open\",\"at\":0.5,\"w\":6.8,\"d\":1.2,\"height\":3.1,\"floorH\":0.35,\"posts\":4,\"postColor\":\"#eee8da\",\"roof\":\"flat\",\"roofColor\":\"#62645c\",\"railing\":false,\"steps\":1}]},\"-u\":{\"storeys\":[{\"y\":1,\"windows\":{\"type\":\"rect\",\"w\":0.95,\"h\":1.5,\"at\":[0.2,0.5,0.8],\"glass\":\"#687a78\"}},{\"y\":3.85,\"windows\":{\"type\":\"rect\",\"w\":0.95,\"h\":1.5,\"at\":[0.2,0.5,0.8],\"glass\":\"#687a78\"}}]}}},{\"id\":\"side_gable\",\"u\":[0.8,4.2],\"v\":[-4.8,-0.8],\"bottom\":0,\"height\":6.1,\"roof\":{\"type\":\"gable\",\"ridge\":\"u\",\"pitch\":0.48,\"maxH\":1.9,\"overhang\":0.3},\"faces\":{\"+u\":{\"storeys\":[{\"y\":0.85,\"windows\":{\"type\":\"rect\",\"w\":1.05,\"h\":1.7,\"at\":[0.5],\"glass\":\"#687a78\"}},{\"y\":3.8,\"windows\":{\"type\":\"rect\",\"w\":1.05,\"h\":1.7,\"at\":[0.5],\"glass\":\"#687a78\"}}]}}}],\"details\":[]}",
- "patch_json": "",
- "cues": [
-  "Gray-green clapboard house with pale painted trim.",
-  "Two-storey wraparound veranda and slender railings.",
-  "Muted red awnings beneath the upper balcony.",
-  "Dark intersecting gables and paired attic windows."
+ "response": {
+  "blueprint_json": "",
+  "patch_json": "{\"base_hash\":\"32869aed98acf270a30238679fd0ff6528dd2db32ed094e53d7dcb1142f61bab\",\"operations\":[{\"op\":\"add\",\"path\":\"/wallMaterial\",\"value\":\"siding\"},{\"op\":\"replace\",\"path\":\"/volumes/@side_gable/v\",\"value\":[-5.4,0.8]},{\"op\":\"replace\",\"path\":\"/volumes/@side_gable/roof\",\"value\":{\"type\":\"gable\",\"ridge\":\"u\",\"pitch\":0.4,\"maxH\":2.48,\"overhang\":0.35}},{\"op\":\"replace\",\"path\":\"/volumes/@side_gable/faces/+u/storeys/0/windows/at\",\"value\":[0.22,0.7]},{\"op\":\"replace\",\"path\":\"/volumes/@side_gable/faces/+u/storeys/1/windows/at\",\"value\":[0.22,0.7]},{\"op\":\"replace\",\"path\":\"/volumes/@house/faces/+u\",\"value\":{\"storeys\":[{\"y\":3.65,\"windows\":{\"type\":\"rect\",\"w\":0.95,\"h\":1.65,\"at\":[0.09,0.24],\"trim\":\"#f0eadb\",\"glass\":\"#687a78\"}}]}},{\"op\":\"remove\",\"path\":\"/volumes/@house/faces/+v/porches\"},{\"op\":\"replace\",\"path\":\"/volumes/@house/faces/+v/doors/0\",\"value\":{\"at\":0.16,\"type\":\"rect\",\"w\":1,\"h\":2.05,\"y\":0.5,\"color\":\"#59665e\",\"surround\":\"#f0eadb\"}},{\"op\":\"replace\",\"path\":\"/volumes/@house/faces/+v/awnings/0/range\",\"value\":[0,1]},{\"op\":\"remove\",\"path\":\"/volumes/@house/faces/-v/porches\"},{\"op\":\"replace\",\"path\":\"/volumes/@house/faces/-v/storeys/2/windows/type\",\"value\":\"rect\"},{\"op\":\"add\",\"path\":\"/volumes/-\",\"value\":{\"id\":\"sunroom\",\"u\":[2.8,4.2],\"v\":[0.7,3.7],\"bottom\":0,\"height\":3,\"roof\":{\"type\":\"flat\",\"lip\":false,\"color\":\"#62645c\"},\"plinth\":{\"height\":0.35,\"color\":\"#969589\"},\"faces\":{\"+u\":{\"storeys\":[{\"y\":0.95,\"windows\":{\"type\":\"rect\",\"w\":1.15,\"h\":1.55,\"at\":[0.27,0.73],\"trim\":\"#f0eadb\",\"glass\":\"#687a78\"}}]},\"+v\":{\"storeys\":[{\"y\":0.95,\"windows\":{\"type\":\"rect\",\"w\":0.85,\"h\":1.55,\"at\":[0.5],\"trim\":\"#f0eadb\",\"glass\":\"#687a78\"}}],\"awnings\":[{\"range\":[0,1],\"y\":2.95,\"depth\":1.95,\"color\":\"#aa4940\"}]}}}},{\"op\":\"add\",\"path\":\"/porches\",\"value\":[{\"style\":\"open\",\"face\":\"+v\",\"u\":[-4.2,4.2],\"wall\":3.7,\"d\":1.8,\"height\":2.5,\"floorH\":0.5,\"posts\":6,\"postColor\":\"#eee8da\",\"roof\":\"flat\",\"roofColor\":\"#62645c\",\"railing\":true,\"railingGap\":1.4,\"stepsAt\":0.133,\"stepsW\":1.4,\"steps\":3},{\"style\":\"open\",\"face\":\"+v\",\"u\":[-4.2,4.2],\"wall\":3.7,\"d\":1.8,\"height\":2.8,\"floorH\":3.15,\"floorThickness\":0.22,\"posts\":6,\"postColor\":\"#eee8da\",\"roof\":\"hip\",\"pitch\":0.15,\"roofColor\":\"#595953\",\"railing\":true,\"steps\":0},{\"style\":\"open\",\"face\":\"+u\",\"v\":[0.8,3.7],\"wall\":2.8,\"d\":1.4,\"height\":2.8,\"floorH\":3.15,\"floorThickness\":0.22,\"posts\":3,\"postColor\":\"#eee8da\",\"roof\":\"hip\",\"pitch\":0.15,\"roofColor\":\"#595953\",\"railing\":true,\"railSides\":[\"front\"],\"steps\":0}]},{\"op\":\"replace\",\"path\":\"/details\",\"value\":[{\"type\":\"bush\",\"u\":5.2,\"v\":2.9,\"size\":1.2},{\"type\":\"bush\",\"u\":5.2,\"v\":1.3,\"size\":1.1},{\"type\":\"bush\",\"u\":3.5,\"v\":6.4,\"size\":1.1},{\"type\":\"bush\",\"u\":1.3,\"v\":6.4,\"size\":1}]}]}",
+  "cues": [
+   "Two-storey railed porch facing Center Avenue, with the upper level wrapping the Pratt Avenue corner",
+   "Red awning band beneath the upper deck",
+   "Intersecting front and side gables with muted grey roofs",
+   "Enclosed ground-floor corner room with paired windows below the upper porch",
+   "Pale grey-green siding, cream trim and corner shrubs"
+  ],
+  "references_used": [
+   "MAP",
+   "SV1",
+   "SV3",
+   "SV4",
+   "SV5",
+   "SV6",
+   "AERIAL"
+  ],
+  "uncertainties": [
+   "SV4's yellow gabled house with a deck appears to be the neighbouring building, so the baseline rear porch and arched attic windows were removed. The real -v elevation is mostly hidden by trees.",
+   "A spruce hides most of the +u side gable, so its window positions and lower openings are approximate.",
+   "The entrance stair is visible at the southwest end of the +v porch, but the door leaf is shaded and its exact position is inferred.",
+   "The angled porch corner is simplified to a square one, and the thin red trim at the upper eave is omitted.",
+   "The -u side is largely hidden by the adjacent brick chapel. The chapel is a separate building and is not modelled."
+  ],
+  "entrance_plan": [
+   {
+    "volume": "house",
+    "face": "+v",
+    "role": "Principal entrance, reached by steps at the southwest (left) end of the Center Avenue porch",
+    "evidence": [
+     "MAP",
+     "SV5",
+     "SV6"
+    ],
+    "confidence": "inferred"
+   }
+  ]
+ },
+ "error": null,
+ "raw": "runs/model-calls/chautauqua/820059455/20261221-153935-5b9975-author/response.json",
+ "started_at": 1797896375.3899012,
+ "finished_at": 1797896466.323263,
+ "elapsed_seconds": 90.93336176872253,
+ "duration": 90.93336176872253,
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "directory": "runs/model-calls/chautauqua/820059455/20261221-153935-5b9975-author",
+ "thread_id": null,
+ "command": [
+  "anthropic.messages.stream",
+  "claude-opus-5-6"
  ],
- "references_used": [
-  "MAP",
-  "SV1",
-  "SV2",
-  "SV3",
-  "SV4 shadow context omitted"
+ "usage": {
+  "input_tokens": 25393,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 16168,
+  "output_tokens": 9989,
+  "reasoning_output_tokens": 0,
+  "total_tokens": 35382
+ },
+ "usage_complete": true,
+ "completed_turns": 1,
+ "failed": false,
+ "returncode": 0,
+ "role": "author",
+ "building": "820059455",
+ "model_alias": "claude-opus-5-6",
+ "run": "20261221-153935-fcf85c",
+ "attempts": [],
+ "number": 0,
+ "packet_hash": "007bb83119cc9aca3bd72d17b389290259d85d4ad178b06152ae6cd070972cef",
+ "frame": "de4912b59514ca1d469620569f0d73464371364ef1075270bbf3b18992c74a0d",
+ "timestamp": 1797896466.3237572,
+ "blueprint": {
+  "wall": "#9eada7",
+  "trim": "#f0eadb",
+  "roofColor": "#595953",
+  "volumes": [
+   {
+    "id": "house",
+    "u": [
+     -4.2,
+     2.8
+    ],
+    "v": [
+     -5.5,
+     3.7
+    ],
+    "bottom": 0,
+    "height": 6.1,
+    "roof": {
+     "type": "gable",
+     "ridge": "v",
+     "pitch": 0.42,
+     "maxH": 2.6,
+     "overhang": 0.35
+    },
+    "plinth": {
+     "height": 0.35,
+     "color": "#969589"
+    },
+    "beltCourses": [
+     {
+      "y": 3.1,
+      "height": 0.2,
+      "color": "#eee8dc"
+     }
+    ],
+    "faces": {
+     "+v": {
+      "storeys": [
+       {
+        "y": 0.85,
+        "windows": {
+         "type": "rect",
+         "w": 1.05,
+         "h": 1.7,
+         "at": [
+          0.48,
+          0.77
+         ],
+         "trim": "#f0eadb",
+         "glass": "#687a78",
+         "planter": true
+        }
+       },
+       {
+        "y": 3.65,
+        "windows": {
+         "type": "rect",
+         "w": 0.95,
+         "h": 1.6,
+         "at": [
+          0.24,
+          0.51,
+          0.78
+         ],
+         "trim": "#f0eadb",
+         "glass": "#687a78"
+        }
+       },
+       {
+        "y": 6.35,
+        "windows": {
+         "type": "rect",
+         "w": 0.65,
+         "h": 1.1,
+         "at": [
+          0.44,
+          0.56
+         ],
+         "trim": "#f0eadb",
+         "glass": "#687a78"
+        }
+       }
+      ],
+      "doors": [
+       {
+        "at": 0.16,
+        "type": "rect",
+        "w": 1,
+        "h": 2.05,
+        "y": 0.5,
+        "color": "#59665e",
+        "surround": "#f0eadb"
+       }
+      ],
+      "awnings": [
+       {
+        "range": [
+         0,
+         1
+        ],
+        "y": 2.95,
+        "depth": 1.95,
+        "color": "#aa4940"
+       }
+      ],
+      "signs": [
+       {
+        "text": "CHRISTIAN SCIENCE HOUSE",
+        "style": "board",
+        "at": 0.25,
+        "y": 2.7,
+        "w": 2.5,
+        "h": 0.3
+       }
+      ]
+     },
+     "+u": {
+      "storeys": [
+       {
+        "y": 3.65,
+        "windows": {
+         "type": "rect",
+         "w": 0.95,
+         "h": 1.65,
+         "at": [
+          0.09,
+          0.24
+         ],
+         "trim": "#f0eadb",
+         "glass": "#687a78"
+        }
+       }
+      ]
+     },
+     "-v": {
+      "storeys": [
+       {
+        "y": 0.9,
+        "windows": {
+         "type": "rect",
+         "w": 1,
+         "h": 1.6,
+         "at": [
+          0.25,
+          0.73
+         ],
+         "glass": "#687a78"
+        }
+       },
+       {
+        "y": 3.8,
+        "windows": {
+         "type": "rect",
+         "w": 1,
+         "h": 1.6,
+         "at": [
+          0.25,
+          0.73
+         ],
+         "glass": "#687a78"
+        }
+       },
+       {
+        "y": 6.35,
+        "windows": {
+         "type": "rect",
+         "w": 0.65,
+         "h": 1.15,
+         "at": [
+          0.44,
+          0.56
+         ],
+         "glass": "#687a78"
+        }
+       }
+      ]
+     },
+     "-u": {
+      "storeys": [
+       {
+        "y": 1,
+        "windows": {
+         "type": "rect",
+         "w": 0.95,
+         "h": 1.5,
+         "at": [
+          0.2,
+          0.5,
+          0.8
+         ],
+         "glass": "#687a78"
+        }
+       },
+       {
+        "y": 3.85,
+        "windows": {
+         "type": "rect",
+         "w": 0.95,
+         "h": 1.5,
+         "at": [
+          0.2,
+          0.5,
+          0.8
+         ],
+         "glass": "#687a78"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "side_gable",
+    "u": [
+     0.2,
+     4.2
+    ],
+    "v": [
+     -5.4,
+     0.8
+    ],
+    "bottom": 0,
+    "height": 6.1,
+    "roof": {
+     "type": "gable",
+     "ridge": "u",
+     "pitch": 0.4,
+     "maxH": 2.48,
+     "overhang": 0.35
+    },
+    "plinth": {
+     "height": 0.35,
+     "color": "#969589"
+    },
+    "beltCourses": [
+     {
+      "y": 3.1,
+      "height": 0.2,
+      "color": "#eee8dc"
+     }
+    ],
+    "faces": {
+     "+u": {
+      "storeys": [
+       {
+        "y": 0.85,
+        "windows": {
+         "type": "rect",
+         "w": 1.05,
+         "h": 1.7,
+         "at": [
+          0.22,
+          0.7
+         ],
+         "trim": "#f0eadb",
+         "glass": "#687a78"
+        }
+       },
+       {
+        "y": 3.8,
+        "windows": {
+         "type": "rect",
+         "w": 1.05,
+         "h": 1.7,
+         "at": [
+          0.22,
+          0.7
+         ],
+         "trim": "#f0eadb",
+         "glass": "#687a78"
+        }
+       },
+       {
+        "y": 6.35,
+        "windows": {
+         "type": "rect",
+         "w": 0.6,
+         "h": 0.95,
+         "at": [
+          0.4,
+          0.6
+         ],
+         "trim": "#f0eadb",
+         "glass": "#687a78"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "sunroom",
+    "u": [
+     2.8,
+     4.2
+    ],
+    "v": [
+     0.7,
+     3.7
+    ],
+    "bottom": 0,
+    "height": 3,
+    "roof": {
+     "type": "flat",
+     "lip": false,
+     "color": "#62645c"
+    },
+    "plinth": {
+     "height": 0.35,
+     "color": "#969589"
+    },
+    "faces": {
+     "+u": {
+      "storeys": [
+       {
+        "y": 0.95,
+        "windows": {
+         "type": "rect",
+         "w": 1.15,
+         "h": 1.55,
+         "at": [
+          0.27,
+          0.73
+         ],
+         "trim": "#f0eadb",
+         "glass": "#687a78"
+        }
+       }
+      ]
+     },
+     "+v": {
+      "storeys": [
+       {
+        "y": 0.95,
+        "windows": {
+         "type": "rect",
+         "w": 0.85,
+         "h": 1.55,
+         "at": [
+          0.5
+         ],
+         "trim": "#f0eadb",
+         "glass": "#687a78"
+        }
+       }
+      ],
+      "awnings": [
+       {
+        "range": [
+         0,
+         1
+        ],
+        "y": 2.95,
+        "depth": 1.95,
+        "color": "#aa4940"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "details": [
+   {
+    "type": "bush",
+    "u": 5.2,
+    "v": 2.9,
+    "size": 1.2
+   },
+   {
+    "type": "bush",
+    "u": 5.2,
+    "v": 1.3,
+    "size": 1.1
+   },
+   {
+    "type": "bush",
+    "u": 3.5,
+    "v": 6.4,
+    "size": 1.1
+   },
+   {
+    "type": "bush",
+    "u": 1.3,
+    "v": 6.4,
+    "size": 1
+   }
+  ],
+  "wallMaterial": "siding",
+  "porches": [
+   {
+    "style": "open",
+    "face": "+v",
+    "u": [
+     -4.2,
+     4.2
+    ],
+    "wall": 3.7,
+    "d": 1.8,
+    "height": 2.5,
+    "floorH": 0.5,
+    "posts": 6,
+    "postColor": "#eee8da",
+    "roof": "flat",
+    "roofColor": "#62645c",
+    "railing": true,
+    "railingGap": 1.4,
+    "stepsAt": 0.133,
+    "stepsW": 1.4,
+    "steps": 3
+   },
+   {
+    "style": "open",
+    "face": "+v",
+    "u": [
+     -4.2,
+     4.2
+    ],
+    "wall": 3.7,
+    "d": 1.8,
+    "height": 2.8,
+    "floorH": 3.15,
+    "floorThickness": 0.22,
+    "posts": 6,
+    "postColor": "#eee8da",
+    "roof": "hip",
+    "pitch": 0.15,
+    "roofColor": "#595953",
+    "railing": true,
+    "steps": 0
+   },
+   {
+    "style": "open",
+    "face": "+u",
+    "v": [
+     0.8,
+     3.7
+    ],
+    "wall": 2.8,
+    "d": 1.4,
+    "height": 2.8,
+    "floorH": 3.15,
+    "floorThickness": 0.22,
+    "posts": 3,
+    "postColor": "#eee8da",
+    "roof": "hip",
+    "pitch": 0.15,
+    "roofColor": "#595953",
+    "railing": true,
+    "railSides": [
+     "front"
+    ],
+    "steps": 0
+   }
+  ]
+ },
+ "validation_errors": [],
+ "cues": [
+  "Two-storey railed porch facing Center Avenue, with the upper level wrapping the Pratt Avenue corner",
+  "Red awning band beneath the upper deck",
+  "Intersecting front and side gables with muted grey roofs",
+  "Enclosed ground-floor corner room with paired windows below the upper porch",
+  "Pale grey-green siding, cream trim and corner shrubs"
  ],
  "uncertainties": [
-  "The brick chapel and its white columned portal appear to be the separate adjoining building southwest of the mapped house; they are excluded.",
-  "House entry is inferred beneath the left end of the Center Avenue veranda; foliage and porch shadows obscure the doorway.",
-  "Roof intersections, rear openings and balcony construction are simplified; dimensions are approximate."
+  "SV4's yellow gabled house with a deck appears to be the neighbouring building, so the baseline rear porch and arched attic windows were removed. The real -v elevation is mostly hidden by trees.",
+  "A spruce hides most of the +u side gable, so its window positions and lower openings are approximate.",
+  "The entrance stair is visible at the southwest end of the +v porch, but the door leaf is shaded and its exact position is inferred.",
+  "The angled porch corner is simplified to a square one, and the thin red trim at the upper eave is omitted.",
+  "The -u side is largely hidden by the adjacent brick chapel. The chapel is a separate building and is not modelled."
  ],
  "entrance_plan": [
   {
    "volume": "house",
    "face": "+v",
-   "role": "principal",
+   "role": "Principal entrance, reached by steps at the southwest (left) end of the Center Avenue porch",
    "evidence": [
     "MAP",
-    "SV3",
-    "SV2"
+    "SV5",
+    "SV6"
    ],
    "confidence": "inferred"
   }
- ]
+ ],
+ "draft_hash": "6971b4264316676a1fed7d34db000882136c09e0d518629cc7e5dbdae64651dc"
 }

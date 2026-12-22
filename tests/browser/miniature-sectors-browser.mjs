@@ -32,7 +32,7 @@ await withBrowser(root,async page=>{
 await withBrowser(root+'dist/avon',async page=>{
   const errors=[];
   page.events.add(m=>{if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);});
-  for(const [site,mobile] of [['avon-extended',false],['avon-extended',true],['chautauqua',true]]) {
+  for(const [site,mobile] of [['avon-extended',false],['avon-extended',true]]) { // Chautauqua has its own domain: chautauqua-streaming-browser.mjs
     await page.send('Emulation.setDeviceMetricsOverride',{width:mobile?390:1440,height:mobile?844:960,
       deviceScaleFactor:mobile?2:1,mobile});
     await page.go('/'+site+'?time=day&quality='+(mobile?'mobile':'desktop'));await ready(page);

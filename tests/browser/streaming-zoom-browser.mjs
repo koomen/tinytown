@@ -15,7 +15,7 @@ await withBrowser(root,async page=>{
     && !__town.streaming.stats.loading
     && __town.streaming.stats.desired.every(id=>__town.streaming.stats.resident.includes(id))`),'zoom detail');
   const move=distance=>page.evaluate(`(async()=>{
-    const w=__town,target=w.controls.target.clone();target.set(-30,w.street.surfaces.grade(-30,12)+3,12);
+    const w=__town,target=w.controls.target.clone();target.set(-30,w.controls.groundHeight(-30,12),12);
     w.controls.set({target,theta:.9,distance:${distance}});w.renderLoop.wake();
     w.streaming.update(w.camera,w.controls.target);
     await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);

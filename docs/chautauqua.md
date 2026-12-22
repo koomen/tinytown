@@ -28,7 +28,7 @@ Worker, `wrangler.chautauqua.jsonc`).
   highway rather than at a box.
 - **Authored structures OSM lacks.** Negative ids in `overrides.json →
   authored_buildings` and `footprints`: the Bestor Plaza fountain envelope
-  (`-7967716565`, an 11 m basin inferred from the aerial around OSM node
+  (`-7967716565`, the 28-foot square of the 1946 drawing around OSM node
   7967716565) and open-lane envelopes around the Bryant and Elm gate nodes.
   These are authoring footprints, not surveyed outlines; the gate models are
   small booths beside the lane.
@@ -37,11 +37,23 @@ Worker, `wrangler.chautauqua.jsonc`).
   known photographs and the original fountain drawing. `town author` picks
   both up by default.
 - **Integrated components.** Several buildings use renderer composites rather
-  than generic volumes: `amphitheater`, `fountain`, `pavilion` with classical
-  columns (Hall of Philosophy, Smith Wilkes Hall), `athenaeumFront`,
+  than generic volumes: `amphitheater`, `fountain`, `pavilion` with
+  `form: "temple"` (Hall of Philosophy), `composite` (Norton Hall, Miller Bell
+  Tower, Pier Building, Smith Wilkes Hall, Main Gate), `athenaeumFront`,
   `lennaHall`, `hultquistCenter`, `alumniHallBalcony`, barrel roofs (McKnight
   Hall). Their fields are in [BLUEPRINT_SCHEMA.md](BLUEPRINT_SCHEMA.md) and the
   Chautauqua appendix of [MINIATURE_KIT.md](MINIATURE_KIT.md).
+- **Landmark grounds.** Planting, paving, seats and lamps round the Pier
+  Building, Norton Hall, Smith Wilkes Hall, the Main Gate, the Hall of
+  Philosophy, the Athenaeum and the Amphitheater are `grounds-*` features in the
+  same file. Beds and paving follow orthoimagery; loose seats and bins are
+  illustrative.
+- **Bestor Plaza grounds.** The mown lawn, flower beds, hedged gardens, brick
+  walks, lamps, seats, flagpole and the bookstore's relief fountain are
+  `bestor-*` features in `sites/chautauqua/landmarks.json`
+  ([landmarks.md](landmarks.md#plaza-grounds)); the maples are `broadleaf`
+  trees in `overrides.json → extras`. Positions were traced from NY State
+  orthoimagery. Bicycles, chairs, bins and parked cars are illustrative.
 - **Perimeter fencing.** Eight mapped fence ways define the Institution
   boundary. Gate nodes cut openings and short panels follow the terrain; source
   tags and Street View show chain-link, so the renderer keeps it open mesh at

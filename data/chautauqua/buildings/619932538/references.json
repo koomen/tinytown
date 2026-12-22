@@ -10,7 +10,7 @@
  },
  "street_view_counts": {
   "directional": 4,
-  "additional": 0
+  "additional": 2
  },
  "frame": {
   "width_u": 18.022,
@@ -149,76 +149,90 @@
   {
    "id": "MAP",
    "kind": "orientation-map",
-   "path": "miniature/619932538/orientation.png",
+   "path": "images/orientation.png",
    "caption": "North-up map: footprint, blueprint face normals, named roads, numbered Street View camera positions and viewing arrows."
   },
   {
    "id": "STREET-VIEWS",
    "kind": "street-view-atlas",
-   "path": "miniature/619932538/street-views.jpg",
+   "path": "images/street-views.jpg",
    "caption": "Labeled camera views; SV numbers match the orientation map.",
    "members": [
     "SV1",
     "SV2",
     "SV3",
-    "SV4"
+    "SV4",
+    "SV5",
+    "SV6"
    ]
   },
   {
    "id": "AERIAL",
    "kind": "aerial",
-   "path": "miniature/619932538/reference-5.jpg",
+   "path": "images/reference-7.jpg",
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone."
+  },
+  {
+   "id": "WEB1",
+   "kind": "web-image",
+   "path": "images/reference-8.jpg",
+   "caption": "Smith Memorial Library front (-v, facing the plaza): seven-bay two-storey brick Georgian front, pedimented projecting centre pavilion with pale stone quoins and an oculus, slate roof, flagpole (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
+  },
+  {
+   "id": "WEB2",
+   "kind": "web-image",
+   "path": "images/reference-9.jpg",
+   "caption": "Library entrance detail: limestone quoins, columned stone portal below a balcony window, tall white multi-pane sashes with stone keystone lintels, blank stone panels and a belt course between storeys, terrace wall and steps (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
   }
  ],
  "images": [
   {
    "id": "SV1",
-   "source_path": "data/chautauqua/research/front_619932538_+u.png",
+   "source_path": "fronts/+u-2.png",
    "kind": "street-view",
    "face": "+u",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2089677,
-    "lon": -79.4657889,
+    "lat": 42.2091114,
+    "lon": -79.4659034,
     "position_xz": [
-     28.95,
-     45.9
+     19.51,
+     29.9
     ],
     "position_uv": [
-     36.96,
-     -1.81
+     55.53,
+     -1.84
     ],
-    "looking_bearing": 146.0,
-    "looking_compass": "SE",
-    "image_left_bearing": 56.0,
-    "image_right_bearing": 236.0,
-    "target_center_offset_deg": 0.8,
+    "looking_bearing": 147.0,
+    "looking_compass": "SSE",
+    "image_left_bearing": 57.0,
+    "image_right_bearing": 237.0,
+    "target_center_offset_deg": 0.7,
     "geometrically_facing_camera": [
      "+u"
     ],
     "requested_face": "+u",
-    "off_axis_deg": 4,
-    "fov": 68,
-    "tilt": 95,
+    "off_axis_deg": 2,
+    "fov": 55,
+    "tilt": 93,
     "near_road": {
-     "name": "Miller Avenue",
+     "name": "Pratt Avenue",
      "circular": false,
-     "distance_m": 17.1
+     "distance_m": 20.1
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2089677,-79.4657889,419a,68y,146h,95t/data=!3m7!1e1!3m5!1saC4A-n5-BJkKzgPeKLrShg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-5%26panoid%3DaC4A-n5-BJkKzgPeKLrShg%26yaw%3D146!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "aC4A-n5-BJkKzgPeKLrShg",
+   "capture_url": "https://www.google.com/maps/@42.2091114,-79.4659034,418a,55y,147h,93t/data=!3m7!1e1!3m5!1ssE8T2Ep1pLdb1YIQ7sGo9w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3%26panoid%3DsE8T2Ep1pLdb1YIQ7sGo9w%26yaw%3D147!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "sE8T2Ep1pLdb1YIQ7sGo9w",
    "additional_view": false,
    "caption": "SV1: requested face +u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/619932538/reference-1.jpg",
-   "sha256": "2a513ccf12db9e465270b27068604958582c2868ebcc32fa315dbc5159e9be27"
+   "path": "images/reference-1.jpg",
+   "sha256": "71ace7443a939eb632e54891b56d3504153e5e50fccf6743170f670a76f4846a"
   },
   {
    "id": "SV2",
-   "source_path": "data/chautauqua/research/front_619932538_-u.png",
+   "source_path": "fronts/-u.png",
    "kind": "street-view",
    "face": "-u",
    "camera": {
@@ -253,60 +267,60 @@
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2083565,-79.4651706,419a,55y,318h,93t/data=!3m7!1e1!3m5!1sFJ61cXAmHqmCgz_A5pZJoA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3%26panoid%3DFJ61cXAmHqmCgz_A5pZJoA%26yaw%3D318!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
+   "capture_url": "https://www.google.com/maps/@42.2083565,-79.4651706,419a,55y,318h,93t/data=!3m7!1e1!3m5!1sFJ61cXAmHqmCgz_A5pZJoA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3%26panoid%3DFJ61cXAmHqmCgz_A5pZJoA%26yaw%3D318!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
    "pano": "FJ61cXAmHqmCgz_A5pZJoA",
    "additional_view": false,
    "caption": "SV2: requested face -u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/619932538/reference-2.jpg",
-   "sha256": "ad7e6895d59626567cfbb7c31c0e7c62332fa8d5c214df08231c11e1dde86477"
+   "path": "images/reference-2.jpg",
+   "sha256": "7d715922e7a14e5c678f96e23b5694d0b5b89ce5b7860eb05b3ecf304300efc5"
   },
   {
    "id": "SV3",
-   "source_path": "data/chautauqua/research/front_619932538_+v.png",
+   "source_path": "fronts/+v-3.png",
    "kind": "street-view",
    "face": "+v",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2087893,
-    "lon": -79.465276,
+    "lat": 42.20897,
+    "lon": -79.4648874,
     "position_xz": [
-     71.24,
-     65.76
+     103.28,
+     45.64
     ],
     "position_uv": [
-     -1.59,
-     24.59
+     -0.48,
+     62.41
     ],
-    "looking_bearing": 249.0,
+    "looking_bearing": 240.0,
     "looking_compass": "WSW",
-    "image_left_bearing": 159.0,
-    "image_right_bearing": 339.0,
-    "target_center_offset_deg": -5.7,
+    "image_left_bearing": 150.0,
+    "image_right_bearing": 330.0,
+    "target_center_offset_deg": 0.0,
     "geometrically_facing_camera": [
      "+v"
     ],
     "requested_face": "+v",
-    "off_axis_deg": 9,
-    "fov": 80,
-    "tilt": 100,
+    "off_axis_deg": 1,
+    "fov": 55,
+    "tilt": 93,
     "near_road": {
-     "name": "Odland Plaza",
+     "name": "Roberts Avenue",
      "circular": false,
-     "distance_m": 1.4
+     "distance_m": 0.4
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2087893,-79.465276,418a,80y,249h,100t/data=!3m7!1e1!3m5!1sXrnhSVON-QKnJiVR96qR_A!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DXrnhSVON-QKnJiVR96qR_A%26yaw%3D249!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "XrnhSVON-QKnJiVR96qR_A",
+   "capture_url": "https://www.google.com/maps/@42.20897,-79.4648874,419a,55y,240h,93t/data=!3m7!1e1!3m5!1sLRvUW1PxebBKauCnIcr61A!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3%26panoid%3DLRvUW1PxebBKauCnIcr61A%26yaw%3D240!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "LRvUW1PxebBKauCnIcr61A",
    "additional_view": false,
    "caption": "SV3: requested face +v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/619932538/reference-3.jpg",
-   "sha256": "606e6ccf35cc45ee1f413ebda1e2f41a9b1993f94acc0cba94ccc04a1ef0e494"
+   "path": "images/reference-3.jpg",
+   "sha256": "dc882a415c6d860946e17362a86850c78d9f1bef8bbd512c20b79761641fd64a"
   },
   {
    "id": "SV4",
-   "source_path": "data/chautauqua/research/front_619932538_-v.png",
+   "source_path": "fronts/-v.png",
    "kind": "street-view",
    "face": "-v",
    "camera": {
@@ -341,26 +355,159 @@
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2085566,-79.4657869,419a,80y,45h,100t/data=!3m7!1e1!3m5!1sImiUy6K8XIl8HAheGVb16Q!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DImiUy6K8XIl8HAheGVb16Q%26yaw%3D45!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
+   "capture_url": "https://www.google.com/maps/@42.2085566,-79.4657869,419a,80y,45h,100t/data=!3m7!1e1!3m5!1sImiUy6K8XIl8HAheGVb16Q!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DImiUy6K8XIl8HAheGVb16Q%26yaw%3D45!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
    "pano": "ImiUy6K8XIl8HAheGVb16Q",
    "additional_view": false,
    "caption": "SV4: requested face -v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/619932538/reference-4.jpg",
-   "sha256": "7b86da9062dadc82d66d9e4e303c45914f729946a8bdb15aeea4276697f16a7a"
+   "path": "images/reference-4.jpg",
+   "sha256": "54029b1f20e347a6a4e4fdc926104dee10a81d3ac7f6790839f513cd658c2dce"
+  },
+  {
+   "id": "SV5",
+   "source_path": "fronts/oblique-1.png",
+   "kind": "street-view",
+   "face": "-v",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2087323,
+    "lon": -79.4659942,
+    "position_xz": [
+     12.02,
+     72.1
+    ],
+    "position_uv": [
+     22.94,
+     -29.68
+    ],
+    "looking_bearing": 97.0,
+    "looking_compass": "E",
+    "image_left_bearing": 7.0,
+    "image_right_bearing": 187.0,
+    "target_center_offset_deg": 0.3,
+    "geometrically_facing_camera": [
+     "+u",
+     "-v"
+    ],
+    "requested_face": "-v",
+    "off_axis_deg": null,
+    "fov": 62,
+    "tilt": 93,
+    "near_road": {
+     "name": "Miller Avenue",
+     "circular": false,
+     "distance_m": 2.9
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2087323,-79.4659942,419a,62y,97h,93t/data=!3m7!1e1!3m5!1sEdWBp0gwV_YXh1kYRVtLiw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3%26panoid%3DEdWBp0gwV_YXh1kYRVtLiw%26yaw%3D97!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "EdWBp0gwV_YXh1kYRVtLiw",
+   "additional_view": true,
+   "caption": "SV5: additional oblique view; requested face -v; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-5.jpg",
+   "sha256": "068a970f057b8ec193aacaa354969cc0b7c72eb67f16913c02079c9dac28c3da"
+  },
+  {
+   "id": "SV6",
+   "source_path": "fronts/+v-2.png",
+   "kind": "street-view",
+   "face": "+v",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2090299,
+    "lon": -79.4652345,
+    "position_xz": [
+     74.66,
+     38.97
+    ],
+    "position_uv": [
+     19.77,
+     41.11
+    ],
+    "looking_bearing": 204.0,
+    "looking_compass": "SSW",
+    "image_left_bearing": 114.0,
+    "image_right_bearing": 294.0,
+    "target_center_offset_deg": 9.9,
+    "geometrically_facing_camera": [
+     "+u",
+     "+v"
+    ],
+    "requested_face": "+v",
+    "off_axis_deg": 36,
+    "fov": 55,
+    "tilt": 94,
+    "near_road": {
+     "name": "Miller Avenue",
+     "circular": false,
+     "distance_m": 1.0
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2090299,-79.4652345,419a,55y,204h,94t/data=!3m7!1e1!3m5!1scHHiHF2VyFrnT_QLDZlksw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-4%26panoid%3DcHHiHF2VyFrnT_QLDZlksw%26yaw%3D204!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "pbTQfaftagjkPFq1vcK_sA",
+   "additional_view": true,
+   "caption": "SV6: additional oblique view; requested face +v; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-6.jpg",
+   "sha256": "94c34366fae37e339f6545929c33ae6bb7d0fe3198f17da3bab5775a8b7c2700"
   },
   {
    "id": "AERIAL",
-   "source_path": "data/chautauqua/research/aerial_619932538.png",
+   "source_path": "aerial.png",
    "kind": "aerial",
    "north_up": true,
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone.",
-   "path": "miniature/619932538/reference-5.jpg",
+   "path": "images/reference-7.jpg",
    "sha256": "a62467f52872cd5c1f531112e84bf06eb9b0d7992b8a3fc7d19b7447168fa4c6"
+  },
+  {
+   "url": "https://chqdaily.com/wp-content/uploads/2021/07/070419_CommunityBand_MS_02.jpg",
+   "page_url": "https://chqdaily.com/wp-content/uploads/2021/07/070419_CommunityBand_MS_02.jpg",
+   "title": "Smith Memorial Library front (-v, facing the plaza): seven-bay two-storey brick Georgian front, pedimented projecting centre pavilion with pale stone quoins and an oculus, slate roof, flagpole",
+   "provider": "Chautauquan Daily",
+   "id": "WEB1",
+   "source_path": "images/web-original-7598a4b22d05b7eb",
+   "kind": "web-image",
+   "camera": {
+    "status": "unlocated",
+    "reason": "Web photo has no verified capture pose."
+   },
+   "caption": "Smith Memorial Library front (-v, facing the plaza): seven-bay two-storey brick Georgian front, pedimented projecting centre pavilion with pale stone quoins and an oculus, slate roof, flagpole (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
+   "path": "images/reference-8.jpg",
+   "sha256": "94f0440d4a061f45f1249f1b2c42f538ffbfa29cc0607160c6ccebf302df293d"
+  },
+  {
+   "url": "https://chqdaily.com/wp-content/uploads/2023/08/080323_LibraryDay_JH_01_FILE-1.jpg",
+   "page_url": "https://chqdaily.com/wp-content/uploads/2023/08/080323_LibraryDay_JH_01_FILE-1.jpg",
+   "title": "Library entrance detail: limestone quoins, columned stone portal below a balcony window, tall white multi-pane sashes with stone keystone lintels, blank stone panels and a belt course between storeys, terrace wall and steps",
+   "provider": "Chautauquan Daily",
+   "id": "WEB2",
+   "source_path": "images/web-original-d4f2a3dbbf5878a6",
+   "kind": "web-image",
+   "camera": {
+    "status": "unlocated",
+    "reason": "Web photo has no verified capture pose."
+   },
+   "caption": "Library entrance detail: limestone quoins, columned stone portal below a balcony window, tall white multi-pane sashes with stone keystone lintels, blank stone panels and a belt course between storeys, terrace wall and steps (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
+   "path": "images/reference-9.jpg",
+   "sha256": "e24c9e068c65d0703ce047440f3552d153ad8e7d13c6a5114f50808e76738ca3"
   }
  ],
  "search_query": "Smith Memorial Library Chautauqua Institution, Chautauqua, New York building exterior",
- "search_candidates": [],
- "warnings": [
-  "No useful image-search candidates; using available Street View/aerial evidence."
- ]
+ "search_candidates": [
+  {
+   "url": "https://chqdaily.com/wp-content/uploads/2021/07/070419_CommunityBand_MS_02.jpg",
+   "page_url": "https://chqdaily.com/wp-content/uploads/2021/07/070419_CommunityBand_MS_02.jpg",
+   "title": "Smith Memorial Library front (-v, facing the plaza): seven-bay two-storey brick Georgian front, pedimented projecting centre pavilion with pale stone quoins and an oculus, slate roof, flagpole",
+   "provider": "Chautauquan Daily"
+  },
+  {
+   "url": "https://chqdaily.com/wp-content/uploads/2023/08/080323_LibraryDay_JH_01_FILE-1.jpg",
+   "page_url": "https://chqdaily.com/wp-content/uploads/2023/08/080323_LibraryDay_JH_01_FILE-1.jpg",
+   "title": "Library entrance detail: limestone quoins, columned stone portal below a balcony window, tall white multi-pane sashes with stone keystone lintels, blank stone panels and a belt course between storeys, terrace wall and steps",
+   "provider": "Chautauquan Daily"
+  }
+ ],
+ "warnings": []
 }

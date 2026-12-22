@@ -41,6 +41,16 @@ def atomic_json(path, value, compact=False):
         temp.unlink(missing_ok=True)
 
 
+def without_root(value, root):
+    """`value` with paths inside `root` made relative, so committed records name no one's home directory."""
+    prefix = str(root).rstrip('/') + '/'
+    if isinstance(value, dict):
+        return {k: without_root(v, root) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [without_root(v, root) for v in value]
+    return value.replace(prefix, '') if isinstance(value, str) else value
+
+
 def atomic_text(path, text):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

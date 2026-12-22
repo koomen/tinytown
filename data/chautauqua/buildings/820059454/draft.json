@@ -29,7 +29,7 @@
     "-u": {
      "storeys": [
       {
-       "y": 1,
+       "y": 1.3,
        "windows": {
         "type": "rect",
         "w": 1.05,
@@ -61,11 +61,11 @@
      "doors": [
       {
        "at": 0.5,
+       "y": 0.9,
        "w": 1.05,
-       "h": 2.25,
+       "h": 2.2,
        "color": "#3b554d",
-       "surround": "#f2eee3",
-       "steps": 4
+       "surround": "#f2eee3"
       }
      ],
      "porches": [
@@ -74,15 +74,19 @@
        "at": 0.5,
        "w": 7.6,
        "d": 1.8,
-       "height": 2.8,
-       "floorH": 0.6,
+       "height": 2.6,
+       "floorH": 0.9,
+       "floorThickness": 0.22,
+       "floorColor": "#71857f",
        "posts": 4,
-       "postColor": "#eeeade",
+       "postColor": "#9fb0a8",
        "roof": "hip",
        "pitch": 0.18,
        "roofColor": "#626963",
        "railing": true,
-       "steps": 4
+       "stepsAt": 0.5,
+       "stepsW": 1.5,
+       "steps": 5
       }
      ]
     },
@@ -156,11 +160,11 @@
      "doors": [
       {
        "at": 0.84,
+       "y": 0.35,
        "w": 1.05,
        "h": 2.25,
        "color": "#3b554d",
-       "surround": "#f2eee3",
-       "steps": 2
+       "surround": "#f2eee3"
       }
      ]
     },
@@ -406,5 +410,18 @@
    }
   }
  ],
- "details": []
+ "details": [
+  {
+   "type": "bush",
+   "u": -15.3,
+   "v": -2.7,
+   "size": 1.3
+  },
+  {
+   "type": "bush",
+   "u": -15.3,
+   "v": 2.7,
+   "size": 1.3
+  }
+ ]
 }

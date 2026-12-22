@@ -8,6 +8,7 @@ export function shiftLandmark(feature, dx, dz) {
   if (feature.bases) result.bases = feature.bases.map(point);
   if (feature.garden?.position) result.garden = {...feature.garden, position:point(feature.garden.position)};
   if (feature.holes) result.holes = feature.holes.map(ring=>ring.map(point));
+  if (feature.items) result.items = feature.items.map(item => ({...item, at: point(item.at)}));
   if (feature.equipment) result.equipment = feature.equipment.map(e =>
     ({...e, ...(e.position ? {position: point(e.position)} : {})}));
   if (feature.baseball) result.baseball = {...feature.baseball,

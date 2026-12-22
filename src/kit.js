@@ -25,6 +25,16 @@ export function mat(color, opts = {}) {
   return m;
 }
 
+// A matte surface that glows softly after dark, as if lit by lamps nearby.
+const nightMaterials = new Map();
+export function nightMat(color, emissive, night, side = THREE.FrontSide) {
+  const key = `${color}|${emissive}|${night}|${side}`;
+  if (nightMaterials.has(key)) return nightMaterials.get(key);
+  const material = mat(color, { emissive, emissiveIntensity: 0 }).clone();
+  material.side = side; material.emissiveIntensity = 0; material.userData.nightEmission = { day: 0, night };
+  nightMaterials.set(key, material); return material;
+}
+
 // Painterly grain: a faint world-space noise over every baked surface, so a
 // flat vertex colour reads as plaster, asphalt or turf rather than vector fill,
 // and colour interpolated across the long triangles of a draped slab (which

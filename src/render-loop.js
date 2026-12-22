@@ -22,9 +22,10 @@ export function createRenderLoop(render, {
     if (lastSlot === null || time - lastSlot >= interval - 0.5) {
       lastSlot = lastSlot === null ? time
         : lastSlot + Math.floor((time - lastSlot + 0.5) / interval) * interval;
-      const dt = lastRender === null ? 0 : Math.min((time - lastRender) / 1000, 0.05);
+      const elapsed = lastRender === null ? 0 : time - lastRender;
+      const dt = Math.min(elapsed / 1000, 0.05);
       lastRender = time;
-      render(dt);
+      render(dt, { elapsed, moving: time - lastActivity < ACTIVE_MS });
     }
     if (running) frame = requestFrame(tick);
   }

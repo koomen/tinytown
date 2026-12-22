@@ -2,14 +2,14 @@
  "version": 3,
  "id": "820057539",
  "name": "Main Gate entrance canopy",
- "location": "Chautauqua Institution New York",
+ "location": "Chautauqua Institution, Chautauqua, New York",
  "address": null,
  "source_tags": {
   "building": "yes"
  },
  "street_view_counts": {
   "directional": 3,
-  "additional": 0
+  "additional": 2
  },
  "frame": {
   "width_u": 18.098,
@@ -112,75 +112,165 @@
   {
    "id": "MAP",
    "kind": "orientation-map",
-   "path": "miniature/820057539/orientation.png",
+   "path": "images/orientation.png",
    "caption": "North-up map: footprint, blueprint face normals, named roads, numbered Street View camera positions and viewing arrows."
   },
   {
    "id": "STREET-VIEWS",
    "kind": "street-view-atlas",
-   "path": "miniature/820057539/street-views.jpg",
+   "path": "images/street-views.jpg",
    "caption": "Labeled camera views; SV numbers match the orientation map.",
    "members": [
     "SV1",
     "SV2",
-    "SV3"
+    "SV3",
+    "SV4",
+    "SV5"
    ]
   },
   {
    "id": "AERIAL",
    "kind": "aerial",
-   "path": "miniature/820057539/reference-4.jpg",
+   "path": "images/reference-6.jpg",
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone."
   }
  ],
  "images": [
   {
    "id": "SV1",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_820057539_+u.png",
+   "source_path": "fronts/+u-2.png",
    "kind": "street-view",
    "face": "+u",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2081997,
-    "lon": -79.4693758,
+    "lat": 42.2082575,
+    "lon": -79.4695725,
     "position_xz": [
-     -266.81,
-     131.39
+     -283.02,
+     124.96
     ],
     "position_uv": [
-     28.51,
-     -1.68
+     45.96,
+     -2.04
     ],
-    "looking_bearing": 108.0,
+    "looking_bearing": 110.0,
     "looking_compass": "ESE",
-    "image_left_bearing": 18.0,
-    "image_right_bearing": 198.0,
-    "target_center_offset_deg": 1.5,
+    "image_left_bearing": 20.0,
+    "image_right_bearing": 200.0,
+    "target_center_offset_deg": 0.3,
     "geometrically_facing_camera": [
      "+u"
     ],
     "requested_face": "+u",
-    "off_axis_deg": 5,
+    "off_axis_deg": 3,
     "fov": 55,
-    "tilt": 97,
+    "tilt": 94,
     "near_road": {
-     "name": "Ramble Avenue",
+     "name": "West Lake Road",
      "circular": false,
-     "distance_m": 31.3
+     "distance_m": 34.2
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2081997,-79.4693758,425a,55y,108h,97t/data=!3m7!1e1!3m5!1sIhCgJWywgnRQrcjLmD5Qyg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-7%26panoid%3DIhCgJWywgnRQrcjLmD5Qyg%26yaw%3D108!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "IhCgJWywgnRQrcjLmD5Qyg",
+   "capture_url": "https://www.google.com/maps/@42.2082575,-79.4695725,424a,55y,110h,94t/data=!3m7!1e1!3m5!1sNb_4PjbCv7e6vvcBuIyQlA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-4%26panoid%3DNb_4PjbCv7e6vvcBuIyQlA%26yaw%3D110!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "Nb_4PjbCv7e6vvcBuIyQlA",
    "additional_view": false,
    "caption": "SV1: requested face +u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820057539/reference-1.jpg",
-   "sha256": "42c24b53255d1ef31eb5c0f607e1bbdd43575a6065fa786f5df62da468a7c6bd"
+   "path": "images/reference-1.jpg",
+   "sha256": "1d6292c0da307631fc1e8af3afc878e6ef7dc9f71333d8991bd1c49516848efc"
   },
   {
    "id": "SV2",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_820057539_-u.png",
+   "source_path": "fronts/-u-3.png",
+   "kind": "street-view",
+   "face": "-u",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2079652,
+    "lon": -79.4685433,
+    "position_xz": [
+     -198.16,
+     157.5
+    ],
+    "position_uv": [
+     -44.88,
+     0.91
+    ],
+    "looking_bearing": 291.0,
+    "looking_compass": "WNW",
+    "image_left_bearing": 201.0,
+    "image_right_bearing": 21.0,
+    "target_center_offset_deg": 0.7,
+    "geometrically_facing_camera": [
+     "-u"
+    ],
+    "requested_face": "-u",
+    "off_axis_deg": 1,
+    "fov": 55,
+    "tilt": 94,
+    "near_road": {
+     "name": "Massey Avenue",
+     "circular": false,
+     "distance_m": 1.0
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2079652,-79.4685433,425a,55y,291h,94t/data=!3m7!1e1!3m5!1sHsrWY46E_S4Bl6jzjyBu0Q!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-4%26panoid%3DHsrWY46E_S4Bl6jzjyBu0Q%26yaw%3D291!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "HsrWY46E_S4Bl6jzjyBu0Q",
+   "additional_view": false,
+   "caption": "SV2: requested face -u; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-2.jpg",
+   "sha256": "76a73fba21656cde4a96df4718daaee210f00516eae66db19c8f92e582f51816"
+  },
+  {
+   "id": "SV3",
+   "source_path": "fronts/+v.png",
+   "kind": "street-view",
+   "face": "+v",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2082026,
+    "lon": -79.4689689,
+    "position_xz": [
+     -233.25,
+     131.07
+    ],
+    "position_uv": [
+     -2.28,
+     11.64
+    ],
+    "looking_bearing": 208.0,
+    "looking_compass": "SSW",
+    "image_left_bearing": 118.0,
+    "image_right_bearing": 298.0,
+    "target_center_offset_deg": 5.9,
+    "geometrically_facing_camera": [
+     "+v"
+    ],
+    "requested_face": "+v",
+    "off_axis_deg": 5,
+    "fov": 80,
+    "tilt": 100,
+    "near_road": {
+     "name": "Ramble Avenue",
+     "circular": false,
+     "distance_m": 4.9
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2082026,-79.4689689,425a,80y,208h,100t/data=!3m7!1e1!3m5!1sBpAFabZN-Vm9YpUIDnZcEQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DBpAFabZN-Vm9YpUIDnZcEQ%26yaw%3D208!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "JFGBKtGwFh8fV5xvTK--eQ",
+   "additional_view": false,
+   "caption": "SV3: requested face +v; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-3.jpg",
+   "sha256": "8f280083e55d986d8ddd8b50e9d15370a32f73a495fddcf43e816b8940c7e8c7"
+  },
+  {
+   "id": "SV4",
+   "source_path": "fronts/-u.png",
    "kind": "street-view",
    "face": "-u",
    "camera": {
@@ -216,68 +306,69 @@
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2081149,-79.4687124,425a,55y,263h,97t/data=!3m7!1e1!3m5!1s3pzLJEuv4eQvRLGHbw5phw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-7%26panoid%3D3pzLJEuv4eQvRLGHbw5phw%26yaw%3D263!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
+   "capture_url": "https://www.google.com/maps/@42.2081149,-79.4687124,425a,55y,263h,97t/data=!3m7!1e1!3m5!1s3pzLJEuv4eQvRLGHbw5phw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-7%26panoid%3D3pzLJEuv4eQvRLGHbw5phw%26yaw%3D263!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
    "pano": "H2f7Y1cX7TLmTzaxj8qwkg",
-   "additional_view": false,
-   "caption": "SV2: requested face -u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820057539/reference-2.jpg",
-   "sha256": "5889cd670fe03452ced05d113546175c7143d23c4a6a6decdf1eb5ef72aa61f9"
+   "additional_view": true,
+   "caption": "SV4: additional oblique view; requested face -u; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-4.jpg",
+   "sha256": "ca73857867b6a8c6238fb0b90f99388e2b8bb74c1271fc221bf8555ba31d27c9"
   },
   {
-   "id": "SV3",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_820057539_+v.png",
+   "id": "SV5",
+   "source_path": "fronts/-u-2.png",
    "kind": "street-view",
-   "face": "+v",
+   "face": "-u",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2082996,
-    "lon": -79.4689107,
+    "lat": 42.2080351,
+    "lon": -79.4686256,
     "position_xz": [
-     -228.46,
-     120.27
+     -204.95,
+     149.71
     ],
     "position_uv": [
-     -2.52,
-     23.46
+     -35.61,
+     5.44
     ],
-    "looking_bearing": 204.0,
-    "looking_compass": "SSW",
-    "image_left_bearing": 114.0,
-    "image_right_bearing": 294.0,
-    "target_center_offset_deg": 5.0,
+    "looking_bearing": 281.0,
+    "looking_compass": "W",
+    "image_left_bearing": 191.0,
+    "image_right_bearing": 11.0,
+    "target_center_offset_deg": 3.1,
     "geometrically_facing_camera": [
+     "-u",
      "+v"
     ],
-    "requested_face": "+v",
-    "off_axis_deg": 1,
-    "fov": 56,
-    "tilt": 96,
+    "requested_face": "-u",
+    "off_axis_deg": 12,
+    "fov": 55,
+    "tilt": 95,
     "near_road": {
-     "name": "Ramble Avenue",
+     "name": "Massey Avenue",
      "circular": false,
-     "distance_m": 6.2
+     "distance_m": 0.0
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2082996,-79.4689107,425a,56y,204h,96t/data=!3m7!1e1!3m5!1sxk56S2P-TKzKAdFe7UQ3ew!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-6%26panoid%3Dxk56S2P-TKzKAdFe7UQ3ew%26yaw%3D204!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "DcCA4av7TrVBrX7i_XbiJw",
-   "additional_view": false,
-   "caption": "SV3: requested face +v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820057539/reference-3.jpg",
-   "sha256": "3885788540a63075206861085184dd6182fab8dfc629d2bd1dc2388f4095e494"
+   "capture_url": "https://www.google.com/maps/@42.2080351,-79.4686256,425a,55y,281h,95t/data=!3m7!1e1!3m5!1sapvnWKs5_FR1QYPsg9JgHg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-5%26panoid%3DapvnWKs5_FR1QYPsg9JgHg%26yaw%3D281!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "apvnWKs5_FR1QYPsg9JgHg",
+   "additional_view": true,
+   "caption": "SV5: additional oblique view; requested face -u; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-5.jpg",
+   "sha256": "4b4f41fad0a5d8046d0ec01df08358de49e35101bf1e41c2d44429debc4c3351"
   },
   {
    "id": "AERIAL",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/aerial_820057539.png",
+   "source_path": "aerial.png",
    "kind": "aerial",
    "north_up": true,
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone.",
-   "path": "miniature/820057539/reference-4.jpg",
+   "path": "images/reference-6.jpg",
    "sha256": "d8dfd91aa6f0274df008fe77f6ccd8b4363ce745a5a28c74df200a5647da1e4d"
   }
  ],
- "search_query": "Main Gate entrance canopy Chautauqua Institution New York building exterior",
+ "search_query": "Main Gate entrance canopy Chautauqua Institution, Chautauqua, New York building exterior",
  "search_candidates": [],
  "warnings": [
   "No useful image-search candidates; using available Street View/aerial evidence."

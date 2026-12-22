@@ -121,7 +121,7 @@ codex login                                           # `town author` with OpenA
 - `town author` and `town render` start the dev server on 8734 and the
   private browser themselves; `town browser cleanup` disposes leaked contexts.
 - `sites/<site>/site.json` needs `title` and `description` to deploy.
-- Env: `PIPELINE_PYTHON`, `PIPELINE_BROWSER_STATE_DIR`, `CODEX_HOME`, `TOWN_BENCH_*`.
+- Env: `PIPELINE_PYTHON`, `PIPELINE_BROWSER_STATE_DIR`, `PIPELINE_BROWSER_GRAPHICS` (`metal` = a Mac's GPU; restart with `town browser stop`), `CODEX_HOME`, `TOWN_BENCH_*`.
 
 ## Tests
 

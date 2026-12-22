@@ -33,7 +33,8 @@ def main():
         port = int(server.stdout.readline().strip())
         url = f'http://127.0.0.1:{port}/'
         with Tab(1200, 800) as tab:
-            tab.go(f'http://127.0.0.1:{dev}/?site=chautauqua')
+            # The hall checks read the generator's floors, which a streamed page lacks.
+            tab.go(f'http://127.0.0.1:{dev}/?site=chautauqua&stream=0')
             tab.wait_town()
             tab.ev("import('/tests/browser/checks/fountain.js').then(m => m.checkFountain())")
             tab.ev("import('/tests/browser/checks/amphitheater.js').then(m => m.checkAmphitheater())")
@@ -48,12 +49,13 @@ def main():
                 tab.go(url + '?quality=' + quality)
                 tab.wait_town()
                 tab.ev('window.__town.frameCamera()')
-                result = tab.ev("""(() => {
-                  const town=window.__town;
+                result = tab.ev("""(async () => {
+                  // A streamed page keeps only a trimmed map; read the released scene file.
+                  const town=window.__town, scene=await(await fetch('/data/chautauqua/site.json')).json();
                   return {ids:town.siteData.buildings.map(b=>String(b.id)).sort(),
-                    perimeter:town.siteData.landmarks.filter(f=>f.kind==='barrier').length,
-                    grounds:town.siteData.size_m,
-                    authored:town.siteData.buildings.every(b=>!!b.blueprint),
+                    perimeter:scene.landmarks.filter(f=>f.kind==='barrier'&&!String(f.id).startsWith('grounds-')).length,
+                    grounds:scene.size_m,
+                    authored:scene.buildings.every(b=>!!b.blueprint),
                     title:document.title,site:document.querySelector('meta[name="town-site"]').content,
                     errors:document.querySelector('#loading .error-details pre')?.textContent || '',
                     canvas:!!document.querySelector('canvas'),

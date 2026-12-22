@@ -1,25 +1,79 @@
 {
- "verdict": "repair",
- "summary": "The miniature is not yet recognizable as the Main Gate gatehouse. Its dominant pitched-roof hall and chain of small structures replace the reference\u2019s simple pair of low brick booths with broad flat passage canopies.",
- "orientation": {
-  "status": "uncertain",
-  "summary": "Located SV3 establishes the ENTER approach on the southwest-facing +v side, while SV4 establishes EXIT on the northeast-facing -v side. The labeled renders do not clearly show those roles or legible directional signs, and the repeated canopy/booth forms make the principal passage ambiguous. The two inventoried doors on +u and -u are staff doors, not principal portals, so they do not resolve entry orientation."
+ "draft_hash": "f056d3d110998231327b14e41aba73823817a59df16d155ede47d07ee3ff8f02",
+ "frame": "41e7735b987fb38c137f594ec7f7ad62c287f0fe52f33f987b925b26f1ffdc02",
+ "passed": true,
+ "findings": [],
+ "geometry": [],
+ "report": {
+  "verdict": "ready",
+  "summary": "The miniature reads clearly as the low pedestrian gate beside the larger hipped vehicle gatehouse. It has two brick booths, separate shallow dark roofs with a gap that matches the aerial, pale trim, ticket windows, a brick walk, flower beds, planters and globe lamps. The remaining differences are minor styling refinements. The +v render is blocked by a neighbouring building and the -u render by a foreground surface, so the ENTER lettering, southwest booth fronts and any central gate leaves cannot be confirmed.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV3 is located southwest of the building and looks 32 deg, so it sees the +v face (outward 229 deg). It shows the ENTER sign and the open canopy passage in the southeast booth, right of the central gate. SV4 looks 230 deg from the northeast and shows the opposite -v side of the same through-passage. In the overview, the brick walk crosses the building on this southwest-northeast axis beneath the southeast roof, as in the photos. The door inventory is empty, which suits an open gate, and no mirrored or duplicated principal portal is visible. The ENTER lettering on +v is hidden in the renders and remains unverified."
+  },
+  "scores": {
+   "silhouette": 4,
+   "roof": 4,
+   "materials": 4,
+   "entrance": 4,
+   "details": 4,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The roof edges read as thin dentilled trim under dark slabs, while SV3 and SV5 show broad, plain white fascia bands as the gate's strongest horizontal feature.",
+    "fix": "On the northwest_booth and southeast_booth roofs, make the cream-white fascia about 1.5-2 times deeper on all exposed edges. Reduce or remove the small dentils and keep the roof top nearly flat."
+   },
+   {
+    "severity": "minor",
+    "problem": "The booth walls are a saturated orange-red, most visibly on the blank +u end, and look more like painted siding than the muted brown-red brick in SV3.",
+    "fix": "Change the wall material on both booths to a desaturated brown-red brick with subtle mortar coursing, including the southeast_booth +u end wall and the passage piers."
+   },
+   {
+    "severity": "minor",
+    "problem": "The dark arched iron gate between the two booths in SV3 is not legible in the supplied renders, so the central gap reads as an empty slot.",
+    "fix": "In the gap between northwest_booth and southeast_booth, add or strengthen a pair of low black picket gate leaves with a gently curved top rail, set parallel to the +v face. Leave the ENTER passage under the southeast_booth roof open."
+   }
+  ]
  },
- "issues": [
-  {
-   "severity": "broken",
-   "problem": "The silhouette is dominated by a large pitched-roof building absent from the gatehouse references.",
-   "fix": "Remove the pitched-roof hall and rebuild the subject as two separated, single-story brick booths with broad pale flat canopies over open pedestrian passages."
+ "renderer_signature": "c0910d0e7813c63a1aab64361144cedf4aa1955a34865ef2b95ec3a0641ff8a8",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "lenient",
+ "timestamp": 1797925914.8574321,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/1410819772/20261221-235138-f206b3-review",
+  "usage": {
+   "input_tokens": 13938,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1528,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 15466
   },
-  {
-   "severity": "major",
-   "problem": "Too many repeated booth/canopy volumes create several competing portal-like entrances instead of one clear ENTER and one EXIT passage.",
-   "fix": "Reduce the composition to the characteristic two-booth arrangement and emphasize oversized cream-framed dark ticket windows."
+  "usage_complete": true,
+  "duration": 15.881383180618286,
+  "run": "20261221-234922-32490d",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/1410819772/renders/initial-pairs.jpg",
+  "overview": "data/chautauqua/buildings/1410819772/renders/initial-overview.png"
+ },
+ "phase": "initial",
+ "scene_review": {
+  "id": "1410819772",
+  "verdict": "ready",
+  "summary": "Paired low brick booths, flat roofs, planters and lamps form a convincing pedestrian gate at a suitable scale. Optional: deepen the plain white fascias, remove the dentils and make the central iron gate legible.",
+  "orientation": {
+   "status": "correct",
+   "summary": "The brick walk passes through on the documented SW-NE axis, with entry from +v and exit at -v. The empty door inventory suits the open passage. The ENTER lettering is not legible in the renders."
   },
-  {
-   "severity": "major",
-   "problem": "Principal-entry direction is visually unresolved.",
-   "fix": "Make the southwest +v passage unmistakably ENTER and the northeast -v passage EXIT using canopy signs and passage layout; retain +u/-u doors only as subordinate staff access."
-  }
- ]
+  "draft_hash": "f056d3d110998231327b14e41aba73823817a59df16d155ede47d07ee3ff8f02",
+  "model": "claude-opus-5-6",
+  "run": "20261221-234922-32490d",
+  "timestamp": 1797926322.57703
+ }
 }

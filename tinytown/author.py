@@ -69,7 +69,7 @@ from .review import (MAX_REPAIRS, SCORE_KEYS, audit_geometry, bad_orientation, l
                      publication_record, read_review, repair_phase, review_errors, review_record, review_score,
                      scene_repairs, schema_errors, write_review)
 from .site import FACE_NAMES, find_building, load_overrides, load_site, settings
-from .state import apply_patch, atomic_json, building_frame, building_status, fingerprint, read_json
+from .state import apply_patch, atomic_json, building_frame, building_status, fingerprint, read_json, without_root
 
 # --- schemas (pipeline/miniature_pipeline.py, pipeline/expand_diorama.py) -------------
 
@@ -211,8 +211,8 @@ def validate(bp, building, baseline=None):
     """
     try:
         if not isinstance(bp, dict) or (not bp.get('bridge') and not bp.get('pavilion') and not bp.get('fountain')
-                                        and not bp.get('amphitheater') and not 1 <= len(bp.get('volumes', [])) <= 10):
-            return ['Blueprint must contain 1–10 main volumes, an integrated bridge, an open pavilion, a fountain, or an amphitheater.']
+                                        and not bp.get('amphitheater') and not bp.get('composite') and not 1 <= len(bp.get('volumes', [])) <= 10):
+            return ['Blueprint must contain 1–10 main volumes, an integrated bridge, an open pavilion, a fountain, an amphitheater, or a composite landmark.']
         legacy_keys = LEGACY_KEYS
         preserved = Counter()
 
@@ -505,7 +505,7 @@ def roof_type(blueprint):
     """The main roof of a blueprint (or generic style value), for example retrieval."""
     if not isinstance(blueprint, dict):
         return None
-    for key in ('pavilion', 'bridge', 'fountain', 'amphitheater'):
+    for key in ('pavilion', 'bridge', 'fountain', 'amphitheater', 'composite'):
         if blueprint.get(key):
             return key
     volumes = [v for v in blueprint.get('volumes') or [] if isinstance(v, dict)]
@@ -981,10 +981,10 @@ class Run:
                 record['feedback_ids'] = [e['id'] for e in feedback]
         target = human_repair_path(b, number) if human else b.repair(number) if repair else b.author
         if result.get('error'):
-            atomic_json(target, record)
+            atomic_json(target, without_root(record, self.paths.root))
             raise RuntimeError(f'{"repair" if repair else "author"} call failed: {result["error"]}')
         self.apply_response(b, building, record, result['response'], current, baseline)
-        atomic_json(target, record)
+        atomic_json(target, without_root(record, self.paths.root))
         if record['validation_errors']:
             self.log(f'{bid}: response rejected: {record["validation_errors"][0]}')
 
@@ -1025,7 +1025,7 @@ class Run:
             if base is None:
                 record.setdefault('fixes', []).append({'error': 'no base blueprint for the failed patch; left to repair',
                                                        'timestamp': time.time()})
-                atomic_json(target, record)
+                atomic_json(target, without_root(record, self.paths.root))
                 return
             submitted = {'base_blueprint': base, 'failed_patch_json': response['patch_json']}
         text = ('\nINVALID BLUEPRINT\n' + json.dumps({**submitted, 'validation_errors': record.get('validation_errors')},
@@ -1047,7 +1047,7 @@ class Run:
                               blueprint=trial['blueprint'], validation_errors=[], draft_hash=trial['draft_hash'])
                 self.log(f'{bid}: validation fixed without a repair round')
         record.setdefault('fixes', []).append(entry)
-        atomic_json(target, record)
+        atomic_json(target, without_root(record, self.paths.root))
 
     def patch_base(self, b, record):
         """The blueprint a failed patch response was aimed at: by base_hash, else the baseline."""
@@ -1088,7 +1088,7 @@ class Run:
                 self.log(f'{bid}: self-check {number} rejected: {record["validation_errors"][0]}')
         else:
             self.log(f'{bid}: self-check {number} skipped ({result["error"]})')
-        atomic_json(self_check_path(b, number), record)
+        atomic_json(self_check_path(b, number), without_root(record, self.paths.root))
 
     # --- render and review -------------------------------------------------------------
 
@@ -1135,7 +1135,7 @@ class Run:
         record['call'] = {k: result.get(k) for k in ('directory', 'usage', 'usage_complete', 'duration', 'run', 'model')}
         record['renders'] = {Path(path).stem.removeprefix(phase + '-'): self.paths.relative(path) for path in views}
         record['phase'] = phase
-        atomic_json(b.review, record)
+        atomic_json(b.review, without_root(record, self.paths.root))
         verdict = (result['response'] or {}).get('verdict')
         score = review_score(record)
         self.log(f'{bid}: review {verdict}' + (f' (score {score[0]})' if score else '') +
@@ -1191,7 +1191,7 @@ class Run:
             record.pop('legacy', None)
             record['scene_review'] = {**copy.deepcopy(verdict), 'draft_hash': fingerprint(read_json(b.draft)),
                                       'model': self.reviewer_model, 'run': self.run_id, 'timestamp': time.time()}
-            atomic_json(b.review, record)
+            atomic_json(b.review, without_root(record, self.paths.root))
         selected = scene_repairs(self.paths, {'scene_review': response})
         self.log(f'scene critique: {len(selected)} of {len(members)} building(s) sent back for repair')
         return selected
@@ -1226,7 +1226,7 @@ class Run:
                       'candidate_views': [str(p) for p in pick(candidate_views)],
                       'call': {k: result.get(k) for k in ('directory', 'usage', 'usage_complete', 'duration', 'run', 'model')},
                       'timestamp': time.time()}
-        atomic_json(comparison_path(b), comparison)
+        atomic_json(comparison_path(b), without_root(comparison, self.paths.root))
         self.log(f'{bid}: baseline comparison {comparison.get("verdict")}')
         if comparison.get('verdict') == 'approved':
             return None
@@ -1234,14 +1234,14 @@ class Run:
         if number >= self.max_repairs:
             # No round left to answer the rejection: the accepted model stays; accept refuses without --force.
             record.update(repairs_exhausted=True, repair_limit=self.max_repairs, baseline_rejected=True)
-            atomic_json(b.review, record)
+            atomic_json(b.review, without_root(record, self.paths.root))
             return None
         record['followup_review'] = {'verdict': 'repair', 'summary': comparison.get('reason') or BASELINE_FINDING}
         record['scene_repair_requested'] = True
         record['passed'] = False
         if BASELINE_FINDING not in record.setdefault('findings', []):
             record['findings'].append(BASELINE_FINDING)
-        atomic_json(b.review, record)
+        atomic_json(b.review, without_root(record, self.paths.root))
         return 'repair'
 
     # --- driving -------------------------------------------------------------------------
@@ -1320,7 +1320,7 @@ class Run:
                                          'latest_hash': fingerprint(draft), 'latest_score': review_score(record)}}
             atomic_json(b.draft, bp)
             self.log(f'{bid}: repairs exhausted; publishing the best-scoring draft {chosen["draft_hash"][:8]}')
-        atomic_json(b.review, record)
+        atomic_json(b.review, without_root(record, self.paths.root))
 
     def best_reviewed(self, b, record):
         """(blueprint, review record) of a strictly better-scoring earlier draft than `record`'s, or None."""
@@ -1624,7 +1624,7 @@ def _accept(paths, ids, *, rebuild=True, force=False, out=print):
         changed = True
         out(f'{bid}: accepted ({record["status"]})')
     if changed:
-        atomic_json(paths.overrides, overrides, compact=True)
+        atomic_json(paths.overrides, without_root(overrides, paths.root), compact=True)
         if rebuild:
             from . import site as site_module
             site_module.build(paths, write=True)

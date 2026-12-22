@@ -74,6 +74,15 @@ class AvonLandmarks(unittest.TestCase):
 class ChautauquaLandmarks(unittest.TestCase):
     CENTER = dict(center=dict(lat=42.20938, lon=-79.46614))
 
+    def test_furnishings_are_projected_piece_by_piece(self):
+        source = dict(features=[dict(id="park", kind="furniture", coordinates=[[0, 0]],
+                                     items=[dict(type="lamp", coordinates=[.001, 0], rotation=.4)])])
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "landmarks.json"
+            path.write_text(json.dumps(source))
+            feature = chautauqua.authored_features(dict(center=dict(lat=0, lon=0)), path)[0]
+        self.assertEqual(feature["items"], [dict(type="lamp", rotation=.4, at=[111.32, 0])])
+
     def test_garden_anchor_and_holes_follow_origin(self):
         source = dict(features=[dict(id="test", kind="garden", closed=True,
                                      coordinates=[[1, 2], [1.001, 2], [1, 2.001]],

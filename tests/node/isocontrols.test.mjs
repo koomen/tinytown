@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import { IsoControls } from '../../src/isocontrols.js';
+
+globalThis.document ??= { documentElement: { classList: { toggle() {} } } };
+const dom = { style: {}, addEventListener() {}, getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 600 }) };
+const ground = (x, z) => 3 + x * .04 - z * .06;
+
+function view(lift) {
+  const camera = new THREE.PerspectiveCamera(26, 800 / 600, .5, 2000);
+  const controls = new IsoControls(camera, dom, { azimuth: -2.2 });
+  controls.minDistance = 17;
+  controls.groundHeight = ground;
+  controls.set({ target: new THREE.Vector3(35, ground(35, 37) + lift, 37), distance: 280 });
+  return { camera, controls };
+}
+
+test('a lifted opening target settles on the ground without moving the camera', () => {
+  const { camera, controls } = view(6);
+  const c = Math.cos(controls.elevation), s = Math.sin(controls.elevation);
+  const expected = new THREE.Vector3(35 + Math.sin(-2.2) * c * 280, ground(35, 37) + 6 + s * 280, 37 + Math.cos(-2.2) * c * 280);
+  assert.ok(camera.position.distanceTo(expected) < 1e-6);
+  assert.ok(Math.abs(controls.target.y - ground(controls.target.x, controls.target.z)) < .01);
+});
+
+test('turning at the closest zoom keeps the ground at the centre of the screen fixed', () => {
+  const { camera, controls } = view(6);
+  controls._zoomBy(-20);
+  for (let i = 0; i < 200; i++) controls.update();
+  assert.ok(Math.abs(controls.distance - 17) < 1e-3);
+  const pivot = controls.target.clone();
+  assert.ok(Math.abs(pivot.y - ground(pivot.x, pivot.z)) < .01);
+  for (const turn of [.5, 1.5, 2]) {
+    controls.rotate(turn);
+    for (let i = 0; i < 200; i++) controls.update();
+    camera.updateMatrixWorld(true);
+    const p = pivot.clone().project(camera);
+    assert.ok(Math.hypot(p.x, p.y) < 1e-3, 'the pivot left the centre of the view');
+  }
+});

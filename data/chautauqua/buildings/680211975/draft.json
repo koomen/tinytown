@@ -1,7 +1,7 @@
 {
- "wall": "#929b99",
+ "wall": "#abada8",
  "trim": "#eee9da",
- "roofColor": "#68716f",
+ "roofColor": "#8a847b",
  "volumes": [
   {
    "id": "main",
@@ -19,7 +19,24 @@
     "ridge": "u",
     "pitch": 0.3,
     "maxH": 4.1,
-    "overhang": 0.4
+    "overhang": 0.4,
+    "dormers": {
+     "faces": [
+      "+v",
+      "-v"
+     ],
+     "at": [
+      0.405,
+      0.468,
+      0.532,
+      0.595
+     ],
+     "w": 2.0,
+     "h": 1.5,
+     "style": "gable",
+     "type": "rect",
+     "y": 0.4
+    }
    },
    "plinth": {
     "height": 0.65,
@@ -101,21 +118,6 @@
      "porches": [
       {
        "style": "open",
-       "at": 0.2,
-       "w": 10.8,
-       "d": 2.7,
-       "height": 3.1,
-       "floorH": 0.7,
-       "posts": 5,
-       "postColor": "#eee9da",
-       "roof": "hip",
-       "pitch": 0.18,
-       "roofColor": "#68716f",
-       "railing": true,
-       "steps": 2
-      },
-      {
-       "style": "open",
        "at": 0.8,
        "w": 10.8,
        "d": 2.7,
@@ -125,7 +127,7 @@
        "postColor": "#eee9da",
        "roof": "hip",
        "pitch": 0.18,
-       "roofColor": "#68716f",
+       "roofColor": "#8a847b",
        "railing": true,
        "steps": 2
       }
@@ -134,66 +136,10 @@
     "-u": {
      "doors": [
       {
-       "at": 0.22,
-       "type": "double",
-       "w": 1.8,
-       "h": 2.4,
-       "color": "#e0dfd5",
-       "surround": "#eee9da"
-      },
-      {
        "at": 0.69,
        "w": 1.5,
        "h": 2.3,
        "color": "#d8ded7"
-      }
-     ],
-     "awnings": [
-      {
-       "range": [
-        0.11,
-        0.33
-       ],
-       "y": 2.8,
-       "depth": 1.8,
-       "color": "#354f48"
-      },
-      {
-       "range": [
-        0.61,
-        0.77
-       ],
-       "y": 3.3,
-       "depth": 1.7,
-       "color": "#eee9da"
-      },
-      {
-       "range": [
-        0.61,
-        0.77
-       ],
-       "y": 6.4,
-       "depth": 1.7,
-       "color": "#eee9da"
-      },
-      {
-       "range": [
-        0.61,
-        0.77
-       ],
-       "y": 9.5,
-       "depth": 1.7,
-       "color": "#eee9da"
-      }
-     ],
-     "signs": [
-      {
-       "text": "ST. ELMO",
-       "style": "green",
-       "at": 0.22,
-       "y": 3.05,
-       "w": 3.1,
-       "h": 0.5
       }
      ],
      "storeys": [
@@ -201,53 +147,51 @@
        "y": 1,
        "windows": {
         "type": "rect",
-        "w": 1.7,
-        "h": 1.8,
-        "at": [
-         0.48,
-         0.88
-        ]
-       }
-      },
-      {
-       "y": 4.1,
-       "windows": {
-        "type": "rect",
-        "w": 1.7,
-        "h": 2,
-        "at": [
-         0.15,
-         0.4,
-         0.67,
-         0.88
-        ]
-       }
-      },
-      {
-       "y": 7.2,
-       "windows": {
-        "type": "rect",
-        "w": 1.7,
-        "h": 2,
-        "at": [
-         0.15,
-         0.4,
-         0.67,
-         0.88
-        ]
-       }
-      },
-      {
-       "y": 10.2,
-       "windows": {
-        "type": "rect",
         "w": 1.5,
         "h": 1.8,
         "at": [
-         0.15,
-         0.4,
-         0.67,
-         0.88
+         0.59,
+         0.79,
+         0.91
+        ]
+       }
+      },
+      {
+       "y": 4.3,
+       "windows": {
+        "type": "rect",
+        "w": 1.6,
+        "h": 1.9,
+        "at": [
+         0.62,
+         0.76,
+         0.9
+        ]
+       }
+      },
+      {
+       "y": 7.4,
+       "windows": {
+        "type": "rect",
+        "w": 1.6,
+        "h": 1.9,
+        "at": [
+         0.62,
+         0.76,
+         0.9
+        ]
+       }
+      },
+      {
+       "y": 10.3,
+       "windows": {
+        "type": "rect",
+        "w": 1.5,
+        "h": 1.7,
+        "at": [
+         0.62,
+         0.76,
+         0.9
         ]
        }
       }
@@ -255,12 +199,12 @@
      "porches": [
       {
        "style": "open",
-       "at": 0.72,
-       "w": 13,
+       "at": 0.76,
+       "w": 11,
        "d": 1.9,
        "height": 2.8,
        "floorH": 0.15,
-       "posts": 6,
+       "posts": 5,
        "postColor": "#eee9da",
        "roof": "hip",
        "pitch": 0.18,
@@ -277,8 +221,13 @@
         "type": "rect",
         "w": 1.2,
         "h": 1.9,
-        "count": 10,
-        "margin": 0.07
+        "at": [
+         0.27,
+         0.375,
+         0.475,
+         0.575,
+         0.865
+        ]
        }
       },
       {
@@ -287,8 +236,13 @@
         "type": "rect",
         "w": 1.2,
         "h": 1.9,
-        "count": 10,
-        "margin": 0.07
+        "at": [
+         0.27,
+         0.375,
+         0.475,
+         0.575,
+         0.865
+        ]
        }
       },
       {
@@ -297,8 +251,13 @@
         "type": "rect",
         "w": 1.2,
         "h": 1.9,
-        "count": 10,
-        "margin": 0.07
+        "at": [
+         0.27,
+         0.375,
+         0.475,
+         0.575,
+         0.865
+        ]
        }
       },
       {
@@ -307,8 +266,13 @@
         "type": "rect",
         "w": 1.1,
         "h": 1.7,
-        "count": 10,
-        "margin": 0.07
+        "at": [
+         0.27,
+         0.375,
+         0.475,
+         0.575,
+         0.865
+        ]
        }
       }
      ]
@@ -321,8 +285,13 @@
         "type": "rect",
         "w": 1.2,
         "h": 1.9,
-        "count": 10,
-        "margin": 0.07
+        "at": [
+         0.0875,
+         0.425,
+         0.525,
+         0.625,
+         0.73
+        ]
        }
       },
       {
@@ -331,8 +300,13 @@
         "type": "rect",
         "w": 1.2,
         "h": 1.9,
-        "count": 10,
-        "margin": 0.07
+        "at": [
+         0.0875,
+         0.425,
+         0.525,
+         0.625,
+         0.73
+        ]
        }
       },
       {
@@ -341,8 +315,13 @@
         "type": "rect",
         "w": 1.2,
         "h": 1.9,
-        "count": 10,
-        "margin": 0.07
+        "at": [
+         0.0875,
+         0.425,
+         0.525,
+         0.625,
+         0.73
+        ]
        }
       },
       {
@@ -351,8 +330,13 @@
         "type": "rect",
         "w": 1.1,
         "h": 1.7,
-        "count": 10,
-        "margin": 0.07
+        "at": [
+         0.0875,
+         0.425,
+         0.525,
+         0.625,
+         0.73
+        ]
        }
       }
      ]
@@ -362,20 +346,20 @@
   {
    "id": "principal-gable",
    "u": [
-    16.5,
+    17,
     22.5
    ],
    "v": [
     -4.3,
     4.3
    ],
-   "height": 14.1,
+   "height": 14.5,
    "roof": {
     "type": "gable",
     "ridge": "u",
-    "pitch": 0.5,
-    "maxH": 4.1,
-    "overhang": 0.35
+    "pitch": 0.62,
+    "maxH": 5.4,
+    "overhang": 0.4
    },
    "faces": {
     "+u": {
@@ -396,16 +380,16 @@
      "signs": [
       {
        "text": "ST. ELMO",
-       "style": "gold-on-black",
+       "style": "red",
        "at": 0.5,
-       "y": 4.15,
-       "w": 2.5,
-       "h": 0.5
+       "y": 4.65,
+       "w": 3.2,
+       "h": 0.6
       }
      ],
      "storeys": [
       {
-       "y": 5,
+       "y": 5.4,
        "windows": {
         "type": "rect",
         "w": 2.3,
@@ -439,11 +423,11 @@
        }
       },
       {
-       "y": 14.25,
+       "y": 14.8,
        "windows": {
         "type": "arch",
         "w": 2.4,
-        "h": 2.1,
+        "h": 2.2,
         "at": [
          0.5
         ],
@@ -463,9 +447,43 @@
        "postColor": "#eee9da",
        "roof": "hip",
        "pitch": 0.15,
-       "roofColor": "#68716f",
+       "roofColor": "#8a847b",
        "railing": false,
-       "steps": 5
+       "steps": 0,
+       "floorColor": "#985348"
+      },
+      {
+       "style": "open",
+       "at": 0.5,
+       "w": 5.6,
+       "d": 1.5,
+       "height": 3.2,
+       "floorH": 10.6,
+       "floorThickness": 0.22,
+       "posts": 2,
+       "postColor": "#eee9da",
+       "floorColor": "#eee9da",
+       "roof": "flat",
+       "roofColor": "#eee9da",
+       "railing": true,
+       "railingGap": 0,
+       "steps": 0
+      },
+      {
+       "style": "open",
+       "at": 0.5,
+       "w": 4.6,
+       "d": 1.1,
+       "height": 2.8,
+       "floorH": 14.25,
+       "floorThickness": 0.22,
+       "posts": 2,
+       "postColor": "#eee9da",
+       "floorColor": "#eee9da",
+       "roof": "none",
+       "railing": true,
+       "railingGap": 0,
+       "steps": 0
       }
      ],
      "awnings": [
@@ -476,16 +494,7 @@
        ],
        "y": 7.7,
        "depth": 1.4,
-       "color": "#eee9da"
-      },
-      {
-       "range": [
-        0.27,
-        0.73
-       ],
-       "y": 10.8,
-       "depth": 1.3,
-       "color": "#eee9da"
+       "color": "#87635a"
       }
      ]
     }
@@ -493,134 +502,259 @@
   },
   {
    "id": "front-corner-tower",
-   "u": [
-    15.8,
-    22.2
+   "polygon": [
+    [
+     20.4,
+     9.9
+    ],
+    [
+     20.4,
+     13.0
+    ],
+    [
+     18.8,
+     14.6
+    ],
+    [
+     15.7,
+     14.6
+    ],
+    [
+     14.1,
+     13.0
+    ],
+    [
+     14.1,
+     9.9
+    ],
+    [
+     15.7,
+     8.3
+    ],
+    [
+     18.8,
+     8.3
+    ]
    ],
-   "v": [
-    7.5,
-    13.9
-   ],
-   "height": 14,
+   "height": 14.7,
    "roof": {
-    "type": "hip",
-    "ridge": "u",
-    "pitch": 0.65,
-    "maxH": 4.2,
-    "overhang": 0.3,
-    "color": "#80736f"
+    "type": "spire",
+    "h": 4.4,
+    "overhang": 0.35,
+    "color": "#87594f",
+    "finial": "#eee9da",
+    "finialH": 0.9
+   },
+   "plinth": {
+    "height": 0.65,
+    "color": "#aaa79f"
    },
    "faces": {
-    "+u": {
+    "edge0": {
      "storeys": [
       {
        "y": 1.2,
        "windows": {
         "type": "rect",
-        "w": 1.15,
+        "w": 1.3,
         "h": 1.9,
         "at": [
-         0.3,
-         0.7
+         0.5
         ]
        }
       },
       {
-       "y": 4.5,
+       "y": 4.8,
        "windows": {
         "type": "rect",
-        "w": 1.15,
+        "w": 1.3,
         "h": 1.9,
         "at": [
-         0.3,
-         0.7
+         0.5
         ]
        }
       },
       {
-       "y": 7.6,
+       "y": 7.9,
        "windows": {
         "type": "rect",
-        "w": 1.15,
+        "w": 1.3,
         "h": 1.9,
         "at": [
-         0.3,
-         0.7
+         0.5
         ]
        }
       },
       {
-       "y": 10.8,
+       "y": 11.2,
        "windows": {
         "type": "rect",
-        "w": 1.1,
-        "h": 1.9,
+        "w": 1.3,
+        "h": 2.0,
         "at": [
-         0.3,
-         0.7
+         0.5
         ]
        }
       }
      ]
     },
-    "+v": {
+    "edge1": {
      "storeys": [
       {
-       "y": 4.5,
-       "windows": {
-        "type": "rect",
-        "w": 1.15,
-        "h": 1.9,
-        "at": [
-         0.3,
-         0.7
-        ]
-       }
-      },
-      {
-       "y": 7.6,
-       "windows": {
-        "type": "rect",
-        "w": 1.15,
-        "h": 1.9,
-        "at": [
-         0.3,
-         0.7
-        ]
-       }
-      },
-      {
-       "y": 10.8,
+       "y": 1.2,
        "windows": {
         "type": "rect",
         "w": 1.1,
         "h": 1.9,
         "at": [
-         0.3,
-         0.7
+         0.5
+        ]
+       }
+      },
+      {
+       "y": 4.8,
+       "windows": {
+        "type": "rect",
+        "w": 1.1,
+        "h": 1.9,
+        "at": [
+         0.5
+        ]
+       }
+      },
+      {
+       "y": 7.9,
+       "windows": {
+        "type": "rect",
+        "w": 1.1,
+        "h": 1.9,
+        "at": [
+         0.5
+        ]
+       }
+      },
+      {
+       "y": 11.2,
+       "windows": {
+        "type": "rect",
+        "w": 1.1,
+        "h": 2.0,
+        "at": [
+         0.5
+        ]
+       }
+      }
+     ]
+    },
+    "edge2": {
+     "storeys": [
+      {
+       "y": 1.2,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 1.9,
+        "at": [
+         0.5
+        ]
+       }
+      },
+      {
+       "y": 4.8,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 1.9,
+        "at": [
+         0.5
+        ]
+       }
+      },
+      {
+       "y": 7.9,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 1.9,
+        "at": [
+         0.5
+        ]
+       }
+      },
+      {
+       "y": 11.2,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.0,
+        "at": [
+         0.5
+        ]
+       }
+      }
+     ]
+    },
+    "edge7": {
+     "storeys": [
+      {
+       "y": 4.8,
+       "windows": {
+        "type": "rect",
+        "w": 1.1,
+        "h": 1.9,
+        "at": [
+         0.5
+        ]
+       }
+      },
+      {
+       "y": 7.9,
+       "windows": {
+        "type": "rect",
+        "w": 1.1,
+        "h": 1.9,
+        "at": [
+         0.5
+        ]
+       }
+      },
+      {
+       "y": 11.2,
+       "windows": {
+        "type": "rect",
+        "w": 1.1,
+        "h": 2.0,
+        "at": [
+         0.5
         ]
        }
       }
      ]
     }
+   },
+   "cornice": {
+    "height": 0.42,
+    "overhang": 0.22,
+    "color": "#eee9da",
+    "dentils": true
    }
   },
   {
    "id": "rear-cross-gable",
    "u": [
-    -17,
-    -9
+    -21.6,
+    -14.6
    ],
    "v": [
-    -14.2,
-    14.2
+    -14.4,
+    14.4
    ],
    "height": 12.8,
    "roof": {
     "type": "gable",
     "ridge": "v",
-    "pitch": 0.48,
-    "maxH": 3.8,
+    "pitch": 0.58,
+    "maxH": 4.2,
     "overhang": 0.3
    },
    "faces": {
@@ -702,39 +836,45 @@
        }
       },
       {
-       "y": 4.3,
+       "y": 4.0,
        "windows": {
         "type": "rect",
-        "w": 1.25,
-        "h": 1.9,
+        "w": 2.5,
+        "h": 2.3,
         "at": [
-         0.28,
-         0.72
-        ]
+         0.5
+        ],
+        "trim": "#eee9da",
+        "sill": false,
+        "interior": false
        }
       },
       {
-       "y": 7.4,
+       "y": 7.1,
        "windows": {
         "type": "rect",
-        "w": 1.25,
-        "h": 1.9,
+        "w": 2.5,
+        "h": 2.3,
         "at": [
-         0.28,
-         0.72
-        ]
+         0.5
+        ],
+        "trim": "#eee9da",
+        "sill": false,
+        "interior": false
        }
       },
       {
-       "y": 10.4,
+       "y": 10.2,
        "windows": {
         "type": "rect",
-        "w": 1.25,
-        "h": 1.8,
+        "w": 2.5,
+        "h": 2.2,
         "at": [
-         0.28,
-         0.72
-        ]
+         0.5
+        ],
+        "trim": "#eee9da",
+        "sill": false,
+        "interior": false
        }
       },
       {
@@ -747,6 +887,58 @@
          0.5
         ]
        }
+      }
+     ],
+     "porches": [
+      {
+       "style": "open",
+       "at": 0.5,
+       "w": 5.4,
+       "d": 1.9,
+       "height": 2.8,
+       "floorH": 3.9,
+       "floorThickness": 0.22,
+       "posts": 2,
+       "postColor": "#eee9da",
+       "floorColor": "#eee9da",
+       "roof": "flat",
+       "roofColor": "#eee9da",
+       "railing": true,
+       "railingGap": 0,
+       "steps": 0
+      },
+      {
+       "style": "open",
+       "at": 0.5,
+       "w": 5.4,
+       "d": 1.9,
+       "height": 2.8,
+       "floorH": 7,
+       "floorThickness": 0.22,
+       "posts": 2,
+       "postColor": "#eee9da",
+       "floorColor": "#eee9da",
+       "roof": "flat",
+       "roofColor": "#eee9da",
+       "railing": true,
+       "railingGap": 0,
+       "steps": 0
+      },
+      {
+       "style": "open",
+       "at": 0.5,
+       "w": 5.4,
+       "d": 1.9,
+       "height": 2.8,
+       "floorH": 10.1,
+       "floorThickness": 0.22,
+       "posts": 2,
+       "postColor": "#eee9da",
+       "floorColor": "#eee9da",
+       "roof": "none",
+       "railing": true,
+       "railingGap": 0,
+       "steps": 0
       }
      ]
     }
@@ -759,8 +951,8 @@
     11
    ],
    "v": [
-    -14.1,
-    14.1
+    -14.4,
+    14.4
    ],
    "height": 12.8,
    "roof": {
@@ -898,7 +1090,454 @@
      ]
     }
    }
+  },
+  {
+   "id": "front-ames-gable",
+   "u": [
+    11.5,
+    18.4
+   ],
+   "v": [
+    -11.9,
+    -5.3
+   ],
+   "height": 12.4,
+   "roof": {
+    "type": "gable",
+    "ridge": "u",
+    "pitch": 0.48,
+    "maxH": 3.2,
+    "overhang": 0.3
+   },
+   "faces": {
+    "+u": {
+     "storeys": [
+      {
+       "y": 1.2,
+       "windows": {
+        "type": "rect",
+        "w": 1.25,
+        "h": 1.9,
+        "at": [
+         0.22,
+         0.78
+        ]
+       }
+      },
+      {
+       "y": 4.5,
+       "windows": {
+        "type": "rect",
+        "w": 1.25,
+        "h": 1.9,
+        "at": [
+         0.22,
+         0.78
+        ]
+       }
+      },
+      {
+       "y": 7.5,
+       "windows": {
+        "type": "rect",
+        "w": 1.25,
+        "h": 1.9,
+        "at": [
+         0.22,
+         0.78
+        ]
+       }
+      },
+      {
+       "y": 10.4,
+       "windows": {
+        "type": "rect",
+        "w": 1.15,
+        "h": 1.65,
+        "at": [
+         0.22,
+         0.78
+        ]
+       }
+      },
+      {
+       "y": 12.8,
+       "windows": {
+        "type": "rect",
+        "w": 1.1,
+        "h": 1.2,
+        "at": [
+         0.5
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wythe-corner-gable",
+   "u": [
+    -22.9,
+    -15
+   ],
+   "v": [
+    -13.9,
+    -7.9
+   ],
+   "height": 12.6,
+   "roof": {
+    "type": "gable",
+    "ridge": "u",
+    "pitch": 0.52,
+    "maxH": 3.2,
+    "overhang": 0.3
+   },
+   "faces": {
+    "-u": {
+     "doors": [
+      {
+       "at": 0.68,
+       "type": "double",
+       "w": 1.7,
+       "h": 2.3,
+       "color": "#d9d6c9",
+       "surround": "#eee9da"
+      }
+     ],
+     "storeys": [
+      {
+       "y": 4.2,
+       "windows": {
+        "type": "rect",
+        "w": 1.9,
+        "h": 2.1,
+        "at": [
+         0.5
+        ]
+       }
+      },
+      {
+       "y": 7.3,
+       "windows": {
+        "type": "rect",
+        "w": 1.9,
+        "h": 2.1,
+        "at": [
+         0.5
+        ]
+       }
+      },
+      {
+       "y": 10.4,
+       "windows": {
+        "type": "rect",
+        "w": 1.9,
+        "h": 1.9,
+        "at": [
+         0.5
+        ]
+       }
+      },
+      {
+       "y": 13,
+       "windows": {
+        "type": "rect",
+        "w": 1,
+        "h": 1.1,
+        "at": [
+         0.5
+        ]
+       }
+      }
+     ],
+     "porches": [
+      {
+       "style": "open",
+       "at": 0.5,
+       "w": 4.2,
+       "d": 1.2,
+       "height": 2.8,
+       "floorH": 3.9,
+       "floorThickness": 0.22,
+       "posts": 2,
+       "postColor": "#e2dccb",
+       "floorColor": "#e2dccb",
+       "roof": "none",
+       "railing": true,
+       "steps": 0
+      },
+      {
+       "style": "open",
+       "at": 0.5,
+       "w": 4.2,
+       "d": 1.2,
+       "height": 2.8,
+       "floorH": 7,
+       "floorThickness": 0.22,
+       "posts": 2,
+       "postColor": "#e2dccb",
+       "floorColor": "#e2dccb",
+       "roof": "none",
+       "railing": true,
+       "steps": 0
+      },
+      {
+       "style": "open",
+       "at": 0.5,
+       "w": 4.2,
+       "d": 1.2,
+       "height": 2.8,
+       "floorH": 10.1,
+       "floorThickness": 0.22,
+       "posts": 2,
+       "postColor": "#e2dccb",
+       "floorColor": "#e2dccb",
+       "roof": "none",
+       "railing": true,
+       "steps": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wythe-entry-gable",
+   "u": [
+    -22.6,
+    -12
+   ],
+   "v": [
+    -6.8,
+    0.8
+   ],
+   "height": 12.6,
+   "roof": {
+    "type": "gable",
+    "ridge": "u",
+    "pitch": 0.47,
+    "maxH": 3.6,
+    "overhang": 0.3
+   },
+   "faces": {
+    "-u": {
+     "doors": [
+      {
+       "at": 0.5,
+       "type": "double",
+       "w": 1.8,
+       "h": 2.4,
+       "color": "#e0dfd5",
+       "surround": "#eee9da"
+      }
+     ],
+     "awnings": [
+      {
+       "range": [
+        0.26,
+        0.74
+       ],
+       "y": 2.8,
+       "depth": 1.8,
+       "color": "#354f48"
+      }
+     ],
+     "signs": [
+      {
+       "text": "ST. ELMO",
+       "style": "green",
+       "at": 0.5,
+       "y": 3.05,
+       "w": 3.1,
+       "h": 0.5
+      }
+     ],
+     "storeys": [
+      {
+       "y": 4.2,
+       "windows": {
+        "type": "rect",
+        "w": 2,
+        "h": 2.1,
+        "at": [
+         0.5
+        ]
+       }
+      },
+      {
+       "y": 7.3,
+       "windows": {
+        "type": "rect",
+        "w": 2,
+        "h": 2.1,
+        "at": [
+         0.5
+        ]
+       }
+      },
+      {
+       "y": 10.4,
+       "windows": {
+        "type": "rect",
+        "w": 2,
+        "h": 1.9,
+        "at": [
+         0.5
+        ]
+       }
+      },
+      {
+       "y": 13.1,
+       "windows": {
+        "type": "rect",
+        "w": 1.1,
+        "h": 1.2,
+        "at": [
+         0.5
+        ]
+       }
+      }
+     ],
+     "porches": [
+      {
+       "style": "open",
+       "at": 0.5,
+       "w": 4.4,
+       "d": 1.2,
+       "height": 2.8,
+       "floorH": 3.9,
+       "floorThickness": 0.22,
+       "posts": 2,
+       "postColor": "#e2dccb",
+       "floorColor": "#e2dccb",
+       "roof": "none",
+       "railing": true,
+       "steps": 0
+      },
+      {
+       "style": "open",
+       "at": 0.5,
+       "w": 4.4,
+       "d": 1.2,
+       "height": 2.8,
+       "floorH": 7,
+       "floorThickness": 0.22,
+       "posts": 2,
+       "postColor": "#e2dccb",
+       "floorColor": "#e2dccb",
+       "roof": "none",
+       "railing": true,
+       "steps": 0
+      },
+      {
+       "style": "open",
+       "at": 0.5,
+       "w": 4.4,
+       "d": 1.2,
+       "height": 2.8,
+       "floorH": 10.1,
+       "floorThickness": 0.22,
+       "posts": 2,
+       "postColor": "#e2dccb",
+       "floorColor": "#e2dccb",
+       "roof": "none",
+       "railing": true,
+       "steps": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "principal-gable-rear-hip",
+   "u": [
+    10.8,
+    21.8
+   ],
+   "v": [
+    -4.25,
+    4.25
+   ],
+   "bottom": 12,
+   "height": 14.45,
+   "roof": {
+    "type": "hip",
+    "ridge": "u",
+    "pitch": 0.62,
+    "maxH": 5.3,
+    "overhang": 0.4
+   },
+   "faces": {}
   }
  ],
- "details": []
+ "details": [
+  {
+   "type": "stair",
+   "u": 26.7,
+   "v": 0,
+   "dir": [
+    -1,
+    0
+   ],
+   "length": 2.1,
+   "height": 1.05,
+   "w": 3.8,
+   "y": -0.35,
+   "color": "#985348",
+   "railColor": "#eee9da",
+   "railing": true,
+   "foundationDepth": 0.8
+  }
+ ],
+ "wallMaterial": "siding",
+ "porches": [
+  {
+   "style": "open",
+   "face": "+u",
+   "v": [
+    4.35,
+    16.5
+   ],
+   "wall": 18,
+   "d": 4.8,
+   "height": 3.1,
+   "floorH": 0.7,
+   "posts": 6,
+   "postColor": "#eee9da",
+   "roof": "hip",
+   "pitch": 0.12,
+   "roofColor": "#8a847b",
+   "railing": true,
+   "railSides": [
+    "front",
+    "left"
+   ],
+   "railingGap": 0,
+   "steps": 0
+  },
+  {
+   "style": "open",
+   "face": "+v",
+   "u": [
+    11.6,
+    18.6
+   ],
+   "wall": 14.1,
+   "d": 2.4,
+   "height": 3.1,
+   "floorH": 0.7,
+   "posts": 4,
+   "postColor": "#eee9da",
+   "roof": "shed",
+   "pitch": 0.15,
+   "roofColor": "#8a847b",
+   "railing": true,
+   "railSides": [
+    "front",
+    "left"
+   ],
+   "railingGap": 0,
+   "steps": 0
+  }
+ ]
 }

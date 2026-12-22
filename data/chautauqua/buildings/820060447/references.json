@@ -2,7 +2,7 @@
  "version": 3,
  "id": "820060447",
  "name": "Hall of Philosophy",
- "location": "Chautauqua Institution New York",
+ "location": "Chautauqua Institution, Chautauqua, New York",
  "address": null,
  "source_tags": {
   "amenity": "theatre",
@@ -10,7 +10,7 @@
  },
  "street_view_counts": {
   "directional": 3,
-  "additional": 0
+  "additional": 2
  },
  "frame": {
   "width_u": 28.572,
@@ -101,198 +101,318 @@
   {
    "id": "MAP",
    "kind": "orientation-map",
-   "path": "miniature/820060447/orientation.png",
+   "path": "images/orientation.png",
    "caption": "North-up map: footprint, blueprint face normals, named roads, numbered Street View camera positions and viewing arrows."
   },
   {
    "id": "STREET-VIEWS",
    "kind": "street-view-atlas",
-   "path": "miniature/820060447/street-views.jpg",
+   "path": "images/street-views.jpg",
    "caption": "Labeled camera views; SV numbers match the orientation map.",
    "members": [
     "SV1",
     "SV2",
-    "SV3"
+    "SV3",
+    "SV4",
+    "SV5"
    ]
   },
   {
    "id": "AERIAL",
    "kind": "aerial",
-   "path": "miniature/820060447/reference-4.jpg",
+   "path": "images/reference-6.jpg",
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone."
   },
   {
    "id": "WEB1",
    "kind": "web-image",
-   "path": "miniature/820060447/reference-5.jpg",
-   "caption": "Hall of Philosophy: white round classical columns, exposed brown timber gable trusses, elevated terrace and grand stairs. Open sides and ends, no enclosed walls or pediment. Unlocated public photo: confirm face direction with geolocated street views. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
+   "path": "images/reference-7.jpg",
+   "caption": "Hall of Philosophy east front: white fluted Doric columns, heavy brown exposed trusses in an open gable, white balustraded double stair and terrace. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
+  },
+  {
+   "id": "WEB2",
+   "kind": "web-image",
+   "path": "images/reference-8.jpg",
+   "caption": "Hall of Philosophy in winter: open timber gable, white columns and stairs. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
   }
  ],
  "images": [
   {
    "id": "SV1",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_820060447_-u.png",
+   "source_path": "fronts/-u-2.png",
    "kind": "street-view",
    "face": "-u",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2064996,
-    "lon": -79.4635889,
+    "lat": 42.2064799,
+    "lon": -79.4637952,
     "position_xz": [
-     210.35,
-     320.65
+     193.34,
+     322.84
     ],
     "position_uv": [
-     -28.12,
-     -3.45
+     -45.26,
+     -3.87
     ],
-    "looking_bearing": 95.0,
+    "looking_bearing": 88.0,
     "looking_compass": "E",
-    "image_left_bearing": 5.0,
-    "image_right_bearing": 185.0,
-    "target_center_offset_deg": -6.8,
+    "image_left_bearing": 358.0,
+    "image_right_bearing": 178.0,
+    "target_center_offset_deg": -1.9,
     "geometrically_facing_camera": [
      "-u"
     ],
     "requested_face": "-u",
-    "off_axis_deg": 14,
-    "fov": 79,
-    "tilt": 93,
+    "off_axis_deg": 7,
+    "fov": 55,
+    "tilt": 91,
     "near_road": {
-     "name": "Clark Brick Walk",
+     "name": "Cookman Avenue",
      "circular": false,
-     "distance_m": 2.3
+     "distance_m": 1.5
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2064996,-79.4635889,419a,79y,95h,93t/data=!3m7!1e1!3m5!1sYRG0IWzQF-P72a-krmOADw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3%26panoid%3DYRG0IWzQF-P72a-krmOADw%26yaw%3D95!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "YRG0IWzQF-P72a-krmOADw",
+   "capture_url": "https://www.google.com/maps/@42.2064799,-79.4637952,419a,55y,88h,91t/data=!3m7!1e1!3m5!1sDuCvpdyf0DoShjOMB8G0Sg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DDuCvpdyf0DoShjOMB8G0Sg%26yaw%3D88!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "DuCvpdyf0DoShjOMB8G0Sg",
    "additional_view": false,
    "caption": "SV1: requested face -u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820060447/reference-1.jpg",
-   "sha256": "b422ebbc8cdc5d38dea322a5808e03a82118a82b9648051b6ab68e62718b22dd"
+   "path": "images/reference-1.jpg",
+   "sha256": "1087ffb7a37b05356f2de49849b3354aa14fa13b8f887409d74a059991bdd675"
   },
   {
    "id": "SV2",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_820060447_+v.png",
+   "source_path": "fronts/+v-2.png",
    "kind": "street-view",
    "face": "+v",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2063595,
-    "lon": -79.4632031,
+    "lat": 42.2059678,
+    "lon": -79.4631331,
     "position_xz": [
-     242.16,
-     336.24
+     247.93,
+     379.85
     ],
     "position_uv": [
-     0.94,
-     16.82
+     0.0,
+     60.79
     ],
-    "looking_bearing": 344.0,
-    "looking_compass": "NNW",
-    "image_left_bearing": 254.0,
-    "image_right_bearing": 74.0,
-    "target_center_offset_deg": 4.0,
+    "looking_bearing": 351.0,
+    "looking_compass": "N",
+    "image_left_bearing": 261.0,
+    "image_right_bearing": 81.0,
+    "target_center_offset_deg": 0.2,
     "geometrically_facing_camera": [
      "+v"
     ],
     "requested_face": "+v",
-    "off_axis_deg": 7,
-    "fov": 80,
-    "tilt": 96,
+    "off_axis_deg": 0,
+    "fov": 55,
+    "tilt": 90,
     "near_road": {
-     "name": "Haven Avenue",
+     "name": "South Avenue",
      "circular": false,
-     "distance_m": 0.4
+     "distance_m": 3.7
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2063595,-79.4632031,419a,80y,344h,96t/data=!3m7!1e1!3m5!1s12PhJnXkqImy_g7vfPhVKw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-6%26panoid%3D12PhJnXkqImy_g7vfPhVKw%26yaw%3D344!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "12PhJnXkqImy_g7vfPhVKw",
+   "capture_url": "https://www.google.com/maps/@42.2059678,-79.4631331,418a,55y,351h,90t/data=!3m7!1e1!3m5!1sLGm3I1sIVTVxrQR4FUVTbg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DLGm3I1sIVTVxrQR4FUVTbg%26yaw%3D351!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "LGm3I1sIVTVxrQR4FUVTbg",
    "additional_view": false,
    "caption": "SV2: requested face +v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820060447/reference-2.jpg",
-   "sha256": "0f7001d80867aa8d77e5b881dc4fa25ca7eb52c216e05e53b32082807d5e8c17"
+   "path": "images/reference-2.jpg",
+   "sha256": "abd5aff8431cb45d10d15429393d855a8c232c5e86278b40b702718d8052c8dc"
   },
   {
    "id": "SV3",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_820060447_-v.png",
+   "source_path": "fronts/-v-3.png",
    "kind": "street-view",
    "face": "-v",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2066915,
-    "lon": -79.4632,
+    "lat": 42.2070451,
+    "lon": -79.463362,
     "position_xz": [
-     242.42,
-     299.28
+     229.06,
+     259.92
     ],
     "position_uv": [
-     6.83,
-     -19.67
+     -0.37,
+     -60.61
     ],
-    "looking_bearing": 205.0,
-    "looking_compass": "SSW",
-    "image_left_bearing": 115.0,
-    "image_right_bearing": 295.0,
-    "target_center_offset_deg": -14.6,
+    "looking_bearing": 171.0,
+    "looking_compass": "S",
+    "image_left_bearing": 81.0,
+    "image_right_bearing": 261.0,
+    "target_center_offset_deg": -0.1,
     "geometrically_facing_camera": [
      "-v"
     ],
     "requested_face": "-v",
-    "off_axis_deg": 33,
-    "fov": 80,
-    "tilt": 93,
+    "off_axis_deg": 0,
+    "fov": 55,
+    "tilt": 90,
     "near_road": {
-     "name": "Cookman Avenue",
+     "name": "Peck Avenue",
      "circular": false,
-     "distance_m": 2.1
+     "distance_m": 3.5
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2066915,-79.4632,418a,80y,205h,93t/data=!3m7!1e1!3m5!1sdnrFLt0INtdsl02hmBLKDQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3%26panoid%3DdnrFLt0INtdsl02hmBLKDQ%26yaw%3D205!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "dnrFLt0INtdsl02hmBLKDQ",
+   "capture_url": "https://www.google.com/maps/@42.2070451,-79.463362,418a,55y,171h,90t/data=!3m7!1e1!3m5!1sCAKmCq8d_rDrTdOCcdIMOw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DCAKmCq8d_rDrTdOCcdIMOw%26yaw%3D171!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "CAKmCq8d_rDrTdOCcdIMOw",
    "additional_view": false,
    "caption": "SV3: requested face -v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820060447/reference-3.jpg",
-   "sha256": "f0d4e821310357b9c78f293c5b8b12755ffbc5e22ca392c71d82800bf8d32458"
+   "path": "images/reference-3.jpg",
+   "sha256": "90b9df88f2d09a1fc9eee8ce7f4330132925b551f06189e1ab1415b44275f9e6"
+  },
+  {
+   "id": "SV4",
+   "source_path": "fronts/oblique-1.png",
+   "kind": "street-view",
+   "face": "+u",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2067053,
+    "lon": -79.4624932,
+    "position_xz": [
+     300.69,
+     297.75
+    ],
+    "position_uv": [
+     64.66,
+     -12.31
+    ],
+    "looking_bearing": 250.0,
+    "looking_compass": "WSW",
+    "image_left_bearing": 160.0,
+    "image_right_bearing": 340.0,
+    "target_center_offset_deg": 0.5,
+    "geometrically_facing_camera": [
+     "+u",
+     "-v"
+    ],
+    "requested_face": "+u",
+    "off_axis_deg": null,
+    "fov": 45,
+    "tilt": 90,
+    "near_road": {
+     "name": "Fletcher Avenue",
+     "circular": false,
+     "distance_m": 0.6
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2067053,-79.4624932,412a,45y,250h,90t/data=!3m7!1e1!3m5!1swT9-LTa4qQMwPijXz5bUeA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DwT9-LTa4qQMwPijXz5bUeA%26yaw%3D250!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "wT9-LTa4qQMwPijXz5bUeA",
+   "additional_view": true,
+   "caption": "SV4: additional oblique view; requested face +u; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-4.jpg",
+   "sha256": "62a496293e72f2cf2666267355f44c60eea1e06dbc10dbcb7fb6b47b7ca32e1f"
+  },
+  {
+   "id": "SV5",
+   "source_path": "fronts/oblique-2.png",
+   "kind": "street-view",
+   "face": "-u",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2063564,
+    "lon": -79.4634298,
+    "position_xz": [
+     223.47,
+     336.59
+    ],
+    "position_uv": [
+     -17.58,
+     14.31
+    ],
+    "looking_bearing": 42.0,
+    "looking_compass": "NE",
+    "image_left_bearing": 312.0,
+    "image_right_bearing": 132.0,
+    "target_center_offset_deg": 0.1,
+    "geometrically_facing_camera": [
+     "-u",
+     "+v"
+    ],
+    "requested_face": "-u",
+    "off_axis_deg": null,
+    "fov": 80,
+    "tilt": 92,
+    "near_road": {
+     "name": "Haven Avenue",
+     "circular": false,
+     "distance_m": 2.7
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2063564,-79.4634298,418a,80y,42h,92t/data=!3m7!1e1!3m5!1s_L7pNLy_9usM8H8Li14YnA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-2%26panoid%3D_L7pNLy_9usM8H8Li14YnA%26yaw%3D42!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "_L7pNLy_9usM8H8Li14YnA",
+   "additional_view": true,
+   "caption": "SV5: additional oblique view; requested face -u; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-5.jpg",
+   "sha256": "8f57a5a47b56133ec36d8f4127d3c9a22eb7d39c69299babb7913b76d3c6d8d0"
   },
   {
    "id": "AERIAL",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/aerial_820060447.png",
+   "source_path": "aerial.png",
    "kind": "aerial",
    "north_up": true,
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone.",
-   "path": "miniature/820060447/reference-4.jpg",
+   "path": "images/reference-6.jpg",
    "sha256": "d5dc5657f3a1f231ba667b9ed303b6617ea423963b6478204ce4903889a3e22e"
   },
   {
    "url": "https://www.chq.org/wp-content/uploads/2024/03/hall_philosophy.jpg",
-   "page_url": "https://www.chq.org/wp-content/uploads/2024/03/hall_philosophy.jpg",
-   "title": "Hall of Philosophy: white round classical columns, exposed brown timber gable trusses, elevated terrace and grand stairs. Open sides and ends, no enclosed walls or pediment. Unlocated public photo: confirm face direction with geolocated street views.",
+   "page_url": "https://www.chq.org/things-to-do/religion/chautauqua-memorials/attachment/hall_philosophy/",
+   "title": "Hall of Philosophy east front: white fluted Doric columns, heavy brown exposed trusses in an open gable, white balustraded double stair and terrace.",
    "provider": "Chautauqua Institution",
    "id": "WEB1",
-   "source_path": "data/chautauqua--20260910-044859-38562b/miniature/820060447/web-original-77ac12d0d43fb306",
+   "source_path": "images/web-original-0149c169d4daaa88",
    "kind": "web-image",
    "camera": {
     "status": "unlocated",
     "reason": "Web photo has no verified capture pose."
    },
-   "caption": "Hall of Philosophy: white round classical columns, exposed brown timber gable trusses, elevated terrace and grand stairs. Open sides and ends, no enclosed walls or pediment. Unlocated public photo: confirm face direction with geolocated street views. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
-   "path": "miniature/820060447/reference-5.jpg",
+   "caption": "Hall of Philosophy east front: white fluted Doric columns, heavy brown exposed trusses in an open gable, white balustraded double stair and terrace. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
+   "path": "images/reference-7.jpg",
    "sha256": "77ac12d0d43fb306f281ea2221c481ffa64396dba9fb8cfccd03a8475c23c249"
+  },
+  {
+   "url": "https://www.chq.org/wp-content/uploads/2021/05/011119_SnowGrounds_DM_06.jpg",
+   "page_url": "https://www.chq.org/discover-chautauqua/attachment/011119_snowgrounds_dm_06/",
+   "title": "Hall of Philosophy in winter: open timber gable, white columns and stairs.",
+   "provider": "Chautauqua Institution",
+   "id": "WEB2",
+   "source_path": "images/web-original-e949f9dbfb4dfb41",
+   "kind": "web-image",
+   "camera": {
+    "status": "unlocated",
+    "reason": "Web photo has no verified capture pose."
+   },
+   "caption": "Hall of Philosophy in winter: open timber gable, white columns and stairs. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
+   "path": "images/reference-8.jpg",
+   "sha256": "e12496ee4e85f82cf273b001eb0035a21d3a821d1526fdfde52a660f7d2bb5d9"
   }
  ],
- "search_query": "Hall of Philosophy Chautauqua Institution New York building exterior",
+ "search_query": "Hall of Philosophy Chautauqua Institution, Chautauqua, New York building exterior",
  "search_candidates": [
   {
    "url": "https://www.chq.org/wp-content/uploads/2024/03/hall_philosophy.jpg",
-   "page_url": "https://www.chq.org/wp-content/uploads/2024/03/hall_philosophy.jpg",
-   "title": "Hall of Philosophy: white round classical columns, exposed brown timber gable trusses, elevated terrace and grand stairs. Open sides and ends, no enclosed walls or pediment. Unlocated public photo: confirm face direction with geolocated street views.",
+   "page_url": "https://www.chq.org/things-to-do/religion/chautauqua-memorials/attachment/hall_philosophy/",
+   "title": "Hall of Philosophy east front: white fluted Doric columns, heavy brown exposed trusses in an open gable, white balustraded double stair and terrace.",
+   "provider": "Chautauqua Institution"
+  },
+  {
+   "url": "https://www.chq.org/wp-content/uploads/2021/05/011119_SnowGrounds_DM_06.jpg",
+   "page_url": "https://www.chq.org/discover-chautauqua/attachment/011119_snowgrounds_dm_06/",
+   "title": "Hall of Philosophy in winter: open timber gable, white columns and stairs.",
    "provider": "Chautauqua Institution"
   }
  ],

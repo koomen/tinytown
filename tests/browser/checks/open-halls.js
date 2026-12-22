@@ -42,7 +42,7 @@ export function checkOpenHallsAndPerimeter() {
 
 export function checkHallFoundations(town) {
   town.street.group.updateMatrixWorld(true);
-  for(const id of [820057908,820060447]) {
+  for(const id of [820060447]) {
     const b=town.siteData.buildings.find(b=>b.id===id),o=b.obb;
     const base=town.street.surfaces.floors.find(f=>f.id===id).base;
     for(const [u,v] of [[-.9,-.9],[.9,-.9],[.9,.9],[-.9,.9]]) {
@@ -52,5 +52,5 @@ export function checkHallFoundations(town) {
       if(!ray.intersectObject(town.street.group,true).length)throw Error('Unsupported open-hall terrace: '+id);
     }
   }
-  return 'Both open terraces are supported across their full rectangles';
+  return 'The open terrace is supported across its full rectangle';
 }

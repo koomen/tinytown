@@ -1,25 +1,74 @@
 {
- "verdict": "repair",
- "summary": "The open-pavilion character is recognizable, but the generic rectangular massing, weak classical detailing, and unresolved entrance prevent approval.",
- "orientation": {
-  "status": "uncertain",
-  "summary": "The map assigns the Foster Avenue side to +u, and located SV1 clearly shows Smith Wilkes Hall from that face. However, SV1 does not securely locate the principal opening, while the only clear projecting green entry awning is in unlocated WEB1. The four-face render and actual inventory show no door or distinct projecting awning on any face, so principal-entry placement cannot be verified."
+ "draft_hash": "c9c9eee0d1f2df816014f93a2d1e9134310fb141ed4e38685e89b4dbad4c111a",
+ "frame": "190891ee1e828b3481fd7b1f5f3ac9532906c65dfdcf68363724732e3f04c050",
+ "passed": true,
+ "findings": [],
+ "geometry": [],
+ "report": {
+  "verdict": "ready",
+  "summary": "The miniature reads clearly as Smith Wilkes Hall. It has the faceted open pavilion, stepped ENE wing, nearly flat charcoal roof, broad white ornamented cornice, buff brick piers with low walls, flower boxes and visible red seating. The footprint is not mirrored: the narrower wing sits on -v, matching the map and aerial. The awning, paved court, benches and blue bin give the +v side the character of the web photo. Neighbouring buildings block most of the four face renders, so this review relies mainly on the overview. The full +v elevation and the lower part of the -v wall (white lower storey with small doors in SV4) could not be checked and are not counted as defects. The remaining issues are small finish details.",
+  "orientation": {
+   "status": "correct",
+   "summary": "The principal awning entry belongs on +v (WSW, 246 deg), and the miniature places it there. SV1 looks NNW from Foster Avenue and shows the blue bin at far left, beyond the angled SSW side. Its sightline falls just outside the +v wall, near the corner with the angled WNW side. WEB1 shows the same type of bin beside a corner pier, on the same face as the green awning, benches and concrete court. No awning appears on the +u or angled SSW bays in SV1, and SV4 shows -v as the windowed wing wall. The mapped path also curves around the WSW side. In the overview, seen from NNW with ENE at left, the dark green awning edge, bin, benches and paving are all on the right-hand +v side. The door inventory is empty, which suits an open-bay pavilion entered without door leaves. No duplicate principal portal is visible. SV3 shows the neighbouring Baptist House, so it is not evidence for this entrance. The web photo is unlocated, so this placement is inferred from matching features, not from a direct geolocated view of the awning."
+  },
+  "scores": {
+   "silhouette": 5,
+   "roof": 5,
+   "materials": 4,
+   "entrance": 4,
+   "details": 4,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "At the outer corners of the -u pavilion face and the -v wing, the pale pier capitals stick out below the cornice as loose angular blocks instead of sitting neatly on the piers.",
+    "fix": "On the pavilion and -v wing corner piers, reduce the capital overhang to a thin, even lip, align each capital with its pier's rotation, and seat its top flush against the underside of the cornice."
+   },
+   {
+    "severity": "minor",
+    "problem": "The planting along the angled WNW side (between -u and +v) is a long, ruler-straight hedge on a hard-edged, nearly black strip. It reads as a trench, not the soft shrub bed in the web photo.",
+    "fix": "Replace the single hedge bar on the angled WNW side with two or three short, rounded low hedge clumps, and recolour the bed to warm mulch brown with a narrower, softer outline."
+   }
+  ]
  },
- "issues": [
-  {
-   "severity": "broken",
-   "problem": "No principal entrance is identifiable: there are no doors and no characteristic projecting green awning on any rendered face.",
-   "fix": "Use geolocated evidence to establish the awning/entry face\u2014likely beginning with the +u facade seen in SV1\u2014then add one clearly distinguished principal entrance and avoid duplicate portals."
+ "renderer_signature": "c0910d0e7813c63a1aab64361144cedf4aa1955a34865ef2b95ec3a0641ff8a8",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "strict",
+ "timestamp": 1797925906.5493739,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/820057908/20261221-235110-a053d6-review",
+  "usage": {
+   "input_tokens": 14764,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 3659,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 18423
   },
-  {
-   "severity": "major",
-   "problem": "The model is essentially a plain rectangle, losing the stepped, irregular footprint and roof silhouette evident in the north-up map and aerial.",
-   "fix": "Reshape the pavilion and roof to preserve the major offsets and projecting wing while simplifying minor bends."
+  "usage_complete": true,
+  "duration": 36.12561583518982,
+  "run": "20261221-234922-32490d",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/820057908/renders/initial-pairs.jpg",
+  "overview": "data/chautauqua/buildings/820057908/renders/initial-overview.png"
+ },
+ "phase": "initial",
+ "scene_review": {
+  "id": "820057908",
+  "verdict": "ready",
+  "summary": "The faceted open pavilion, buff brick piers, broad white cornice and nearly flat roof are faithful and well scaled. Optional: tidy the projecting pier capitals and soften the ruler-straight hedge.",
+  "orientation": {
+   "status": "correct",
+   "summary": "The prior findings place the green-awning entry on +v (WSW), inferred by matching features rather than a direct geolocated view. The model follows that placement, and no door leaves are expected in the open bays."
   },
-  {
-   "severity": "minor",
-   "problem": "Flat tan supports and thin white trim understate the buff-brick piers, low masonry walls, and prominent classical cornice/frieze that give the pavilion its charm.",
-   "fix": "Add readable brick texture, stronger low walls, and a deeper white cornice with simplified classical relief."
-  }
- ]
+  "draft_hash": "c9c9eee0d1f2df816014f93a2d1e9134310fb141ed4e38685e89b4dbad4c111a",
+  "model": "claude-opus-5-6",
+  "run": "20261221-234922-32490d",
+  "timestamp": 1797926322.5746071
+ }
 }

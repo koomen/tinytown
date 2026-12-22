@@ -1,25 +1,700 @@
 {
- "blueprint_json": "{\"wall\":\"#945744\",\"trim\":\"#e7dfcd\",\"roofColor\":\"#777b79\",\"volumes\":[{\"id\":\"west-wing\",\"u\":[-3.3,7.8],\"v\":[-14.9,-3.6],\"bottom\":0,\"height\":10,\"roof\":{\"type\":\"hip\",\"ridge\":\"v\",\"pitch\":0.18,\"maxH\":1.65,\"overhang\":0.35},\"cornice\":{\"height\":0.35,\"overhang\":0.25,\"color\":\"#e7dfcd\",\"dentils\":true},\"plinth\":{\"height\":0.8,\"color\":\"#a19d8d\"},\"beltCourses\":[{\"y\":5.3,\"height\":0.15,\"color\":\"#d7cbb5\"}],\"faces\":{\"+u\":{\"storeys\":[{\"y\":1.4,\"windows\":{\"type\":\"rect\",\"w\":1.35,\"h\":2.9,\"at\":[0.2,0.5,0.8],\"glass\":\"#52666a\",\"hood\":true}},{\"y\":6.25,\"windows\":{\"type\":\"rect\",\"w\":1.35,\"h\":2.35,\"at\":[0.2,0.5,0.8],\"glass\":\"#52666a\",\"hood\":true}}],\"pilasters\":{\"at\":[0.025],\"w\":0.5,\"d\":0.12,\"height\":9.8,\"color\":\"#d8cdb8\"}},\"-v\":{\"storeys\":[{\"y\":2.5,\"windows\":{\"type\":\"rect\",\"w\":1.6,\"h\":2.1,\"at\":[0.23,0.5,0.77],\"glass\":\"#52666a\",\"hood\":true,\"keystone\":true}},{\"y\":6.25,\"windows\":{\"type\":\"rect\",\"w\":1.6,\"h\":2.65,\"at\":[0.23,0.5,0.77],\"glass\":\"#52666a\",\"hood\":true}},{\"y\":0.15,\"windows\":{\"type\":\"basement\",\"w\":1,\"h\":0.4,\"at\":[0.25,0.75]}}],\"pilasters\":{\"at\":[0.025,0.975],\"w\":0.6,\"d\":0.15,\"height\":9.8,\"color\":\"#ddd3bf\"}},\"-u\":{\"storeys\":[{\"y\":1.5,\"windows\":{\"type\":\"rect\",\"w\":1.3,\"h\":2.6,\"at\":[0.25,0.72],\"glass\":\"#52666a\"}},{\"y\":6.25,\"windows\":{\"type\":\"rect\",\"w\":1.3,\"h\":2.35,\"at\":[0.25,0.72],\"glass\":\"#52666a\"}}]}}},{\"id\":\"east-wing\",\"u\":[-5,7.9],\"v\":[3.6,14.9],\"bottom\":0,\"height\":10,\"roof\":{\"type\":\"hip\",\"ridge\":\"v\",\"pitch\":0.18,\"maxH\":1.65,\"overhang\":0.35},\"cornice\":{\"height\":0.35,\"overhang\":0.25,\"color\":\"#e7dfcd\",\"dentils\":true},\"plinth\":{\"height\":0.8,\"color\":\"#a19d8d\"},\"beltCourses\":[{\"y\":5.3,\"height\":0.15,\"color\":\"#d7cbb5\"}],\"faces\":{\"+u\":{\"storeys\":[{\"y\":1.4,\"windows\":{\"type\":\"rect\",\"w\":1.35,\"h\":2.9,\"at\":[0.2,0.5,0.8],\"glass\":\"#52666a\",\"hood\":true}},{\"y\":6.25,\"windows\":{\"type\":\"rect\",\"w\":1.35,\"h\":2.35,\"at\":[0.2,0.5,0.8],\"glass\":\"#52666a\",\"hood\":true}}],\"pilasters\":{\"at\":[0.975],\"w\":0.5,\"d\":0.12,\"height\":9.8,\"color\":\"#d8cdb8\"}},\"+v\":{\"storeys\":[{\"y\":2.5,\"windows\":{\"type\":\"rect\",\"w\":1.65,\"h\":2.1,\"at\":[0.24,0.5,0.76],\"glass\":\"#52666a\",\"hood\":true,\"keystone\":true}},{\"y\":6.25,\"windows\":{\"type\":\"rect\",\"w\":1.65,\"h\":2.65,\"at\":[0.24,0.5,0.76],\"glass\":\"#52666a\",\"hood\":true}}],\"pilasters\":{\"at\":[0.025,0.975],\"w\":0.6,\"d\":0.15,\"height\":9.8,\"color\":\"#ddd3bf\"}},\"-u\":{\"storeys\":[{\"y\":1.5,\"windows\":{\"type\":\"rect\",\"w\":1.3,\"h\":2.6,\"at\":[0.25,0.5,0.75],\"glass\":\"#52666a\"}},{\"y\":6.25,\"windows\":{\"type\":\"rect\",\"w\":1.3,\"h\":2.35,\"at\":[0.25,0.5,0.75],\"glass\":\"#52666a\"}}]}}},{\"id\":\"central-block\",\"u\":[-5,7.9],\"v\":[-3.6,3.6],\"bottom\":0,\"height\":10,\"roof\":{\"type\":\"hip\",\"ridge\":\"v\",\"pitch\":0.18,\"maxH\":1.65,\"overhang\":0.25},\"faces\":{}},{\"id\":\"entrance-risalit\",\"u\":[7.7,9],\"v\":[-3.6,3.6],\"bottom\":0,\"height\":10,\"roof\":{\"type\":\"gable\",\"ridge\":\"u\",\"pitch\":0.27,\"maxH\":1.8,\"overhang\":0.25},\"plinth\":{\"height\":0.65,\"color\":\"#a19d8d\"},\"faces\":{\"+u\":{\"doors\":[{\"at\":0.5,\"type\":\"double\",\"y\":0.55,\"w\":1.65,\"h\":3.35,\"color\":\"#d8ded5\",\"surround\":\"#e7dfcd\",\"surroundW\":0.3,\"fanlight\":true,\"steps\":3}],\"storeys\":[{\"y\":6.1,\"windows\":{\"type\":\"rect\",\"w\":1.5,\"h\":2.55,\"at\":[0.5],\"glass\":\"#52666a\",\"hood\":true}}],\"pilasters\":{\"at\":[0.08,0.92],\"w\":0.52,\"d\":0.16,\"height\":9.95,\"color\":\"#d7cbb5\"},\"porches\":[{\"style\":\"open\",\"at\":0.5,\"w\":3.3,\"d\":0.6,\"height\":4.65,\"floorH\":0.55,\"posts\":2,\"postColor\":\"#e7dfcd\",\"roof\":\"flat\",\"roofColor\":\"#d6cebc\",\"railing\":false,\"steps\":3}],\"signs\":[{\"text\":\"SMITH MEMORIAL LIBRARY\",\"style\":\"bronze\",\"at\":0.5,\"y\":4.12,\"w\":2.55,\"h\":0.32}]}}},{\"id\":\"rear-bay\",\"u\":[-8.8,-4.7],\"v\":[-4.1,3.4],\"bottom\":0,\"height\":9.7,\"roof\":{\"type\":\"hip\",\"ridge\":\"u\",\"pitch\":0.25,\"maxH\":1.5,\"overhang\":0.3},\"cornice\":{\"height\":0.3,\"overhang\":0.2,\"color\":\"#e7dfcd\",\"dentils\":false},\"plinth\":{\"height\":0.8,\"color\":\"#a19d8d\"},\"beltCourses\":[{\"y\":5.3,\"height\":0.15,\"color\":\"#d7cbb5\"}],\"faces\":{\"-u\":{\"storeys\":[{\"y\":1.5,\"windows\":{\"type\":\"rect\",\"w\":1.25,\"h\":2.6,\"at\":[0.25,0.75],\"glass\":\"#52666a\"}},{\"y\":6.15,\"windows\":{\"type\":\"rect\",\"w\":1.25,\"h\":2.4,\"at\":[0.25,0.75],\"glass\":\"#52666a\"}}]},\"-v\":{\"storeys\":[{\"y\":1.5,\"windows\":{\"type\":\"rect\",\"w\":1.15,\"h\":2.6,\"at\":[0.45],\"glass\":\"#52666a\"}},{\"y\":6.15,\"windows\":{\"type\":\"rect\",\"w\":1.15,\"h\":2.4,\"at\":[0.45],\"glass\":\"#52666a\"}}]},\"+v\":{\"storeys\":[{\"y\":1.5,\"windows\":{\"type\":\"rect\",\"w\":1.15,\"h\":2.6,\"at\":[0.55],\"glass\":\"#52666a\"}},{\"y\":6.15,\"windows\":{\"type\":\"rect\",\"w\":1.15,\"h\":2.4,\"at\":[0.55],\"glass\":\"#52666a\"}}]}}}],\"details\":[]}",
- "patch_json": "",
- "cues": [
-  "Warm red-brick, two-storey classical library with pale trim.",
-  "Centered gabled entrance projection facing Miller Avenue (+u).",
-  "Low gray hipped roofs and broad dentilled cornices.",
-  "Three-bay end elevations and tall white-framed sash windows.",
-  "Rear projecting bay and asymmetric rear setbacks."
+ "response": {
+  "blueprint_json": "",
+  "patch_json": "{\"base_hash\":\"16a6e14dc47db7839e376f8c6009783c5a56b1ce6f53385529a30062a1170f53\",\"operations\":[{\"op\":\"add\",\"path\":\"/wallMaterial\",\"value\":\"brick\"},{\"op\":\"replace\",\"path\":\"/volumes/@west-wing\",\"value\":{\"id\":\"main\",\"u\":[-3.3,7.85],\"v\":[-14.9,14.9],\"bottom\":0,\"height\":10,\"roof\":{\"type\":\"hip\",\"ridge\":\"v\",\"pitch\":0.32,\"maxH\":3.6,\"overhang\":0.35},\"cornice\":{\"height\":0.45,\"overhang\":0.25,\"color\":\"#e7dfcd\",\"dentils\":true},\"plinth\":{\"height\":0.8,\"color\":\"#a19d8d\"},\"beltCourses\":[{\"y\":5.93,\"height\":0.16,\"color\":\"#d7cbb5\"}],\"quoins\":{\"color\":\"#ddd3bf\",\"w\":0.75,\"h\":0.45,\"y\":0.8,\"top\":9.55,\"corners\":[\"+u+v\",\"+u-v\",\"-u-v\"]},\"faces\":{\"+u\":{\"storeys\":[{\"y\":1.4,\"windows\":{\"type\":\"rect\",\"w\":1.45,\"h\":2.9,\"at\":[0.075,0.18,0.285,0.715,0.82,0.925],\"glass\":\"#52666a\",\"hood\":true,\"keystone\":true}},{\"y\":6.25,\"windows\":{\"type\":\"rect\",\"w\":1.45,\"h\":2.35,\"at\":[0.075,0.18,0.285,0.715,0.82,0.925],\"glass\":\"#52666a\",\"hood\":true,\"keystone\":true}}]},\"-v\":{\"storeys\":[{\"y\":2.5,\"windows\":{\"type\":\"rect\",\"w\":1.6,\"h\":2.1,\"at\":[0.23,0.5,0.77],\"glass\":\"#52666a\",\"hood\":true,\"keystone\":true}},{\"y\":6.25,\"windows\":{\"type\":\"rect\",\"w\":1.6,\"h\":2.5,\"at\":[0.23,0.5,0.77],\"glass\":\"#52666a\",\"hood\":true,\"keystone\":true}},{\"y\":0.15,\"windows\":{\"type\":\"basement\",\"w\":1,\"h\":0.4,\"at\":[0.25,0.75]}}]},\"+v\":{\"storeys\":[{\"y\":2.5,\"windows\":{\"type\":\"rect\",\"w\":1.6,\"h\":2.1,\"at\":[0.23,0.5,0.77],\"glass\":\"#52666a\",\"hood\":true,\"keystone\":true}},{\"y\":6.25,\"windows\":{\"type\":\"rect\",\"w\":1.6,\"h\":2.5,\"at\":[0.23,0.5,0.77],\"glass\":\"#52666a\",\"hood\":true,\"keystone\":true}}]},\"-u\":{\"storeys\":[{\"y\":1.5,\"windows\":{\"type\":\"rect\",\"w\":1.3,\"h\":2.6,\"at\":[0.095,0.273],\"glass\":\"#52666a\"}},{\"y\":6.25,\"windows\":{\"type\":\"rect\",\"w\":1.3,\"h\":2.35,\"at\":[0.095,0.273],\"glass\":\"#52666a\"}}]}}}},{\"op\":\"replace\",\"path\":\"/volumes/@east-wing\",\"value\":{\"id\":\"east-rear\",\"u\":[-5,-3.2],\"v\":[3.6,14.85],\"bottom\":0,\"height\":9.5,\"roof\":{\"type\":\"flat\",\"lip\":false},\"cornice\":{\"height\":0.3,\"overhang\":0.2,\"color\":\"#e7dfcd\",\"dentils\":false},\"plinth\":{\"height\":0.8,\"color\":\"#a19d8d\"},\"beltCourses\":[{\"y\":5.93,\"height\":0.16,\"color\":\"#d7cbb5\"}],\"quoins\":{\"color\":\"#ddd3bf\",\"w\":0.75,\"h\":0.45,\"y\":0.8,\"top\":9.2,\"corners\":[\"-u+v\"]},\"faces\":{\"-u\":{\"storeys\":[{\"y\":1.5,\"windows\":{\"type\":\"rect\",\"w\":1.3,\"h\":2.6,\"at\":[0.25,0.5,0.75],\"glass\":\"#52666a\"}},{\"y\":6.25,\"windows\":{\"type\":\"rect\",\"w\":1.3,\"h\":2.35,\"at\":[0.25,0.5,0.75],\"glass\":\"#52666a\"}}]}}}},{\"op\":\"remove\",\"path\":\"/volumes/@central-block\"},{\"op\":\"replace\",\"path\":\"/volumes/@entrance-risalit\",\"value\":{\"id\":\"entrance-risalit\",\"u\":[3.5,9],\"v\":[-3.6,3.6],\"bottom\":0,\"height\":10,\"roof\":{\"type\":\"gable\",\"ridge\":\"u\",\"pitch\":0.36,\"maxH\":2.6,\"overhang\":0.3,\"gableColor\":\"#945744\"},\"plinth\":{\"height\":0.65,\"color\":\"#a19d8d\"},\"quoins\":{\"color\":\"#e7dfcd\",\"w\":0.8,\"h\":0.45,\"y\":0.65,\"top\":10,\"corners\":[\"+u+v\",\"+u-v\"]},\"faces\":{\"+u\":{\"doors\":[{\"at\":0.5,\"type\":\"double\",\"y\":0.55,\"w\":1.65,\"h\":3.1,\"color\":\"#d8ded5\",\"surround\":\"#e7dfcd\",\"surroundW\":0.3,\"fanlight\":true,\"steps\":0}],\"storeys\":[{\"y\":6.1,\"windows\":{\"type\":\"rect\",\"w\":1.5,\"h\":2.55,\"at\":[0.5],\"glass\":\"#52666a\",\"hood\":true,\"keystone\":true,\"frameW\":0.25}},{\"y\":10.6,\"windows\":{\"type\":\"round\",\"w\":0.9,\"h\":0.9,\"at\":[0.5],\"trim\":\"#e7dfcd\",\"glass\":\"#52666a\",\"interior\":false}}],\"porches\":[{\"style\":\"open\",\"at\":0.5,\"w\":3.3,\"d\":0.9,\"height\":4.65,\"floorH\":0.55,\"posts\":2,\"postStyle\":\"classical\",\"postW\":0.5,\"postColor\":\"#e7dfcd\",\"fascia\":0.65,\"roof\":\"flat\",\"roofColor\":\"#d6cebc\",\"railing\":false,\"steps\":3},{\"style\":\"open\",\"at\":0.5,\"w\":3.05,\"d\":0.8,\"height\":1,\"floorH\":5.45,\"floorThickness\":0.15,\"posts\":2,\"postW\":0.1,\"postColor\":\"#30373a\",\"floorColor\":\"#d6cebc\",\"roof\":\"none\",\"railing\":true,\"steps\":0}],\"signs\":[{\"text\":\"SMITH LIBRARY\",\"style\":\"carved\",\"at\":0.5,\"y\":4.12,\"w\":2.3,\"h\":0.32}]}}}},{\"op\":\"replace\",\"path\":\"/volumes/@rear-bay\",\"value\":{\"id\":\"rear-bay\",\"polygon\":[[-3.1,3.5],[-5.2,3.5],[-7.1,2.99],[-8.49,1.6],[-9,-0.3],[-8.49,-2.2],[-7.1,-3.59],[-5.2,-4.1],[-3.1,-4.1]],\"bottom\":0,\"height\":9.3,\"roof\":{\"type\":\"flat\",\"lip\":false,\"color\":\"#858a88\"},\"cornice\":{\"height\":0.3,\"overhang\":0.2,\"color\":\"#e7dfcd\",\"dentils\":false},\"plinth\":{\"height\":0.8,\"color\":\"#a19d8d\"},\"beltCourses\":[{\"y\":5.8,\"height\":0.15,\"color\":\"#d7cbb5\"}],\"faces\":{\"edge1\":{\"storeys\":[{\"y\":1.5,\"windows\":{\"type\":\"rect\",\"w\":1.1,\"h\":2.6,\"at\":[0.5],\"glass\":\"#52666a\"}},{\"y\":6.15,\"windows\":{\"type\":\"rect\",\"w\":1.1,\"h\":2.3,\"at\":[0.5],\"glass\":\"#52666a\"}}]},\"edge3\":{\"storeys\":[{\"y\":1.5,\"windows\":{\"type\":\"rect\",\"w\":1.1,\"h\":2.6,\"at\":[0.5],\"glass\":\"#52666a\"}},{\"y\":6.15,\"windows\":{\"type\":\"rect\",\"w\":1.1,\"h\":2.3,\"at\":[0.5],\"glass\":\"#52666a\"}}]},\"edge4\":{\"storeys\":[{\"y\":1.5,\"windows\":{\"type\":\"rect\",\"w\":1.1,\"h\":2.6,\"at\":[0.5],\"glass\":\"#52666a\"}},{\"y\":6.15,\"windows\":{\"type\":\"rect\",\"w\":1.1,\"h\":2.3,\"at\":[0.5],\"glass\":\"#52666a\"}}]},\"edge6\":{\"storeys\":[{\"y\":1.5,\"windows\":{\"type\":\"rect\",\"w\":1.1,\"h\":2.6,\"at\":[0.5],\"glass\":\"#52666a\"}},{\"y\":6.15,\"windows\":{\"type\":\"rect\",\"w\":1.1,\"h\":2.3,\"at\":[0.5],\"glass\":\"#52666a\"}}]}}}}]}",
+  "cues": [
+   "One continuous slate hip roof over a long two-storey red-brick block",
+   "Projecting centre pavilion with a steep brick gable, oculus and roof running back into the main slope",
+   "Alternating pale limestone quoins on the pavilion and outer corners",
+   "Columned stone portal with carved SMITH LIBRARY lettering and an iron balcony above",
+   "Rounded brick bay at the rear"
+  ],
+  "references_used": [
+   "MAP",
+   "AERIAL",
+   "SV1",
+   "SV4",
+   "SV5",
+   "WEB1",
+   "WEB2"
+  ],
+  "uncertainties": [
+   "The WEB1 caption places the front on -v, but SV1 and SV5 show the pedimented front on +u, facing Miller Avenue and the plaza.",
+   "SV2 and SV3 show other structures, and SV6 is mostly obstructed, so the +v and most -u openings are inferred.",
+   "The aerial shows a low conical roof on the rear bay. The kit allows only flat roofs on polygon volumes, so the rounded walls were kept and the roof simplified.",
+   "Roof rise is estimated from SV1 perspective.",
+   "The blind brick arches on -v, the blank stone panels and the front terrace walls are omitted as simplifications.",
+   "Any rear or basement-level entrance is not clearly visible and is not modelled."
+  ],
+  "entrance_plan": [
+   {
+    "volume": "entrance-risalit",
+    "face": "+u",
+    "role": "principal",
+    "evidence": [
+     "SV1",
+     "SV5",
+     "WEB1",
+     "WEB2",
+     "MAP"
+    ],
+    "confidence": "observed"
+   }
+  ]
+ },
+ "error": null,
+ "raw": "runs/model-calls/chautauqua/619932538/20261221-155228-4c98ac-author/response.json",
+ "started_at": 1797897148.162976,
+ "finished_at": 1797897271.0777972,
+ "elapsed_seconds": 122.9148211479187,
+ "duration": 122.9148211479187,
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "directory": "runs/model-calls/chautauqua/619932538/20261221-155228-4c98ac-author",
+ "thread_id": null,
+ "command": [
+  "anthropic.messages.stream",
+  "claude-opus-5-6"
  ],
- "references_used": [
-  "MAP",
-  "SV1",
-  "SV3",
-  "SV4",
-  "AERIAL"
+ "usage": {
+  "input_tokens": 30129,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 17769,
+  "output_tokens": 14308,
+  "reasoning_output_tokens": 0,
+  "total_tokens": 44437
+ },
+ "usage_complete": true,
+ "completed_turns": 1,
+ "failed": false,
+ "returncode": 0,
+ "role": "author",
+ "building": "619932538",
+ "model_alias": "claude-opus-5-6",
+ "run": "20261221-155228-ed9797",
+ "attempts": [],
+ "number": 0,
+ "packet_hash": "229c117d21ab4b227fa7eb68706452a163cac02cdfde41f350c6c55468647ab2",
+ "frame": "014624bd612dd7f99b2aa16e47e9db3f48d8b6aa4224a75e1563fdbc65b578e1",
+ "timestamp": 1797897271.078361,
+ "blueprint": {
+  "wall": "#945744",
+  "trim": "#e7dfcd",
+  "roofColor": "#777b79",
+  "volumes": [
+   {
+    "id": "main",
+    "u": [
+     -3.3,
+     7.85
+    ],
+    "v": [
+     -14.9,
+     14.9
+    ],
+    "bottom": 0,
+    "height": 10,
+    "roof": {
+     "type": "hip",
+     "ridge": "v",
+     "pitch": 0.32,
+     "maxH": 3.6,
+     "overhang": 0.35
+    },
+    "cornice": {
+     "height": 0.45,
+     "overhang": 0.25,
+     "color": "#e7dfcd",
+     "dentils": true
+    },
+    "plinth": {
+     "height": 0.8,
+     "color": "#a19d8d"
+    },
+    "beltCourses": [
+     {
+      "y": 5.93,
+      "height": 0.16,
+      "color": "#d7cbb5"
+     }
+    ],
+    "quoins": {
+     "color": "#ddd3bf",
+     "w": 0.75,
+     "h": 0.45,
+     "y": 0.8,
+     "top": 9.55,
+     "corners": [
+      "+u+v",
+      "+u-v",
+      "-u-v"
+     ]
+    },
+    "faces": {
+     "+u": {
+      "storeys": [
+       {
+        "y": 1.4,
+        "windows": {
+         "type": "rect",
+         "w": 1.45,
+         "h": 2.9,
+         "at": [
+          0.075,
+          0.18,
+          0.285,
+          0.715,
+          0.82,
+          0.925
+         ],
+         "glass": "#52666a",
+         "hood": true,
+         "keystone": true
+        }
+       },
+       {
+        "y": 6.25,
+        "windows": {
+         "type": "rect",
+         "w": 1.45,
+         "h": 2.35,
+         "at": [
+          0.075,
+          0.18,
+          0.285,
+          0.715,
+          0.82,
+          0.925
+         ],
+         "glass": "#52666a",
+         "hood": true,
+         "keystone": true
+        }
+       }
+      ]
+     },
+     "-v": {
+      "storeys": [
+       {
+        "y": 2.5,
+        "windows": {
+         "type": "rect",
+         "w": 1.6,
+         "h": 2.1,
+         "at": [
+          0.23,
+          0.5,
+          0.77
+         ],
+         "glass": "#52666a",
+         "hood": true,
+         "keystone": true
+        }
+       },
+       {
+        "y": 6.25,
+        "windows": {
+         "type": "rect",
+         "w": 1.6,
+         "h": 2.5,
+         "at": [
+          0.23,
+          0.5,
+          0.77
+         ],
+         "glass": "#52666a",
+         "hood": true,
+         "keystone": true
+        }
+       },
+       {
+        "y": 0.15,
+        "windows": {
+         "type": "basement",
+         "w": 1,
+         "h": 0.4,
+         "at": [
+          0.25,
+          0.75
+         ]
+        }
+       }
+      ]
+     },
+     "+v": {
+      "storeys": [
+       {
+        "y": 2.5,
+        "windows": {
+         "type": "rect",
+         "w": 1.6,
+         "h": 2.1,
+         "at": [
+          0.23,
+          0.5,
+          0.77
+         ],
+         "glass": "#52666a",
+         "hood": true,
+         "keystone": true
+        }
+       },
+       {
+        "y": 6.25,
+        "windows": {
+         "type": "rect",
+         "w": 1.6,
+         "h": 2.5,
+         "at": [
+          0.23,
+          0.5,
+          0.77
+         ],
+         "glass": "#52666a",
+         "hood": true,
+         "keystone": true
+        }
+       }
+      ]
+     },
+     "-u": {
+      "storeys": [
+       {
+        "y": 1.5,
+        "windows": {
+         "type": "rect",
+         "w": 1.3,
+         "h": 2.6,
+         "at": [
+          0.095,
+          0.273
+         ],
+         "glass": "#52666a"
+        }
+       },
+       {
+        "y": 6.25,
+        "windows": {
+         "type": "rect",
+         "w": 1.3,
+         "h": 2.35,
+         "at": [
+          0.095,
+          0.273
+         ],
+         "glass": "#52666a"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "east-rear",
+    "u": [
+     -5,
+     -3.2
+    ],
+    "v": [
+     3.6,
+     14.85
+    ],
+    "bottom": 0,
+    "height": 9.5,
+    "roof": {
+     "type": "flat",
+     "lip": false
+    },
+    "cornice": {
+     "height": 0.3,
+     "overhang": 0.2,
+     "color": "#e7dfcd",
+     "dentils": false
+    },
+    "plinth": {
+     "height": 0.8,
+     "color": "#a19d8d"
+    },
+    "beltCourses": [
+     {
+      "y": 5.93,
+      "height": 0.16,
+      "color": "#d7cbb5"
+     }
+    ],
+    "quoins": {
+     "color": "#ddd3bf",
+     "w": 0.75,
+     "h": 0.45,
+     "y": 0.8,
+     "top": 9.2,
+     "corners": [
+      "-u+v"
+     ]
+    },
+    "faces": {
+     "-u": {
+      "storeys": [
+       {
+        "y": 1.5,
+        "windows": {
+         "type": "rect",
+         "w": 1.3,
+         "h": 2.6,
+         "at": [
+          0.25,
+          0.5,
+          0.75
+         ],
+         "glass": "#52666a"
+        }
+       },
+       {
+        "y": 6.25,
+        "windows": {
+         "type": "rect",
+         "w": 1.3,
+         "h": 2.35,
+         "at": [
+          0.25,
+          0.5,
+          0.75
+         ],
+         "glass": "#52666a"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "entrance-risalit",
+    "u": [
+     3.5,
+     9
+    ],
+    "v": [
+     -3.6,
+     3.6
+    ],
+    "bottom": 0,
+    "height": 10,
+    "roof": {
+     "type": "gable",
+     "ridge": "u",
+     "pitch": 0.36,
+     "maxH": 2.6,
+     "overhang": 0.3,
+     "gableColor": "#945744"
+    },
+    "plinth": {
+     "height": 0.65,
+     "color": "#a19d8d"
+    },
+    "quoins": {
+     "color": "#e7dfcd",
+     "w": 0.8,
+     "h": 0.45,
+     "y": 0.65,
+     "top": 10,
+     "corners": [
+      "+u+v",
+      "+u-v"
+     ]
+    },
+    "faces": {
+     "+u": {
+      "doors": [
+       {
+        "at": 0.5,
+        "type": "double",
+        "y": 0.55,
+        "w": 1.65,
+        "h": 3.1,
+        "color": "#d8ded5",
+        "surround": "#e7dfcd",
+        "surroundW": 0.3,
+        "fanlight": true,
+        "steps": 0
+       }
+      ],
+      "storeys": [
+       {
+        "y": 6.1,
+        "windows": {
+         "type": "rect",
+         "w": 1.5,
+         "h": 2.55,
+         "at": [
+          0.5
+         ],
+         "glass": "#52666a",
+         "hood": true,
+         "keystone": true,
+         "frameW": 0.25
+        }
+       },
+       {
+        "y": 10.6,
+        "windows": {
+         "type": "round",
+         "w": 0.9,
+         "h": 0.9,
+         "at": [
+          0.5
+         ],
+         "trim": "#e7dfcd",
+         "glass": "#52666a",
+         "interior": false
+        }
+       }
+      ],
+      "porches": [
+       {
+        "style": "open",
+        "at": 0.5,
+        "w": 3.3,
+        "d": 0.9,
+        "height": 4.65,
+        "floorH": 0.55,
+        "posts": 2,
+        "postStyle": "classical",
+        "postW": 0.5,
+        "postColor": "#e7dfcd",
+        "fascia": 0.65,
+        "roof": "flat",
+        "roofColor": "#d6cebc",
+        "railing": false,
+        "steps": 3
+       },
+       {
+        "style": "open",
+        "at": 0.5,
+        "w": 3.05,
+        "d": 0.8,
+        "height": 1,
+        "floorH": 5.45,
+        "floorThickness": 0.15,
+        "posts": 2,
+        "postW": 0.1,
+        "postColor": "#30373a",
+        "floorColor": "#d6cebc",
+        "roof": "none",
+        "railing": true,
+        "steps": 0
+       }
+      ],
+      "signs": [
+       {
+        "text": "SMITH LIBRARY",
+        "style": "carved",
+        "at": 0.5,
+        "y": 4.12,
+        "w": 2.3,
+        "h": 0.32
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "rear-bay",
+    "polygon": [
+     [
+      -3.1,
+      3.5
+     ],
+     [
+      -5.2,
+      3.5
+     ],
+     [
+      -7.1,
+      2.99
+     ],
+     [
+      -8.49,
+      1.6
+     ],
+     [
+      -9,
+      -0.3
+     ],
+     [
+      -8.49,
+      -2.2
+     ],
+     [
+      -7.1,
+      -3.59
+     ],
+     [
+      -5.2,
+      -4.1
+     ],
+     [
+      -3.1,
+      -4.1
+     ]
+    ],
+    "bottom": 0,
+    "height": 9.3,
+    "roof": {
+     "type": "flat",
+     "lip": false,
+     "color": "#858a88"
+    },
+    "cornice": {
+     "height": 0.3,
+     "overhang": 0.2,
+     "color": "#e7dfcd",
+     "dentils": false
+    },
+    "plinth": {
+     "height": 0.8,
+     "color": "#a19d8d"
+    },
+    "beltCourses": [
+     {
+      "y": 5.8,
+      "height": 0.15,
+      "color": "#d7cbb5"
+     }
+    ],
+    "faces": {
+     "edge1": {
+      "storeys": [
+       {
+        "y": 1.5,
+        "windows": {
+         "type": "rect",
+         "w": 1.1,
+         "h": 2.6,
+         "at": [
+          0.5
+         ],
+         "glass": "#52666a"
+        }
+       },
+       {
+        "y": 6.15,
+        "windows": {
+         "type": "rect",
+         "w": 1.1,
+         "h": 2.3,
+         "at": [
+          0.5
+         ],
+         "glass": "#52666a"
+        }
+       }
+      ]
+     },
+     "edge3": {
+      "storeys": [
+       {
+        "y": 1.5,
+        "windows": {
+         "type": "rect",
+         "w": 1.1,
+         "h": 2.6,
+         "at": [
+          0.5
+         ],
+         "glass": "#52666a"
+        }
+       },
+       {
+        "y": 6.15,
+        "windows": {
+         "type": "rect",
+         "w": 1.1,
+         "h": 2.3,
+         "at": [
+          0.5
+         ],
+         "glass": "#52666a"
+        }
+       }
+      ]
+     },
+     "edge4": {
+      "storeys": [
+       {
+        "y": 1.5,
+        "windows": {
+         "type": "rect",
+         "w": 1.1,
+         "h": 2.6,
+         "at": [
+          0.5
+         ],
+         "glass": "#52666a"
+        }
+       },
+       {
+        "y": 6.15,
+        "windows": {
+         "type": "rect",
+         "w": 1.1,
+         "h": 2.3,
+         "at": [
+          0.5
+         ],
+         "glass": "#52666a"
+        }
+       }
+      ]
+     },
+     "edge6": {
+      "storeys": [
+       {
+        "y": 1.5,
+        "windows": {
+         "type": "rect",
+         "w": 1.1,
+         "h": 2.6,
+         "at": [
+          0.5
+         ],
+         "glass": "#52666a"
+        }
+       },
+       {
+        "y": 6.15,
+        "windows": {
+         "type": "rect",
+         "w": 1.1,
+         "h": 2.3,
+         "at": [
+          0.5
+         ],
+         "glass": "#52666a"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "details": [],
+  "wallMaterial": "brick"
+ },
+ "validation_errors": [],
+ "cues": [
+  "One continuous slate hip roof over a long two-storey red-brick block",
+  "Projecting centre pavilion with a steep brick gable, oculus and roof running back into the main slope",
+  "Alternating pale limestone quoins on the pavilion and outer corners",
+  "Columned stone portal with carved SMITH LIBRARY lettering and an iron balcony above",
+  "Rounded brick bay at the rear"
  ],
  "uncertainties": [
-  "SV2 shows an obstructing postcard kiosk, not the library facade; kiosk excluded.",
-  "Rounded rear bay is simplified to a rectangular hipped volume; concealed rear openings are inferred.",
-  "Corner quoins and blind brick arches above end windows are simplified to pale corner strips and window hoods.",
-  "No secondary entrance is sufficiently visible to place; dimensions and heights are approximate."
+  "The WEB1 caption places the front on -v, but SV1 and SV5 show the pedimented front on +u, facing Miller Avenue and the plaza.",
+  "SV2 and SV3 show other structures, and SV6 is mostly obstructed, so the +v and most -u openings are inferred.",
+  "The aerial shows a low conical roof on the rear bay. The kit allows only flat roofs on polygon volumes, so the rounded walls were kept and the roof simplified.",
+  "Roof rise is estimated from SV1 perspective.",
+  "The blind brick arches on -v, the blank stone panels and the front terrace walls are omitted as simplifications.",
+  "Any rear or basement-level entrance is not clearly visible and is not modelled."
  ],
  "entrance_plan": [
   {
@@ -27,10 +702,14 @@
    "face": "+u",
    "role": "principal",
    "evidence": [
-    "MAP",
-    "SV1"
+    "SV1",
+    "SV5",
+    "WEB1",
+    "WEB2",
+    "MAP"
    ],
    "confidence": "observed"
   }
- ]
+ ],
+ "draft_hash": "a39ab3e45a54121065bb90f48c6b2b955b351af9e0bc856d964a64a299a86058"
 }

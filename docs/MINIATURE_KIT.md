@@ -62,6 +62,13 @@ walls (e.g. shingled gables above clapboard).
   perpendicular span times pitch, capped by maxH. Supply maxH to control it.
   An ordinary house gable is pitch ~0.3–0.45; steep Victorian cottages ~0.55–0.65.
   Hip with `"flatTop":true` (optional `run` inset metres) truncates to a flat deck.
+- Classical pediment: a gable roof with `"pediment":"#ece4d2"` gets white raking
+  boards and a level cornice across each gable end.
+- Spire: `{"type":"spire","h":3.5,"overhang":0.3,"color":"#6d5148"}` on a
+  `polygon` volume rises from every eave edge to one point, for round or
+  octagonal turrets, kiosks and faceted apses. `h` is its rise; `apex:[u,v]`
+  moves the point (an apse roof dying into the main wall); `"finial":"#eee9d9"`
+  with `finialH` adds a rod and ball.
 - Gambrel (barns, Dutch Colonial): `{"type":"gambrel","ridge":"u","h":4,"kneeH":0.62,"kneeIn":0.28,"overhang":0.4}`.
   `h` is ridge height above the eave; `kneeH` the knee as a fraction of h; `kneeIn`
   the knee set in as a fraction of the half-span. Steep lower, shallow upper slope.
@@ -81,12 +88,16 @@ walls (e.g. shingled gables above clapboard).
 - Church cross on a gable end: roof `"cross":true,"crossEnd":"+","crossSize":1.2`.
 - Cornice on volume: `{"height":0.25,"overhang":0.15,"color":"#ddd3bc","dentils":false}`.
 - `chimneys` on volume: `[{"u":1,"v":0}]`.
+- Flat-roof parapet wall standing above the cornice: `"roof":{"type":"flat","lip":false,"parapet":{"height":0.9,"color":"#9c5b48","cap":"#e8e0d0","material":"brick","faces":["+v","+u","-u"]}}`
+  (omit `faces` for all four; keep parapets off edges hidden inside a taller or adjoining volume).
+- `quoins` on a rectangular volume, alternating long and short corner stones: `{"color":"#d9d0bb","w":0.62,"h":0.42,"corners":["+u+v","-u+v"]}`
+  (omit `corners` for all four; optional `y` and `top` limit their height).
 - `plinth` on volume: `{"height":0.3,"color":"#9c9789"}`.
 - `beltCourses` on volume: `[{"y":3.5,"height":0.18,"color":"#dbccb5"}]`.
 - `cupola` on the ridge of a volume: `{"width":1.6,"color":"#ece6d8","u":0,"v":0}` (u/v offsets from the volume centre).
 - `towers` on volume: `[{"u":0,"v":0,"w":2,"height":12,"wall":"#cabfa6","spire":true,"spireH":0.6,"cross":true,"windowType":"gothic"}]`;
   `windows:false` omits the tower's openings.
-- Flat-roofed angled or concave footprints may replace `u`/`v` with
+- Angled or concave footprints with a flat or spire roof may replace `u`/`v` with
   `"polygon":[[u,v],...]` (counter-clockwise, no repeat); its faces are named
   `edge0`, `edge1`, `edge2`... (edge i joins point i to i+1), plus `default`.
 
@@ -162,6 +173,13 @@ its OSM outline is not a building perimeter.
   Storey `y` is relative to its volume base and must be nonnegative; lower the volume base instead of using a negative storey position.
 - porches: `[{"style":"open","at":0.5,"w":5,"d":2,"height":2.8,"floorH":0.2,"posts":3,"postColor":"#ded4bd","roof":"hip","pitch":0.2,"roofColor":"#56605c","railing":false,"steps":1}]`.
   `height` is the post height ABOVE `floorH`, not an absolute roof elevation.
+  Round classical columns: `"postStyle":"classical","postW":0.85` (diameter in
+  metres, plinth, base, tapered shaft and capital included; `"fluted":true` for
+  flutes). Use them for porticos and giant colonnades; plain square posts
+  default to `postW` 0.2 and may be stouter. `fascia` (metres, default 0.24)
+  is the depth of the band over the posts; above 0.4 it becomes a frieze with a
+  projecting cornice. A flat porch roof may carry a `parapet`:
+  `{"height":0.8,"color":"#9c5b48","cap":"#e8e0d0","material":"brick"}`.
   `roof:"shed"` supplies a single slope rising toward the wall; `pitch` is
   rise/run (0.05–1, default 0.25). It works on gabled walls and partial-width
   porches. Use `roof:"main"` only for the documented shared hip-roof form.
@@ -236,12 +254,17 @@ Simplify secondary features when the kit cannot express them cleanly.
 ## Memorial fountains
 
 For a square memorial fountain use a root `fountain` instead of volumes:
-`{"fountain":{"height":4,"basinHeight":0.68,"rimWidth":0.42,"pylonWidth":1.65,"stoneColor":"#d7d1bd","brickColor":"#995f4b","waterColor":"#84b9b5","jets":true},"volumes":[]}`.
-The basin fits the supplied footprint. Height is the total crown height above
-ground; basinHeight is the coping height. The component supplies an open water
-basin, brick walls with pale coping, a four-sided relief pylon, a three-step cap,
-and four sculpted fish/dove corner jets. Sculpture is deliberately abstract at
-miniature scale. Use the supplied photographs/drawing for dimensions and palette.
+`{"fountain":{"height":3.96,"basinHeight":0.686,"rimHeight":0.23,"rimWidth":0.457,"ledgeWidth":0.61,"pylonWidth":1.46,"stoneColor":"#c9c4b4","brickColor":"#995f4b","waterColor":"#5fc0bd","plaque":"Bestor Plaza","jets":true},"volumes":[]}`.
+The outer wall fits the supplied footprint. Height is the total crown height
+above ground; basinHeight is the outer coping height, rimWidth that wall's
+thickness, ledgeWidth the stone ledge inside it and rimHeight how far the inner
+basin rises above the coping. The component supplies moulded stone courses
+around a recessed brick band, corner piers, an optional carved `plaque` in the
+middle of each side, a raised open water basin, a chamfered four-sided relief
+pylon (pylonWidth across the shaft) with fluted corners, palmette frieze and
+stepped cap, and four sculpted fish with inward corner jets. Sculpture is
+simplified at miniature scale. Use the supplied photographs/drawing for
+dimensions and palette.
 No doors or principal entrance exist; return an empty entrance_plan.
 
 ## Bridges
@@ -282,6 +305,12 @@ perimeter posts with open galleries, stepped benches split by an aisle, stage,
 abstract organ screen and a compact enclosed stage house. Rows 6–20 deliberately
 simplify seating. Multiple open perimeter gates have no modeled door leaves;
 entrance_plan may be empty, with orientation assessed using the stage house.
+`"roofForm":"nave"` replaces the hipped canopy with a tall gabled nave roof over
+a low skirt roof: `height` is the skirt eave, `skirtRise` the skirt's climb to
+the nave, `gableRise` the nave's own rise, `gableColor` its boarded end wall.
+`audienceChamferSpan` and `rearWingChamferSpan` clip the corners across the span
+(`audienceChamfer` and `rearWingChamfer` clip along the axis);
+`concourseWidth` is the brick walk behind the last row.
 Use photographs of the structure as it stands today, not a demolished
 predecessor. The long axis and stage end are evidence-driven.
 
@@ -293,14 +322,27 @@ applies only when authoring these structures.
 - The reddish-brown wooden practice cabins beside Lenna Hall use
   `wallMaterial:"siding"`.
 - McKnight Hall has a shallow silver `barrel` roof.
-- Smith Wilkes Hall is an open classical `pavilion` (`columns:"classical"`,
-  `roofType:"flat"`, low `wallH`); do not enclose its large open bays. The Hall
-  of Philosophy has white classical columns and an OPEN timber gable, not a
-  closed pediment or windowed walls.
+- Landmarks with their own renderer carry a root `composite` whose `form` names
+  it: Norton Hall (`deco-concert-hall`), the Miller Bell Tower (`bell-tower`),
+  the Pier Building (`lakeside-pavilion`), Smith Wilkes Hall
+  (`brick-lecture-hall`) and the Main Gate (`gate-canopy`, `gate-booths`,
+  `welcome-center`). The renderer draws walls, roof, openings and lettering, so
+  `volumes` is empty or holds only the plain rear mass. Correct its numbers and
+  colours; do not replace it with volumes. Fields are in `BLUEPRINT_SCHEMA.md`.
+- Smith Wilkes Hall is open between its brick piers; do not enclose the bays.
+- The Hall of Philosophy is `pavilion` with `"form":"temple"`: white fluted Doric
+  columns and an OPEN timber gable, not a closed pediment or windowed walls. The
+  small roofs at the Amphitheater approaches are `"form":"entry-canopy"`.
 - Bryant Gate and Elm Gate are gate-node envelopes: small booth/post volumes
   beside the open lane only.
-- Bestor Plaza Fountain: the original drawing gives a 13-foot overall height
-  and a 2-foot-3-inch basin wall. Do not author the smaller fountain by the
-  Post Office.
+- Bestor Plaza Fountain: the original 1946 drawing gives a 28-foot square,
+  a 13-foot overall height, a 2-foot-3-inch outer wall 18 inches thick, a
+  2-foot ledge, a basin rim 9 inches higher and a 4-foot-9½-inch shaft. Do not
+  author the smaller fountain by the Post Office.
+- The Colonnade: eight giant white round columns stand in a recessed two-storey
+  portico between brick end pavilions. Use a flat-roofed porch with
+  `postStyle:"classical"`, a deep `fascia` and a brick `parapet`, on the
+  recessed central volume.
+- Smith Memorial Library: pale stone `quoins` mark the pedimented centre pavilion.
 - The Amphitheater is the 2017 replacement; use its photographs, not the
   demolished predecessor or a closed hall.

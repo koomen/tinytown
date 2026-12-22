@@ -1,25 +1,79 @@
 {
- "verdict": "repair",
- "summary": "The massing, red-brick palette, low roofs, and centered Miller Avenue entrance suggest the library, but one elevation is materially wrong and the classical identity is underdeveloped.",
- "orientation": {
-  "status": "correct",
-  "summary": "The located SV1 camera looks SE inward toward the +u face and shows the principal centered gabled entrance. The labeled +u render places the sole actual door in its central risalit, outward NNW toward Miller Avenue. No principal portal is duplicated on -u, +v, or -v."
+ "draft_hash": "2f616b09f49fe46214cb5ada4a85521eeca0c2b0b4281306309918a05b9117f6",
+ "frame": "014624bd612dd7f99b2aa16e47e9db3f48d8b6aa4224a75e1563fdbc65b578e1",
+ "passed": true,
+ "findings": [],
+ "geometry": [],
+ "report": {
+  "verdict": "ready",
+  "summary": "This is a charming and immediately recognizable Smith Memorial Library. The long two-storey red-brick block, continuous slate hip roof, gabled centre pavilion with oculus, pale quoins, columned portal and rear bay all read clearly and sit on the correct sides. The remaining differences are small refinements. The -v render is blocked by a neighbouring house, so the blind brick arches seen in SV4 and SV5 could not be checked there. No photograph clearly shows the +v or full -u elevations, so their window layouts are accepted as reasonable approximations.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV1 stands NNW of the building on the plaza axis, looking SSE (147 deg). It sees the pedimented pavilion and columned portal head-on, so the principal entry faces outward at 330 deg, which is +u toward Miller Avenue. SV5, looking east from the Pratt/Miller corner, confirms this: the portal is on the left-hand +u front, while the -v end wall has only windows and blind arches. The door inventory has one double door, on the entrance-risalit at +u, bearing 330 deg, and the +u render matches SV1. The rounded bay is correctly on the opposite -u side, as in the map, aerial and SV4. There is no duplicated or mirrored portal. The WEB1 caption's '-v' label is contradicted by the located views and was disregarded."
+  },
+  "scores": {
+   "silhouette": 5,
+   "roof": 4,
+   "materials": 4,
+   "entrance": 4,
+   "details": 4,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The +u entrance meets the lawn with only a small stoop. The broad steps, low terrace walls and stone urns that frame the real portal in WEB2 are missing.",
+    "fix": "On the +u face, widen the steps in front of entrance-risalit to slightly more than the portal width. Add a low pale-stone terrace wall on each side, ending in a square pier with a simple urn beside the steps."
+   },
+   {
+    "severity": "minor",
+    "problem": "The +u wings look plain between storeys. The pale blank stone panels are not visible, and the coarse window grids lose the fine multi-pane Georgian sash character.",
+    "fix": "On the +u wings of the main block, add a shallow pale limestone rectangle above each ground-floor window, just below the belt course. Change the +u sashes to a finer white muntin grid, such as 3 panes wide by 4 high."
+   },
+   {
+    "severity": "minor",
+    "problem": "In the overview, a flat strip runs along the -u eave at the +v end, beside the rear bay. It reads as a separate lean-on slab with a vertical wall seam, not as part of the single hip roof seen in the aerial.",
+    "fix": "Extend the main hip roof's -u eave over the shallow rear projection at the +v end and remove its separate flat roof. Merge that projection's +v wall flush with the main block so the brick and cornice run continuously."
+   }
+  ]
  },
- "issues": [
-  {
-   "severity": "broken",
-   "problem": "The +v render is a broad cream-colored elevation, while located SV3 identifies +v as a red-brick three-bay end with pale corner trim and arched brick panels. This also makes the overview massing read like two unrelated buildings.",
-   "fix": "Rebuild +v as the compact red-brick end shown in SV3, preserving its three-bay rhythm, pale quoins/cornice, and roof relationship."
+ "renderer_signature": "c36576f8546b27d1d53acec6b50b206414bfccbea1d10950fa1c81cdd3a2c605",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "strict",
+ "timestamp": 1797900537.518027,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/619932538/20261221-164831-895125-review",
+  "usage": {
+   "input_tokens": 16326,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1600,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 17926
   },
-  {
-   "severity": "major",
-   "problem": "The +u entrance lacks the reference building\u2019s defining classical treatment: a clearly expressed pedimented center, pale corner quoins, belt courses, and a small columned/pilastered doorway surround. Dark vertical strips currently overpower the portal.",
-   "fix": "Strengthen the centered gabled risalit and add simplified pale classical trim around the entrance and building corners; remove or recolor the dark strips."
+  "usage_complete": true,
+  "duration": 25.913065910339355,
+  "run": "20261221-164401-9e0a79",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/619932538/renders/initial-check-2-pairs.jpg",
+  "overview": "data/chautauqua/buildings/619932538/renders/initial-check-2-overview.png"
+ },
+ "phase": "initial-check-2",
+ "scene_review": {
+  "id": "619932538",
+  "verdict": "ready",
+  "summary": "Immediately recognizable: long two-storey brick block, slate hip roof, gabled pavilion with oculus, pale quoins, columned portal and rounded rear bay. The gazebo sheet's -u render also shows the Pratt Avenue end wall, with arches over the ground-floor windows broadly matching the photo. Optional polish: widen the front steps, make the balcony above the portal more legible, use finer window muntins, and blend the flat-roofed rear projection into the main roof.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV1 looks straight down the plaza axis at the pedimented pavilion and portal. The only door in the inventory is the double door on entrance-risalit +u, facing 330 deg toward Miller Avenue and the plaza. The rounded bay is correctly at the rear, and no portal is duplicated or mirrored."
   },
-  {
-   "severity": "minor",
-   "problem": "The end elevations omit the characteristic shallow blind arches above the lower windows and much of the broad dentilled cornice, reducing recognition.",
-   "fix": "Add restrained raised arch panels and a continuous pale dentilled cornice on the red-brick ends."
-  }
- ]
+  "draft_hash": "2f616b09f49fe46214cb5ada4a85521eeca0c2b0b4281306309918a05b9117f6",
+  "model": "claude-opus-5-6",
+  "run": "20261221-164401-9e0a79",
+  "timestamp": 1797901245.093629
+ }
 }

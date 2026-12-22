@@ -14,8 +14,9 @@ import { createRenderLoop } from './render-loop.js';
 import { viewNearPlane } from './camera-depth.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { SharedDepthBokehPass } from './shared-depth-bokeh.js';
+import { SharedDepthGTAOPass, depthBuffer } from './shared-depth-ao.js';
+import { adaptiveResolution } from './adaptive-resolution.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
@@ -86,7 +87,7 @@ if (FREE_CAMERA) {
   controls.minDistance = 10;
 } else {
   controls = new IsoControls(camera, renderer.domElement, { azimuth: VIEW_AZIMUTH, elevation: VIEW_ELEVATION });
-  controls.minDistance = 10;
+  controls.minDistance = 17; // about 10 m above the ground
 }
 // Controls emit changes while easing as well as during a drag. Wheel input
 // must also wake IsoControls before its next update can move the camera.
@@ -225,7 +226,7 @@ function updateSunShadow(distance) {
 
 // --- Post-processing --------------------------------------------------------
 
-const composer = new EffectComposer(renderer);
+const composer = new EffectComposer(renderer, quality.postprocessing ? depthBuffer(1, 1) : undefined);
 composer.setPixelRatio(pixelRatio);
 composer.setSize(window.innerWidth, window.innerHeight);
 
@@ -234,8 +235,7 @@ composer.addPass(new RenderPass(scene, camera));
 // Do not construct disabled passes: their constructors allocate render targets.
 let gtao = null, bokeh = null, bloom = null;
 if (quality.postprocessing) {
-  gtao = new GTAOPass(scene, camera, window.innerWidth, window.innerHeight);
-  gtao.output = GTAOPass.OUTPUT.Default;
+  gtao = new SharedDepthGTAOPass(scene, camera, window.innerWidth, window.innerHeight, composer.readBuffer.depthTexture);
   gtao.blendIntensity = 0.85;
   gtao.updateGtaoMaterial({
     radius: 0.9,
@@ -249,20 +249,11 @@ if (quality.postprocessing) {
   gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4, radiusExponent: 1, rings: 2, samples: 16 });
   composer.addPass(gtao);
 
-  bokeh = new SharedDepthBokehPass(camera, gtao.depthTexture);
+  bokeh = new SharedDepthBokehPass(camera, gtao);
   composer.addPass(bokeh);
 
   bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.22, 0.7, 0.85);
   composer.addPass(bloom);
-
-  // Light pools and shader-positioned crop sprites cannot use the plain
-  // override material. Keep their underlying ground's AO and focus depth.
-  const renderAO = gtao.render.bind(gtao);
-  gtao.render = (...args) => {
-    const mask = camera.layers.mask;
-    camera.layers.disable(1);
-    try { return renderAO(...args); } finally { camera.layers.mask = mask; }
-  };
 }
 
 composer.addPass(new OutputPass());
@@ -423,7 +414,6 @@ async function build() {
   sky.scale.setScalar(skyR / 800);
   camera.far = skyR * 3; // far barely affects depth precision; near does
   camera.updateProjectionMatrix();
-  controls.minDistance = 10;
   if (!FREE_CAMERA) controls.groundHeight = groundAt;
   const shadowRes = Math.min(quality.shadowSize, L > 150 ? 4096 : 2048);
   sun.shadow.mapSize.set(shadowRes, shadowRes);
@@ -658,9 +648,14 @@ function lookAtBuilding(id, side = 'front', dist = 45, height = 8) {
 }
 if (params.has('focus')) lookAtBuilding(params.get('focus'), params.get('side') || 'front', +params.get('dist') || 45, +params.get('height') || 8);
 
-let animationTime = 0;
-function render(dt = 0) {
+const resolution = quality.adaptive ? adaptiveResolution({ pixelRatio, apply(ratio) {
+  renderer.setPixelRatio(ratio);
+  composer.setPixelRatio(ratio);
+} }) : null;
+let animationTime = 0, startupFinished = false;
+function render(dt = 0, pace = null) {
   if (graphicsLost) return;
+  if (pace && startupFinished) resolution?.frame(pace.elapsed, pace.moving);
   animationTime += dt;
   panWithKeys(dt);
   controls.update();
@@ -714,7 +709,8 @@ progress(0.96, 'lighting the scene');
 await nextFrame();
 { const tr = performance.now(); render(); timing.firstRender = Math.round(performance.now() - tr); timing.total = Math.round(performance.now()); }
 progress(1);
+startupFinished = true;
 loadingDone();
 
 // Handy for poking at the scene from the console
-window.__town = { scene, camera, renderer, composer, controls, sun, hemi, gtao, bokeh, bloom, vignette, lighting, look: LOOK, grain: GRAIN, quality, renderLoop, build, frameCamera, lookAtBuilding, get siteData() { return siteData; }, get street() { return street; }, get streaming() { return streaming; }, timing };
+window.__town = { scene, camera, renderer, composer, controls, sun, hemi, gtao, bokeh, bloom, vignette, lighting, look: LOOK, grain: GRAIN, quality, get pixelRatio() { return renderer.getPixelRatio(); }, renderLoop, build, frameCamera, lookAtBuilding, get siteData() { return siteData; }, get street() { return street; }, get streaming() { return streaming; }, timing };

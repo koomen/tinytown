@@ -35,6 +35,9 @@ def authored_features(site, path):
             garden = {k: v for k, v in source['garden'].items() if k != 'coordinates'}
             garden['position'] = point(source['garden']['coordinates'])
             feature['garden'] = garden
+        if 'items' in source:
+            feature['items'] = [{**{k: v for k, v in item.items() if k != 'coordinates'},
+                                 'at': point(item['coordinates'])} for item in source['items']]
         features.append(feature)
     return features
 

@@ -8,13 +8,14 @@ test('recentered park geometry retains its world positions and gate widths', () 
     equipment: [{position: [-1683, 634], angle: .7, coordinates: [-77.7, 42.9]}],
     garden: {position:[-1681,631], angle:-.6, entry:[-2,10]},
     holes: [[[-1680,630],[-1678,630],[-1680,632]]],
+    items: [{type:'lamp',at:[-1675,633],rotation:.4}],
     baseball: {surfaces: [{role:'infield-dirt',pts:[[-1680,630],[-1660,630],[-1660,650]],coordinates:[[-77.7,42.9]]}],
       pitcher:[-1671,639],foulLengths:[90,90],fences: [{pts: [[-1670, 640], [-1660, 650]],
       openings: [{point: [-1665, 645], width: 3}]}],
       dugouts: [{position: [-1665, 640], angle: 1.2, length: 7}]}};
   const before = structuredClone(f);
   const points = v => [...v.pts, ...v.bases, ...v.openings.map(o => o.point),
-    ...v.equipment.map(e => e.position), v.garden.position, ...v.holes.flat(), ...v.baseball.fences.flatMap(f =>
+    ...v.equipment.map(e => e.position), v.garden.position, ...v.items.map(i => i.at), ...v.holes.flat(), ...v.baseball.fences.flatMap(f =>
       [...f.pts, ...f.openings.map(o => o.point)]), ...v.baseball.dugouts.map(d => d.position),
       ...v.baseball.surfaces.flatMap(s=>s.pts),v.baseball.pitcher];
   for (const [dx, dz] of [[-724.3, 265.9], [83.4, -48.2]]) {
@@ -29,6 +30,7 @@ test('recentered park geometry retains its world positions and gate widths', () 
     assert.deepEqual(shifted.baseball.foulLengths,[90,90]);
     assert.deepEqual(shifted.equipment[0].coordinates, [-77.7, 42.9]);
     assert.deepEqual(shifted.garden.entry, [-2,10]);
+    assert.equal(shifted.items[0].rotation, .4);
   }
   assert.deepEqual(f, before, 'projection does not move authoring data');
 });

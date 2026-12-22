@@ -1,25 +1,92 @@
 {
- "verdict": "repair",
- "summary": "The miniature captures a porch-house idea, but the target is not yet strongly recognizable: its massing, veranda, roof composition, and palette diverge too far from the gray-green Christian Science House.",
- "orientation": {
-  "status": "correct",
-  "summary": "The sole modeled exterior door is on +v (SE, toward Center Avenue). This agrees with the entrance visible beneath the veranda in located SV3, with supporting oblique context from SV2; the labeled +v render places that door on the same veranda face. No duplicated principal portal appears in the inventory."
- },
- "issues": [
+ "draft_hash": "211fd0421eeee977b65e67c9a5432ae69f4a3c6748d09aeb4380152c00a4073e",
+ "frame": "de4912b59514ca1d469620569f0d73464371364ef1075270bbf3b18992c74a0d",
+ "passed": true,
+ "findings": [],
+ "geometry": [
   {
-   "severity": "major",
-   "problem": "The model reads as a long, plain rectangular block with a small end porch, unlike the reference\u2019s compact, irregular house silhouette with prominent intersecting gables.",
-   "fix": "Reshape the main mass and roof into the recognizable intersecting-gable composition, including the attic-windowed gable ends."
+   "id": "house/+v/door-0/support",
+   "finding": "Raised door has no local steps or porch; verify its external approach."
   },
   {
-   "severity": "major",
-   "problem": "The characteristic two-storey wraparound veranda is reduced and visually concentrated on one narrow end.",
-   "fix": "Extend the stacked veranda around the visible corner/long facade, using slender posts and railings as the dominant miniature feature."
+   "id": "house/sunroom/u-coplanar",
+   "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
   },
   {
-   "severity": "major",
-   "problem": "White walls, sparse trim, and token red stripes miss the gray-green clapboard, pale trim, and clearly projecting muted-red awnings.",
-   "fix": "Apply the gray-green palette and model readable awning canopies, porch trim, and paired attic windows with slightly exaggerated depth."
+   "id": "side_gable/sunroom/u-coplanar",
+   "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
   }
- ]
+ ],
+ "report": {
+  "verdict": "ready",
+  "summary": "This reads clearly as the Center Avenue porch house. It has a front gable crossed by a Pratt-side gable, two railed porch levels, red awning bands, pale siding, muted grey roofs and corner shrubs beside the brick walk. The main simplification is the Center/Pratt corner: the photos show an upper porch turning the corner above an enclosed windowed room, while the miniature reads as a squared, mostly open front porch. This softens the likeness but does not break it. The +u render is blocked by a foreground building, and the -u and -v renders are blocked by neighbours. Those elevations are therefore judged only from the overview and the SV3-matched view, and hidden parts are not counted as defects. No floating, broken or duplicated parts are visible.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV5 (looking 288 deg from the Center/Pratt corner) and SV6 (looking 23 deg along Center Avenue) both show the entry steps with red-toned rails at the southwest end of the Center Avenue porch, next to the brick chapel. That is face +v (outward 140 deg, SE), where head-on image-left is SW. The door inventory has one door on +v at 0.16 (u=-3.08), which is the same southwest end, and the overview shows the steps there. The door leaf is shaded in the photos, but the stair and porch approach settle the face and end. There is no mirrored or duplicate portal."
+  },
+  "scores": {
+   "silhouette": 4,
+   "roof": 4,
+   "materials": 4,
+   "entrance": 4,
+   "details": 4,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The upper porch reads as a straight front gallery ending squarely at the Pratt Avenue corner. SV1 and SV5 show it turning that corner, with an angled railing and eave and a visible return on the Pratt side.",
+    "fix": "On the house volume, extend the upper porch deck, railing and low porch roof around the +v/+u corner, returning about 2.5-3 m along +u. Chamfer the outer corner if supported, and keep the return within the existing massing or a shallow overhang."
+   },
+   {
+    "severity": "minor",
+    "problem": "The ground-floor porch looks open across almost the full Center Avenue front. SV1 and SV5 show an enclosed, sided room with large cream-trimmed windows at the Pratt corner beneath the upper porch.",
+    "fix": "At the +u end of the +v ground-floor porch, replace the last open bay with a pale grey-green clapboard room. Add a paired cream-trimmed window on +u and one window on +v, and end the lower railing and awning at this room."
+   },
+   {
+    "severity": "minor",
+    "problem": "The upper red band is as heavy as the lower awning, so the front reads as two equal stripes. In SV5 the upper level has only a thin red eave edge, while the lower scalloped awning dominates.",
+    "fix": "On the +v upper porch, reduce the red band to a thin eave trim about one third of its current height. Keep the full-depth red awning only beneath the upper deck."
+   }
+  ]
+ },
+ "renderer_signature": "532929cde97905dadeca84e8d17d95d43281f14986ec0b86b4054160dc12f34b",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "lenient",
+ "timestamp": 1797898353.513024,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/820059455/20261221-161209-154fb2-review",
+  "usage": {
+   "input_tokens": 13895,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 2361,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 16256
+  },
+  "usage_complete": true,
+  "duration": 24.192847728729248,
+  "run": "20261221-160611-6d02ce",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/820059455/renders/initial-check-1-pairs.jpg",
+  "overview": "data/chautauqua/buildings/820059455/renders/initial-check-1-overview.png"
+ },
+ "phase": "initial-check-1",
+ "scene_review": {
+  "id": "820059455",
+  "verdict": "ready",
+  "summary": "Recognizable from the plaza side by its front gable, two railed porch levels, red awning bands, pale siding and corner shrubs. It sits comfortably beside the brick walk at a convincing scale. The main simplification is the Pratt Avenue corner: the porch ends squarely instead of wrapping above an enclosed windowed room. The upper red band is also heavier than in the photos. No repair was applied, so both remain optional improvements. No floating or broken parts are visible.",
+  "orientation": {
+   "status": "correct",
+   "summary": "The prior source-to-face review found the entry steps at the southwest end of the Center Avenue porch in SV5 and SV6. The inventory agrees: the only door is on house +v at 0.16, outward 140\u00b0 (SE), at that same end. The photographed door leaf is shaded, but the stair approach supports the placement. There is no mirrored or duplicate entrance."
+  },
+  "draft_hash": "211fd0421eeee977b65e67c9a5432ae69f4a3c6748d09aeb4380152c00a4073e",
+  "model": "claude-opus-5-6",
+  "run": "20261221-160611-6d02ce",
+  "timestamp": 1797898968.1118112
+ }
 }

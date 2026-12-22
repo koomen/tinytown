@@ -1,31 +1,577 @@
 {
- "blueprint_json": "{\"wall\":\"#99543f\",\"trim\":\"#eee7d4\",\"roofColor\":\"#77756a\",\"volumes\":[{\"id\":\"cafe\",\"u\":[-7.2,7.2],\"v\":[-14.4,14.2],\"height\":3.5,\"roof\":{\"type\":\"hip\",\"ridge\":\"v\",\"pitch\":0.18,\"maxH\":1.8,\"overhang\":0.45},\"cornice\":{\"height\":0.22,\"overhang\":0.16,\"color\":\"#eee7d4\",\"dentils\":false},\"plinth\":{\"height\":0.2,\"color\":\"#8c8171\"},\"faces\":{\"+v\":{\"storeys\":[{\"y\":0.65,\"windows\":{\"type\":\"rect\",\"w\":1.7,\"h\":2.1,\"at\":[0.13,0.6,0.82],\"trim\":\"#eee7d4\",\"glass\":\"#61716a\",\"interior\":false}}],\"doors\":[{\"at\":0.34,\"type\":\"double\",\"w\":1.65,\"h\":2.5,\"color\":\"#445b4c\",\"surround\":\"#eee7d4\",\"surroundW\":0.12}],\"awnings\":[{\"range\":[0.04,0.94],\"y\":3.05,\"depth\":1.8,\"color\":\"#b74239\"}],\"signs\":[{\"text\":\"BRICK WALK CAF\u00c9\",\"style\":\"green\",\"at\":0.35,\"y\":2.72,\"w\":3.1,\"h\":0.35}]},\"-u\":{\"storeys\":[{\"y\":0.75,\"windows\":{\"type\":\"rect\",\"w\":1.55,\"h\":1.85,\"at\":[0.09,0.21,0.34,0.78,0.9],\"trim\":\"#eee7d4\",\"glass\":\"#62766e\",\"interior\":false}}],\"awnings\":[{\"range\":[0.03,0.4],\"y\":3.02,\"depth\":1.45,\"color\":\"#b74239\"},{\"range\":[0.72,0.97],\"y\":3.02,\"depth\":1.45,\"color\":\"#b74239\"}]},\"+u\":{\"storeys\":[{\"y\":1.2,\"windows\":{\"type\":\"rect\",\"w\":1.2,\"h\":1.25,\"at\":[0.18,0.36],\"trim\":\"#ddd9cb\",\"glass\":\"#69746d\",\"interior\":false}}],\"doors\":[{\"at\":0.76,\"type\":\"garage\",\"w\":2.8,\"h\":2.65,\"color\":\"#d9ddd5\"},{\"at\":0.54,\"type\":\"rect\",\"w\":0.95,\"h\":2.25,\"color\":\"#7c8174\"}]},\"-v\":{\"storeys\":[{\"y\":0.8,\"windows\":{\"type\":\"rect\",\"w\":1.4,\"h\":1.8,\"at\":[0.24,0.52,0.8],\"trim\":\"#eee7d4\",\"glass\":\"#66756b\",\"interior\":false}}],\"awnings\":[{\"range\":[0.12,0.9],\"y\":2.95,\"depth\":1.35,\"color\":\"#b74239\"}]}}},{\"id\":\"walk_bay\",\"u\":[-7.3,-3.5],\"v\":[-0.8,5.4],\"height\":3.55,\"roof\":{\"type\":\"gable\",\"ridge\":\"u\",\"pitch\":0.23,\"maxH\":1.35,\"overhang\":0.3,\"gableColor\":\"#eee7d4\"},\"faces\":{\"-u\":{\"storeys\":[{\"y\":0.75,\"windows\":{\"type\":\"rect\",\"w\":1.35,\"h\":2.05,\"at\":[0.2,0.5,0.8],\"trim\":\"#eee7d4\",\"glass\":\"#62766e\",\"interior\":false}}]}}}],\"details\":[]}",
- "patch_json": "",
- "cues": [
-  "Low, elongated brick caf\u00e9 with a broad muted hip roof.",
-  "Deep red canvas awnings along public-facing elevations.",
-  "Cream fascia and grouped, divided-light windows.",
-  "Small cream-trimmed gable facing Clark Brick Walk.",
-  "Plain Roberts Avenue service elevation with pale loading door."
+ "response": {
+  "blueprint_json": "",
+  "patch_json": "{\"base_hash\":\"eba80cc8e9e3934aaae9b5c23cce8b6b942017ff0e750d319b4132841b82442a\",\"operations\":[{\"op\":\"replace\",\"path\":\"/volumes/@walk_bay/u\",\"value\":[-7.55,-1.2]},{\"op\":\"replace\",\"path\":\"/volumes/@walk_bay/v\",\"value\":[2.4,8.2]},{\"op\":\"add\",\"path\":\"/volumes/@walk_bay/cornice\",\"value\":{\"height\":0.22,\"overhang\":0.12,\"color\":\"#eee7d4\",\"dentils\":false}},{\"op\":\"replace\",\"path\":\"/volumes/@cafe/faces/-u/storeys/0/windows/at\",\"value\":[0.27,0.38,0.49,0.85,0.95]},{\"op\":\"replace\",\"path\":\"/volumes/@cafe/faces/-u/awnings/0/range\",\"value\":[0.225,0.42]},{\"op\":\"replace\",\"path\":\"/volumes/@cafe/faces/-u/awnings/1/range\",\"value\":[0.81,0.98]},{\"op\":\"add\",\"path\":\"/volumes/@cafe/faces/+u/porches\",\"value\":[{\"style\":\"open\",\"range\":[0.02,0.4],\"d\":3.4,\"height\":2.4,\"floorH\":0.45,\"posts\":5,\"postColor\":\"#8a6a48\",\"floorColor\":\"#a27a52\",\"roof\":\"shed\",\"pitch\":0.06,\"roofColor\":\"#8b8172\",\"railing\":false,\"steps\":0}]},{\"op\":\"add\",\"path\":\"/volumes/-\",\"value\":{\"id\":\"north_bay\",\"u\":[-7.55,-2.8],\"v\":[-13.4,-8.2],\"height\":3.55,\"roof\":{\"type\":\"gable\",\"ridge\":\"u\",\"pitch\":0.23,\"maxH\":0.95,\"overhang\":0.3,\"gableColor\":\"#eee7d4\"},\"cornice\":{\"height\":0.22,\"overhang\":0.12,\"color\":\"#eee7d4\",\"dentils\":false},\"faces\":{\"-u\":{\"storeys\":[{\"y\":0.75,\"windows\":{\"type\":\"rect\",\"w\":1.35,\"h\":2.05,\"at\":[0.28,0.72],\"trim\":\"#eee7d4\",\"glass\":\"#62766e\",\"interior\":false}}]}}}},{\"op\":\"add\",\"path\":\"/volumes/-\",\"value\":{\"id\":\"umbrella_pole_a\",\"u\":[-10.2,-10.0],\"v\":[-3.6,-3.4],\"height\":2.3,\"wall\":\"#6b5a45\",\"wallMaterial\":\"plaster\",\"roof\":{\"type\":\"flat\",\"lip\":false},\"faces\":{}}},{\"op\":\"add\",\"path\":\"/volumes/-\",\"value\":{\"id\":\"umbrella_a\",\"u\":[-11.05,-9.15],\"v\":[-4.45,-2.55],\"bottom\":2.13,\"height\":2.25,\"wall\":\"#b9cfa8\",\"wallMaterial\":\"plaster\",\"roof\":{\"type\":\"hip\",\"ridge\":\"v\",\"pitch\":0.27,\"maxH\":0.5,\"overhang\":0.1,\"color\":\"#b9cfa8\"},\"faces\":{}}},{\"op\":\"add\",\"path\":\"/volumes/-\",\"value\":{\"id\":\"umbrella_pole_b\",\"u\":[-10.2,-10.0],\"v\":[0.9,1.1],\"height\":2.3,\"wall\":\"#6b5a45\",\"wallMaterial\":\"plaster\",\"roof\":{\"type\":\"flat\",\"lip\":false},\"faces\":{}}},{\"op\":\"add\",\"path\":\"/volumes/-\",\"value\":{\"id\":\"umbrella_b\",\"u\":[-11.05,-9.15],\"v\":[0.05,1.95],\"bottom\":2.13,\"height\":2.25,\"wall\":\"#b9cfa8\",\"wallMaterial\":\"plaster\",\"roof\":{\"type\":\"hip\",\"ridge\":\"v\",\"pitch\":0.27,\"maxH\":0.5,\"overhang\":0.1,\"color\":\"#b9cfa8\"},\"faces\":{}}},{\"op\":\"add\",\"path\":\"/volumes/-\",\"value\":{\"id\":\"umbrella_pole_c\",\"u\":[-10.2,-10.0],\"v\":[6.4,6.6],\"height\":2.3,\"wall\":\"#6b5a45\",\"wallMaterial\":\"plaster\",\"roof\":{\"type\":\"flat\",\"lip\":false},\"faces\":{}}},{\"op\":\"add\",\"path\":\"/volumes/-\",\"value\":{\"id\":\"umbrella_c\",\"u\":[-11.05,-9.15],\"v\":[5.55,7.45],\"bottom\":2.13,\"height\":2.25,\"wall\":\"#b9cfa8\",\"wallMaterial\":\"plaster\",\"roof\":{\"type\":\"hip\",\"ridge\":\"v\",\"pitch\":0.27,\"maxH\":0.5,\"overhang\":0.1,\"color\":\"#b9cfa8\"},\"faces\":{}}},{\"op\":\"replace\",\"path\":\"/details\",\"value\":[{\"type\":\"stair\",\"u\":9,\"v\":14.53,\"dir\":[0,-1],\"length\":0.9,\"height\":0.45,\"w\":2.6,\"y\":0,\"color\":\"#a27a52\",\"railing\":false}]}]}",
+  "cues": [
+   "Long, low red-brick caf\u00e9 under a broad grey hipped roof",
+   "Two cream pedimented cross gables facing Clark Brick Walk",
+   "Deep red fabric awnings on the plaza, walk and north sides",
+   "Pale green patio umbrellas along the brick walk",
+   "Raised timber deck with a covered pergola on the east side"
+  ],
+  "references_used": [
+   "MAP",
+   "SV2",
+   "SV3",
+   "SV5",
+   "SV6",
+   "AERIAL"
+  ],
+  "uncertainties": [
+   "The exact door position under the +v awning is hidden by the kiosk and shade; the baseline door is retained.",
+   "A doorway on the -u patio front is plausible but not legible in SV2, so none was added.",
+   "Gable positions on -u are estimated from SV2 and SV6 sightlines. The north gable is set slightly in from the corner so it meets the hip roof cleanly.",
+   "SV1 is blocked by trees, so the +u service door, garage door and windows remain baseline inferences. The deck's depth and length are approximate.",
+   "The octagonal coffee kiosk with a cupola in SV3 appears as a separate structure on the map and is not modeled here.",
+   "SV4 mainly shows the neighbouring columned building and SV5 the yellow porch building; their architecture was not used."
+  ],
+  "entrance_plan": [
+   {
+    "volume": "cafe",
+    "face": "+v",
+    "role": "principal: awning-covered entrance from the Miller Avenue plaza",
+    "evidence": [
+     "MAP",
+     "SV3"
+    ],
+    "confidence": "inferred"
+   },
+   {
+    "volume": "cafe",
+    "face": "+u",
+    "role": "secondary: service door and garage door on the Roberts Avenue side, retained from baseline",
+    "evidence": [
+     "MAP"
+    ],
+    "confidence": "unknown"
+   },
+   {
+    "volume": "cafe",
+    "face": "-u",
+    "role": "secondary: possible patio access from Clark Brick Walk, not modeled as a door",
+    "evidence": [
+     "SV2",
+     "SV6"
+    ],
+    "confidence": "unknown"
+   }
+  ]
+ },
+ "error": null,
+ "raw": "runs/model-calls/chautauqua/820059474/20261221-155228-4e84de-author/response.json",
+ "started_at": 1797897148.1630561,
+ "finished_at": 1797897216.688184,
+ "elapsed_seconds": 68.52512788772583,
+ "duration": 68.52512788772583,
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "directory": "runs/model-calls/chautauqua/820059474/20261221-155228-4e84de-author",
+ "thread_id": null,
+ "command": [
+  "anthropic.messages.stream",
+  "claude-opus-5-6"
  ],
- "references_used": [
-  "MAP",
-  "SV1",
-  "SV2",
-  "SV3",
-  "SV4\u0bc8\u0baf"
+ "usage": {
+  "input_tokens": 26636,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 18144,
+  "output_tokens": 7685,
+  "reasoning_output_tokens": 0,
+  "total_tokens": 34321
+ },
+ "usage_complete": true,
+ "completed_turns": 1,
+ "failed": false,
+ "returncode": 0,
+ "role": "author",
+ "building": "820059474",
+ "model_alias": "claude-opus-5-6",
+ "run": "20261221-155228-ed9797",
+ "attempts": [],
+ "number": 0,
+ "packet_hash": "f6c97ec7d3dff76b9432e30cce2cb6086cf056614d276e27059c4377b5cf6014",
+ "frame": "19e43f54ba84048f08872907c9bc97b64642283221cf0a198494554dd86ae234",
+ "timestamp": 1797897216.688732,
+ "blueprint": {
+  "wall": "#99543f",
+  "trim": "#eee7d4",
+  "roofColor": "#77756a",
+  "volumes": [
+   {
+    "id": "cafe",
+    "u": [
+     -7.2,
+     7.2
+    ],
+    "v": [
+     -14.4,
+     14.2
+    ],
+    "height": 3.5,
+    "roof": {
+     "type": "hip",
+     "ridge": "v",
+     "pitch": 0.18,
+     "maxH": 1.8,
+     "overhang": 0.45
+    },
+    "cornice": {
+     "height": 0.22,
+     "overhang": 0.16,
+     "color": "#eee7d4",
+     "dentils": false
+    },
+    "plinth": {
+     "height": 0.2,
+     "color": "#8c8171"
+    },
+    "faces": {
+     "+v": {
+      "storeys": [
+       {
+        "y": 0.65,
+        "windows": {
+         "type": "rect",
+         "w": 1.7,
+         "h": 2.1,
+         "at": [
+          0.13,
+          0.6,
+          0.82
+         ],
+         "trim": "#eee7d4",
+         "glass": "#61716a",
+         "interior": false
+        }
+       }
+      ],
+      "doors": [
+       {
+        "at": 0.34,
+        "type": "double",
+        "w": 1.65,
+        "h": 2.5,
+        "color": "#445b4c",
+        "surround": "#eee7d4",
+        "surroundW": 0.12
+       }
+      ],
+      "awnings": [
+       {
+        "range": [
+         0.04,
+         0.94
+        ],
+        "y": 3.05,
+        "depth": 1.8,
+        "color": "#b74239"
+       }
+      ],
+      "signs": [
+       {
+        "text": "BRICK WALK CAF\u00c9",
+        "style": "green",
+        "at": 0.35,
+        "y": 2.72,
+        "w": 3.1,
+        "h": 0.35
+       }
+      ]
+     },
+     "-u": {
+      "storeys": [
+       {
+        "y": 0.75,
+        "windows": {
+         "type": "rect",
+         "w": 1.55,
+         "h": 1.85,
+         "at": [
+          0.27,
+          0.38,
+          0.49,
+          0.85,
+          0.95
+         ],
+         "trim": "#eee7d4",
+         "glass": "#62766e",
+         "interior": false
+        }
+       }
+      ],
+      "awnings": [
+       {
+        "range": [
+         0.225,
+         0.42
+        ],
+        "y": 3.02,
+        "depth": 1.45,
+        "color": "#b74239"
+       },
+       {
+        "range": [
+         0.81,
+         0.98
+        ],
+        "y": 3.02,
+        "depth": 1.45,
+        "color": "#b74239"
+       }
+      ]
+     },
+     "+u": {
+      "storeys": [
+       {
+        "y": 1.2,
+        "windows": {
+         "type": "rect",
+         "w": 1.2,
+         "h": 1.25,
+         "at": [
+          0.18,
+          0.36
+         ],
+         "trim": "#ddd9cb",
+         "glass": "#69746d",
+         "interior": false
+        }
+       }
+      ],
+      "doors": [
+       {
+        "at": 0.76,
+        "type": "garage",
+        "w": 2.8,
+        "h": 2.65,
+        "color": "#d9ddd5"
+       },
+       {
+        "at": 0.54,
+        "type": "rect",
+        "w": 0.95,
+        "h": 2.25,
+        "color": "#7c8174"
+       }
+      ],
+      "porches": [
+       {
+        "style": "open",
+        "range": [
+         0.02,
+         0.4
+        ],
+        "d": 3.4,
+        "height": 2.4,
+        "floorH": 0.45,
+        "posts": 5,
+        "postColor": "#8a6a48",
+        "floorColor": "#a27a52",
+        "roof": "shed",
+        "pitch": 0.06,
+        "roofColor": "#8b8172",
+        "railing": false,
+        "steps": 0
+       }
+      ]
+     },
+     "-v": {
+      "storeys": [
+       {
+        "y": 0.8,
+        "windows": {
+         "type": "rect",
+         "w": 1.4,
+         "h": 1.8,
+         "at": [
+          0.24,
+          0.52,
+          0.8
+         ],
+         "trim": "#eee7d4",
+         "glass": "#66756b",
+         "interior": false
+        }
+       }
+      ],
+      "awnings": [
+       {
+        "range": [
+         0.12,
+         0.9
+        ],
+        "y": 2.95,
+        "depth": 1.35,
+        "color": "#b74239"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "walk_bay",
+    "u": [
+     -7.55,
+     -1.2
+    ],
+    "v": [
+     2.4,
+     8.2
+    ],
+    "height": 3.55,
+    "roof": {
+     "type": "gable",
+     "ridge": "u",
+     "pitch": 0.23,
+     "maxH": 1.35,
+     "overhang": 0.3,
+     "gableColor": "#eee7d4"
+    },
+    "faces": {
+     "-u": {
+      "storeys": [
+       {
+        "y": 0.75,
+        "windows": {
+         "type": "rect",
+         "w": 1.35,
+         "h": 2.05,
+         "at": [
+          0.2,
+          0.5,
+          0.8
+         ],
+         "trim": "#eee7d4",
+         "glass": "#62766e",
+         "interior": false
+        }
+       }
+      ]
+     }
+    },
+    "cornice": {
+     "height": 0.22,
+     "overhang": 0.12,
+     "color": "#eee7d4",
+     "dentils": false
+    }
+   },
+   {
+    "id": "north_bay",
+    "u": [
+     -7.55,
+     -2.8
+    ],
+    "v": [
+     -13.4,
+     -8.2
+    ],
+    "height": 3.55,
+    "roof": {
+     "type": "gable",
+     "ridge": "u",
+     "pitch": 0.23,
+     "maxH": 0.95,
+     "overhang": 0.3,
+     "gableColor": "#eee7d4"
+    },
+    "cornice": {
+     "height": 0.22,
+     "overhang": 0.12,
+     "color": "#eee7d4",
+     "dentils": false
+    },
+    "faces": {
+     "-u": {
+      "storeys": [
+       {
+        "y": 0.75,
+        "windows": {
+         "type": "rect",
+         "w": 1.35,
+         "h": 2.05,
+         "at": [
+          0.28,
+          0.72
+         ],
+         "trim": "#eee7d4",
+         "glass": "#62766e",
+         "interior": false
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "umbrella_pole_a",
+    "u": [
+     -10.2,
+     -10.0
+    ],
+    "v": [
+     -3.6,
+     -3.4
+    ],
+    "height": 2.3,
+    "wall": "#6b5a45",
+    "wallMaterial": "plaster",
+    "roof": {
+     "type": "flat",
+     "lip": false
+    },
+    "faces": {}
+   },
+   {
+    "id": "umbrella_a",
+    "u": [
+     -11.05,
+     -9.15
+    ],
+    "v": [
+     -4.45,
+     -2.55
+    ],
+    "bottom": 2.13,
+    "height": 2.25,
+    "wall": "#b9cfa8",
+    "wallMaterial": "plaster",
+    "roof": {
+     "type": "hip",
+     "ridge": "v",
+     "pitch": 0.27,
+     "maxH": 0.5,
+     "overhang": 0.1,
+     "color": "#b9cfa8"
+    },
+    "faces": {}
+   },
+   {
+    "id": "umbrella_pole_b",
+    "u": [
+     -10.2,
+     -10.0
+    ],
+    "v": [
+     0.9,
+     1.1
+    ],
+    "height": 2.3,
+    "wall": "#6b5a45",
+    "wallMaterial": "plaster",
+    "roof": {
+     "type": "flat",
+     "lip": false
+    },
+    "faces": {}
+   },
+   {
+    "id": "umbrella_b",
+    "u": [
+     -11.05,
+     -9.15
+    ],
+    "v": [
+     0.05,
+     1.95
+    ],
+    "bottom": 2.13,
+    "height": 2.25,
+    "wall": "#b9cfa8",
+    "wallMaterial": "plaster",
+    "roof": {
+     "type": "hip",
+     "ridge": "v",
+     "pitch": 0.27,
+     "maxH": 0.5,
+     "overhang": 0.1,
+     "color": "#b9cfa8"
+    },
+    "faces": {}
+   },
+   {
+    "id": "umbrella_pole_c",
+    "u": [
+     -10.2,
+     -10.0
+    ],
+    "v": [
+     6.4,
+     6.6
+    ],
+    "height": 2.3,
+    "wall": "#6b5a45",
+    "wallMaterial": "plaster",
+    "roof": {
+     "type": "flat",
+     "lip": false
+    },
+    "faces": {}
+   },
+   {
+    "id": "umbrella_c",
+    "u": [
+     -11.05,
+     -9.15
+    ],
+    "v": [
+     5.55,
+     7.45
+    ],
+    "bottom": 2.13,
+    "height": 2.25,
+    "wall": "#b9cfa8",
+    "wallMaterial": "plaster",
+    "roof": {
+     "type": "hip",
+     "ridge": "v",
+     "pitch": 0.27,
+     "maxH": 0.5,
+     "overhang": 0.1,
+     "color": "#b9cfa8"
+    },
+    "faces": {}
+   }
+  ],
+  "details": [
+   {
+    "type": "stair",
+    "u": 9,
+    "v": 14.53,
+    "dir": [
+     0,
+     -1
+    ],
+    "length": 0.9,
+    "height": 0.45,
+    "w": 2.6,
+    "y": 0,
+    "color": "#a27a52",
+    "railing": false
+   }
+  ]
+ },
+ "validation_errors": [],
+ "cues": [
+  "Long, low red-brick caf\u00e9 under a broad grey hipped roof",
+  "Two cream pedimented cross gables facing Clark Brick Walk",
+  "Deep red fabric awnings on the plaza, walk and north sides",
+  "Pale green patio umbrellas along the brick walk",
+  "Raised timber deck with a covered pergola on the east side"
  ],
  "uncertainties": [
-  "Principal customer entry on +v is inferred beneath the awning; the foreground kiosk obscures its exact position.",
-  "Clark Brick Walk gable position and concealed window rhythms are approximate; no separate west entrance is confidently resolved.",
-  "The freestanding kiosk in SV3 is outside the caf\u00e9 footprint and omitted.",
-  "Service pedestrian-door position and partly obscured north elevation are approximate."
+  "The exact door position under the +v awning is hidden by the kiosk and shade; the baseline door is retained.",
+  "A doorway on the -u patio front is plausible but not legible in SV2, so none was added.",
+  "Gable positions on -u are estimated from SV2 and SV6 sightlines. The north gable is set slightly in from the corner so it meets the hip roof cleanly.",
+  "SV1 is blocked by trees, so the +u service door, garage door and windows remain baseline inferences. The deck's depth and length are approximate.",
+  "The octagonal coffee kiosk with a cupola in SV3 appears as a separate structure on the map and is not modeled here.",
+  "SV4 mainly shows the neighbouring columned building and SV5 the yellow porch building; their architecture was not used."
  ],
  "entrance_plan": [
   {
    "volume": "cafe",
    "face": "+v",
-   "role": "principal customer entrance",
+   "role": "principal: awning-covered entrance from the Miller Avenue plaza",
    "evidence": [
     "MAP",
     "SV3"
@@ -35,12 +581,22 @@
   {
    "volume": "cafe",
    "face": "+u",
-   "role": "secondary service and loading access",
+   "role": "secondary: service door and garage door on the Roberts Avenue side, retained from baseline",
    "evidence": [
-    "MAP",
-    "SV1"
+    "MAP"
    ],
-   "confidence": "observed"
+   "confidence": "unknown"
+  },
+  {
+   "volume": "cafe",
+   "face": "-u",
+   "role": "secondary: possible patio access from Clark Brick Walk, not modeled as a door",
+   "evidence": [
+    "SV2",
+    "SV6"
+   ],
+   "confidence": "unknown"
   }
- ]
+ ],
+ "draft_hash": "824ff328339367dcde0d4305124e4fede5babdcad731e35f1008ae4e980dc547"
 }

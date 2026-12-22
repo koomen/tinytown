@@ -1,25 +1,79 @@
 {
- "verdict": "repair",
- "summary": "Recognizable gray-green St. Elmo massing and lively Victorian roofline, but the defining entrance and veranda composition is modeled as large blank projections, weakening both charm and identification.",
- "orientation": {
-  "status": "correct",
-  "summary": "The located SV1 looks inward toward the NE-facing +u fa\u00e7ade and shows the raised principal entrance beneath the prominent gable; the model\u2019s actual inventory places the sole brown double principal door on +u toward Pratt Avenue. The two -u doors align with the secondary canopy/terrace access visible in located SV2, so they do not duplicate the principal portal. SV3 depicts the separate chapel and is not entrance evidence."
+ "draft_hash": "33ab2e6f157b13eb64eb5ecceaef61baaf21b557062b24ca155fdb80f898aa0f",
+ "frame": "ee83fcec7327b5fc6fa2fae9fb0ed23e54c3da3a5fe65e22858dee5c7e26eb4c",
+ "passed": true,
+ "findings": [],
+ "geometry": [],
+ "report": {
+  "verdict": "ready",
+  "summary": "The miniature is immediately recognizable as The St. Elmo. The tall central front gable with its arched attic window, the red-capped corner turret, the raised white-railed porch, the red steps and sign, and the long grey dormered block all read clearly and suit the diorama style. The remaining edits are refinements. The -u render is blocked by a neighbouring building, so the Wythe Avenue balconies, canopy and service doors cannot be checked visually. No photograph clearly shows the +v elevation: SV3 shows the Christian Science Chapel and SV4 is a gallery interior, so neither was used as evidence for this building.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV1 stands NE of the building across the lawn and looks 230 deg (SW), so it sees the +u face (outward 49 deg, Pratt Avenue). It shows the red steps, wood doors and St. Elmo sign centred under the tall gable. The door inventory matches: the brown double door on principal-gable is on +u at uv (22.5, 0), outward 49 deg. The turret is at image-left in SV1, which is SE, and the render places it at the same +u/+v corner, so the front is not mirrored. The three -u doors are pale secondary doors. SV5 supports service doors and a green-canopied entry on that side, while the door on main at -u is unverified. None of them duplicates the principal portal."
+  },
+  "scores": {
+   "silhouette": 4,
+   "roof": 4,
+   "materials": 4,
+   "entrance": 4,
+   "details": 3,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The -v (Ames Avenue) gable at the Wythe corner shows only plain windows on its visible upper levels. SV5 shows stacked projecting balconies on this gable as well as on the -u gable around the corner.",
+    "fix": "On the -v face of the Wythe-end cross gable, add centred projecting balconies with white railings and posts at the attic level and the two floors below, matching the -u balconies of wythe-corner-gable."
+   },
+   {
+    "severity": "minor",
+    "problem": "The front gable reads as having one strong balcony, with the arched attic window almost flush above it. SV1 shows two stacked balconies: a small one at the arched window and a wider one below.",
+    "fix": "On principal-gable +u, add a shallow projecting balcony with a white railing directly beneath the arched attic window, and keep the wider balcony on the floor below."
+   },
+   {
+    "severity": "minor",
+    "problem": "The roof dormers on the main block read as a continuous glazed strip, especially from +v, because their gable fronts are dark and low. The aerial shows distinct, steep triangular dormers.",
+    "fix": "On both the +v and -v dormer rows of main, separate the dormers slightly, steepen their gable roofs, narrow the windows, and give each front a light-grey clad triangular gable with white trim."
+   }
+  ]
  },
- "issues": [
-  {
-   "severity": "major",
-   "problem": "On +u, the principal-entry bay reads as a tall, featureless beige slab; the raised double doors are effectively concealed despite being present in the inventory.",
-   "fix": "Expose and emphasize the brown double doors with a short stair, landing, canopy/sign band, and strong ivory trim beneath the central entrance gable."
+ "renderer_signature": "c36576f8546b27d1d53acec6b50b206414bfccbea1d10950fa1c81cdd3a2c605",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "strict",
+ "timestamp": 1797903080.494594,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/680211975/20261221-173055-79209e-review",
+  "usage": {
+   "input_tokens": 14611,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 1228,
+   "output_tokens": 2319,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 16930
   },
-  {
-   "severity": "major",
-   "problem": "The broad veranda and stacked open balconies that characterize the photographed fa\u00e7ades are reduced to small railings and blank box-like projections, especially on +u and -u.",
-   "fix": "Replace the blank projections with visibly open, column-supported porches and stacked railed balconies, prioritizing their silhouette over exact bay counts."
+  "usage_complete": true,
+  "duration": 24.565578937530518,
+  "run": "20261221-172927-c125c2",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/680211975/renders/initial-check-2-pairs.jpg",
+  "overview": "data/chautauqua/buildings/680211975/renders/initial-check-2-overview.png"
+ },
+ "phase": "initial-check-2",
+ "scene_review": {
+  "id": "680211975",
+  "verdict": "ready",
+  "summary": "The St. Elmo is immediately recognizable from Pratt Avenue. The tall central gable with its arched attic window, the red-capped corner turret, the white-railed raised porch, the red steps and sign, and the long grey dormered block all read well at diorama scale. Grey clapboard, white trim and brownish roofs suit the photo and the neighbouring buildings. Minor simplifications remain because the repair was not applied: the arched attic window lacks a distinct small balcony of its own, the roof dormers merge into a near-continuous glazed strip, and the visible upper part of the Ames Avenue gable at the Wythe corner has plain windows instead of stacked balconies. None of these harms the silhouette or counts as a blocking defect. The Wythe Avenue side is hidden by a neighbour in its render, so its balconies and service doors could not be checked visually.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV1 looks southwest across the lawn at the +u face (outward 49 deg, NE, Pratt Avenue) and shows the red steps, wood doors and sign centred under the tall gable. The door inventory matches, with a brown double door centred on principal-gable +u at uv (22.5, 0), and the render shows it in the same place. The turret is at image-left in both photo and render, so the front is not mirrored. The three other doors are pale secondary doors on -u, facing Wythe Avenue. The one on the main block has no supporting evidence, but none duplicates the principal portal."
   },
-  {
-   "severity": "minor",
-   "problem": "The long fa\u00e7ades are overly flat and repetitive compared with the reference\u2019s layered bays, porch shadows, and projecting corner volumes.",
-   "fix": "Add modest depth to selected bays and porch roofs while retaining the coherent simplified miniature style."
-  }
- ]
+  "draft_hash": "33ab2e6f157b13eb64eb5ecceaef61baaf21b557062b24ca155fdb80f898aa0f",
+  "model": "claude-opus-5-6",
+  "run": "20261221-172927-c125c2",
+  "timestamp": 1797903131.692183
+ }
 }

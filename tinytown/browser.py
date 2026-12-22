@@ -17,7 +17,9 @@ never discovered or opened.
 browser.mjs and the supervisor use; it is not meant to be typed by hand.
 
 Environment: PIPELINE_BROWSER_STATE_DIR relocates the state directory (tests and
-the supervisor use it); PIPELINE_PYTHON selects the Python that browser.mjs
+the supervisor use it); PIPELINE_BROWSER_GRAPHICS names the ANGLE backend a new
+browser starts with (default `swiftshader`, which renders the same everywhere;
+`metal` uses a Mac's GPU and is faster, above all with several tabs open); PIPELINE_PYTHON selects the Python that browser.mjs
 spawns for the bridge. `websocket` (websocket-client) is imported lazily so the
 module imports with bare python3.
 """
@@ -48,6 +50,7 @@ from .state import atomic_json
 STATE_DIR = Path(os.environ.get('PIPELINE_BROWSER_STATE_DIR', ROOT / 'runs/headless-browser'))
 RUNTIME = ROOT / 'runs/headless-browser/runtime'
 PROVIDER = 'headless-chromium'
+GRAPHICS = os.environ.get('PIPELINE_BROWSER_GRAPHICS', 'swiftshader')
 PLAYWRIGHT_VERSION = '1.62.0'
 WEBSOCKET_CLIENT_VERSION = '1.8.0'
 LOCK_SECONDS = 45
@@ -364,7 +367,7 @@ def serve(key):
                 chromium_sandbox=True, timeout=25000, args=[
                     '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0',
                     '--enable-automation',
-                    '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
+                    '--use-gl=angle', f'--use-angle={GRAPHICS}', '--enable-unsafe-swiftshader',
                     '--max-active-webgl-contexts=32', '--disable-background-networking',
                     '--no-first-run', '--no-default-browser-check', '--mute-audio',
                     # Offline exports call gc() between tiles: V8 sizes its heap from
@@ -374,7 +377,7 @@ def serve(key):
                 port, endpoint = (profile / 'DevToolsActivePort').read_text().splitlines()[:2]
                 record = {'provider': PROVIDER, 'key': key, 'pid': os.getpid(), 'port': int(port),
                           'profile': str(profile), 'webSocketDebuggerUrl': f'ws://127.0.0.1:{port}{endpoint}',
-                          'started_at': time.time(), 'headless': True, 'graphics': 'swiftshader',
+                          'started_at': time.time(), 'headless': True, 'graphics': GRAPHICS,
                           'version': context.browser.version}
                 atomic_json(STATE_DIR / 'browser.json', record)
                 last_used = time.monotonic()
@@ -543,7 +546,7 @@ class Tab:
             time.sleep(0.25)
         return False
 
-    def wait_town(self, timeout=90):
+    def wait_town(self, timeout=240):
         """Block until the viewer has built the village (window.__town.street)."""
         t0 = time.time()
         while time.time() - t0 < timeout:

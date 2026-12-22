@@ -1,55 +1,1214 @@
 {
- "blueprint_json": "",
- "patch_json": "{\"base_hash\":\"c1126f5234daf7b78813c5a1a5191efb694d3fd072687dedbe58562c5d774fa0\",\"operations\":[{\"op\":\"replace\",\"path\":\"/volumes/@south_bookstore/roof/maxH\",\"value\":1.5},{\"op\":\"replace\",\"path\":\"/volumes/@south_bookstore/cornice/height\",\"value\":0.45},{\"op\":\"replace\",\"path\":\"/volumes/@south_bookstore/faces/+v/storeys/0/windows\",\"value\":{\"type\":\"rect\",\"w\":5.15,\"h\":3.65,\"at\":[0.125,0.375,0.625,0.875],\"trim\":\"#f1ecdf\",\"glass\":\"#688381\",\"mullions\":true,\"frameW\":0.14,\"interior\":false}},{\"op\":\"replace\",\"path\":\"/volumes/@south_bookstore/faces/+v/pilasters\",\"value\":{\"at\":[0.015,0.25,0.5,0.75,0.985],\"w\":0.45,\"d\":0.15,\"height\":4.4,\"color\":\"#a65f49\",\"cap\":\"#eee7d7\"}},{\"op\":\"replace\",\"path\":\"/volumes/@hall/cornice\",\"value\":{\"height\":0.55,\"overhang\":0.35,\"color\":\"#eee7d7\",\"dentils\":false}},{\"op\":\"replace\",\"path\":\"/volumes/@hall/faces/-v/storeys/0/windows\",\"value\":{\"type\":\"arch\",\"w\":2.7,\"h\":4.65,\"at\":[0.23,0.5,0.77],\"trim\":\"#eee7d7\",\"glass\":\"#667874\",\"frameW\":0.14,\"mullions\":true,\"interior\":false}},{\"op\":\"replace\",\"path\":\"/volumes/@hall/faces/-u/storeys/0/windows\",\"value\":{\"type\":\"arch\",\"w\":2.1,\"h\":4.3,\"at\":[0.09,0.31,0.48,0.69,0.92],\"trim\":\"#eee7d7\",\"glass\":\"#647776\",\"frameW\":0.14,\"mullions\":true,\"interior\":false}},{\"op\":\"add\",\"path\":\"/volumes/@hall/faces/-u/pilasters\",\"value\":{\"at\":[0.15,0.295,0.44,0.585,0.73,0.87],\"w\":0.35,\"d\":0.2,\"height\":5.85,\"color\":\"#eee7d7\",\"cap\":\"#eee7d7\"}}]}",
- "cues": [
-  "L-shaped warm-brick hall and lower southeast bookstore wing.",
-  "Broad cream-framed bookstore glazing beneath a shallow front gable.",
-  "Tall arched hall windows and strengthened cream cornice rhythm.",
-  "Public entrances remain on Clark Brick Walk."
+ "response": {
+  "blueprint_json": "",
+  "patch_json": "{\"base_hash\":\"35a74ddeca901f4b3b7cf10df928ee59049995dc42035e7a888c86c060908270\",\"operations\":[{\"op\":\"replace\",\"path\":\"/volumes/@seal_panel/faces/-u/storeys/0/y\",\"value\":3.05},{\"op\":\"replace\",\"path\":\"/volumes/@seal_panel/faces/-u/storeys/0/windows/w\",\"value\":1.4},{\"op\":\"replace\",\"path\":\"/volumes/@seal_panel/faces/-u/storeys/0/windows/h\",\"value\":1.4},{\"op\":\"replace\",\"path\":\"/volumes/@seal_panel/faces/-u/storeys/0/windows/trim\",\"value\":\"#e6dcc6\"},{\"op\":\"replace\",\"path\":\"/volumes/@loggia_wall/faces/-u/storeys/0/windows/w\",\"value\":1.8},{\"op\":\"replace\",\"path\":\"/volumes/@loggia_wall/faces/-u/storeys/1/windows/w\",\"value\":1.8},{\"op\":\"replace\",\"path\":\"/volumes/@loggia_wall/faces/-u/storeys/2/windows/w\",\"value\":1.8}]}",
+  "cues": [
+   "Long red-brick hall under a red hipped roof with a broad dark flat deck",
+   "Recessed plaza loggia with round white columns between brick end pavilions",
+   "White stairs with dark railings at both ends of the loggia",
+   "Projecting brick centre panel with a legible round medallion above the steel lift door",
+   "Gold-on-black CHAUTAUQUA POST OFFICE sign on the white entablature"
+  ],
+  "references_used": [
+   "MAP",
+   "SV2",
+   "SV3",
+   "SV4",
+   "SV5",
+   "SV6",
+   "AERIAL"
+  ],
+  "uncertainties": [
+   "The medallion uses the baseline's larger, pale open dial so it reads at diorama distance; the seal in SV2 is darker and subtler.",
+   "The shallow segmental window heads stay approximated as rectangular three-part windows, because the documented arch type offers no control over a shallow rise.",
+   "The small red dashes along the +u eave are not changed: their cause cannot be determined from the supplied views, and they need a close render check.",
+   "The Roberts Avenue elevation is hidden by trees in SV1 and seen only obliquely in SV6, so its window pattern is approximate.",
+   "The bookstore door on +v is kept from the baseline but is not clearly confirmed by any supplied photograph.",
+   "SV3 and SV5 mainly show the neighbouring cafe building, so they were used only for context."
+  ],
+  "entrance_plan": [
+   {
+    "volume": "loggia_wall",
+    "face": "-u",
+    "role": "Principal entrance: paired doors up white stairs at the north and south ends of the plaza loggia",
+    "evidence": [
+     "SV2",
+     "MAP"
+    ],
+    "confidence": "observed"
+   },
+   {
+    "volume": "seal_panel",
+    "face": "-u",
+    "role": "Secondary: ground-level steel accessible lift door below the medallion",
+    "evidence": [
+     "SV2",
+     "MAP"
+    ],
+    "confidence": "observed"
+   },
+   {
+    "volume": "south_pavilion",
+    "face": "+v",
+    "role": "Secondary: bookstore door retained from the baseline, placement unverified",
+    "evidence": [],
+    "confidence": "unknown"
+   }
+  ]
+ },
+ "error": null,
+ "raw": "runs/model-calls/chautauqua/820059469/20261221-183225-5c77f8-repair/response.json",
+ "started_at": 1797906745.192617,
+ "finished_at": 1797906770.254692,
+ "elapsed_seconds": 25.06207513809204,
+ "duration": 25.06207513809204,
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "directory": "runs/model-calls/chautauqua/820059469/20261221-183225-5c77f8-repair",
+ "thread_id": null,
+ "command": [
+  "anthropic.messages.stream",
+  "claude-opus-5-6"
  ],
- "references_used": [
-  "MAP",
-  "SV2",
-  "SV3",
-  "SV4",
-  "AERIAL"
+ "usage": {
+  "input_tokens": 44985,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 21047,
+  "output_tokens": 2674,
+  "reasoning_output_tokens": 0,
+  "total_tokens": 47659
+ },
+ "usage_complete": true,
+ "completed_turns": 1,
+ "failed": false,
+ "returncode": 0,
+ "role": "repair",
+ "building": "820059469",
+ "model_alias": "claude-opus-5-6",
+ "run": "20261221-182800-9b2f0a",
+ "attempts": [],
+ "number": 1,
+ "packet_hash": "a30eb5fe562ffb5b2b1988ddcb863b985830f5188c48b28dc7c31545a39b1821",
+ "frame": "787762de8b18421c8fd2881f1919c10a5fa0eb9916105707cad7ce4c369d1974",
+ "timestamp": 1797906770.255371,
+ "base_hash": "35a74ddeca901f4b3b7cf10df928ee59049995dc42035e7a888c86c060908270",
+ "blueprint": {
+  "wall": "#8c5f4b",
+  "trim": "#eee7d7",
+  "roofColor": "#98604f",
+  "volumes": [
+   {
+    "id": "attic",
+    "u": [
+     -12.2,
+     4.8
+    ],
+    "v": [
+     -19.7,
+     19.6
+    ],
+    "height": 6.3,
+    "roof": {
+     "type": "none"
+    },
+    "cornice": {
+     "height": 0.55,
+     "overhang": 0.42,
+     "color": "#eeeade",
+     "dentils": true
+    },
+    "bottom": 5.2,
+    "faces": {
+     "-u": {
+      "signs": [
+       {
+        "text": "CHAUTAUQUA POST OFFICE",
+        "style": "gold-on-black",
+        "at": 0.4822,
+        "y": 5.12,
+        "w": 5.2,
+        "h": 0.4,
+        "out": 0.5
+       }
+      ]
+     }
+    },
+    "wall": "#eeeade",
+    "wallMaterial": "plaster"
+   },
+   {
+    "id": "north_pavilion",
+    "u": [
+     -12.2,
+     4.8
+    ],
+    "v": [
+     -19.7,
+     -11.2
+    ],
+    "height": 5.2,
+    "roof": {
+     "type": "none"
+    },
+    "plinth": {
+     "height": 0.35,
+     "color": "#9b958a"
+    },
+    "faces": {
+     "-u": {
+      "storeys": [
+       {
+        "y": 2.05,
+        "windows": {
+         "type": "rect",
+         "w": 0.92,
+         "h": 2.85,
+         "at": [
+          0.3671,
+          0.6212
+         ],
+         "trim": "#eeeade",
+         "glass": "#7b8d88",
+         "frameW": 0.16,
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.5
+          ],
+          "horizontal": [
+           0.2,
+           0.4,
+           0.6,
+           0.8
+          ],
+          "width": 0.045
+         }
+        }
+       },
+       {
+        "y": 2.05,
+        "windows": {
+         "type": "rect",
+         "w": 0.92,
+         "h": 2.85,
+         "at": [
+          0.4941
+         ],
+         "trim": "#eeeade",
+         "glass": "#7b8d88",
+         "frameW": 0.16,
+         "keystone": true,
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.5
+          ],
+          "horizontal": [
+           0.2,
+           0.4,
+           0.6,
+           0.8
+          ],
+          "width": 0.045
+         }
+        }
+       },
+       {
+        "y": 0.62,
+        "windows": {
+         "type": "rect",
+         "w": 2.1,
+         "h": 0.85,
+         "at": [
+          0.4941
+         ],
+         "trim": "#eeeade",
+         "glass": "#5f716d",
+         "frameW": 0.2,
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.2,
+           0.4,
+           0.6,
+           0.8
+          ],
+          "horizontal": [
+           0.5
+          ],
+          "width": 0.05
+         }
+        }
+       }
+      ],
+      "signs": [
+       {
+        "text": "POST OFFICE",
+        "style": "board",
+        "at": 0.855,
+        "y": 3.95,
+        "w": 1.9,
+        "h": 0.5
+       }
+      ]
+     },
+     "-v": {
+      "storeys": [
+       {
+        "y": 1.2,
+        "windows": {
+         "type": "rect",
+         "w": 0.92,
+         "h": 3.75,
+         "at": [
+          0.1665,
+          0.2935,
+          0.4365,
+          0.5635,
+          0.7065,
+          0.8335
+         ],
+         "trim": "#eee7d7",
+         "glass": "#7d918c",
+         "frameW": 0.16,
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.5
+          ],
+          "horizontal": [
+           0.1667,
+           0.3333,
+           0.5,
+           0.6667,
+           0.8333
+          ],
+          "width": 0.045
+         }
+        }
+       },
+       {
+        "y": 1.2,
+        "windows": {
+         "type": "rect",
+         "w": 0.92,
+         "h": 3.75,
+         "at": [
+          0.23,
+          0.5,
+          0.77
+         ],
+         "trim": "#eee7d7",
+         "glass": "#7d918c",
+         "frameW": 0.16,
+         "keystone": true,
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.5
+          ],
+          "horizontal": [
+           0.1667,
+           0.3333,
+           0.5,
+           0.6667,
+           0.8333
+          ],
+          "width": 0.045
+         }
+        }
+       }
+      ],
+      "pilasters": {
+       "at": [
+        0.04,
+        0.96
+       ],
+       "w": 0.42,
+       "d": 0.15,
+       "height": 5.1,
+       "color": "#8c5f4b",
+       "cap": "#eee7d7"
+      }
+     },
+     "+u": {
+      "storeys": [
+       {
+        "y": 1.4,
+        "windows": {
+         "type": "rect",
+         "w": 1.7,
+         "h": 3.65,
+         "at": [
+          0.1353,
+          0.6941
+         ],
+         "trim": "#eee7d7",
+         "glass": "#7d918c",
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.3333,
+           0.6667
+          ],
+          "horizontal": [
+           0.2,
+           0.4,
+           0.6,
+           0.8
+          ],
+          "width": 0.05
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "loggia_wall",
+    "u": [
+     -9.8,
+     4.8
+    ],
+    "v": [
+     -11.2,
+     9.7
+    ],
+    "height": 5.2,
+    "roof": {
+     "type": "none"
+    },
+    "plinth": {
+     "height": 0.35,
+     "color": "#9b958a"
+    },
+    "faces": {
+     "-u": {
+      "storeys": [
+       {
+        "y": 1.95,
+        "windows": {
+         "type": "rect",
+         "w": 1.8,
+         "h": 2.75,
+         "at": [
+          0.2201,
+          0.3565
+         ],
+         "trim": "#eeeade",
+         "glass": "#7b8d88",
+         "frameW": 0.14,
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.2,
+           0.4,
+           0.6,
+           0.8
+          ],
+          "horizontal": [
+           0.2,
+           0.4,
+           0.6,
+           0.8
+          ],
+          "width": 0.045
+         }
+        }
+       },
+       {
+        "y": 1.95,
+        "windows": {
+         "type": "rect",
+         "w": 1.8,
+         "h": 2.75,
+         "at": [
+          0.6435,
+          0.7799
+         ],
+         "trim": "#eeeade",
+         "glass": "#7b8d88",
+         "frameW": 0.14,
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.2,
+           0.4,
+           0.6,
+           0.8
+          ],
+          "horizontal": [
+           0.2,
+           0.4,
+           0.6,
+           0.8
+          ],
+          "width": 0.045
+         },
+         "planter": "#e6e2d6"
+        }
+       },
+       {
+        "y": 0.62,
+        "windows": {
+         "type": "rect",
+         "w": 1.8,
+         "h": 0.72,
+         "at": [
+          0.2201,
+          0.3565,
+          0.6435,
+          0.7799
+         ],
+         "trim": "#eeeade",
+         "glass": "#5f716d",
+         "frameW": 0.14,
+         "sill": false,
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.2,
+           0.4,
+           0.6,
+           0.8
+          ],
+          "horizontal": [
+           0.5
+          ],
+          "width": 0.045
+         }
+        }
+       },
+       {
+        "y": 4.12,
+        "windows": {
+         "type": "rect",
+         "w": 1.7,
+         "h": 0.72,
+         "at": [
+          0.0694,
+          0.9306
+         ],
+         "trim": "#eeeade",
+         "glass": "#7b8d88",
+         "frameW": 0.1,
+         "sill": false,
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.25,
+           0.5,
+           0.75
+          ],
+          "horizontal": [
+           0.5
+          ],
+          "width": 0.045
+         }
+        }
+       }
+      ],
+      "doors": [
+       {
+        "at": 0.0694,
+        "y": 1.75,
+        "type": "double",
+        "w": 1.7,
+        "h": 2.15,
+        "color": "#eeeade",
+        "surround": "#eeeade",
+        "surroundW": 0.14,
+        "fanlight": false,
+        "lamp": false
+       },
+       {
+        "at": 0.9306,
+        "y": 1.75,
+        "type": "double",
+        "w": 1.7,
+        "h": 2.15,
+        "color": "#eeeade",
+        "surround": "#eeeade",
+        "surroundW": 0.14,
+        "fanlight": false,
+        "lamp": false
+       }
+      ],
+      "porches": [
+       {
+        "style": "open",
+        "at": 0.5,
+        "w": 20.7,
+        "d": 2.3,
+        "height": 4.75,
+        "floorH": 0.3,
+        "floorColor": "#a5725f",
+        "posts": 8,
+        "postStyle": "classical",
+        "postW": 0.6,
+        "postColor": "#eeeade",
+        "fascia": 0.42,
+        "roof": "flat",
+        "roofColor": "#eeeade",
+        "railing": false,
+        "steps": 0
+       }
+      ]
+     },
+     "+u": {
+      "storeys": [
+       {
+        "y": 3.85,
+        "windows": {
+         "type": "rect",
+         "w": 1.7,
+         "h": 1.2,
+         "at": [
+          0.1005
+         ],
+         "trim": "#eee7d7",
+         "glass": "#7d918c",
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.3333,
+           0.6667
+          ],
+          "horizontal": [
+           0.5
+          ],
+          "width": 0.05
+         }
+        }
+       },
+       {
+        "y": 1.4,
+        "windows": {
+         "type": "rect",
+         "w": 1.7,
+         "h": 3.65,
+         "at": [
+          0.3732,
+          0.6005,
+          0.8278
+         ],
+         "trim": "#eee7d7",
+         "glass": "#7d918c",
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.3333,
+           0.6667
+          ],
+          "horizontal": [
+           0.2,
+           0.4,
+           0.6,
+           0.8
+          ],
+          "width": 0.05
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "south_pavilion",
+    "u": [
+     -12.2,
+     4.8
+    ],
+    "v": [
+     9.7,
+     19.6
+    ],
+    "height": 5.2,
+    "roof": {
+     "type": "none"
+    },
+    "plinth": {
+     "height": 0.35,
+     "color": "#9b958a"
+    },
+    "faces": {
+     "-u": {
+      "storeys": [
+       {
+        "y": 2.05,
+        "windows": {
+         "type": "rect",
+         "w": 0.92,
+         "h": 2.85,
+         "at": [
+          0.3909,
+          0.6091
+         ],
+         "trim": "#eeeade",
+         "glass": "#7b8d88",
+         "frameW": 0.16,
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.5
+          ],
+          "horizontal": [
+           0.2,
+           0.4,
+           0.6,
+           0.8
+          ],
+          "width": 0.045
+         }
+        }
+       },
+       {
+        "y": 2.05,
+        "windows": {
+         "type": "rect",
+         "w": 0.92,
+         "h": 2.85,
+         "at": [
+          0.5
+         ],
+         "trim": "#eeeade",
+         "glass": "#7b8d88",
+         "frameW": 0.16,
+         "keystone": true,
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.5
+          ],
+          "horizontal": [
+           0.2,
+           0.4,
+           0.6,
+           0.8
+          ],
+          "width": 0.045
+         }
+        }
+       },
+       {
+        "y": 0.62,
+        "windows": {
+         "type": "rect",
+         "w": 2.1,
+         "h": 0.85,
+         "at": [
+          0.5
+         ],
+         "trim": "#eeeade",
+         "glass": "#5f716d",
+         "frameW": 0.2,
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.2,
+           0.4,
+           0.6,
+           0.8
+          ],
+          "horizontal": [
+           0.5
+          ],
+          "width": 0.05
+         }
+        }
+       }
+      ]
+     },
+     "+v": {
+      "storeys": [
+       {
+        "y": 1.2,
+        "windows": {
+         "type": "rect",
+         "w": 0.92,
+         "h": 3.75,
+         "at": [
+          0.4365,
+          0.5635,
+          0.7065,
+          0.8335
+         ],
+         "trim": "#eee7d7",
+         "glass": "#7d918c",
+         "frameW": 0.16,
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.5
+          ],
+          "horizontal": [
+           0.1667,
+           0.3333,
+           0.5,
+           0.6667,
+           0.8333
+          ],
+          "width": 0.045
+         }
+        }
+       },
+       {
+        "y": 1.2,
+        "windows": {
+         "type": "rect",
+         "w": 0.92,
+         "h": 3.75,
+         "at": [
+          0.5,
+          0.77
+         ],
+         "trim": "#eee7d7",
+         "glass": "#7d918c",
+         "frameW": 0.16,
+         "keystone": true,
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.5
+          ],
+          "horizontal": [
+           0.1667,
+           0.3333,
+           0.5,
+           0.6667,
+           0.8333
+          ],
+          "width": 0.045
+         }
+        }
+       }
+      ],
+      "doors": [
+       {
+        "at": 0.22,
+        "type": "double",
+        "w": 1.7,
+        "h": 2.6,
+        "color": "#536960",
+        "surround": "#eee7d7",
+        "surroundW": 0.15,
+        "steps": 1
+       }
+      ],
+      "awnings": [
+       {
+        "range": [
+         0.13,
+         0.31
+        ],
+        "y": 3.05,
+        "depth": 1.1,
+        "color": "#a9443d"
+       }
+      ],
+      "signs": [
+       {
+        "text": "BOOKSTORE",
+        "style": "board",
+        "at": 0.22,
+        "y": 3.85,
+        "w": 3,
+        "h": 0.45
+       }
+      ],
+      "pilasters": {
+       "at": [
+        0.04,
+        0.96
+       ],
+       "w": 0.42,
+       "d": 0.15,
+       "height": 5.1,
+       "color": "#8c5f4b",
+       "cap": "#eee7d7"
+      }
+     },
+     "+u": {
+      "storeys": [
+       {
+        "y": 3.85,
+        "windows": {
+         "type": "rect",
+         "w": 1.7,
+         "h": 1.2,
+         "at": [
+          0.1515,
+          0.5051,
+          0.8586
+         ],
+         "trim": "#eee7d7",
+         "glass": "#7d918c",
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.3333,
+           0.6667
+          ],
+          "horizontal": [
+           0.5
+          ],
+          "width": 0.05
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "seal_panel",
+    "u": [
+     -11.75,
+     -9.7
+    ],
+    "v": [
+     -1.9,
+     0.3999999999999999
+    ],
+    "height": 4.76,
+    "roof": {
+     "type": "none"
+    },
+    "plinth": {
+     "height": 0.35,
+     "color": "#9b958a"
+    },
+    "faces": {
+     "-u": {
+      "storeys": [
+       {
+        "y": 3.05,
+        "windows": {
+         "type": "clock",
+         "w": 1.4,
+         "h": 1.4,
+         "at": [
+          0.5
+         ],
+         "trim": "#e6dcc6"
+        }
+       }
+      ],
+      "doors": [
+       {
+        "at": 0.5,
+        "y": 0.3,
+        "type": "double",
+        "w": 1.15,
+        "h": 2.05,
+        "color": "#aeb3b3",
+        "surround": "#8f9391",
+        "surroundW": 0.07,
+        "lamp": false
+       }
+      ],
+      "awnings": [
+       {
+        "range": [
+         0.12,
+         0.88
+        ],
+        "y": 2.72,
+        "depth": 0.3,
+        "color": "#c9c8c0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "east_return",
+    "u": [
+     4.6,
+     12.1
+    ],
+    "v": [
+     5,
+     19.7
+    ],
+    "height": 3.5,
+    "roof": {
+     "type": "flat",
+     "lip": false,
+     "color": "#656b66"
+    },
+    "cornice": {
+     "height": 0.25,
+     "overhang": 0.18,
+     "color": "#eee7d7",
+     "dentils": false
+    },
+    "faces": {
+     "+u": {
+      "storeys": [
+       {
+        "y": 0.9,
+        "windows": {
+         "type": "rect",
+         "w": 1.7,
+         "h": 1.9,
+         "at": [
+          0.18,
+          0.5,
+          0.82
+         ],
+         "trim": "#eee7d7",
+         "glass": "#688381",
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.3333,
+           0.6667
+          ],
+          "horizontal": [
+           0.3333,
+           0.6667
+          ],
+          "width": 0.05
+         }
+        }
+       }
+      ]
+     },
+     "-v": {
+      "storeys": [
+       {
+        "y": 0.9,
+        "windows": {
+         "type": "rect",
+         "w": 1.6,
+         "h": 1.9,
+         "at": [
+          0.3,
+          0.72
+         ],
+         "trim": "#eee7d7",
+         "glass": "#688381",
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.3333,
+           0.6667
+          ],
+          "horizontal": [
+           0.3333,
+           0.6667
+          ],
+          "width": 0.05
+         }
+        }
+       }
+      ]
+     },
+     "+v": {
+      "storeys": [
+       {
+        "y": 0.9,
+        "windows": {
+         "type": "rect",
+         "w": 1.6,
+         "h": 1.9,
+         "at": [
+          0.5
+         ],
+         "trim": "#eee7d7",
+         "glass": "#688381",
+         "interior": false,
+         "divisions": {
+          "vertical": [
+           0.3333,
+           0.6667
+          ],
+          "horizontal": [
+           0.3333,
+           0.6667
+          ],
+          "width": 0.05
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "roof_deck_curb",
+    "u": [
+     -7.8,
+     0.4
+    ],
+    "v": [
+     -15.2,
+     15.1
+    ],
+    "bottom": 8,
+    "height": 8.45,
+    "wall": "#50565a",
+    "wallMaterial": "plaster",
+    "roof": {
+     "type": "flat",
+     "lip": false,
+     "color": "#50565a"
+    },
+    "faces": {},
+    "cornice": {
+     "height": 0.15,
+     "overhang": 0.08,
+     "color": "#50565a",
+     "dentils": false
+    }
+   },
+   {
+    "id": "broad_eaves",
+    "u": [
+     -12.85,
+     5.45
+    ],
+    "v": [
+     -20.35,
+     20.25
+    ],
+    "bottom": 5.8,
+    "height": 6.3,
+    "wall": "#eeeade",
+    "wallMaterial": "plaster",
+    "roof": {
+     "type": "mansard",
+     "h": 1.9,
+     "inset": 4.85,
+     "overhang": 0.45,
+     "color": "#98604f",
+     "capColor": "#50565a"
+    },
+    "faces": {}
+   }
+  ],
+  "details": [
+   {
+    "type": "bush",
+    "u": -11,
+    "v": -21.6,
+    "size": 2.1
+   },
+   {
+    "type": "bush",
+    "u": 3.8,
+    "v": -21.6,
+    "size": 2.2
+   },
+   {
+    "type": "stair",
+    "u": -13.75,
+    "v": -9.75,
+    "dir": [
+     1,
+     0
+    ],
+    "length": 2.85,
+    "height": 1.75,
+    "w": 2.05,
+    "y": 0,
+    "color": "#d8d5cb",
+    "railColor": "#33383a",
+    "railing": true,
+    "foundationDepth": 0.5
+   },
+   {
+    "type": "landing",
+    "u": -10.35,
+    "v": -9.75,
+    "w": 1.15,
+    "length": 2.05,
+    "height": 1.75,
+    "construction": "solid",
+    "color": "#d8d5cb",
+    "railing": false,
+    "foundationDepth": 0.5
+   },
+   {
+    "type": "stair",
+    "u": -13.75,
+    "v": 8.25,
+    "dir": [
+     1,
+     0
+    ],
+    "length": 2.85,
+    "height": 1.75,
+    "w": 2.05,
+    "y": 0,
+    "color": "#d8d5cb",
+    "railColor": "#33383a",
+    "railing": true,
+    "foundationDepth": 0.5
+   },
+   {
+    "type": "landing",
+    "u": -10.35,
+    "v": 8.25,
+    "w": 1.15,
+    "length": 2.05,
+    "height": 1.75,
+    "construction": "solid",
+    "color": "#d8d5cb",
+    "railing": false,
+    "foundationDepth": 0.5
+   }
+  ],
+  "wallMaterial": "brick",
+  "notes": "Chautauqua Post Office and bookstore. Located close Street View from the brick forecourt (July 2012, panorama o8rzcpWg, 11 m out) shows two brick end pavilions with broad three-part windows, a recessed loggia of round white columns, doors up a white stair at each end of the loggia, four tall multi-pane windows over basement lights, and a projecting brick centre panel with a round seal. The steel double leaf at ground level in that panel is an accessible lift, not a building entrance. The sign above it reads CHAUTAUQUA POST OFFICE in gold on black, under a bracketed cornice. Vertical dimensions are scaled from the photographs."
+ },
+ "validation_errors": [],
+ "cues": [
+  "Long red-brick hall under a red hipped roof with a broad dark flat deck",
+  "Recessed plaza loggia with round white columns between brick end pavilions",
+  "White stairs with dark railings at both ends of the loggia",
+  "Projecting brick centre panel with a legible round medallion above the steel lift door",
+  "Gold-on-black CHAUTAUQUA POST OFFICE sign on the white entablature"
  ],
  "uncertainties": [
-  "SV1 shows an intervening house and vegetation, not usable target-facade detail.",
-  "Fine window grids are simplified to catalog mullions.",
-  "The dark central roof field remains uncorrected: the supplied mansard component does not document separate top coloring."
+  "The medallion uses the baseline's larger, pale open dial so it reads at diorama distance; the seal in SV2 is darker and subtler.",
+  "The shallow segmental window heads stay approximated as rectangular three-part windows, because the documented arch type offers no control over a shallow rise.",
+  "The small red dashes along the +u eave are not changed: their cause cannot be determined from the supplied views, and they need a close render check.",
+  "The Roberts Avenue elevation is hidden by trees in SV1 and seen only obliquely in SV6, so its window pattern is approximate.",
+  "The bookstore door on +v is kept from the baseline but is not clearly confirmed by any supplied photograph.",
+  "SV3 and SV5 mainly show the neighbouring cafe building, so they were used only for context."
  ],
  "entrance_plan": [
   {
-   "volume": "hall",
+   "volume": "loggia_wall",
    "face": "-u",
-   "role": "principal public entry; left portal",
+   "role": "Principal entrance: paired doors up white stairs at the north and south ends of the plaza loggia",
    "evidence": [
-    "MAP",
-    "SV2"
-   ],
-   "confidence": "observed"
-  },
-  {
-   "volume": "hall",
-   "face": "-u",
-   "role": "secondary public entry; right portal",
-   "evidence": [
-    "MAP",
-    "SV2"
-   ],
-   "confidence": "observed"
-  },
-  {
-   "volume": "south_bookstore",
-   "face": "-u",
-   "role": "secondary bookstore entry",
-   "evidence": [
-    "MAP",
     "SV2",
-    "SV3"
+    "MAP"
    ],
    "confidence": "observed"
+  },
+  {
+   "volume": "seal_panel",
+   "face": "-u",
+   "role": "Secondary: ground-level steel accessible lift door below the medallion",
+   "evidence": [
+    "SV2",
+    "MAP"
+   ],
+   "confidence": "observed"
+  },
+  {
+   "volume": "south_pavilion",
+   "face": "+v",
+   "role": "Secondary: bookstore door retained from the baseline, placement unverified",
+   "evidence": [],
+   "confidence": "unknown"
   }
- ]
+ ],
+ "draft_hash": "02c5452190640107625ff2bce6f20951b82e5952fa267301983021660fce1217"
 }

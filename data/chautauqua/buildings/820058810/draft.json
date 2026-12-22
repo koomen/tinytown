@@ -1,706 +1,1199 @@
 {
-  "wall": "#d8c68d",
-  "trim": "#f0e4c5",
-  "roofColor": "#626368",
-  "volumes": [
+ "wall": "#e0cd93",
+ "trim": "#f3ead3",
+ "roofColor": "#55565a",
+ "volumes": [
+  {
+   "id": "lakefront",
+   "u": [
+    -15.5,
+    14.2
+   ],
+   "v": [
+    6.5,
+    18.4
+   ],
+   "height": 12.6,
+   "roof": {
+    "type": "hip",
+    "ridge": "u",
+    "pitch": 0.16,
+    "maxH": 1.4,
+    "overhang": 0.55
+   },
+   "cornice": {
+    "height": 0.34,
+    "overhang": 0.32,
+    "color": "#a07a70",
+    "dentils": true
+   },
+   "beltCourses": [
     {
-      "id": "lakefront",
-      "u": [
-        -18,
-        20
-      ],
-      "v": [
-        12,
-        25.7
-      ],
-      "height": 13.2,
-      "roof": {
-        "type": "hip",
-        "ridge": "u",
-        "pitch": 0.15,
-        "maxH": 1.2,
-        "overhang": 0.45
-      },
-      "cornice": {
-        "height": 0.35,
-        "overhang": 0.25,
-        "color": "#986e5d",
-        "dentils": true
-      },
-      "plinth": {
-        "height": 1.1,
-        "color": "#b4aa92"
-      },
-      "beltCourses": [
-        {
-          "y": 5.2,
-          "height": 0.2,
-          "color": "#ae826b"
-        },
-        {
-          "y": 10.3,
-          "height": 0.22,
-          "color": "#ae826b"
-        }
-      ],
-      "faces": {
-        "+v": {
-          "storeys": [
-            {
-              "y": 2,
-              "windows": {
-                "type": "rect",
-                "w": 1.4,
-                "h": 2.7,
-                "at": [
-                  0.08,
-                  0.21,
-                  0.34,
-                  0.66,
-                  0.79,
-                  0.92
-                ],
-                "hood": true,
-                "glass": "#627780"
-              }
-            },
-            {
-              "y": 6.4,
-              "windows": {
-                "type": "rect",
-                "w": 1.3,
-                "h": 2.8,
-                "at": [
-                  0.08,
-                  0.21,
-                  0.34,
-                  0.66,
-                  0.79,
-                  0.92
-                ],
-                "glass": "#627780"
-              }
-            },
-            {
-              "y": 11.1,
-              "windows": {
-                "type": "rect",
-                "w": 1.25,
-                "h": 1.5,
-                "at": [
-                  0.08,
-                  0.21,
-                  0.34,
-                  0.66,
-                  0.79,
-                  0.92
-                ],
-                "hood": true
-              }
-            }
-          ],
-          "doors": [
-            {
-              "at": 0.5,
-              "y": 1.4,
-              "type": "double",
-              "w": 2.8,
-              "h": 2.7,
-              "color": "#394f56",
-              "surround": "#f0e4c5",
-              "surroundW": 0.22
-            }
-          ],
-          "porches": [
-            {
-              "style": "open",
-              "at": 0.5,
-              "w": 38,
-              "d": 3.3,
-              "height": 10.3,
-              "floorH": 1.4,
-              "posts": 10,
-              "postColor": "#e8cfb6",
-              "roof": "hip",
-              "pitch": 0.15,
-              "roofColor": "#696862",
-              "railing": true,
-              "steps": 7
-            }
-          ]
-        },
-        "-v": {
-          "storeys": [
-            {
-              "y": 2,
-              "windows": {
-                "type": "rect",
-                "w": 1.2,
-                "h": 2.4,
-                "count": 8,
-                "margin": 0.07
-              }
-            },
-            {
-              "y": 6.3,
-              "windows": {
-                "type": "rect",
-                "w": 1.2,
-                "h": 2.4,
-                "count": 8,
-                "margin": 0.07
-              }
-            },
-            {
-              "y": 10.6,
-              "windows": {
-                "type": "rect",
-                "w": 1.1,
-                "h": 1.7,
-                "count": 8,
-                "margin": 0.07
-              }
-            }
-          ]
-        }
-      }
+     "y": 5.35,
+     "height": 0.18,
+     "color": "#a07a70"
     },
     {
-      "id": "north_wing",
-      "u": [
-        20,
-        32.1
-      ],
-      "v": [
-        -17,
-        19.3
-      ],
-      "height": 13.5,
-      "roof": {
-        "type": "hip",
-        "ridge": "v",
-        "pitch": 0.2,
-        "maxH": 1.7,
-        "overhang": 0.4
-      },
-      "cornice": {
-        "height": 0.3,
-        "overhang": 0.2,
-        "color": "#986e5d",
-        "dentils": true
-      },
-      "beltCourses": [
-        {
-          "y": 5.2,
-          "height": 0.2,
-          "color": "#ae826b"
-        },
-        {
-          "y": 10.3,
-          "height": 0.2,
-          "color": "#ae826b"
-        }
-      ],
-      "faces": {
-        "+u": {
-          "storeys": [
-            {
-              "y": 1.8,
-              "windows": {
-                "type": "rect",
-                "w": 1.5,
-                "h": 2.7,
-                "at": [
-                  0.1,
-                  0.27,
-                  0.73,
-                  0.9
-                ],
-                "hood": true
-              }
-            },
-            {
-              "y": 6,
-              "windows": {
-                "type": "rect",
-                "w": 1.5,
-                "h": 2.7,
-                "at": [
-                  0.1,
-                  0.27,
-                  0.5,
-                  0.73,
-                  0.9
-                ],
-                "hood": true
-              }
-            },
-            {
-              "y": 10.5,
-              "windows": {
-                "type": "arch",
-                "w": 1.5,
-                "h": 1.9,
-                "at": [
-                  0.1,
-                  0.27,
-                  0.5,
-                  0.73,
-                  0.9
-                ]
-              }
-            }
-          ],
-          "doors": [
-            {
-              "at": 0.5,
-              "type": "double",
-              "w": 2,
-              "h": 3,
-              "color": "#394b49",
-              "surround": "#f0e4c5",
-              "steps": 3
-            }
-          ],
-          "awnings": [
-            {
-              "type": "barrel",
-              "range": [
-                0.425,
-                0.575
-              ],
-              "y": 3.8,
-              "depth": 3.6,
-              "rise": 2.25,
-              "color": "#782b3c",
-              "trim": "#f4e4ca",
-              "posts": true,
-              "brand": "athenaeum-hotel"
-            }
-          ]
-        },
-        "+v": {
-          "parapets": [
-            {
-              "type": "pediment",
-              "at": 0.5,
-              "width": 11.5,
-              "height": 1,
-              "depth": 0.25,
-              "color": "#d8c68d",
-              "trim": "#986e5d"
-            }
-          ],
-          "storeys": [
-            {
-              "y": 1.8,
-              "windows": {
-                "type": "rect",
-                "w": 1.4,
-                "h": 2.7,
-                "at": [
-                  0.22,
-                  0.5,
-                  0.78
-                ]
-              }
-            },
-            {
-              "y": 6.1,
-              "windows": {
-                "type": "rect",
-                "w": 1.4,
-                "h": 2.7,
-                "at": [
-                  0.22,
-                  0.5,
-                  0.78
-                ]
-              }
-            },
-            {
-              "y": 10.7,
-              "windows": {
-                "type": "rect",
-                "w": 1.3,
-                "h": 1.8,
-                "at": [
-                  0.22,
-                  0.5,
-                  0.78
-                ],
-                "hood": true
-              }
-            }
-          ],
-          "porches": [
-            {
-              "style": "open",
-              "at": 0.5,
-              "w": 11.7,
-              "d": 3.3,
-              "height": 10.3,
-              "floorH": 1.4,
-              "posts": 4,
-              "postColor": "#e8cfb6",
-              "roof": "hip",
-              "pitch": 0.15,
-              "roofColor": "#696862",
-              "railing": true
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "south_wing",
-      "u": [
-        -28,
-        -18
-      ],
-      "v": [
-        -17,
-        24.5
-      ],
-      "height": 13.5,
-      "roof": {
-        "type": "hip",
-        "ridge": "v",
-        "pitch": 0.2,
-        "maxH": 1.7,
-        "overhang": 0.4
-      },
-      "cornice": {
-        "height": 0.3,
-        "overhang": 0.2,
-        "color": "#986e5d",
-        "dentils": true
-      },
-      "beltCourses": [
-        {
-          "y": 5.2,
-          "height": 0.2,
-          "color": "#ae826b"
-        },
-        {
-          "y": 10.3,
-          "height": 0.2,
-          "color": "#ae826b"
-        }
-      ],
-      "faces": {
-        "-u": {
-          "storeys": [
-            {
-              "y": 1.8,
-              "windows": {
-                "type": "rect",
-                "w": 1.4,
-                "h": 2.6,
-                "count": 8,
-                "margin": 0.08
-              }
-            },
-            {
-              "y": 6.1,
-              "windows": {
-                "type": "rect",
-                "w": 1.4,
-                "h": 2.6,
-                "count": 8,
-                "margin": 0.08
-              }
-            },
-            {
-              "y": 10.7,
-              "windows": {
-                "type": "rect",
-                "w": 1.3,
-                "h": 1.8,
-                "count": 8,
-                "margin": 0.08
-              }
-            }
-          ]
-        },
-        "+v": {
-          "parapets": [
-            {
-              "type": "pediment",
-              "at": 0.5,
-              "width": 9.6,
-              "height": 1,
-              "depth": 0.25,
-              "color": "#d8c68d",
-              "trim": "#986e5d"
-            }
-          ],
-          "storeys": [
-            {
-              "y": 1.8,
-              "windows": {
-                "type": "rect",
-                "w": 1.3,
-                "h": 2.7,
-                "at": [
-                  0.2,
-                  0.5,
-                  0.8
-                ]
-              }
-            },
-            {
-              "y": 6.1,
-              "windows": {
-                "type": "rect",
-                "w": 1.3,
-                "h": 2.7,
-                "at": [
-                  0.2,
-                  0.5,
-                  0.8
-                ]
-              }
-            },
-            {
-              "y": 10.7,
-              "windows": {
-                "type": "rect",
-                "w": 1.2,
-                "h": 1.8,
-                "at": [
-                  0.2,
-                  0.5,
-                  0.8
-                ],
-                "hood": true
-              }
-            }
-          ],
-          "porches": [
-            {
-              "style": "open",
-              "at": 0.5,
-              "w": 10,
-              "d": 3.3,
-              "height": 10.3,
-              "floorH": 1.4,
-              "posts": 4,
-              "postColor": "#e8cfb6",
-              "roof": "hip",
-              "pitch": 0.15,
-              "roofColor": "#696862",
-              "railing": true
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "rear_wing",
-      "u": [
-        -30,
-        32.3
-      ],
-      "v": [
-        -28,
-        -16
-      ],
-      "height": 12.5,
-      "roof": {
-        "type": "hip",
-        "ridge": "u",
-        "pitch": 0.18,
-        "maxH": 1.5,
-        "overhang": 0.35
-      },
-      "cornice": {
-        "height": 0.25,
-        "overhang": 0.2,
-        "color": "#986e5d",
-        "dentils": false
-      },
-      "faces": {
-        "-v": {
-          "storeys": [
-            {
-              "y": 1.8,
-              "windows": {
-                "type": "rect",
-                "w": 1.3,
-                "h": 2.4,
-                "count": 12,
-                "margin": 0.05
-              }
-            },
-            {
-              "y": 5.8,
-              "windows": {
-                "type": "rect",
-                "w": 1.3,
-                "h": 2.4,
-                "count": 12,
-                "margin": 0.05
-              }
-            },
-            {
-              "y": 9.7,
-              "windows": {
-                "type": "rect",
-                "w": 1.2,
-                "h": 1.8,
-                "count": 12,
-                "margin": 0.05
-              }
-            }
-          ]
-        },
-        "+v": {
-          "storeys": [
-            {
-              "y": 1.8,
-              "windows": {
-                "type": "rect",
-                "w": 1.2,
-                "h": 2.3,
-                "count": 10,
-                "margin": 0.08
-              }
-            },
-            {
-              "y": 5.8,
-              "windows": {
-                "type": "rect",
-                "w": 1.2,
-                "h": 2.3,
-                "count": 10,
-                "margin": 0.08
-              }
-            },
-            {
-              "y": 9.7,
-              "windows": {
-                "type": "rect",
-                "w": 1.2,
-                "h": 1.8,
-                "count": 10,
-                "margin": 0.08
-              }
-            }
-          ]
-        }
-      },
-      "beltCourses": [
-        {
-          "y": 5.2,
-          "height": 0.18,
-          "color": "#ae826b"
-        },
-        {
-          "y": 9.4,
-          "height": 0.18,
-          "color": "#ae826b"
-        }
-      ]
-    },
-    {
-      "id": "central_tower",
-      "u": [
-        -3.5,
-        5.5
-      ],
-      "v": [
-        14,
-        25.7
-      ],
-      "bottom": 12.8,
-      "height": 18.5,
-      "roof": {
-        "type": "mansard",
-        "h": 2.8,
-        "inset": 2.1,
-        "overhang": 0.35
-      },
-      "cornice": {
-        "height": 0.35,
-        "overhang": 0.3,
-        "color": "#986e5d",
-        "dentils": false
-      },
-      "faces": {
-        "+v": {
-          "storeys": [
-            {
-              "y": 13.5,
-              "windows": {
-                "type": "rect",
-                "w": 1.05,
-                "h": 1.6,
-                "at": [
-                  0.35,
-                  0.5,
-                  0.65
-                ],
-                "trim": "#f0e4c5",
-                "glass": "#486575",
-                "interior": false,
-                "frameW": 0.1
-              }
-            },
-            {
-              "y": 15.55,
-              "windows": {
-                "type": "arch",
-                "w": 1.05,
-                "h": 1.65,
-                "at": [
-                  0.34,
-                  0.5,
-                  0.66
-                ],
-                "trim": "#f0e4c5",
-                "glass": "#486575",
-                "interior": false,
-                "frameW": 0.1
-              }
-            },
-            {
-              "y": 17.5,
-              "windows": {
-                "type": "round",
-                "w": 0.5,
-                "h": 0.5,
-                "at": [
-                  0.5
-                ],
-                "trim": "#f0e4c5",
-                "glass": "#486575",
-                "interior": false,
-                "frameW": 0.1
-              }
-            }
-          ]
-        }
-      }
+     "y": 9.75,
+     "height": 0.18,
+     "color": "#a07a70"
     }
-  ],
-  "details": [
-    {
-      "type": "flag",
-      "u": 1,
-      "v": 20,
-      "y": 21.3,
-      "height": 4.2,
-      "w": 2.5
+   ],
+   "faces": {
+    "+v": {
+     "storeys": [
+      {
+       "y": 2.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.75,
+        "at": [
+         0.045,
+         0.17,
+         0.295,
+         0.415,
+         0.66,
+         0.785,
+         0.91
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 6.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 2.5,
+        "at": [
+         0.045,
+         0.17,
+         0.295,
+         0.415,
+         0.66,
+         0.785,
+         0.91
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 10.15,
+       "windows": {
+        "type": "rect",
+        "w": 1.1500000000000001,
+        "h": 1.75,
+        "at": [
+         0.045,
+         0.17,
+         0.295,
+         0.415,
+         0.66,
+         0.785,
+         0.91
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      }
+     ],
+     "doors": [
+      {
+       "at": 0.539,
+       "y": 1.4,
+       "type": "double",
+       "w": 2.6,
+       "h": 2.6,
+       "color": "#394f56",
+       "surround": "#f0e4c5",
+       "surroundW": 0.22
+      }
+     ]
+    },
+    "-v": {
+     "storeys": [
+      {
+       "y": 2.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.75,
+        "count": 7,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 6.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 2.5,
+        "count": 7,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 10.15,
+       "windows": {
+        "type": "rect",
+        "w": 1.1500000000000001,
+        "h": 1.75,
+        "count": 7,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      }
+     ]
     }
-  ],
-  "athenaeumFront": {
-    "floorH": 1.4,
-    "fountain": {
-      "u": 1,
-      "v": 35.25,
-      "radius": 1.15
-    }
+   },
+   "plinth": {
+    "height": 1.1,
+    "color": "#b4aa92"
+   },
+   "wall": "#e0cd93"
   },
-  "notes": " Lakefront facade correction: dedicated decorated square veranda columns, paired arched entrance transom above retained double-door leaf, terrain-fitted splayed stairs and roof flag. Generic lakefront/wing porch specifications remain as frontage metadata; their geometry is replaced by the native Athenaeum front renderer. Other facades, barrel canopy and existing building frame remain unchanged."
+  {
+   "id": "north_wing",
+   "u": [
+    14.2,
+    31.2
+   ],
+   "v": [
+    5.6,
+    18.7
+   ],
+   "height": 12.6,
+   "roof": {
+    "type": "hip",
+    "ridge": "v",
+    "pitch": 0.16,
+    "maxH": 1.4,
+    "overhang": 0.55
+   },
+   "cornice": {
+    "height": 0.34,
+    "overhang": 0.32,
+    "color": "#a07a70",
+    "dentils": true
+   },
+   "beltCourses": [
+    {
+     "y": 5.35,
+     "height": 0.18,
+     "color": "#a07a70"
+    },
+    {
+     "y": 9.75,
+     "height": 0.18,
+     "color": "#a07a70"
+    }
+   ],
+   "faces": {
+    "+v": {
+     "storeys": [
+      {
+       "y": 2.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.75,
+        "at": [
+         0.12,
+         0.32,
+         0.5,
+         0.68,
+         0.88
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 6.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 2.5,
+        "at": [
+         0.12,
+         0.32,
+         0.5,
+         0.68,
+         0.88
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 10.15,
+       "windows": {
+        "type": "rect",
+        "w": 1.1500000000000001,
+        "h": 1.75,
+        "at": [
+         0.12,
+         0.32,
+         0.5,
+         0.68,
+         0.88
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      }
+     ],
+     "parapets": [
+      {
+       "type": "pediment",
+       "at": 0.5,
+       "width": 12.5,
+       "height": 1.25,
+       "depth": 0.3,
+       "color": "#e2d09a",
+       "trim": "#a07a70"
+      }
+     ]
+    },
+    "+u": {
+     "storeys": [
+      {
+       "y": 2.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.75,
+        "at": [
+         0.15,
+         0.5,
+         0.85
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 6.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 2.5,
+        "at": [
+         0.15,
+         0.5,
+         0.85
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 10.15,
+       "windows": {
+        "type": "rect",
+        "w": 1.1500000000000001,
+        "h": 1.75,
+        "at": [
+         0.15,
+         0.5,
+         0.85
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      }
+     ],
+     "parapets": [
+      {
+       "type": "pediment",
+       "at": 0.5,
+       "width": 9.5,
+       "height": 1.25,
+       "depth": 0.3,
+       "color": "#e2d09a",
+       "trim": "#a07a70"
+      }
+     ]
+    },
+    "-v": {
+     "storeys": [
+      {
+       "y": 2.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.75,
+        "at": [
+         0.85
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 6.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 2.5,
+        "at": [
+         0.85
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 10.15,
+       "windows": {
+        "type": "rect",
+        "w": 1.1500000000000001,
+        "h": 1.75,
+        "at": [
+         0.85
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      }
+     ]
+    }
+   },
+   "plinth": {
+    "height": 1.1,
+    "color": "#b4aa92"
+   },
+   "wall": "#e0cd93"
+  },
+  {
+   "id": "south_wing",
+   "u": [
+    -27.6,
+    -15.5
+   ],
+   "v": [
+    5.6,
+    18.7
+   ],
+   "height": 12.6,
+   "roof": {
+    "type": "hip",
+    "ridge": "v",
+    "pitch": 0.16,
+    "maxH": 1.4,
+    "overhang": 0.55
+   },
+   "cornice": {
+    "height": 0.34,
+    "overhang": 0.32,
+    "color": "#a07a70",
+    "dentils": true
+   },
+   "beltCourses": [
+    {
+     "y": 5.35,
+     "height": 0.18,
+     "color": "#a07a70"
+    },
+    {
+     "y": 9.75,
+     "height": 0.18,
+     "color": "#a07a70"
+    }
+   ],
+   "faces": {
+    "+v": {
+     "storeys": [
+      {
+       "y": 2.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.75,
+        "at": [
+         0.15,
+         0.38,
+         0.62,
+         0.85
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 6.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 2.5,
+        "at": [
+         0.15,
+         0.38,
+         0.62,
+         0.85
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 10.15,
+       "windows": {
+        "type": "rect",
+        "w": 1.1500000000000001,
+        "h": 1.75,
+        "at": [
+         0.15,
+         0.38,
+         0.62,
+         0.85
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      }
+     ],
+     "parapets": [
+      {
+       "type": "pediment",
+       "at": 0.5,
+       "width": 10,
+       "height": 1.25,
+       "depth": 0.3,
+       "color": "#e2d09a",
+       "trim": "#a07a70"
+      }
+     ]
+    },
+    "-u": {
+     "storeys": [
+      {
+       "y": 2.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.75,
+        "at": [
+         0.15,
+         0.5,
+         0.85
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 6.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 2.5,
+        "at": [
+         0.15,
+         0.5,
+         0.85
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 10.15,
+       "windows": {
+        "type": "rect",
+        "w": 1.1500000000000001,
+        "h": 1.75,
+        "at": [
+         0.15,
+         0.5,
+         0.85
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      }
+     ]
+    }
+   },
+   "plinth": {
+    "height": 1.1,
+    "color": "#b4aa92"
+   },
+   "wall": "#e0cd93"
+  },
+  {
+   "id": "north_range",
+   "u": [
+    13,
+    26.4
+   ],
+   "v": [
+    -16,
+    6.2
+   ],
+   "height": 12.6,
+   "roof": {
+    "type": "hip",
+    "ridge": "v",
+    "pitch": 0.16,
+    "maxH": 1.4,
+    "overhang": 0.55
+   },
+   "cornice": {
+    "height": 0.34,
+    "overhang": 0.32,
+    "color": "#a07a70",
+    "dentils": true
+   },
+   "beltCourses": [
+    {
+     "y": 5.35,
+     "height": 0.18,
+     "color": "#a07a70"
+    },
+    {
+     "y": 9.75,
+     "height": 0.18,
+     "color": "#a07a70"
+    }
+   ],
+   "faces": {
+    "+u": {
+     "storeys": [
+      {
+       "y": 2.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.75,
+        "at": [
+         0.08,
+         0.24,
+         0.4,
+         0.76,
+         0.92
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 6.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 2.5,
+        "at": [
+         0.08,
+         0.24,
+         0.4,
+         0.76,
+         0.92
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 10.15,
+       "windows": {
+        "type": "rect",
+        "w": 1.1500000000000001,
+        "h": 1.75,
+        "at": [
+         0.08,
+         0.24,
+         0.4,
+         0.76,
+         0.92
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      }
+     ],
+     "doors": [
+      {
+       "at": 0.5806,
+       "y": 1.4,
+       "type": "double",
+       "w": 2.2,
+       "h": 2.7,
+       "color": "#394b49",
+       "surround": "#f0e4c5"
+      }
+     ]
+    },
+    "-u": {
+     "storeys": [
+      {
+       "y": 2.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.75,
+        "count": 6,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 6.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 2.5,
+        "count": 6,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 10.15,
+       "windows": {
+        "type": "rect",
+        "w": 1.1500000000000001,
+        "h": 1.75,
+        "count": 6,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      }
+     ]
+    }
+   },
+   "plinth": {
+    "height": 1.1,
+    "color": "#b4aa92"
+   },
+   "wall": "#e0cd93"
+  },
+  {
+   "id": "south_range",
+   "u": [
+    -28.2,
+    -13
+   ],
+   "v": [
+    -16,
+    6.2
+   ],
+   "height": 12.6,
+   "roof": {
+    "type": "hip",
+    "ridge": "v",
+    "pitch": 0.16,
+    "maxH": 1.4,
+    "overhang": 0.55
+   },
+   "cornice": {
+    "height": 0.34,
+    "overhang": 0.32,
+    "color": "#a07a70",
+    "dentils": true
+   },
+   "beltCourses": [
+    {
+     "y": 5.35,
+     "height": 0.18,
+     "color": "#a07a70"
+    },
+    {
+     "y": 9.75,
+     "height": 0.18,
+     "color": "#a07a70"
+    }
+   ],
+   "faces": {
+    "-u": {
+     "storeys": [
+      {
+       "y": 2.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.75,
+        "count": 7,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 6.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 2.5,
+        "count": 7,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 10.15,
+       "windows": {
+        "type": "rect",
+        "w": 1.1500000000000001,
+        "h": 1.75,
+        "count": 7,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      }
+     ]
+    },
+    "+u": {
+     "storeys": [
+      {
+       "y": 2.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.75,
+        "count": 6,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 6.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 2.5,
+        "count": 6,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 10.15,
+       "windows": {
+        "type": "rect",
+        "w": 1.1500000000000001,
+        "h": 1.75,
+        "count": 6,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      }
+     ]
+    }
+   },
+   "plinth": {
+    "height": 1.1,
+    "color": "#b4aa92"
+   },
+   "wall": "#e0cd93"
+  },
+  {
+   "id": "rear_wing",
+   "u": [
+    -29.9,
+    32.1
+   ],
+   "v": [
+    -28,
+    -15
+   ],
+   "height": 12.2,
+   "roof": {
+    "type": "hip",
+    "ridge": "u",
+    "pitch": 0.16,
+    "maxH": 1.4,
+    "overhang": 0.55
+   },
+   "cornice": {
+    "height": 0.34,
+    "overhang": 0.32,
+    "color": "#a07a70",
+    "dentils": true
+   },
+   "beltCourses": [
+    {
+     "y": 5.35,
+     "height": 0.18,
+     "color": "#a07a70"
+    },
+    {
+     "y": 9.75,
+     "height": 0.18,
+     "color": "#a07a70"
+    }
+   ],
+   "faces": {
+    "-v": {
+     "storeys": [
+      {
+       "y": 2.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.75,
+        "count": 16,
+        "margin": 0.03,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 6.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 2.5,
+        "count": 16,
+        "margin": 0.03,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 10.15,
+       "windows": {
+        "type": "rect",
+        "w": 1.1500000000000001,
+        "h": 1.75,
+        "count": 16,
+        "margin": 0.03,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      }
+     ]
+    },
+    "+v": {
+     "storeys": [
+      {
+       "y": 2.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.75,
+        "at": [
+         0.32,
+         0.4,
+         0.48,
+         0.56,
+         0.64
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 6.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 2.5,
+        "at": [
+         0.32,
+         0.4,
+         0.48,
+         0.56,
+         0.64
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 10.15,
+       "windows": {
+        "type": "rect",
+        "w": 1.1500000000000001,
+        "h": 1.75,
+        "at": [
+         0.32,
+         0.4,
+         0.48,
+         0.56,
+         0.64
+        ],
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      }
+     ]
+    },
+    "-u": {
+     "storeys": [
+      {
+       "y": 2.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.75,
+        "count": 3,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 6.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 2.5,
+        "count": 3,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 10.15,
+       "windows": {
+        "type": "rect",
+        "w": 1.1500000000000001,
+        "h": 1.75,
+        "count": 3,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      }
+     ]
+    },
+    "+u": {
+     "storeys": [
+      {
+       "y": 2.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.75,
+        "count": 3,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 6.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 2.5,
+        "count": 3,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      },
+      {
+       "y": 10.15,
+       "windows": {
+        "type": "rect",
+        "w": 1.1500000000000001,
+        "h": 1.75,
+        "count": 3,
+        "margin": 0.06,
+        "hood": true,
+        "glass": "#5d727b"
+       }
+      }
+     ],
+     "parapets": [
+      {
+       "type": "pediment",
+       "at": 0.5,
+       "width": 9,
+       "height": 1.25,
+       "depth": 0.3,
+       "color": "#e2d09a",
+       "trim": "#a07a70"
+      }
+     ]
+    }
+   },
+   "plinth": {
+    "height": 1.1,
+    "color": "#b4aa92"
+   },
+   "wall": "#e0cd93"
+  },
+  {
+   "id": "court_pavilion",
+   "u": [
+    -1.5,
+    11.5
+   ],
+   "v": [
+    -13.5,
+    -2.2
+   ],
+   "height": 6.2,
+   "roof": {
+    "type": "flat",
+    "lip": true
+   },
+   "faces": {
+    "-u": {
+     "storeys": [
+      {
+       "y": 2,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.4,
+        "count": 3
+       }
+      }
+     ]
+    },
+    "+v": {
+     "storeys": [
+      {
+       "y": 2,
+       "windows": {
+        "type": "rect",
+        "w": 1.3,
+        "h": 2.4,
+        "count": 3
+       }
+      }
+     ]
+    }
+   },
+   "wall": "#e0cd93"
+  },
+  {
+   "id": "canopy_mount",
+   "u": [
+    31.7,
+    31.9
+   ],
+   "v": [
+    -8.8,
+    -4.6
+   ],
+   "bottom": 5.2,
+   "height": 5.7,
+   "roof": {
+    "type": "flat",
+    "lip": false
+   },
+   "faces": {
+    "+u": {
+     "awnings": [
+      {
+       "type": "barrel",
+       "range": [
+        0.02,
+        0.98
+       ],
+       "y": 3.7,
+       "depth": 8.6,
+       "rise": 1.7,
+       "color": "#7d2338",
+       "trim": "#f4e4ca",
+       "posts": true,
+       "brand": "athenaeum-hotel"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "details": [],
+ "athenaeumFront": {
+  "floorH": 1.4,
+  "wallV": 18.4,
+  "main": {
+   "from": -16,
+   "to": 14.2,
+   "depth": 6.2
+  },
+  "wings": [
+   [
+    -27.6,
+    -16
+   ],
+   [
+    14.2,
+    31.3
+   ]
+  ],
+  "wingDepth": 3.2,
+  "entranceU": 0.5,
+  "stairU": 1.6,
+  "eave": 7.35,
+  "tower": {
+   "u": [
+    -5.3,
+    6.3
+   ],
+   "v": [
+    7.6,
+    18.6
+   ],
+   "base": 12.4,
+   "wallTop": 15.4
+  },
+  "chimneys": [
+   [
+    11.6,
+    3.4,
+    3.6
+   ],
+   [
+    -14.2,
+    4.2,
+    3.2
+   ]
+  ],
+  "portico": {
+   "u": 26.4,
+   "from": -15,
+   "to": 5.6,
+   "depth": 5.4,
+   "door": -6.7
+  },
+  "terraces": [
+   {
+    "u": 31.3,
+    "v": 20.8,
+    "radius": 3.6,
+    "open": [
+     -2.2,
+     0.75
+    ]
+   },
+   {
+    "u": -27.4,
+    "v": 21.6,
+    "radius": 3.0,
+    "open": [
+     -0.75,
+     0.7
+    ]
+   }
+  ],
+  "fountain": {
+   "u": 1.6,
+   "v": 32.1,
+   "radius": 1.5
+  }
+ }
 }

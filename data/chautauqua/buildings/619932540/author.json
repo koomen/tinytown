@@ -1,0 +1,139 @@
+{
+ "response": {
+  "blueprint_json": "",
+  "patch_json": "{\"base_hash\":\"4c4516302661ecba0b561e4fb88dca83f83f719925ba14d86cb62c2812f2fbfe\",\"operations\":[{\"op\":\"replace\",\"path\":\"/composite/width\",\"value\":5.49},{\"op\":\"replace\",\"path\":\"/composite/roofRise\",\"value\":1.5},{\"op\":\"replace\",\"path\":\"/composite/entrances/0/at\",\"value\":[2.765,0]}]}",
+  "cues": [
+   "Sturdy square brick campanile, 18 ft wide and 75 ft high",
+   "Open belfry with pale round columns, arches and visible bells",
+   "Open Roman-numeral clock dials set on the brick below the belfry",
+   "Shallow red-tile pyramidal roof with slim finial",
+   "Single round-arched entrance on the southwest face"
+  ],
+  "references_used": [
+   "MAP",
+   "SV1",
+   "SV2",
+   "SV3",
+   "SV4",
+   "SV5",
+   "SV6",
+   "AERIAL",
+   "WEB1",
+   "WEB2"
+  ],
+  "uncertainties": [
+   "The mapped footprint is about 4.4 m square, but the official width is 18 ft (5.49 m). SV1 and SV4 show a belt height of roughly three shaft widths, which supports the wider figure. The patched shaft therefore extends about 0.55 m past the mapped outline on each side.",
+   "The roof rise is set so that eave plus roof matches the official 75 ft; whether that figure includes the finial is unknown.",
+   "Clocks are confirmed on +u (SV1) and -v (SV4). Dials on the other two faces are not directly confirmed because SV2 and SV3 do not show the upper shaft.",
+   "WEB1 and WEB2 have no capture pose, so they were used only for appearance and proportions."
+  ],
+  "entrance_plan": [
+   {
+    "volume": "composite bell-tower",
+    "face": "+u",
+    "role": "principal",
+    "evidence": [
+     "MAP",
+     "SV1",
+     "SV5"
+    ],
+    "confidence": "observed"
+   }
+  ]
+ },
+ "error": null,
+ "raw": "runs/model-calls/chautauqua/619932540/20261222-004246-3149ae-author/response.json",
+ "started_at": 1797928966.7250109,
+ "finished_at": 1797928993.07217,
+ "elapsed_seconds": 26.347159147262573,
+ "duration": 26.347159147262573,
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "directory": "runs/model-calls/chautauqua/619932540/20261222-004246-3149ae-author",
+ "thread_id": null,
+ "command": [
+  "anthropic.messages.stream",
+  "claude-opus-5-6"
+ ],
+ "usage": {
+  "input_tokens": 22949,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 13955,
+  "output_tokens": 2632,
+  "reasoning_output_tokens": 0,
+  "total_tokens": 25581
+ },
+ "usage_complete": true,
+ "completed_turns": 1,
+ "failed": false,
+ "returncode": 0,
+ "role": "author",
+ "building": "619932540",
+ "model_alias": "claude-opus-5-6",
+ "run": "20261222-004246-c8f02c",
+ "attempts": [],
+ "number": 0,
+ "packet_hash": "b05f18630a231eb397f89df2100ba0c7b25b2126c99ccde0b8e943d57a97322a",
+ "frame": "494a3e3b30ac9a4a4ff8cd3802445889cefd6a58509eb51297c0ceeb37bc16cf",
+ "timestamp": 1797928993.072743,
+ "blueprint": {
+  "wall": "#9c6b52",
+  "trim": "#ddceb0",
+  "roofColor": "#a5553c",
+  "composite": {
+   "form": "bell-tower",
+   "width": 5.49,
+   "belt": 17.2,
+   "eave": 21.35,
+   "roofRise": 1.5,
+   "clockY": 15,
+   "door": "+u",
+   "brick": "#9c6b52",
+   "tile": "#a5553c",
+   "entrances": [
+    {
+     "at": [
+      2.765,
+      0
+     ],
+     "n": [
+      1,
+      0
+     ],
+     "width": 2,
+     "depth": 1.9
+    }
+   ]
+  },
+  "volumes": [],
+  "details": []
+ },
+ "validation_errors": [],
+ "cues": [
+  "Sturdy square brick campanile, 18 ft wide and 75 ft high",
+  "Open belfry with pale round columns, arches and visible bells",
+  "Open Roman-numeral clock dials set on the brick below the belfry",
+  "Shallow red-tile pyramidal roof with slim finial",
+  "Single round-arched entrance on the southwest face"
+ ],
+ "uncertainties": [
+  "The mapped footprint is about 4.4 m square, but the official width is 18 ft (5.49 m). SV1 and SV4 show a belt height of roughly three shaft widths, which supports the wider figure. The patched shaft therefore extends about 0.55 m past the mapped outline on each side.",
+  "The roof rise is set so that eave plus roof matches the official 75 ft; whether that figure includes the finial is unknown.",
+  "Clocks are confirmed on +u (SV1) and -v (SV4). Dials on the other two faces are not directly confirmed because SV2 and SV3 do not show the upper shaft.",
+  "WEB1 and WEB2 have no capture pose, so they were used only for appearance and proportions."
+ ],
+ "entrance_plan": [
+  {
+   "volume": "composite bell-tower",
+   "face": "+u",
+   "role": "principal",
+   "evidence": [
+    "MAP",
+    "SV1",
+    "SV5"
+   ],
+   "confidence": "observed"
+  }
+ ],
+ "draft_hash": "1c40a3c218af48aeaa3b38a7eff79c82a7dad026370c2edcd562a73a6eee2603"
+}

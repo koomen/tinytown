@@ -159,6 +159,13 @@ export function surfaceMaterial(kind, color = 0xffffff, vertexColors = false, { 
         vec2 roofUV = vec2(dot(vSurfacePos,across),dot(vSurfacePos,upSlope));
         diffuseColor.rgb *= course(roofUV,vec2(0.52,0.29),0.022);
         diffuseColor.rgb *= 1.0+0.045*sin(roofUV.x*0.8)*sin(roofUV.y*0.7);`;
+      if (kind === 'standing-seam') treatment += `
+        // Raised ribs run up the slope, .42 m apart, each with a thin shadow.
+        float rib = dot(vSurfacePos,across)/0.42, aa = max(fwidth(rib),0.001), f = fract(rib);
+        float line = 1.0-smoothstep(0.05,0.05+aa,min(f,1.0-f));
+        float pan = 1.0+0.035*(surfaceHash(vec2(floor(rib),3.0))-0.5);
+        float seam = mix(pan,f<0.5 ? 0.76 : 1.10,line);
+        diffuseColor.rgb *= mix(seam,1.0,smoothstep(0.18,0.5,aa));`;
       if (kind === 'membrane') treatment += `
         vec2 panel = vSurfacePos.xz/vec2(1.1,5.4);
         vec2 edge = min(fract(panel),1.0-fract(panel));

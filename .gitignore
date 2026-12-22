@@ -36,8 +36,12 @@ data/*/buildings/*/*.webp
 data/*/buildings/*/*.gif
 data/*/buildings/*/*.avif
 data/*/buildings/*/*.sha256
-data/*/buildings/*/renders/*.png
+data/*/buildings/*/renders/
 data/*/buildings/*/web-original-*
+
+# Working notes of an authoring run; overrides.json keeps the accepted verdict.
+data/*/buildings/*/self-check-*.json
+data/*/buildings/*/comparison.json
 
 # Baked runtime assets: build output of `town bake` (and of `town stage`, which
 # Cloudflare runs on every deploy). Never committed.

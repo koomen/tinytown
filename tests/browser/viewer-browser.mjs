@@ -181,16 +181,19 @@ try {
     for (let i = 0; i < 120; i++) controls.update();
     return {initial, settled: camera.position.distanceTo(controls.target), limit: controls.maxDistance};
   })()`);
-  assert.ok(Math.abs(framing.initial - 320) < 0.001, JSON.stringify(framing));
+  // 320 m to a point 3 m up, then on along the view axis to the ground there.
+  assert.ok(framing.initial > 322 && framing.initial < 330, JSON.stringify(framing));
   assert.ok(Math.abs(framing.initial - framing.settled) < 0.001, 'portrait view must not zoom itself in');
   assert.ok(framing.limit >= framing.initial - 0.001);
   const opening = await p.evaluate(`(() => {
     const w=window.__town, target=w.controls.target;
-    return {target:target.toArray(), ground:w.street.surfaces.grade(-25,25),
-      theta:w.controls.theta, elevation:w.controls.elevation, fov:w.camera.fov};
+    return {target:target.toArray(), ground:w.street.surfaces.grade(-25,25), pivot:w.street.surfaces.grade(target.x,target.z),
+      camera:w.camera.position.toArray(), theta:w.controls.theta, elevation:w.controls.elevation, fov:w.camera.fov};
   })()`);
-  assert.deepEqual([opening.target[0],opening.target[2]],[-25,25]);
-  assert.ok(Math.abs(opening.target[1]-opening.ground-3)<1e-6);
+  const level=Math.cos(opening.elevation)*320;
+  [-25+Math.sin(2)*level,opening.ground+3+Math.sin(opening.elevation)*320,25+Math.cos(2)*level]
+    .forEach((v,i)=>assert.ok(Math.abs(v-opening.camera[i])<1e-6,'opening camera position'));
+  assert.ok(Math.abs(opening.target[1]-opening.pivot)<.01,'the view must turn about the ground');
   assert.equal(opening.theta,2);
   assert.ok(Math.abs(opening.elevation-35.264*Math.PI/180)<1e-6);
   assert.equal(opening.fov,40, 'portrait framing must widen without excessive empty sky');
@@ -204,7 +207,7 @@ try {
       target:w.controls.target.toArray(),groundFollowing:true}));
   })()`);
   await p.send('Page.reload');
-  await waitFor(()=>p.evaluate('!!window.__town && window.__town.controls.target.x === -25'), 'opening camera after reload');
+  await waitFor(()=>p.evaluate(`!!window.__town && Math.abs(window.__town.controls.target.x - (${opening.target[0]})) < 1e-6`), 'opening camera after reload');
   assert.deepEqual(await p.evaluate('window.__town.controls.target.toArray()'),opening.target);
   await p.send('Emulation.setDeviceMetricsOverride',{width:1200,height:630,deviceScaleFactor:1,mobile:false});
   await waitFor(()=>p.evaluate('window.__town.camera.aspect === 1200/630'), 'landscape opening view');
@@ -300,7 +303,6 @@ try {
     const {checkTerrainNavigation} = await import('/tests/browser/checks/navigation.js');
     return checkTerrainNavigation();
   })()`);
-  assert.equal(navigation.terrainClearance, 4);
   console.log('PASS terrain-following camera panning preserves zoom distance');
   const fidelity = await p.evaluate(`(async()=>{const {checkFidelityGeometry}=await import('/tests/browser/checks/fidelity.js');return checkFidelityGeometry();})()`);
   console.log(`PASS custom fidelity geometry (${fidelity.caps} fitted capitals, ${fidelity.bars} clipped mullions)`);

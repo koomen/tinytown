@@ -9,7 +9,7 @@
  },
  "street_view_counts": {
   "directional": 4,
-  "additional": 0
+  "additional": 2
  },
  "frame": {
   "width_u": 64.577,
@@ -140,132 +140,134 @@
   {
    "id": "MAP",
    "kind": "orientation-map",
-   "path": "miniature/820058810/orientation.png",
+   "path": "images/orientation.png",
    "caption": "North-up map: footprint, blueprint face normals, named roads, numbered Street View camera positions and viewing arrows."
   },
   {
    "id": "STREET-VIEWS",
    "kind": "street-view-atlas",
-   "path": "miniature/820058810/street-views.jpg",
+   "path": "images/street-views.jpg",
    "caption": "Labeled camera views; SV numbers match the orientation map.",
    "members": [
     "SV1",
     "SV2",
     "SV3",
-    "SV4"
+    "SV4",
+    "SV5",
+    "SV6"
    ]
   },
   {
    "id": "AERIAL",
    "kind": "aerial",
-   "path": "miniature/820058810/reference-5.jpg",
+   "path": "images/reference-7.jpg",
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone."
   },
   {
    "id": "WEB1",
    "kind": "web-image",
-   "path": "miniature/820058810/reference-6.jpg",
-   "caption": "Athenaeum Hotel: lake-facing yellow facade, tall veranda columns, central rounded mansard tower and split stairs. Unlocated photo: corroborate side with map and Street View. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
+   "path": "images/reference-8.jpg",
+   "caption": "Athenaeum Hotel lake front: double-height veranda, central mansard tower, pierced skirts, curved double stair and flower beds. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
   },
   {
    "id": "WEB2",
    "kind": "web-image",
-   "path": "miniature/820058810/reference-7.jpg",
-   "caption": "Athenaeum Hotel: oblique view of lake-facing veranda, double-height center opening and central tower (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
+   "path": "images/reference-9.jpg",
+   "caption": "Athenaeum Hotel elevated lake-side view: roof layout, burgundy round awnings, circular fountain court. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
   }
  ],
  "images": [
   {
    "id": "SV1",
-   "source_path": "data/chautauqua--20260909-215503-9a84fd/research/front_820058810_+u.png",
+   "source_path": "fronts/+u-3.png",
    "kind": "street-view",
    "face": "+u",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2087421,
-    "lon": -79.4636776,
+    "lat": 42.2092078,
+    "lon": -79.4638625,
     "position_xz": [
-     203.04,
-     71.01
+     187.79,
+     19.17
     ],
     "position_uv": [
-     62.49,
-     -6.86
+     116.24,
+     -1.29
     ],
-    "looking_bearing": 145.0,
-    "looking_compass": "SE",
-    "image_left_bearing": 55.0,
-    "image_right_bearing": 235.0,
-    "target_center_offset_deg": 6.4,
+    "looking_bearing": 158.0,
+    "looking_compass": "SSE",
+    "image_left_bearing": 68.0,
+    "image_right_bearing": 248.0,
+    "target_center_offset_deg": -0.9,
     "geometrically_facing_camera": [
      "+u"
     ],
     "requested_face": "+u",
-    "off_axis_deg": 13,
-    "fov": 80,
-    "tilt": 91,
+    "off_axis_deg": 1,
+    "fov": 55,
+    "tilt": 90,
     "near_road": {
-     "name": "South Terrace Avenue",
+     "name": "Simpson Avenue",
      "circular": false,
-     "distance_m": 8.9
+     "distance_m": 2.7
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2087421,-79.4636776,409a,80y,145h,91t/data=!3m7!1e1!3m5!1sBrRLtIVu6VVDGpZ5Do0j0A!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DBrRLtIVu6VVDGpZ5Do0j0A%26yaw%3D145!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "BrRLtIVu6VVDGpZ5Do0j0A",
+   "capture_url": "https://www.google.com/maps/@42.2092078,-79.4638625,410a,55y,158h,90t/data=!3m7!1e1!3m5!1sGrYGp5bthGuhYMBBE4LdRw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DGrYGp5bthGuhYMBBE4LdRw%26yaw%3D158!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "GrYGp5bthGuhYMBBE4LdRw",
    "additional_view": false,
    "caption": "SV1: requested face +u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820058810/reference-1.jpg",
-   "sha256": "91b628cd92374c6dd11cf36db588983879ae70c43db65a1034a739d14bdf5ebf"
+   "path": "images/reference-1.jpg",
+   "sha256": "dfdca423f8ba4f7c26f5c91bda713089b5a5e92dcd9525ce6b5e1f783e798916"
   },
   {
    "id": "SV2",
-   "source_path": "data/chautauqua--20260909-215503-9a84fd/research/front_820058810_-u.png",
+   "source_path": "fronts/-u-2.png",
    "kind": "street-view",
    "face": "-u",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2076423,
-    "lon": -79.4631383,
+    "lat": 42.2075999,
+    "lon": -79.4629513,
     "position_xz": [
-     247.5,
-     193.44
+     262.92,
+     198.16
     ],
     "position_uv": [
-     -67.66,
-     -12.17
+     -77.88,
+     0.3
     ],
-    "looking_bearing": 357.0,
-    "looking_compass": "N",
-    "image_left_bearing": 267.0,
-    "image_right_bearing": 87.0,
-    "target_center_offset_deg": -9.1,
+    "looking_bearing": 337.0,
+    "looking_compass": "NNW",
+    "image_left_bearing": 247.0,
+    "image_right_bearing": 67.0,
+    "target_center_offset_deg": 0.5,
     "geometrically_facing_camera": [
      "-u"
     ],
     "requested_face": "-u",
-    "off_axis_deg": 19,
-    "fov": 80,
+    "off_axis_deg": 0,
+    "fov": 75,
     "tilt": 91,
     "near_road": {
-     "name": "Fletcher Avenue",
+     "name": "Foster Avenue",
      "circular": false,
-     "distance_m": 0.8
+     "distance_m": 0.9
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2076423,-79.4631383,413a,80y,357h,91t/data=!3m7!1e1!3m5!1sjQv5Zq2xmYCxYSjlnAHh9A!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DjQv5Zq2xmYCxYSjlnAHh9A%26yaw%3D357!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "jQv5Zq2xmYCxYSjlnAHh9A",
+   "capture_url": "https://www.google.com/maps/@42.2075999,-79.4629513,411a,75y,337h,91t/data=!3m7!1e1!3m5!1snW6C6vFe4UiXyYR5py-95w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DnW6C6vFe4UiXyYR5py-95w%26yaw%3D337!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "nW6C6vFe4UiXyYR5py-95w",
    "additional_view": false,
    "caption": "SV2: requested face -u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820058810/reference-2.jpg",
-   "sha256": "6f6850f7512ca8f21c685636d2da112443dbfac5b8b3ac2e6ccea25b242c408e"
+   "path": "images/reference-2.jpg",
+   "sha256": "57a595cea15f5005a0f25b46634417e5ed35dbe9aedc4eca1ab262283d19323a"
   },
   {
    "id": "SV3",
-   "source_path": "data/chautauqua--20260909-215503-9a84fd/research/front_820058810_+v.png",
+   "source_path": "fronts/+v.png",
    "kind": "street-view",
    "face": "+v",
    "camera": {
@@ -300,105 +302,201 @@
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.208463,-79.4625879,404a,80y,248h,91t/data=!3m7!1e1!3m5!1sMomtALs2Tx1QEXdzRNGbsA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DMomtALs2Tx1QEXdzRNGbsA%26yaw%3D248!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
+   "capture_url": "https://www.google.com/maps/@42.208463,-79.4625879,404a,80y,248h,91t/data=!3m7!1e1!3m5!1sMomtALs2Tx1QEXdzRNGbsA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1%26panoid%3DMomtALs2Tx1QEXdzRNGbsA%26yaw%3D248!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
    "pano": "MomtALs2Tx1QEXdzRNGbsA",
    "additional_view": false,
    "caption": "SV3: requested face +v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820058810/reference-3.jpg",
-   "sha256": "89d0d8e61b2df404a18e545fb0cf0d3ac431a1d52f7c4c10fb81c4eac7bdb000"
+   "path": "images/reference-3.jpg",
+   "sha256": "627e2be4751e89d814110aecf4afa3710968b32246eef3a1e48a3b68c4a8fdc2"
   },
   {
    "id": "SV4",
-   "source_path": "data/chautauqua--20260909-215503-9a84fd/research/front_820058810_-v.png",
+   "source_path": "fronts/-v-2.png",
    "kind": "street-view",
    "face": "-v",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.208133,
-    "lon": -79.4641855,
+    "lat": 42.2078573,
+    "lon": -79.4646505,
     "position_xz": [
-     161.16,
-     138.82
+     122.82,
+     169.51
     ],
     "position_uv": [
-     15.65,
-     -71.33
+     1.8,
+     -118.45
     ],
-    "looking_bearing": 88.0,
-    "looking_compass": "E",
-    "image_left_bearing": 358.0,
-    "image_right_bearing": 178.0,
-    "target_center_offset_deg": -7.9,
+    "looking_bearing": 68.0,
+    "looking_compass": "ENE",
+    "image_left_bearing": 338.0,
+    "image_right_bearing": 158.0,
+    "target_center_offset_deg": 0.6,
     "geometrically_facing_camera": [
      "-v"
     ],
     "requested_face": "-v",
-    "off_axis_deg": 20,
-    "fov": 80,
+    "off_axis_deg": 1,
+    "fov": 55,
     "tilt": 90,
     "near_road": {
-     "name": "Palestine Avenue",
+     "name": "Clark Brick Walk",
      "circular": false,
-     "distance_m": 2.2
+     "distance_m": 1.5
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.208133,-79.4641855,417a,80y,88h,90t/data=!3m7!1e1!3m5!1seZNOs1fSDYL7s1bTh1o-zw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DeZNOs1fSDYL7s1bTh1o-zw%26yaw%3D88!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "eZNOs1fSDYL7s1bTh1o-zw",
+   "capture_url": "https://www.google.com/maps/@42.2078573,-79.4646505,419a,55y,68h,90t/data=!3m7!1e1!3m5!1sfb6P40BWAb5UIoB3EpGgvw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3Dfb6P40BWAb5UIoB3EpGgvw%26yaw%3D68!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "fb6P40BWAb5UIoB3EpGgvw",
    "additional_view": false,
    "caption": "SV4: requested face -v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/820058810/reference-4.jpg",
-   "sha256": "53f5a8c614b224a39a45576feb499008cbc7977762006ac9503716a8c44c4948"
+   "path": "images/reference-4.jpg",
+   "sha256": "87c9f848a991ed0028588f7909e16987598b6616f4d007299aa985976d27ad6a"
+  },
+  {
+   "id": "SV5",
+   "source_path": "fronts/oblique-2.png",
+   "kind": "street-view",
+   "face": "+v",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2088694,
+    "lon": -79.4628959,
+    "position_xz": [
+     267.49,
+     56.84
+    ],
+    "position_uv": [
+     51.14,
+     58.15
+    ],
+    "looking_bearing": 206.0,
+    "looking_compass": "SSW",
+    "image_left_bearing": 116.0,
+    "image_right_bearing": 296.0,
+    "target_center_offset_deg": 0.4,
+    "geometrically_facing_camera": [
+     "+u",
+     "+v"
+    ],
+    "requested_face": "+v",
+    "off_axis_deg": null,
+    "fov": 70,
+    "tilt": 90,
+    "near_road": {
+     "name": "Promenade",
+     "circular": false,
+     "distance_m": 2.6
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2088694,-79.4628959,404a,70y,206h,90t/data=!3m7!1e1!3m5!1s5gkyX1bcGCIPS_b8hzJ0YA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D5gkyX1bcGCIPS_b8hzJ0YA%26yaw%3D206!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "5gkyX1bcGCIPS_b8hzJ0YA",
+   "additional_view": true,
+   "caption": "SV5: additional oblique view; requested face +v; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-5.jpg",
+   "sha256": "18cd02ac5dbfc5df0ff6e9024bba37436a1dbc64b447a1224bf08360b88d14bc"
+  },
+  {
+   "id": "SV6",
+   "source_path": "fronts/oblique-1.png",
+   "kind": "street-view",
+   "face": "-v",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.208406,
+    "lon": -79.4640082,
+    "position_xz": [
+     175.78,
+     108.43
+    ],
+    "position_uv": [
+     38.22,
+     -46.28
+    ],
+    "looking_bearing": 107.0,
+    "looking_compass": "ESE",
+    "image_left_bearing": 17.0,
+    "image_right_bearing": 197.0,
+    "target_center_offset_deg": 0.2,
+    "geometrically_facing_camera": [
+     "+u",
+     "-v"
+    ],
+    "requested_face": "-v",
+    "off_axis_deg": null,
+    "fov": 80,
+    "tilt": 90,
+    "near_road": {
+     "name": "South Terrace Avenue",
+     "circular": false,
+     "distance_m": 11.2
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.208406,-79.4640082,414a,80y,107h,90t/data=!3m7!1e1!3m5!1sPKRu1ytP7kOsojYWms74sQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DPKRu1ytP7kOsojYWms74sQ%26yaw%3D107!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "PKRu1ytP7kOsojYWms74sQ",
+   "additional_view": true,
+   "caption": "SV6: additional oblique view; requested face -v; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-6.jpg",
+   "sha256": "027d139960da09a236520d313e80635d410204c2daeb9dcf4a5e937c31273323"
   },
   {
    "id": "AERIAL",
-   "source_path": "data/chautauqua--20260909-215503-9a84fd/research/aerial_820058810.png",
+   "source_path": "aerial.png",
    "kind": "aerial",
    "north_up": true,
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone.",
-   "path": "miniature/820058810/reference-5.jpg",
+   "path": "images/reference-7.jpg",
    "sha256": "86e9614b056d176635e250de9755b6de61f1bae707f5e08e5dd361ad6b4f1a2f"
   },
   {
    "url": "https://www.chq.org/wp-content/uploads/2016/01/chautauqua_ds_Hotel3.jpg",
-   "page_url": "https://www.chq.org/visit/accommodations/athenaeum-hotel/",
-   "title": "Athenaeum Hotel: lake-facing yellow facade, tall veranda columns, central rounded mansard tower and split stairs. Unlocated photo: corroborate side with map and Street View.",
+   "page_url": "https://www.chq.org/visit/accommodations/attachment/attachment-chautauqua-ds-hotel3/",
+   "title": "Athenaeum Hotel lake front: double-height veranda, central mansard tower, pierced skirts, curved double stair and flower beds.",
    "provider": "Chautauqua Institution",
    "id": "WEB1",
-   "source_path": "data/chautauqua--20260909-215503-9a84fd/miniature/820058810/web-original-bf8b20f87bd24bb4",
+   "source_path": "images/web-original-ece514c1fa862bad",
    "kind": "web-image",
    "camera": {
     "status": "unlocated",
     "reason": "Web photo has no verified capture pose."
    },
-   "caption": "Athenaeum Hotel: lake-facing yellow facade, tall veranda columns, central rounded mansard tower and split stairs. Unlocated photo: corroborate side with map and Street View. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
-   "path": "miniature/820058810/reference-6.jpg",
+   "caption": "Athenaeum Hotel lake front: double-height veranda, central mansard tower, pierced skirts, curved double stair and flower beds. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
+   "path": "images/reference-8.jpg",
    "sha256": "bf8b20f87bd24bb4c2753d2bdadbbced3ef3197360054ee2e0664a5baa7380de"
   },
   {
-   "url": "https://www.chq.org/wp-content/uploads/2021/05/chautauqua_ds_Hotel5.jpg",
-   "page_url": "https://www.chq.org/visit/accommodations/athenaeum-hotel/",
-   "title": "Athenaeum Hotel: oblique view of lake-facing veranda, double-height center opening and central tower",
+   "url": "https://www.chq.org/wp-content/uploads/2024/11/071224_GoldenHour_Drone_DM_03.jpg",
+   "page_url": "https://www.chq.org/visit/discover-chq/attachment/071224_goldenhour_drone_dm_03/",
+   "title": "Athenaeum Hotel elevated lake-side view: roof layout, burgundy round awnings, circular fountain court.",
    "provider": "Chautauqua Institution",
    "id": "WEB2",
-   "source_path": "data/chautauqua--20260909-215503-9a84fd/miniature/820058810/web-original-1835660d8711b7e7",
+   "source_path": "images/web-original-e0890126f8344afd",
    "kind": "web-image",
    "camera": {
     "status": "unlocated",
     "reason": "Web photo has no verified capture pose."
    },
-   "caption": "Athenaeum Hotel: oblique view of lake-facing veranda, double-height center opening and central tower (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
-   "path": "miniature/820058810/reference-7.jpg",
-   "sha256": "1835660d8711b7e7adc63e689ccd9191de6dd4c03e2ec3ff286b637f7c05c7bd"
+   "caption": "Athenaeum Hotel elevated lake-side view: roof layout, burgundy round awnings, circular fountain court. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
+   "path": "images/reference-9.jpg",
+   "sha256": "6ec81d4e2de6e1e58fec6165d15a8f78dc3b4de21871f1f3a55eb8d3848905b0"
   }
  ],
  "search_query": "Athenaeum Hotel Chautauqua Institution, Chautauqua, New York building exterior",
  "search_candidates": [
   {
    "url": "https://www.chq.org/wp-content/uploads/2016/01/chautauqua_ds_Hotel3.jpg",
-   "page_url": "https://www.chq.org/visit/accommodations/athenaeum-hotel/",
-   "title": "Athenaeum Hotel: lake-facing yellow facade, tall veranda columns, central rounded mansard tower and split stairs. Unlocated photo: corroborate side with map and Street View.",
+   "page_url": "https://www.chq.org/visit/accommodations/attachment/attachment-chautauqua-ds-hotel3/",
+   "title": "Athenaeum Hotel lake front: double-height veranda, central mansard tower, pierced skirts, curved double stair and flower beds.",
+   "provider": "Chautauqua Institution"
+  },
+  {
+   "url": "https://www.chq.org/wp-content/uploads/2024/11/071224_GoldenHour_Drone_DM_03.jpg",
+   "page_url": "https://www.chq.org/visit/discover-chq/attachment/071224_goldenhour_drone_dm_03/",
+   "title": "Athenaeum Hotel elevated lake-side view: roof layout, burgundy round awnings, circular fountain court.",
    "provider": "Chautauqua Institution"
   },
   {

@@ -72,6 +72,31 @@ including its unplanted headland. Procedural furrows follow `crop.angle` and
 batching and streaming; the soil needs no texture download. Cropland suppresses
 grass bumps and random vegetation. Omit `crop.type` for a bare plowed field.
 
+### Plaza grounds
+
+`src/plaza.js` draws formal grounds from the same sidecar. Random trees, grass
+tufts and wildflowers stay out of these shapes, and the town's other trees keep
+their positions.
+
+| Kind | Geometry | Fields |
+| --- | --- | --- |
+| `lawn` | closed polygon | `stripes: {width, angle, colors}`: mower passes along `angle` (radians from +x toward +z) |
+| `flowerbed` | one point | `radius`, optional `rings: [{to, color, foliage}]` from the centre outward (`to` is a fraction of the radius) |
+| `hedge` | open or closed line | `width`, `height` |
+| `hedged-bed` | closed polygon | `hedge: {width, height, open: [edge]}`, `planting` (shrubs per m²), `shrubs: [min, max]` radius |
+| `crosswalk` | two points across the street | `width` |
+| `furniture` | one anchor point | `items: [{type, coordinates, rotation?, paved?, …}]` |
+
+Furniture types are `lamp` (`style`: `globe` or `acorn`), `bench` (`color`),
+`bench-bank` (`rows`, `seats`, `color`), `pedestal`, `bench-wall` (`length`), `planter`,
+`picnic-table`, `adirondack` (`color`), `bin` (`style`: `trash` or
+`recycling`), `sundial`, `flagpole` (`height`, `flag`), `cafe-table` (`color`),
+`bike-rack` (`bikes`), `boulder-ring` (`radius`), `bollard` (`color`),
+`tile-pavilion` (`size`, `height`, `bikes`) and `relief-fountain` (`length`,
+`radius`). A piece faces +z (south) at `rotation: 0`; `paved: true`
+stands it on brick instead of grass. Lamps light at night and keep automatic
+street lamps at a distance. Each piece streams as its own model.
+
 ## Outlines
 
 A diorama may have a non-rectangular physical edge (Chautauqua follows the

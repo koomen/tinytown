@@ -1,59 +1,104 @@
 {
- "wall": "#587b70",
- "trim": "#eee9d9",
- "roofColor": "#77766b",
+ "wall": "#ece7da",
+ "trim": "#f1ede1",
+ "roofColor": "#85837d",
+ "wallMaterial": "siding",
  "volumes": [
   {
    "id": "kiosk",
-   "u": [
-    -2.1,
-    2.1
-   ],
-   "v": [
-    -2.1,
-    2.1
+   "polygon": [
+    [
+     1.65,
+     -0.066
+    ],
+    [
+     1.65,
+     1.426
+    ],
+    [
+     0.596,
+     2.48
+    ],
+    [
+     -0.896,
+     2.48
+    ],
+    [
+     -1.95,
+     1.426
+    ],
+    [
+     -1.95,
+     -0.066
+    ],
+    [
+     -0.896,
+     -1.12
+    ],
+    [
+     0.596,
+     -1.12
+    ]
    ],
    "bottom": 0,
-   "height": 2.65,
+   "height": 2.75,
    "roof": {
-    "type": "hip",
-    "ridge": "u",
-    "pitch": 0.25,
-    "maxH": 1.05,
-    "overhang": 0.45
+    "type": "spire",
+    "h": 0.98,
+    "overhang": 0.1,
+    "color": "#85837d"
    },
    "cornice": {
-    "height": 0.16,
-    "overhang": 0.12,
-    "color": "#eee9d9",
+    "height": 0.2,
+    "overhang": 0.06,
+    "color": "#f1ede1",
     "dentils": false
    },
    "plinth": {
-    "height": 0.12,
+    "height": 0.14,
     "color": "#b9b7a7"
    },
    "beltCourses": [
     {
-     "y": 0.95,
-     "height": 0.13,
-     "color": "#eee9d9"
+     "y": 0.98,
+     "height": 0.11,
+     "color": "#8c4a3b"
     }
    ],
    "faces": {
-    "+v": {
+    "default": {
      "storeys": [
       {
-       "y": 1.08,
+       "y": 0.22,
        "windows": {
-        "type": "shop",
-        "w": 2.85,
-        "h": 1.13,
+        "type": "rect",
+        "w": 1.16,
+        "h": 0.66,
         "at": [
          0.5
         ],
-        "trim": "#eee9d9",
-        "glass": "#1f302c",
+        "trim": "#f1ede1",
+        "glass": "#3f6656",
+        "frameW": 0.05,
         "mullions": false,
+        "sill": false,
+        "interior": false
+       }
+      },
+      {
+       "y": 1.16,
+       "windows": {
+        "type": "shop",
+        "w": 1.16,
+        "h": 1.02,
+        "at": [
+         0.5
+        ],
+        "trim": "#f1ede1",
+        "glass": "#6f858a",
+        "frameW": 0.05,
+        "mullions": false,
+        "sill": false,
         "interior": false
        }
       }
@@ -63,37 +108,164 @@
        0.04,
        0.96
       ],
-      "w": 0.17,
-      "d": 0.08,
-      "height": 2.6,
-      "color": "#eee9d9",
-      "cap": "#eee9d9"
+      "w": 0.11,
+      "d": 0.07,
+      "height": 2.45,
+      "color": "#f1ede1",
+      "cap": false
+     }
+    },
+    "edge1": {
+     "storeys": [
+      {
+       "y": 0.22,
+       "windows": {
+        "type": "rect",
+        "w": 1.16,
+        "h": 0.66,
+        "at": [
+         0.5
+        ],
+        "trim": "#f1ede1",
+        "glass": "#3f6656",
+        "frameW": 0.05,
+        "mullions": false,
+        "sill": false,
+        "interior": false
+       }
+      },
+      {
+       "y": 1.16,
+       "windows": {
+        "type": "shop",
+        "w": 1.16,
+        "h": 1.02,
+        "at": [
+         0.5
+        ],
+        "trim": "#f1ede1",
+        "glass": "#6f858a",
+        "frameW": 0.05,
+        "mullions": false,
+        "sill": false,
+        "interior": false
+       }
+      }
+     ],
+     "pilasters": {
+      "at": [
+       0.04,
+       0.96
+      ],
+      "w": 0.11,
+      "d": 0.07,
+      "height": 2.45,
+      "color": "#f1ede1",
+      "cap": false
+     },
+     "signs": [
+      {
+       "text": "COFFEE",
+       "style": "gold-on-black",
+       "at": 0.5,
+       "y": 2.42,
+       "w": 1.2,
+       "h": 0.3
+      }
+     ]
+    },
+    "edge2": {
+     "storeys": [
+      {
+       "y": 0.22,
+       "windows": {
+        "type": "rect",
+        "w": 1.16,
+        "h": 0.66,
+        "at": [
+         0.5
+        ],
+        "trim": "#f1ede1",
+        "glass": "#6d8f68",
+        "frameW": 0.05,
+        "mullions": false,
+        "sill": false,
+        "interior": false
+       }
+      },
+      {
+       "y": 1.16,
+       "windows": {
+        "type": "shop",
+        "w": 1.16,
+        "h": 1.02,
+        "at": [
+         0.5
+        ],
+        "trim": "#f1ede1",
+        "glass": "#6f858a",
+        "frameW": 0.05,
+        "mullions": false,
+        "sill": false,
+        "interior": false
+       }
+      }
+     ],
+     "pilasters": {
+      "at": [
+       0.04,
+       0.96
+      ],
+      "w": 0.11,
+      "d": 0.07,
+      "height": 2.45,
+      "color": "#f1ede1",
+      "cap": false
      },
      "signs": [
       {
        "text": "Cappuccino",
        "style": "gold-on-black",
        "at": 0.5,
-       "y": 2.39,
-       "w": 2.8,
-       "h": 0.4
+       "y": 2.42,
+       "w": 1.2,
+       "h": 0.3
       }
      ]
     },
-    "-u": {
+    "edge3": {
      "storeys": [
       {
-       "y": 1.08,
+       "y": 0.2,
+       "windows": {
+        "type": "rect",
+        "w": 1.16,
+        "h": 0.43,
+        "at": [
+         0.5
+        ],
+        "trim": "#f1ede1",
+        "glass": "#d08a48",
+        "frameW": 0.05,
+        "mullions": false,
+        "sill": false,
+        "interior": false
+       }
+      },
+      {
+       "y": 1.16,
        "windows": {
         "type": "shop",
-        "w": 1.35,
-        "h": 1.15,
+        "w": 1.16,
+        "h": 1.02,
         "at": [
-         0.27,
-         0.73
+         0.5
         ],
-        "trim": "#eee9d9",
-        "glass": "#738b85",
+        "trim": "#f1ede1",
+        "glass": "#6f858a",
+        "frameW": 0.05,
+        "mullions": false,
+        "sill": false,
         "interior": false
        }
       }
@@ -103,37 +275,64 @@
        0.04,
        0.96
       ],
-      "w": 0.17,
-      "d": 0.08,
-      "height": 2.6,
-      "color": "#eee9d9",
-      "cap": "#eee9d9"
+      "w": 0.11,
+      "d": 0.07,
+      "height": 2.45,
+      "color": "#f1ede1",
+      "cap": false
      },
      "signs": [
       {
-       "text": "Cafe Latte",
+       "text": "Espresso",
        "style": "gold-on-black",
        "at": 0.5,
-       "y": 2.39,
-       "w": 2.65,
-       "h": 0.4
+       "y": 2.42,
+       "w": 1.2,
+       "h": 0.3
+      },
+      {
+       "text": "Chautauqua Memories",
+       "style": "red",
+       "at": 0.5,
+       "y": 0.82,
+       "w": 1.2,
+       "h": 0.22
       }
      ]
     },
-    "+u": {
+    "edge4": {
      "storeys": [
       {
-       "y": 1.08,
+       "y": 0.22,
+       "windows": {
+        "type": "rect",
+        "w": 1.16,
+        "h": 0.66,
+        "at": [
+         0.5
+        ],
+        "trim": "#f1ede1",
+        "glass": "#343d3b",
+        "frameW": 0.05,
+        "mullions": false,
+        "sill": false,
+        "interior": false
+       }
+      },
+      {
+       "y": 1.16,
        "windows": {
         "type": "shop",
-        "w": 1.3,
-        "h": 1.13,
+        "w": 1.16,
+        "h": 1.02,
         "at": [
-         0.27,
-         0.73
+         0.5
         ],
-        "trim": "#eee9d9",
-        "glass": "#6f8780",
+        "trim": "#f1ede1",
+        "glass": "#6f858a",
+        "frameW": 0.05,
+        "mullions": false,
+        "sill": false,
         "interior": false
        }
       }
@@ -143,68 +342,117 @@
        0.04,
        0.96
       ],
-      "w": 0.17,
-      "d": 0.08,
-      "height": 2.6,
-      "color": "#eee9d9",
-      "cap": "#eee9d9"
-     }
+      "w": 0.11,
+      "d": 0.07,
+      "height": 2.45,
+      "color": "#f1ede1",
+      "cap": false
+     },
+     "signs": [
+      {
+       "text": "Caf\u00e9 Latte",
+       "style": "gold-on-black",
+       "at": 0.5,
+       "y": 2.42,
+       "w": 1.2,
+       "h": 0.3
+      }
+     ]
     },
-    "-v": {
+    "edge6": {
      "doors": [
       {
        "at": 0.5,
        "type": "rect",
-       "w": 0.86,
-       "h": 2.15,
-       "color": "#587b70",
-       "surround": "#eee9d9",
+       "w": 0.85,
+       "h": 2.1,
+       "color": "#2f5a4c",
+       "surround": "#f1ede1",
        "surroundW": 0.1
-      }
-     ],
-     "storeys": [
-      {
-       "y": 1.12,
-       "windows": {
-        "type": "rect",
-        "w": 0.85,
-        "h": 1.05,
-        "at": [
-         0.19,
-         0.81
-        ],
-        "trim": "#eee9d9",
-        "glass": "#738b85",
-        "interior": false
-       }
       }
      ]
     }
    }
   },
   {
-   "id": "cupola",
-   "u": [
-    -0.45,
-    0.45
-   ],
-   "v": [
-    -0.45,
-    0.45
+   "id": "lantern",
+   "polygon": [
+    [
+     0.33,
+     0.481
+    ],
+    [
+     0.33,
+     0.879
+    ],
+    [
+     0.049,
+     1.16
+    ],
+    [
+     -0.349,
+     1.16
+    ],
+    [
+     -0.63,
+     0.879
+    ],
+    [
+     -0.63,
+     0.481
+    ],
+    [
+     -0.349,
+     0.2
+    ],
+    [
+     0.049,
+     0.2
+    ]
    ],
    "bottom": 3.45,
-   "height": 4.32,
-   "wall": "#eee9d9",
+   "height": 4.6,
+   "wall": "#f1ede1",
    "roof": {
-    "type": "hip",
-    "ridge": "u",
-    "pitch": 0.65,
-    "maxH": 0.6,
-    "overhang": 0.13,
-    "color": "#b8bfaa"
+    "type": "spire",
+    "h": 0.82,
+    "overhang": 0.1,
+    "color": "#a0bab0",
+    "finial": "#efe9da",
+    "finialH": 0.65
    },
-   "faces": {}
+   "cornice": {
+    "height": 0.12,
+    "overhang": 0.06,
+    "color": "#f1ede1",
+    "dentils": false
+   },
+   "faces": {
+    "default": {
+     "storeys": [
+      {
+       "y": 0.3,
+       "windows": {
+        "type": "arch",
+        "w": 0.22,
+        "h": 0.5,
+        "at": [
+         0.5
+        ],
+        "trim": "#f1ede1",
+        "glass": "#6f868c",
+        "frameW": 0.035,
+        "mullions": false,
+        "sill": false,
+        "interior": false
+       }
+      }
+     ]
+    }
+   },
+   "wallMaterial": "plaster"
   }
  ],
- "details": []
+ "details": [],
+ "notes": "Octagonal coffee kiosk in Street View: slim white posts and large serving windows over painted panels (orange mural to the south, chalkboard to the southwest), a red-brown counter rail, sign boards under the eave, a weathered shingle roof and a white lantern with small arched openings, a blue-green pointed cap and finial. The staff door side and the panels on unseen facets are inferred."
 }

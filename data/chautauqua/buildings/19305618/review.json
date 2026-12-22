@@ -1,20 +1,84 @@
 {
- "verdict": "repair",
- "summary": "The long warm-brick massing, layered hipped roof, cream cornices, and restrained miniature treatment are recognizable, but two defining West Lake elevations are substantially under-described.",
- "orientation": {
-  "status": "correct",
-  "summary": "The principal entrance is correctly placed on the -u/SE end: located SV2 looks WNW toward that face and shows the raised double-door entrance on the right side, matching the labeled -u render and actual -u door inventory. The separate -v/SW door is not a duplicated principal portal and reasonably represents veranda access seen from West Lake Road."
- },
- "issues": [
+ "draft_hash": "b966dcebd71515797ac2846705798847bf50246901a5cc79ddd6a51c3b5c9464",
+ "frame": "284a0447f42e4a54a3de2c6663fbdd6816a9c917e6d68c42e3795b8dbb33b37d",
+ "passed": true,
+ "findings": [],
+ "geometry": [
   {
-   "severity": "major",
-   "problem": "The -v/West Lake Road face lacks the reference\u2019s continuous pale-post veranda, one of the building\u2019s strongest identifying features; the render instead reads as an exposed storefront-like wall.",
-   "fix": "Add a shallow full-length veranda roof with evenly spaced pale posts and keep the openings visually subordinate behind it."
-  },
-  {
-   "severity": "major",
-   "problem": "The raised central roof tier has blank brick sides, while SV4 shows a conspicuous rhythm of clerestory windows beneath the upper cornice.",
-   "fix": "Add simplified, clearly readable clerestory windows along the raised roof tier, prioritizing rhythm over exact count."
+   "id": "southeast_entry/-u/door-0/support",
+   "finding": "Raised door has no local steps or porch; verify its external approach."
   }
- ]
+ ],
+ "report": {
+  "verdict": "ready",
+  "summary": "This is a recognizable miniature of the long, low brick welcome center. It has the flat dark roof, the off-center raised hipped clerestory block, the pale bracketed cornice, colonnades on both long sides and the northwest drive-through canopy. The massing matches the aerial and SV5, and no broken geometry is visible. The +u and +v comparison renders are blocked by neighboring buildings, so +v was judged from the overview. The +u end wall is largely unverified because SV1 is also obscured by trees. The remaining issues are minor polish.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV3 stands northeast of the building at about u -2.4, v 21.8 and looks 243 deg, so it sees the +v face (outward 51 deg NE). It shows the 'Chautauqua Institution Welcome Center' fascia sign between two glazed entrances, including the Visitor Information Center doors. Their estimated positions, near u -3 and u +5, agree with the actual +v doors at u -2.3 and u +6.2. The overview shows these doors with the sign above, facing the parking court. The author plan calls -u principal, but the photos support +v as the signed public front. The -u double door matches the raised side entry in SV2, and the -v doors read as secondary access under the roadside veranda, so neither is a duplicated principal portal. The hipped block sits toward the southeast and the canopy at the northwest, as in the aerial, so the plan is not mirrored."
+  },
+  "scores": {
+   "silhouette": 5,
+   "roof": 5,
+   "materials": 4,
+   "entrance": 4,
+   "details": 4,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The welcome center sign on the +v fascia is a faint, low-contrast strip that barely reads in the overview, so the principal front is under-emphasized.",
+    "fix": "On the +v fascia, enlarge the sign lettering to nearly fill the frieze height, color it dark green-charcoal against the cream band, and keep it centered between the doors at u -2.3 and u +6.2."
+   },
+   {
+    "severity": "minor",
+    "problem": "The +v planting is a row of tiny scattered shrubs, while SV3 shows full, waist-high hydrangea masses between the columns.",
+    "fix": "In the +v foundation bed, replace the small shrubs with larger, overlapping rounded hydrangea clumps with pale blooms, reaching about sill height. Leave clear gaps at both double doors."
+   },
+   {
+    "severity": "minor",
+    "problem": "The brick on the main volume and clerestory renders as saturated crimson in the -u and -v views, while SV2 shows a softer, warmer brown-red.",
+    "fix": "Shift the brick color on the main volume, clerestory block and northwest canopy pier to a muted warm brick, around #8f4f40, and keep the cream trim unchanged."
+   }
+  ]
+ },
+ "renderer_signature": "19536c6b46203a1eb7511b7d4532b7fbac3c0f71d23c7023bd668229e05e9981",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "strict",
+ "timestamp": 1797930883.822749,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/19305618/20261222-011422-434db3-review",
+  "usage": {
+   "input_tokens": 14392,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 2113,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 16505
+  },
+  "usage_complete": true,
+  "duration": 20.99645686149597,
+  "run": "20261222-011233-920b55",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/19305618/renders/initial-pairs.jpg",
+  "overview": "data/chautauqua/buildings/19305618/renders/initial-overview.png"
+ },
+ "phase": "initial",
+ "scene_review": {
+  "id": "19305618",
+  "verdict": "ready",
+  "summary": "The long, low brick mass, raised hipped clerestory block, pale bracketed cornice, roadside colonnade and northwest drive-through canopy make this readily identifiable as the Main Gate Welcome Center. The southeast end matches SV2 well, with its corner veranda, grouped white-trimmed windows and raised double door. Materials are coherent, though the brick is redder than the softer brown-red in the photos. Optional polish still outstanding: warmer, more muted brick, fuller hydrangea planting along the northeast front, and a bolder welcome sign. None of these harms recognition.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV3 looks at the +v face (outward 51 deg, NE) and shows the 'Chautauqua Institution Welcome Center' fascia with glazed public entrances. The door inventory has two matching +v entrances at u 6.2 and u -2.3, both facing 51 deg. The author plan names -u as principal, but the signed front in SV3 does not support that claim. The -u double door (141 deg, SE) matches the raised side entry in SV2, and the three -v doors (231 deg, SW) read as secondary access under the roadside veranda. These are distinct real entries, not a duplicated or misplaced principal portal. The +v doors cannot be seen in the blocked comparison render, so their placement is confirmed from the inventory and prior review."
+  },
+  "draft_hash": "b966dcebd71515797ac2846705798847bf50246901a5cc79ddd6a51c3b5c9464",
+  "model": "claude-opus-5-6",
+  "run": "20261222-011233-920b55",
+  "timestamp": 1797930959.347368
+ }
 }

@@ -1,25 +1,88 @@
 {
- "verdict": "repair",
- "summary": "The authored miniature is not reviewable because the invalid draft was not rendered; the last two images are generic fallback views and provide no evidence of the intended silhouette, colonnade, wings, facade treatment, or door placement.",
- "orientation": {
-  "status": "uncertain",
-  "summary": "The located SV3 view looks inward toward the monumental colonnaded principal facade, which maps to the +v face (SSE, toward Ames Avenue). However, the rendered blueprint reports no actual doors, and the author entrance plan is not evidence, so principal-entry implementation on +v cannot be verified. SV2 supports only secondary/basement access on -u; SV4 is heavily obscured and does not resolve rear service doors."
- },
- "issues": [
+ "draft_hash": "200a2a84631c5244a3f07c926d775e952c32991fe5138be94d2a1dd0891b0a0c",
+ "frame": "d3307d6aa10e71895dc5cc2763d1240edab5ed37755eb450e7e9bf73960d92af",
+ "passed": true,
+ "findings": [],
+ "geometry": [
   {
-   "severity": "broken",
-   "problem": "The draft fails schema validation at volumes[0](central).faces[+v].beltCourses, so no authored render was produced.",
-   "fix": "Replace `beltCourses` with supported face-schema elements such as `moldings` or `trim`, then render again."
+   "id": "central/west_wing/u-coplanar",
+   "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
   },
   {
-   "severity": "major",
-   "problem": "The actual door inventory is empty, leaving the principal portal absent or unverifiable despite SV3 clearly establishing the colonnaded +v entrance facade.",
-   "fix": "Add one unambiguous principal entrance on central +v within the recessed ivory colonnade; keep any -u or -v doors visibly secondary and avoid duplicating the principal portal."
-  },
-  {
-   "severity": "major",
-   "problem": "Recognizability and miniature quality cannot be audited from fallback imagery.",
-   "fix": "Resubmit authored overview and labeled four-face renders showing the long warm-brick block, flat dark roof, pale cornice, projecting end wings, monumental ivory colonnade, tall cream-trimmed windows, and rose awnings."
+   "id": "central/east_wing/u-coplanar",
+   "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
   }
- ]
+ ],
+ "report": {
+  "verdict": "ready",
+  "summary": "Instantly recognizable as the Colonnade: eight giant white round columns stand in a recessed two-storey portico between projecting brick pavilions. The white entablature, red-brick parapet and flat dark roof match SV3, WEB1 and the aerial. The style is coherent and no visible geometry is broken. The -u render is blocked by a neighbouring roof, so the fire escape and keystoned windows cannot be confirmed in the miniature. The rear (-v) elevation is hidden by trees in SV4, so its windows and garage doors are unverified. Neither gap is counted as a defect. The remaining edits are small polish.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV3 stands on the plaza SSE of the building at uv (1.5, 99) and looks 329 deg (NNW), so it sees the face with outward bearing 149 deg, which is +v. It shows the white colonnade between brick pavilions, and WEB1 and WEB2 match that portico, with storefront doors behind the columns. The aerial shows the crosswalk and brick walk meeting this same side. The door inventory has one principal double door, on portico_wall +v at uv (-0.35, 10.65), facing 149 deg. The -u door is a single service door, consistent with the basement-level doors in SV2, and the -v doors are garage type. There is no duplicated or mirrored principal portal."
+  },
+  "scores": {
+   "silhouette": 5,
+   "roof": 4,
+   "materials": 4,
+   "entrance": 4,
+   "details": 4,
+   "overall": 5
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The main roof is a blank dark slab, while the aerial shows a scatter of small pale rooftop units and vents along its length.",
+    "fix": "On the central volume's flat roof, add 5-7 low light-grey HVAC boxes and a couple of small round vents, loosely scattered along the long axis and kept low enough to stay hidden from the plaza."
+   },
+   {
+    "severity": "minor",
+    "problem": "The brick reads as a saturated, uniform orange-red, while SV2 and SV3 show a more muted brown-red brick.",
+    "fix": "Shift the wall colour of central, west_wing, east_wing and the parapet to a slightly browner, less saturated brick red (around #8a4a3c), keeping the white trim unchanged."
+   },
+   {
+    "severity": "minor",
+    "problem": "The principal double door is a dark green-grey leaf that recedes into the shadowed glazing, while WEB2 shows a white-framed storefront wall with glazed doors.",
+    "fix": "On portico_wall +v, change the central double door to glazed leaves with a white frame and a simple white transom surround, keeping its position at 0.5."
+   }
+  ]
+ },
+ "renderer_signature": "532929cde97905dadeca84e8d17d95d43281f14986ec0b86b4054160dc12f34b",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "strict",
+ "timestamp": 1797898241.2873971,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/641329576/20261221-161025-7ebac3-review",
+  "usage": {
+   "input_tokens": 16365,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1525,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 17890
+  },
+  "usage_complete": true,
+  "duration": 15.563591003417969,
+  "run": "20261221-160611-6d02ce",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/641329576/renders/initial-check-1-pairs.jpg",
+  "overview": "data/chautauqua/buildings/641329576/renders/initial-check-1-overview.png"
+ },
+ "phase": "initial-check-1",
+ "scene_review": {
+  "id": "641329576",
+  "verdict": "ready",
+  "summary": "Instantly recognizable: giant white columns, a recessed two-storey portico, projecting brick pavilions, a white entablature and a brick parapet. The rear is plain but coherent. Optional polish: brown the saturated brick slightly, add a few low rooftop units, and give the dark central door a white glazed surround. No repair was applied, so these remain suggestions. The cream house blocking the +v view is a scene object, not a fault in this building. The Pratt Avenue fire escape cannot be confirmed because a neighbouring roof fills that render.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV3 looks across the plaza at the colonnaded +v face, outward 149\u00b0 (SSE). The inventory places the only principal double door centrally on portico_wall +v, facing 149\u00b0 toward Ames Avenue and the plaza. The -u door is a service door and the two -v doors are garage type, so none competes with the main entrance."
+  },
+  "draft_hash": "200a2a84631c5244a3f07c926d775e952c32991fe5138be94d2a1dd0891b0a0c",
+  "model": "claude-opus-5-6",
+  "run": "20261221-160611-6d02ce",
+  "timestamp": 1797898968.109927
+ }
 }

@@ -11,8 +11,8 @@ export function buildFountainFish(stone, mouthDistance) {
     if(coarse)mesh.userData.streamCoarse=true;
     root.add(mesh);return mesh;
   };
-  const oval=(name,p,scale)=>{
-    const m=add(new THREE.SphereGeometry(1,14,10),name);m.position.set(...p);m.scale.set(...scale);return m;
+  const oval=(name,p,scale,coarse=true)=>{
+    const m=add(new THREE.SphereGeometry(1,14,10),name,coarse);m.position.set(...p);m.scale.set(...scale);return m;
   };
   const line=(name,points,radius=.011,coarse=false)=>{
     const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
@@ -34,7 +34,7 @@ export function buildFountainFish(stone, mouthDistance) {
       [0,.15,0],[Math.PI/2,0,0]);
     for(let i=0;i<3;i++)line('fountain-fish-fin-ray',[[sign*.2,.164,.085],[sign*(.29+i*.035),.164,-.075-i*.04]],.008);
     line('fountain-fish-gill',[[sign*.16,.57,.19],[sign*.225,.46,.10],[sign*.255,.31,.08],[sign*.205,.18,.075]],.013);
-    oval('fountain-fish-eye',[sign*.205,.478,.319],[.047,.053,.039]);
+    oval('fountain-fish-eye',[sign*.205,.478,.319],[.047,.053,.039],false);
     const eye=add(new THREE.SphereGeometry(1,8,6),'fountain-fish-eye-carving',false,groove);
     eye.position.set(sign*.247,.482,.329);eye.scale.set(.009,.019,.021);
   }
@@ -53,9 +53,9 @@ export function buildFountainFish(stone, mouthDistance) {
   const snout=add(new THREE.CylinderGeometry(.099,.136,.16,12,1,true),'fountain-fish-snout');
   snout.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),axis);
   snout.position.copy(mouth).addScaledVector(axis,-.09);
-  const rim=add(new THREE.TorusGeometry(.10,.025,6,16),'fountain-fish-open-mouth');
+  const rim=add(new THREE.TorusGeometry(.10,.025,6,16),'fountain-fish-open-mouth',false);
   rim.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),axis);rim.position.copy(mouth);
-  const inside=add(new THREE.CircleGeometry(.077,16),'fountain-fish-mouth-interior',true,groove);
+  const inside=add(new THREE.CircleGeometry(.077,16),'fountain-fish-mouth-interior',false,groove);
   inside.quaternion.copy(rim.quaternion);inside.position.copy(mouth).addScaledVector(axis,-.085);
   root.userData.mouth=mouth.toArray();
   return root;

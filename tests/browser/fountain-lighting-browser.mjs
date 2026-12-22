@@ -20,7 +20,7 @@ const sun=new THREE.DirectionalLight(),hemi=new THREE.HemisphereLight();sun.posi
 const skyUniforms=Object.fromEntries(['zenith','horizon','ground'].map(k=>[k,{value:new THREE.Color(DAY[k])}]));skyUniforms.nightAmount={value:0};
 const vignette={uniforms:Object.fromEntries(['saturation','contrast','lift','warmth','strength'].map(k=>[k,{value:0}]))};
 const lighting=createLighting({scene,renderer,sun,hemi,skyUniforms,environments:{day:null,night:null},vignette,bloom:null,quality:{memoryOptimized:true},wake:()=>{}});
-const model=buildFountain({w:11,d:11},{height:4.9,pylonWidth:1.5});scene.add(model);
+const model=buildFountain({w:8.53,d:8.53},{height:3.96,basinHeight:.686,rimWidth:.457,pylonWidth:1.46,plaque:'Bestor Plaza'});scene.add(model);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshStandardMaterial({color:'#9cac7b',roughness:1}));
 ground.rotation.x=-Math.PI/2;ground.position.y=-.2;scene.add(ground);
 lighting.refreshMaterials({group:model});
@@ -28,7 +28,7 @@ window.pose=(time,enabled=true)=>{
  lighting.setMode(time,{persist:false});lighting.update(2,camera,new THREE.Vector3());
  scene.traverse(o=>{if(o.isSpotLight&&!enabled)o.intensity=0;});renderer.render(scene,camera);
  const pixels=new Uint8Array(1200*900*4),gl=renderer.getContext();gl.readPixels(0,0,1200,900,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
- const point=new THREE.Vector3(0,2.8,0).project(camera),cx=Math.round((point.x*.5+.5)*1200),cy=Math.round((point.y*.5+.5)*900);
+ const point=new THREE.Vector3(0,2.3,0).project(camera),cx=Math.round((point.x*.5+.5)*1200),cy=Math.round((point.y*.5+.5)*900);
  const sums=[0,0,0];let count=0;
  for(let y=cy-75;y<cy+75;y++)for(let x=cx-24;x<cx+24;x++){for(let c=0;c<3;c++)sums[c]+=pixels[(y*1200+x)*4+c];count++;}
  return {rgb:sums.map(s=>s/count),luminance:(sums[0]*.2126+sums[1]*.7152+sums[2]*.0722)/count,

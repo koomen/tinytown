@@ -24,6 +24,7 @@ import { buildBasketballHoop } from './basketball-hoop.js';
 import { buildBasketballCourt } from './basketball-court.js';
 import { buildCornfield } from './cornfield.js';
 import { buildCroplandSurface } from './cropland.js';
+import { buildLawn, buildFlowerBed, buildHedgeLine, buildHedgedBed, buildCrosswalk, buildFurnishings } from './plaza.js';
 
 export function signBrand(text = '') {
   const value = String(text).toLowerCase().replace(/[^a-z]/g, '');
@@ -102,7 +103,17 @@ export function buildLandmarks(features = [], {grade = () => 0, grid = null,
       if(f.crop?.type==='corn')root.add(buildCornfield(f,grade));
       continue;
     }
+    if(f.kind==='furniture') {
+      for(const model of buildFurnishings(f,grade)) {model.userData.streamKind='landmark';root.add(model);}
+      continue;
+    }
     const g=new THREE.Group();g.name=`landmark-${f.kind}-${f.id}`;g.userData.source=f.source;
+    if(f.kind==='lawn') g.add(buildLawn(f,grade,grid));
+    if(f.kind==='crosswalk') g.add(buildCrosswalk(f,grade));
+    if(['flowerbed','hedge','hedged-bed'].includes(f.kind)) {
+      g.userData.streamKind='landmark';
+      g.add(({flowerbed:buildFlowerBed,hedge:buildHedgeLine,'hedged-bed':buildHedgedBed})[f.kind](f,grade));
+    }
     if(f.kind==='garden' && f.garden?.type==='carnahan-jackson') {
       g.userData.streamKind='landmark';
       g.add(buildAmphitheaterGarden(f,grade));

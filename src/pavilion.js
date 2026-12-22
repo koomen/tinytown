@@ -1,6 +1,8 @@
 // Open timber shelters: one roof, exposed trusses, and clear space underneath.
 import * as THREE from 'three';
 import { box, rbox, mat, roofPanel } from './kit.js';
+import { buildEntryCanopy } from './amphitheater-roof.js';
+import { buildTemple } from './temple-pavilion.js';
 
 function beam(a, b, width, depth, color, name) {
   const start = new THREE.Vector3(...a), end = new THREE.Vector3(...b);
@@ -65,6 +67,16 @@ function cafeSet(x, z, floor, color) {
 export function buildPavilion(obb, spec, timber, roofColor) {
   const g = new THREE.Group(), alongV = spec.axis === 'v';
   const length = alongV ? obb.d : obb.w, span = alongV ? obb.w : obb.d;
+  if (spec.form === 'entry-canopy') {
+    g.add(buildEntryCanopy({ length: length - .8, depth: span - .7, height: spec.height ?? 3.1, roofColor }));
+    if (alongV) g.rotation.y = -Math.PI / 2;
+    return g;
+  }
+  if (spec.form === 'temple') {
+    g.add(buildTemple(length, span, spec, timber, roofColor));
+    if (alongV) g.rotation.y = -Math.PI / 2;
+    return g;
+  }
   const floor = spec.floorH ?? .10, height = spec.height ?? 3.1, pitch = spec.pitch ?? .43;
   const post = spec.postWidth ?? .26, xEnd = length / 2 - .25, zEnd = span / 2 - .25;
   const flat = spec.roofType === 'flat';

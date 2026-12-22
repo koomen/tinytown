@@ -1,25 +1,213 @@
 {
- "verdict": "repair",
- "summary": "The target is not presented clearly enough to read as the Coffee Gazebo. Its small, low kiosk form is largely lost among oversized surrounding buildings, and the supplied face renders do not clearly demonstrate the characteristic cupola, green-and-ivory panels, dark serving hatch, or coffee signage.",
- "orientation": {
-  "status": "uncertain",
-  "summary": "The map defines +v as SE, -u as SW, and -v as NW. Located SV3 views the +u/+v sides and clearly shows a prominent customer serving hatch; SV2 views -u and also shows customer-facing service openings. SV4 does not clearly establish the hidden -v side. The four-face render sheet does not expose the modeled kiosk closely enough to match these openings to labeled faces. The actual inventory contains only one door on -v toward Clark Brick Walk, but the references do not verify that as the principal customer entry; it may only be staff access. Therefore principal-entry/service orientation remains unresolved."
+ "draft_hash": "abe1e8591573185712bc7f410a6a9bf8a8eb54ed393d2b399d4e59d5aad5b305",
+ "frame": "9d1624ff1bad168ad8bd8333cbb6b086e8ef6c888788805d6551f3901813ba72",
+ "passed": true,
+ "findings": [],
+ "geometry": [],
+ "report": {
+  "verdict": "ready",
+  "summary": "The miniature is a charming, immediately recognizable kiosk: a compact white octagon with a low faceted shingle roof, verdigris-capped lantern, large serving windows, dark drink signs, red-brown counter rail and painted lower panels. The palette and freestanding placement on the paved plaza, in front of the red-awning building, match SV3 and SV6. The remaining differences are small refinements, mainly the plain, slightly tall lantern. SV2 is an unrelated interior, and SV1, SV4 and SV5 do not show the kiosk's rear clearly, so the rear facets and staff door cannot be verified and are not counted as defects.",
+  "orientation": {
+   "status": "correct",
+   "summary": "The principal public frontage is a serving window, not a walk-in door. SV3 stands almost due south of the kiosk on Miller Avenue, looking 338 deg (NNW). It shows the orange-mural serving facet on the near, roughly south to south-southeast side, with the Latte facet to its image-left, toward the southwest. The render agrees: the mural facet sits between +v (125 deg) and -u (215 deg), facing about south, and the Caf\u00e9 Latte facet is on -u. The order is not mirrored. The only modeled door is on the NW facet (305 deg). It is a secondary staff door whose exact position no photo confirms, and it does not duplicate or compete with the public serving front."
+  },
+  "scores": {
+   "silhouette": 4,
+   "roof": 4,
+   "materials": 4,
+   "entrance": 4,
+   "details": 4,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The lantern shaft reads as a plain, slightly tall white prism. SV3 shows a squatter lantern with distinct arched panels, a signature detail of the gazebo.",
+    "fix": "On the roof lantern, shorten the white shaft by about 15-20% and lower the cap and finial with it. Add one shallow recessed arched panel in pale grey, with thin white trim, to each visible lantern facet."
+   },
+   {
+    "severity": "minor",
+    "problem": "Small black ends of the drink-name signs protrude at the eave corners and look like stray fragments from the side and rear views.",
+    "fix": "On the kiosk sign boards under the eave, reduce the width by about 10-15% and set them closer to the wall, so each board stays between its corner posts and beneath the roof edge."
+   },
+   {
+    "severity": "minor",
+    "problem": "The shingles on the main roof and lantern cap are oversized and look like paving blocks, weakening the fine weathered texture seen in SV3.",
+    "fix": "On the kiosk main roof and lantern cap, reduce the shingle pattern scale by about 40-50% and soften the joint contrast, keeping the existing grey-brown and verdigris colors."
+   }
+  ]
  },
- "issues": [
+ "renderer_signature": "c36576f8546b27d1d53acec6b50b206414bfccbea1d10950fa1c81cdd3a2c605",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 2,
+ "orientation_policy": "strict",
+ "timestamp": 1797903800.09105,
+ "history": [
   {
-   "severity": "broken",
-   "problem": "The miniature is visually overwhelmed or obscured by unrelated surrounding buildings, so its recognizable silhouette cannot be audited in the overview or four-face sheet.",
-   "fix": "Provide close, unobstructed four-face renders centered on the kiosk and keep context secondary."
+   "draft_hash": "dfcf966668841fc7b07c54b2c67691e48ba7f4963f4dcfc4830297d88d9be861",
+   "frame": "9d1624ff1bad168ad8bd8333cbb6b086e8ef6c888788805d6551f3901813ba72",
+   "passed": false,
+   "findings": [],
+   "geometry": [],
+   "report": {
+    "verdict": "repair",
+    "summary": "The compact faceted kiosk, low grey shingled roof, pale cupola and blue-green cap are immediately recognizable and sit correctly beside the red-awninged Brick Walk building. The main mismatch is the body. SV3 shows a white-framed kiosk with large glazing and painted mural panels below a red-brown counter line, while the render has dark green walls and base with small, heavily framed windows. The cupola is also plainer than in the photo. No photograph shows the rear (NW) facets, so the staff door there is unverified, and SV2 is an unrelated interior. The render sheet crops or hides the lower walls in several views.",
+    "orientation": {
+     "status": "correct",
+     "summary": "This is a serving kiosk, so its public front is its serving windows, not a walk-in door. SV3 stands south of the kiosk near Miller Avenue, looking NNW (338 deg), and sees the -u (SW) and +v (SE) sides. These carry the glazed, signed facets, with what appears to be an open hatch on the image-right, east/southeast side. This matches the render's serving windows on +v (125 deg) and -u (215 deg). The only modelled door is a single staff door on edge6, facing NW (305 deg). SV3 shows no door on the public facets, which is consistent with a rear door but does not prove its exact position. No principal portal is duplicated or mirrored."
+    },
+    "scores": {
+     "silhouette": 4,
+     "roof": 4,
+     "materials": 3,
+     "entrance": 4,
+     "details": 3,
+     "overall": 4
+    },
+    "issues": [
+     {
+      "severity": "major",
+      "problem": "The kiosk walls and below-counter base read as dark green, whereas SV3 shows white framing with colourful painted panels under the windows. This loses the kiosk's most distinctive feature.",
+      "fix": "On the kiosk volume, change the wall colour from dark green to warm white. On the +v, south and -u facets, add inset base panels between the white corner posts: one tan/orange mural with simple cream and red shapes, and one or two dark chalkboard-style panels. Add a thin red-brown counter band above them."
+     },
+     {
+      "severity": "minor",
+      "problem": "The serving windows are small and boxed in by thick frames, so the facets look mostly solid. In SV3 the glazing nearly fills each facet between slim white posts.",
+      "fix": "On the kiosk's +v, south and -u facets, widen the windows to about 85% of facet width and extend them from the counter band to just below the sign boards. Halve the frame thickness, and add one or two pale poster rectangles behind the glass."
+     },
+     {
+      "severity": "minor",
+      "problem": "The cupola drum is a blank white cylinder-like block, while SV3 shows small arched or louvered openings around it.",
+      "fix": "On the cupola drum, add a small arched grey louver panel to each alternate facet, with a thin white cornice under the blue-green cap. Keep the current cap shape and colour."
+     }
+    ]
+   },
+   "renderer_signature": "c36576f8546b27d1d53acec6b50b206414bfccbea1d10950fa1c81cdd3a2c605",
+   "model": "claude-opus-5-6",
+   "stage": "detail",
+   "repairs": 0,
+   "orientation_policy": "strict",
+   "timestamp": 1797903471.635063,
+   "call": {
+    "directory": "runs/model-calls/chautauqua/946894365/20261221-173731-349793-review",
+    "usage": {
+     "input_tokens": 14271,
+     "cached_input_tokens": 0,
+     "cache_write_input_tokens": 1228,
+     "output_tokens": 1761,
+     "reasoning_output_tokens": 0,
+     "total_tokens": 16032
+    },
+    "usage_complete": true,
+    "duration": 19.937419891357422,
+    "run": "20261221-173602-b4cf7d",
+    "model": "claude-opus-5-6"
+   },
+   "renders": {
+    "pairs": "data/chautauqua/buildings/946894365/renders/initial-pairs.jpg",
+    "overview": "data/chautauqua/buildings/946894365/renders/initial-overview.png"
+   },
+   "phase": "initial"
   },
   {
-   "severity": "major",
-   "problem": "The distinctive broad low pyramidal roof, pointed cream cupola, ivory framing, muted-green panels, dark serving hatch, and coffee signs are not clearly readable in the model renders.",
-   "fix": "Strengthen these characteristic elements with simplified, exaggerated proportions suitable for miniature scale."
-  },
-  {
-   "severity": "major",
-   "problem": "Customer-service orientation is unverified: references support prominent openings on the +v/-u sides, while the only inventoried door is on -v and the renders do not reveal the kiosk faces clearly.",
-   "fix": "Expose and label the actual openings in close face renders; place the primary serving hatch consistently with SV3 on +v, retain any additional -u service opening shown by SV2, and keep a single subordinate staff door on -v only if intended."
+   "draft_hash": "4f08e791b175700dd249f2cf7403c5de15d239a2ae0cd4b4c07972579fb1f522",
+   "frame": "9d1624ff1bad168ad8bd8333cbb6b086e8ef6c888788805d6551f3901813ba72",
+   "passed": false,
+   "findings": [],
+   "geometry": [],
+   "report": {
+    "verdict": "repair",
+    "summary": "The kiosk is recognizable and charming. The compact faceted body, white framing, red-brown counter rail, dark drink signs, weathered shingle roof and capped lantern all read well. The main visible defect is at the rear, where the kiosk eave runs into the neighbouring red awning; SV3 shows a freestanding kiosk with paving around it. The lantern is also too plain and its cap too saturated. The rear facets and staff door are not shown in any photograph, so their exact placement is unverified and is not raised as an issue. The lower counter panels are largely cropped in the renders and could only be partly checked.",
+    "orientation": {
+     "status": "correct",
+     "summary": "The principal public front is a serving window, not a walk-in door. SV3's camera sits almost due south of the kiosk (uv -4.83, 3.7) and looks NNW at 338 deg. It shows the poster-filled serving facet above the orange mural facing roughly south toward Miller Avenue, with the Latte facet to its left facing southwest. The renders agree: Caf\u00e9 Latte is head-on in the -u (215 deg) view, with the mural-bearing south facet to its right. That same south facet appears at the left of the +v (125 deg) view, so the arrangement is not mirrored. The only modelled door is a single rear leaf on edge6 facing NW (305 deg). It is a plausible staff door, absent from the public facets seen in SV3, and does not duplicate the principal front. Its exact facet remains unverified."
+    },
+    "scores": {
+     "silhouette": 4,
+     "roof": 3,
+     "materials": 4,
+     "entrance": 4,
+     "details": 3,
+     "overall": 4
+    },
+    "issues": [
+     {
+      "severity": "major",
+      "problem": "The rear (-v) eave of the kiosk roof intersects the neighbouring red awning. This is visible as an irregular notch in the awning edge in the +u and -u renders and as contact along the edge in the overview. It makes the freestanding kiosk look fused to the building behind.",
+      "fix": "On the kiosk volume, reduce the main roof overhang and shift the kiosk, its roof and its lantern together slightly toward +v, staying within the footprint, until there is a clear visible gap between the -v eave and the awning. Keep all facet bearings unchanged."
+     },
+     {
+      "severity": "minor",
+      "problem": "The lantern reads as a plain white drum, while SV3 shows distinct arched panels on its faces, a key characteristic feature.",
+      "fix": "On the lantern volume, add one shallow round-arched recessed panel or louvre in muted grey-blue to each main face, with white trim. Raise the drum slightly if needed so the arches stay legible below the cap."
+     },
+     {
+      "severity": "minor",
+      "problem": "The lantern cap is a saturated teal with oversized shingle blocks, whereas the photographed cap is a paler, weathered blue-green with smooth, crisp facets.",
+      "fix": "On the lantern cap, replace the large shingle texture with a smooth or finely seamed metal finish in pale verdigris (about #86aa9c), and add thin light ridge lines between the facets."
+     }
+    ]
+   },
+   "renderer_signature": "c36576f8546b27d1d53acec6b50b206414bfccbea1d10950fa1c81cdd3a2c605",
+   "model": "claude-opus-5-6",
+   "stage": "detail",
+   "repairs": 1,
+   "orientation_policy": "strict",
+   "timestamp": 1797903645.445413,
+   "call": {
+    "directory": "runs/model-calls/chautauqua/946894365/20261221-174020-6cccf8-review",
+    "usage": {
+     "input_tokens": 14360,
+     "cached_input_tokens": 1228,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 2499,
+     "reasoning_output_tokens": 0,
+     "total_tokens": 16859
+    },
+    "usage_complete": true,
+    "duration": 25.14384889602661,
+    "run": "20261221-173602-b4cf7d",
+    "model": "claude-opus-5-6"
+   },
+   "renders": {
+    "pairs": "data/chautauqua/buildings/946894365/renders/repaired-pairs.jpg",
+    "overview": "data/chautauqua/buildings/946894365/renders/repaired-overview.png"
+   },
+   "phase": "repaired"
   }
- ]
+ ],
+ "call": {
+  "directory": "runs/model-calls/chautauqua/946894365/20261221-174300-559aba-review",
+  "usage": {
+   "input_tokens": 14280,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1985,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 16265
+  },
+  "usage_complete": true,
+  "duration": 19.66797709465027,
+  "run": "20261221-173602-b4cf7d",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/946894365/renders/repaired-2-pairs.jpg",
+  "overview": "data/chautauqua/buildings/946894365/renders/repaired-2-overview.png"
+ },
+ "phase": "repaired-2",
+ "scene_review": {
+  "id": "946894365",
+  "verdict": "ready",
+  "summary": "The kiosk is instantly recognizable: a compact white octagon with a low faceted roof, verdigris-capped lantern and finial, large serving windows, dark gold-lettered drink signs, a red-brown counter rail and painted lower panels. Its size suits the caf\u00e9 tables, umbrellas and adjoining red-awning building, and its paved setting matches SV3. Minor polish remains visible in these renders even though a repair is recorded as applied. The lantern shaft still reads as a plain, slightly tall prism without the arched panels in SV3. Small black sign ends still show at some eave corners, and the roof shingles remain oversized, a little like paving blocks. None of these harms the silhouette or identity at diorama scale.",
+  "orientation": {
+   "status": "correct",
+   "summary": "The principal public front is a serving window, not a walk-in door. SV3, taken from roughly south of the kiosk, shows the orange-mural facet facing the viewer and the Latte facet to its image-left. The renders match: the mural facet sits between the +v (125 deg) and -u (215 deg) views, so it faces about south, with Caf\u00e9 Latte on the southwest facet. The order is not mirrored. The door inventory lists one door, on the northwest facet (305 deg). It reads as a secondary staff door and does not compete with the serving front. No photo confirms its exact position, but that does not affect the principal orientation."
+  },
+  "draft_hash": "abe1e8591573185712bc7f410a6a9bf8a8eb54ed393d2b399d4e59d5aad5b305",
+  "model": "claude-opus-5-6",
+  "run": "20261221-173602-b4cf7d",
+  "timestamp": 1797903855.747756
+ }
 }

@@ -10,7 +10,7 @@
  },
  "street_view_counts": {
   "directional": 4,
-  "additional": 0
+  "additional": 2
  },
  "frame": {
   "width_u": 4.464,
@@ -81,88 +81,90 @@
   {
    "id": "MAP",
    "kind": "orientation-map",
-   "path": "miniature/619932540/orientation.png",
+   "path": "images/orientation.png",
    "caption": "North-up map: footprint, blueprint face normals, named roads, numbered Street View camera positions and viewing arrows."
   },
   {
    "id": "STREET-VIEWS",
    "kind": "street-view-atlas",
-   "path": "miniature/619932540/street-views.jpg",
+   "path": "images/street-views.jpg",
    "caption": "Labeled camera views; SV numbers match the orientation map.",
    "members": [
     "SV1",
     "SV2",
     "SV3",
-    "SV4"
+    "SV4",
+    "SV5",
+    "SV6"
    ]
   },
   {
    "id": "AERIAL",
    "kind": "aerial",
-   "path": "miniature/619932540/reference-5.jpg",
+   "path": "images/reference-7.jpg",
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone."
   },
   {
    "id": "WEB1",
    "kind": "web-image",
-   "path": "miniature/619932540/reference-6.jpg",
-   "caption": "Miller Bell Tower and Pier Building. Official dimensions: 18 feet square, 75 feet high. Brick lower shaft, open columned belfry, open bronze Roman-numeral clock dials on brick, shallow pyramidal roof. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
+   "path": "images/reference-8.jpg",
+   "caption": "Miller Bell Tower belfry: columned open arches, bells, open bronze clock dial, red tile hip roof. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
   },
   {
    "id": "WEB2",
    "kind": "web-image",
-   "path": "miniature/619932540/reference-7.jpg",
-   "caption": "July 2024 elevated closeup: brick Miller Bell Tower, four open arches per belfry face, stone columns, open bronze clock dial, red tile hip roof. Pier Building partly visible below. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
+   "path": "images/reference-9.jpg",
+   "caption": "Miller Bell Tower and Pier Building. Official dimensions: 18 feet square, 75 feet high. Brick lower shaft, open columned belfry, open bronze Roman-numeral clock dials on brick, shallow pyramidal roof. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
   }
  ],
  "images": [
   {
    "id": "SV1",
-   "source_path": "data/chautauqua--20260909-222330-b5994a/research/front_619932540_+u.png",
+   "source_path": "fronts/+u-2.png",
    "kind": "street-view",
    "face": "+u",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2112291,
-    "lon": -79.4622806,
+    "lat": 42.2111566,
+    "lon": -79.4623953,
     "position_xz": [
-     318.22,
-     -205.84
+     308.77,
+     -197.77
     ],
     "position_uv": [
-     16.36,
-     -0.92
+     28.64,
+     0.99
     ],
-    "looking_bearing": 37.0,
+    "looking_bearing": 43.0,
     "looking_compass": "NE",
-    "image_left_bearing": 307.0,
-    "image_right_bearing": 127.0,
-    "target_center_offset_deg": 0.5,
+    "image_left_bearing": 313.0,
+    "image_right_bearing": 133.0,
+    "target_center_offset_deg": -0.3,
     "geometrically_facing_camera": [
      "+u"
     ],
     "requested_face": "+u",
-    "off_axis_deg": 4,
+    "off_axis_deg": 2,
     "fov": 55,
-    "tilt": 100,
+    "tilt": 95,
     "near_road": {
      "name": "South Lake Drive",
      "circular": false,
-     "distance_m": 103.0
+     "distance_m": 92.2
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2112291,-79.4622806,401a,55y,37h,100t/data=!3m7!1e1!3m5!1sJFkhtCiNdIbBTdzVaNmUAA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DJFkhtCiNdIbBTdzVaNmUAA%26yaw%3D37!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "JFkhtCiNdIbBTdzVaNmUAA",
+   "capture_url": "https://www.google.com/maps/@42.2111566,-79.4623953,402a,55y,43h,95t/data=!3m7!1e1!3m5!1sA9wI_ui4BFRY7BxGlF_ynQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-5%26panoid%3DA9wI_ui4BFRY7BxGlF_ynQ%26yaw%3D43!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "A9wI_ui4BFRY7BxGlF_ynQ",
    "additional_view": false,
    "caption": "SV1: requested face +u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/619932540/reference-1.jpg",
-   "sha256": "0bb35745b9043588e919c2333f162f0196ff51e5da9a338612fcbf8b94ddcf6b"
+   "path": "images/reference-1.jpg",
+   "sha256": "988348ebea92ca5cbd54bb112313adb2dbd126976bbc7edab5347689903c6211"
   },
   {
    "id": "SV2",
-   "source_path": "data/chautauqua--20260909-222330-b5994a/research/front_619932540_-u.png",
+   "source_path": "fronts/-u.png",
    "kind": "street-view",
    "face": "-u",
    "camera": {
@@ -198,16 +200,16 @@
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2113699,-79.4620812,401a,80y,259h,100t/data=!3m7!1e1!3m5!1sQKCgRalhbWBTQBY6HAzIfA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DQKCgRalhbWBTQBY6HAzIfA%26yaw%3D259!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
+   "capture_url": "https://www.google.com/maps/@42.2113699,-79.4620812,401a,80y,259h,100t/data=!3m7!1e1!3m5!1sQKCgRalhbWBTQBY6HAzIfA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DQKCgRalhbWBTQBY6HAzIfA%26yaw%3D259!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
    "pano": "QKCgRalhbWBTQBY6HAzIfA",
    "additional_view": false,
    "caption": "SV2: requested face -u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/619932540/reference-2.jpg",
-   "sha256": "92b05f539e2ca97191cf0d55fcd39d01623cca4572d271da519e95e558f382cc"
+   "path": "images/reference-2.jpg",
+   "sha256": "5b596fd186d498f53b00ca194e0c0417d65ce0f0b4351242c79823c5ba453e15"
   },
   {
    "id": "SV3",
-   "source_path": "data/chautauqua--20260909-222330-b5994a/research/front_619932540_+v.png",
+   "source_path": "fronts/+v.png",
    "kind": "street-view",
    "face": "+v",
    "camera": {
@@ -242,102 +244,198 @@
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2113916,-79.4622187,402a,80y,139h,100t/data=!3m7!1e1!3m5!1sGOVAgzYB21WUiFnkoWmAEQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DGOVAgzYB21WUiFnkoWmAEQ%26yaw%3D139!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
+   "capture_url": "https://www.google.com/maps/@42.2113916,-79.4622187,402a,80y,139h,100t/data=!3m7!1e1!3m5!1sGOVAgzYB21WUiFnkoWmAEQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DGOVAgzYB21WUiFnkoWmAEQ%26yaw%3D139!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
    "pano": "GOVAgzYB21WUiFnkoWmAEQ",
    "additional_view": false,
    "caption": "SV3: requested face +v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/619932540/reference-3.jpg",
-   "sha256": "22f4b3bdf50ec0d2cfb8c9b76b750b641aee53d1c7c56149ad9ebef16698998b"
+   "path": "images/reference-3.jpg",
+   "sha256": "66c31ffbd692155eb5df193e6632ef7e98b35c1f82b3eee870ef4b3405bf213f"
   },
   {
    "id": "SV4",
-   "source_path": "data/chautauqua--20260909-222330-b5994a/research/front_619932540_-v.png",
+   "source_path": "fronts/-v-2.png",
    "kind": "street-view",
    "face": "-v",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.2112615,
-    "lon": -79.461973,
+    "lat": 42.2111686,
+    "lon": -79.4619506,
     "position_xz": [
-     343.59,
-     -209.45
+     345.43,
+     -199.11
     ],
     "position_uv": [
-     -2.92,
-     -17.8
+     3.72,
+     -25.94
     ],
-    "looking_bearing": 300.0,
-    "looking_compass": "WNW",
-    "image_left_bearing": 210.0,
-    "image_right_bearing": 30.0,
-    "target_center_offset_deg": 1.4,
+    "looking_bearing": 320.0,
+    "looking_compass": "NW",
+    "image_left_bearing": 230.0,
+    "image_right_bearing": 50.0,
+    "target_center_offset_deg": -1.1,
     "geometrically_facing_camera": [
-     "-u",
+     "+u",
      "-v"
     ],
     "requested_face": "-v",
-    "off_axis_deg": 11,
+    "off_axis_deg": 9,
     "fov": 55,
-    "tilt": 99,
+    "tilt": 96,
     "near_road": {
      "name": "South Lake Drive",
      "circular": false,
-     "distance_m": 128.5
+     "distance_m": 128.8
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2112615,-79.461973,401a,55y,300h,99t/data=!3m7!1e1!3m5!1sOo-LEdAs-23zhpEqe5qngQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-9%26panoid%3DOo-LEdAs-23zhpEqe5qngQ%26yaw%3D300!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "Oo-LEdAs-23zhpEqe5qngQ",
+   "capture_url": "https://www.google.com/maps/@42.2111686,-79.4619506,401a,55y,320h,96t/data=!3m7!1e1!3m5!1sB4chslDjEZftE-D9XH2Bxw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-6%26panoid%3DB4chslDjEZftE-D9XH2Bxw%26yaw%3D320!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "B4chslDjEZftE-D9XH2Bxw",
    "additional_view": false,
    "caption": "SV4: requested face -v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/619932540/reference-4.jpg",
-   "sha256": "ca158aa849fcf6d3238ac5ad4d8d88985f7ac7bc3dd54fdccf28f408c620da76"
+   "path": "images/reference-4.jpg",
+   "sha256": "412affe38c0acfbcdc01f984aa82cf59559829e17836e58349245f9abf9c10ce"
+  },
+  {
+   "id": "SV5",
+   "source_path": "fronts/oblique-1.png",
+   "kind": "street-view",
+   "face": "+u",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2112144,
+    "lon": -79.4621701,
+    "position_xz": [
+     327.33,
+     -204.21
+    ],
+    "position_uv": [
+     11.66,
+     -8.9
+    ],
+    "looking_bearing": 3.0,
+    "looking_compass": "N",
+    "image_left_bearing": 273.0,
+    "image_right_bearing": 93.0,
+    "target_center_offset_deg": 0.3,
+    "geometrically_facing_camera": [
+     "+u",
+     "-v"
+    ],
+    "requested_face": "+u",
+    "off_axis_deg": null,
+    "fov": 45,
+    "tilt": 100,
+    "near_road": {
+     "name": "South Lake Drive",
+     "circular": false,
+     "distance_m": 111.6
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2112144,-79.4621701,401a,45y,3h,100t/data=!3m7!1e1!3m5!1sE8a5gcKueqivonfeBKoi_Q!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DE8a5gcKueqivonfeBKoi_Q%26yaw%3D3!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "E8a5gcKueqivonfeBKoi_Q",
+   "additional_view": true,
+   "caption": "SV5: additional oblique view; requested face +u; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-5.jpg",
+   "sha256": "c327eb65efdfc3922ec8cac0d763716585e3a7f865961012425b09d3035d79ac"
+  },
+  {
+   "id": "SV6",
+   "source_path": "fronts/oblique-2.png",
+   "kind": "street-view",
+   "face": "-v",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2110337,
+    "lon": -79.4620178,
+    "position_xz": [
+     339.89,
+     -184.09
+    ],
+    "position_uv": [
+     18.72,
+     -31.53
+    ],
+    "looking_bearing": 341.0,
+    "looking_compass": "NNW",
+    "image_left_bearing": 251.0,
+    "image_right_bearing": 71.0,
+    "target_center_offset_deg": 0.4,
+    "geometrically_facing_camera": [
+     "+u",
+     "-v"
+    ],
+    "requested_face": "-v",
+    "off_axis_deg": null,
+    "fov": 45,
+    "tilt": 94,
+    "near_road": {
+     "name": "South Lake Drive",
+     "circular": false,
+     "distance_m": 121.9
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2110337,-79.4620178,401a,45y,341h,94t/data=!3m7!1e1!3m5!1sXQgOOd1k6BPPNKAh3mCCWw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-4%26panoid%3DXQgOOd1k6BPPNKAh3mCCWw%26yaw%3D341!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "XQgOOd1k6BPPNKAh3mCCWw",
+   "additional_view": true,
+   "caption": "SV6: additional oblique view; requested face -v; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-6.jpg",
+   "sha256": "53dcdaa3d0052b3b158a545816076b6e813dc1a5c070c531513142bb1090d110"
   },
   {
    "id": "AERIAL",
-   "source_path": "data/chautauqua--20260909-222330-b5994a/research/aerial_619932540.png",
+   "source_path": "aerial.png",
    "kind": "aerial",
    "north_up": true,
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone.",
-   "path": "miniature/619932540/reference-5.jpg",
+   "path": "images/reference-7.jpg",
    "sha256": "3653c1727bc48a56fa849a566fb7560b7c35576dc37d6027d30bfdf3380029e9"
+  },
+  {
+   "url": "https://www.chq.org/wp-content/uploads/2026/12/19_DroneBelltower.jpg",
+   "page_url": "https://www.chq.org/blog/institution-news/looking-ahead-to-2027-building-chautauquas-future-together/attachment/19_dronebelltower/",
+   "title": "Miller Bell Tower belfry: columned open arches, bells, open bronze clock dial, red tile hip roof.",
+   "provider": "Chautauqua Institution",
+   "id": "WEB1",
+   "source_path": "images/web-original-b1b6566f1c0f28e6",
+   "kind": "web-image",
+   "camera": {
+    "status": "unlocated",
+    "reason": "Web photo has no verified capture pose."
+   },
+   "caption": "Miller Bell Tower belfry: columned open arches, bells, open bronze clock dial, red tile hip roof. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
+   "path": "images/reference-8.jpg",
+   "sha256": "1b5c77bae05424d338437a8ba99f9ae965fc2e61008e81723d898093a85f82c7"
   },
   {
    "url": "https://www.chq.org/wp-content/uploads/2017/04/Bell_Tower_Pier_building.jpg",
    "page_url": "https://www.chq.org/about/miller-bell-tower/",
    "title": "Miller Bell Tower and Pier Building. Official dimensions: 18 feet square, 75 feet high. Brick lower shaft, open columned belfry, open bronze Roman-numeral clock dials on brick, shallow pyramidal roof.",
    "provider": "Chautauqua Institution",
-   "id": "WEB1",
-   "source_path": "data/chautauqua--20260909-222330-b5994a/miniature/619932540/web-original-ac65d042a138077f",
+   "id": "WEB2",
+   "source_path": "images/web-original-8a2fd64619f0a35a",
    "kind": "web-image",
    "camera": {
     "status": "unlocated",
     "reason": "Web photo has no verified capture pose."
    },
    "caption": "Miller Bell Tower and Pier Building. Official dimensions: 18 feet square, 75 feet high. Brick lower shaft, open columned belfry, open bronze Roman-numeral clock dials on brick, shallow pyramidal roof. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
-   "path": "miniature/619932540/reference-6.jpg",
+   "path": "images/reference-9.jpg",
    "sha256": "ac65d042a138077f6709aac326ec7dc3fcbf922150925b6b74346fe2b3c4987b"
-  },
-  {
-   "url": "https://www.chq.org/wp-content/uploads/2025/02/071824_EveningBelltower_Hotel_Drone_DM_03.jpg",
-   "page_url": "https://www.chq.org/community-portal/",
-   "title": "July 2024 elevated closeup: brick Miller Bell Tower, four open arches per belfry face, stone columns, open bronze clock dial, red tile hip roof. Pier Building partly visible below.",
-   "provider": "Chautauqua Institution",
-   "id": "WEB2",
-   "source_path": "data/chautauqua--20260909-222330-b5994a/miniature/619932540/web-original-ca644de8dc4a4028",
-   "kind": "web-image",
-   "camera": {
-    "status": "unlocated",
-    "reason": "Web photo has no verified capture pose."
-   },
-   "caption": "July 2024 elevated closeup: brick Miller Bell Tower, four open arches per belfry face, stone columns, open bronze clock dial, red tile hip roof. Pier Building partly visible below. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
-   "path": "miniature/619932540/reference-7.jpg",
-   "sha256": "ca644de8dc4a4028161dfec103f61a2ff28e4d524765bf74fbf3d766bc02bfa9"
   }
  ],
  "search_query": "Miller Bell Tower Chautauqua Institution, Chautauqua, New York building exterior",
  "search_candidates": [
+  {
+   "url": "https://www.chq.org/wp-content/uploads/2026/12/19_DroneBelltower.jpg",
+   "page_url": "https://www.chq.org/blog/institution-news/looking-ahead-to-2027-building-chautauquas-future-together/attachment/19_dronebelltower/",
+   "title": "Miller Bell Tower belfry: columned open arches, bells, open bronze clock dial, red tile hip roof.",
+   "provider": "Chautauqua Institution"
+  },
   {
    "url": "https://www.chq.org/wp-content/uploads/2017/04/Bell_Tower_Pier_building.jpg",
    "page_url": "https://www.chq.org/about/miller-bell-tower/",

@@ -1,25 +1,96 @@
 {
- "verdict": "repair",
- "summary": "The pale yellow palette, courtyard massing, veranda, and central roof crown suggest the Athenaeum, but the signature lakefront composition is too simplified and visibly malformed to be reliably charming or recognizable.",
- "orientation": {
-  "status": "correct",
-  "summary": "The principal entry is correctly placed on +v (ENE): geolocated SV3 looks WSW directly toward +v and shows the monumental lake-facing veranda with its central arched entrance and mansard crown. The labeled +v render contains the corresponding central tall arch and the actual inventory records one centered double door there. The separate +u double door agrees with the secondary entrance visible in SV1; no duplicated principal portal is present."
- },
- "issues": [
+ "draft_hash": "5da3edc6da249a3678989f313cd95df7847e002fab48203cc9c082e54d07967c",
+ "frame": "482f94e3bad3126754153fec3fae9e755ffa2e3fff729455495b6b6d3edfe81f",
+ "passed": true,
+ "findings": [],
+ "geometry": [
   {
-   "severity": "major",
-   "problem": "The +v centerpiece is inaccurate: the real rounded mansard crown, circular and tall vertical glazing, monumental arched bay, and split entrance stairs are reduced to a squat boxy tower, crude inset arch, and nearly flat ground-level entry.",
-   "fix": "Rebuild the central bay with a rounded mansard silhouette, circular upper window, strong vertical glazing, tall arched portal, and simplified but clearly legible split stairs."
+   "id": "lakefront/+v/door-0/support",
+   "finding": "Raised door has no local steps or porch; verify its external approach."
   },
   {
-   "severity": "major",
-   "problem": "The characteristic lakefront veranda and end-pavilion rhythm is weak. The model has sparse columns and a large blank projecting block at the right, rather than the continuous two-storey colonnade, railings, stacked balconies, and pedimented ends shown by SV3 and the appearance photos.",
-   "fix": "Carry a continuous slender two-storey veranda across +v, add bold balcony rails and pedimented end pavilions, and replace the blank block with facade articulation consistent with the opposite end."
+   "id": "north_range/+u/door-0/support",
+   "finding": "Raised door has no local steps or porch; verify its external approach."
   },
   {
-   "severity": "minor",
-   "problem": "The remaining elevations read as repetitive generic hotel walls, with flat window grids and little of the dusty-rose cornice, porch, balcony, and trim character visible in SV1 and SV4.",
-   "fix": "Add a restrained miniature-scale hierarchy of cornice bands, porch posts, balcony rails, and varied openings while retaining the coherent buttery-yellow and rose palette."
+   "id": "lakefront/north_wing/u-coplanar",
+   "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
+  },
+  {
+   "id": "lakefront/south_wing/u-coplanar",
+   "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
   }
- ]
+ ],
+ "report": {
+  "verdict": "ready",
+  "summary": "Instantly recognizable as the Athenaeum. The long pale-yellow lakefront, double-height slender-column veranda, stacked-balcony end pavilions, central curved mansard with arched dormer glazing, flag, curved double stair and fountain court are all present and coherent. The low dark roofs around the open courtyard match the aerial. The remaining issues are proportion refinements, not broken geometry. SV2 and SV4 are blocked by trees and other buildings, so the -u elevation and most of the -v detail are unverified and are not counted as defects.",
+  "orientation": {
+   "status": "correct",
+   "summary": "The principal entrance is on +v (ENE, 68 deg). SV3 stands on the Promenade side at v=+64 looking 248 deg, so it sees the outward +v face. It shows the central tower, tall arched entrance and double stair, and WEB1 and WEB2 match that appearance. The actual door inventory puts the lakefront double door on +v at u=0.51, centred under the tower, and the SV3 render pair agrees. The second door, on +u (NNW, 338 deg), is a subordinate canopy entrance. SV6 looks 107 deg from the northwest corner and shows the burgundy canopy projecting from the +u side, and the aerial shows the red canopy north of the building. It is not a duplicated principal portal, and no mirrored wing is evident."
+  },
+  "scores": {
+   "silhouette": 4,
+   "roof": 4,
+   "materials": 4,
+   "entrance": 4,
+   "details": 4,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The pierced skirt below the +v veranda is too tall and reads as a lattice basement storey. SV3 and WEB1 show a low base with the columns dominating.",
+    "fix": "On the lakefront +v veranda, cut the visible skirt height by about 40% by lowering the deck or raising the local lawn grade. Lengthen the columns to keep the veranda roof height, and shorten the double stair and align the entrance threshold to the new deck level."
+   },
+   {
+    "severity": "minor",
+    "problem": "The round corner terraces at both ends of +v look like tall lattice drums with small hat-like awnings. WEB2 shows broad burgundy canopies spreading over low terraces.",
+    "fix": "On both lakefront corner terraces, lower the drum bases to match the reduced veranda skirt. Widen the burgundy awnings to cover the full terrace, with a deeper sloping skirt and a lower eave."
+   },
+   {
+    "severity": "minor",
+    "problem": "The central mansard is slightly squat and reads as a rounded dome from the lake. SV3 and WEB1 show a taller, steeper crown.",
+    "fix": "On the central tower roof, raise the mansard height by about 25% and steepen its lower slopes, keeping the plan width. Extend the +v arched dormer upward to match, and move the roof crest and flagpole to the new top."
+   }
+  ]
+ },
+ "renderer_signature": "c0910d0e7813c63a1aab64361144cedf4aa1955a34865ef2b95ec3a0641ff8a8",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "strict",
+ "timestamp": 1797925899.36268,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/820058810/20261221-235119-89d5f4-review",
+  "usage": {
+   "input_tokens": 15907,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1900,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 17807
+  },
+  "usage_complete": true,
+  "duration": 19.784136056900024,
+  "run": "20261221-234922-32490d",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/820058810/renders/initial-pairs.jpg",
+  "overview": "data/chautauqua/buildings/820058810/renders/initial-overview.png"
+ },
+ "phase": "initial",
+ "scene_review": {
+  "id": "820058810",
+  "verdict": "ready",
+  "summary": "The yellow lakefront, tall veranda, mansard tower, flag and curved double stair give this the richest silhouette in the set. Optional: lower the over-tall lattice skirt, broaden the small corner awnings and heighten the slightly squat mansard.",
+  "orientation": {
+   "status": "correct",
+   "summary": "The principal double door is on +v (ENE), centred under the tower as in SV3. The +u (NNW) door under the burgundy canopy is a documented secondary entrance, not a duplicate."
+  },
+  "draft_hash": "5da3edc6da249a3678989f313cd95df7847e002fab48203cc9c082e54d07967c",
+  "model": "claude-opus-5-6",
+  "run": "20261221-234922-32490d",
+  "timestamp": 1797926322.5731258
+ }
 }

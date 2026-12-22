@@ -147,8 +147,8 @@ data/<site>/
     author.json            last author response and usage
     review.json            last review verdict, findings, renderer signature
     repair-<n>.json        repair responses
-    comparison.json        re-authoring verdict against the accepted baseline
-    renders/<view>.png.json   render records (png gitignored)
+    comparison.json        re-authoring verdict against the accepted baseline (gitignored)
+    renders/               screenshots and their records (gitignored)
 sites/<site>/
   site.json                title, description, domain, deploy placements, plugin, scope, landmarks, outline
   scope.json               frozen structure ids, exclusions, bounds (optional)

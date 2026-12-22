@@ -13,24 +13,24 @@
   "additional": 0
  },
  "frame": {
-  "width_u": 11.0,
-  "depth_v": 11.0,
+  "width_u": 8.534,
+  "depth_v": 8.534,
   "footprint_uv": [
    [
-    -5.5,
-    5.5
+    -4.3,
+    -4.3
    ],
    [
-    -5.5,
-    -5.5
+    4.3,
+    -4.3
    ],
    [
-    5.5,
-    -5.5
+    4.3,
+    4.3
    ],
    [
-    5.5,
-    5.5
+    -4.3,
+    4.3
    ]
   ],
   "faces": {
@@ -42,7 +42,7 @@
     "nearest_road_outward": {
      "name": "Miller Avenue",
      "circular": false,
-     "distance_m": 60.4
+     "distance_m": 61.6
     },
     "nearest_road_hint": false
    },
@@ -54,7 +54,7 @@
     "nearest_road_outward": {
      "name": "Ames Avenue",
      "circular": false,
-     "distance_m": 69.3
+     "distance_m": 70.5
     },
     "nearest_road_hint": false
    },
@@ -66,7 +66,7 @@
     "nearest_road_outward": {
      "name": "Pratt Avenue",
      "circular": false,
-     "distance_m": 13.9
+     "distance_m": 15.1
     },
     "nearest_road_hint": true
    },
@@ -78,7 +78,7 @@
     "nearest_road_outward": {
      "name": "Clark Brick Walk",
      "circular": false,
-     "distance_m": 20.3
+     "distance_m": 21.5
     },
     "nearest_road_hint": false
    }
@@ -89,13 +89,13 @@
   {
    "id": "MAP",
    "kind": "orientation-map",
-   "path": "miniature/-7967716565/orientation.png",
+   "path": "images/orientation.png",
    "caption": "North-up map: footprint, blueprint face normals, named roads, numbered Street View camera positions and viewing arrows."
   },
   {
    "id": "STREET-VIEWS",
    "kind": "street-view-atlas",
-   "path": "miniature/-7967716565/street-views.jpg",
+   "path": "images/street-views.jpg",
    "caption": "Labeled camera views; SV numbers match the orientation map.",
    "members": [
     "SV1",
@@ -107,207 +107,95 @@
   {
    "id": "AERIAL",
    "kind": "aerial",
-   "path": "miniature/-7967716565/reference-5.jpg",
+   "path": "images/reference-5.jpg",
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone."
   },
   {
    "id": "WEB1",
    "kind": "web-image",
-   "path": "miniature/-7967716565/reference-6.jpg",
+   "path": "images/reference-6.jpg",
    "caption": "Original Bestor Plaza Fountain side elevation: 13 feet overall, 2 feet 3 inches basin wall; all four sides similar (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
   },
   {
    "id": "WEB2",
    "kind": "web-image",
-   "path": "miniature/-7967716565/reference-7.jpg",
+   "path": "images/reference-7.jpg",
    "caption": "Bestor Plaza Fountain restored limestone stepped cap and four-sided bas-relief pylon, 2024 (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
   }
  ],
  "images": [
   {
    "id": "SV1",
-   "source_path": "data/chautauqua/research/front_-7967716565_+u.png",
+   "source_path": "fronts/+u-3.png",
    "kind": "street-view",
    "face": "+u",
    "camera": {
-    "status": "located",
-    "source": "resolved-panorama-url",
-    "lat": 42.2092015,
-    "lon": -79.4659813,
-    "position_xz": [
-     13.09,
-     19.87
-    ],
-    "position_uv": [
-     18.24,
-     0.05
-    ],
-    "looking_bearing": 329.0,
-    "looking_compass": "NNW",
-    "image_left_bearing": 239.0,
-    "image_right_bearing": 59.0,
-    "target_center_offset_deg": 0.2,
-    "geometrically_facing_camera": [
-     "+u"
-    ],
-    "requested_face": "+u",
-    "off_axis_deg": 0,
-    "fov": 59,
-    "tilt": 100,
-    "near_road": {
-     "name": "Pratt Avenue",
-     "circular": false,
-     "distance_m": 18.9
-    },
-    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+    "status": "unlocated",
+    "reason": "Missing or incompatible capture metadata."
    },
-   "capture_url": "https://www.google.com/maps/@42.2092015,-79.4659813,418a,59y,329h,100t/data=!3m7!1e1!3m5!1saeCu1vFSZkne1fvGJVzmlA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DaeCu1vFSZkne1fvGJVzmlA%26yaw%3D329!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "aeCu1vFSZkne1fvGJVzmlA",
+   "capture_url": "https://www.google.com/maps/@42.2090655,-79.4658665,418a,55y,329h,94t/data=!3m7!1e1!3m5!1sC7pZMfTQkkUNa39pFDk7PA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-4%26panoid%3DC7pZMfTQkkUNa39pFDk7PA%26yaw%3D329!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "C7pZMfTQkkUNa39pFDk7PA",
    "additional_view": false,
    "caption": "SV1: requested face +u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/-7967716565/reference-1.jpg",
-   "sha256": "6f760550f25d72daf5ccf12ec0379074a17965dcf489cdb1e322f55aa33121d3"
+   "path": "images/reference-1.jpg",
+   "sha256": "bb2b8557893d2440c7bcb6d47235934917fdb4733c97542a65049ba31554aa23"
   },
   {
    "id": "SV2",
-   "source_path": "data/chautauqua/research/front_-7967716565_-u.png",
+   "source_path": "fronts/-u.png",
    "kind": "street-view",
    "face": "-u",
    "camera": {
-    "status": "located",
-    "source": "resolved-panorama-url",
-    "lat": 42.2094906,
-    "lon": -79.4662138,
-    "position_xz": [
-     -6.09,
-     -12.31
-    ],
-    "position_uv": [
-     -19.22,
-     -0.08
-    ],
-    "looking_bearing": 149.0,
-    "looking_compass": "SSE",
-    "image_left_bearing": 59.0,
-    "image_right_bearing": 239.0,
-    "target_center_offset_deg": 0.3,
-    "geometrically_facing_camera": [
-     "-u"
-    ],
-    "requested_face": "-u",
-    "off_axis_deg": 0,
-    "fov": 56,
-    "tilt": 100,
-    "near_road": {
-     "name": "Pratt Avenue",
-     "circular": false,
-     "distance_m": 21.4
-    },
-    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+    "status": "unlocated",
+    "reason": "Missing or incompatible capture metadata."
    },
-   "capture_url": "https://www.google.com/maps/@42.2094906,-79.4662138,418a,56y,149h,100t/data=!3m7!1e1!3m5!1s_XOx6BYVxaT7ilG1YY6QQA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3D_XOx6BYVxaT7ilG1YY6QQA%26yaw%3D149!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
+   "capture_url": "https://www.google.com/maps/@42.2094906,-79.4662138,418a,56y,149h,100t/data=!3m7!1e1!3m5!1s_XOx6BYVxaT7ilG1YY6QQA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3D_XOx6BYVxaT7ilG1YY6QQA%26yaw%3D149!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
    "pano": "_XOx6BYVxaT7ilG1YY6QQA",
    "additional_view": false,
    "caption": "SV2: requested face -u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/-7967716565/reference-2.jpg",
-   "sha256": "a25b994490b459547d0772122a143a644bed3b5583315f1b5f618e011267e76c"
+   "path": "images/reference-2.jpg",
+   "sha256": "5235526cd86b506f521994293d7f98abbc833dc7de7755f05fdd424547f01559"
   },
   {
    "id": "SV3",
-   "source_path": "data/chautauqua/research/front_-7967716565_+v.png",
+   "source_path": "fronts/+v.png",
    "kind": "street-view",
    "face": "+v",
    "camera": {
-    "status": "located",
-    "source": "resolved-panorama-url",
-    "lat": 42.2092336,
-    "lon": -79.4662799,
-    "position_xz": [
-     -11.54,
-     16.3
-    ],
-    "position_uv": [
-     2.5,
-     19.32
-    ],
-    "looking_bearing": 49.0,
-    "looking_compass": "NE",
-    "image_left_bearing": 319.0,
-    "image_right_bearing": 139.0,
-    "target_center_offset_deg": 2.6,
-    "geometrically_facing_camera": [
-     "+v"
-    ],
-    "requested_face": "+v",
-    "off_axis_deg": 10,
-    "fov": 55,
-    "tilt": 100,
-    "near_road": {
-     "name": "Pratt Avenue",
-     "circular": false,
-     "distance_m": 0.1
-    },
-    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+    "status": "unlocated",
+    "reason": "Missing or incompatible capture metadata."
    },
-   "capture_url": "https://www.google.com/maps/@42.2092336,-79.4662799,419a,55y,49h,100t/data=!3m7!1e1!3m5!1sz42tkqvzYb2BAn30fSegtg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3Dz42tkqvzYb2BAn30fSegtg%26yaw%3D49!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
+   "capture_url": "https://www.google.com/maps/@42.2092336,-79.4662799,419a,55y,49h,100t/data=!3m7!1e1!3m5!1sz42tkqvzYb2BAn30fSegtg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3Dz42tkqvzYb2BAn30fSegtg%26yaw%3D49!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
    "pano": "z42tkqvzYb2BAn30fSegtg",
    "additional_view": false,
    "caption": "SV3: requested face +v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/-7967716565/reference-3.jpg",
-   "sha256": "a3d444390e28ced9cff3f7c0e7a514d542f6301aca5d6eac06dacf2b7ce6bfac"
+   "path": "images/reference-3.jpg",
+   "sha256": "b72376df24b100f38b09bf6dffd8d75ba4b02116a80f65f07181161fb170f0c1"
   },
   {
    "id": "SV4",
-   "source_path": "data/chautauqua/research/front_-7967716565_-v.png",
+   "source_path": "fronts/-v-2.png",
    "kind": "street-view",
    "face": "-v",
    "camera": {
-    "status": "located",
-    "source": "resolved-panorama-url",
-    "lat": 42.209484,
-    "lon": -79.4658319,
-    "position_xz": [
-     25.4,
-     -11.58
-    ],
-    "position_uv": [
-     -2.38,
-     -26.7
-    ],
-    "looking_bearing": 233.0,
-    "looking_compass": "SW",
-    "image_left_bearing": 143.0,
-    "image_right_bearing": 323.0,
-    "target_center_offset_deg": 0.9,
-    "geometrically_facing_camera": [
-     "-v"
-    ],
-    "requested_face": "-v",
-    "off_axis_deg": 6,
-    "fov": 55,
-    "tilt": 96,
-    "near_road": {
-     "name": "Clark Brick Walk",
-     "circular": false,
-     "distance_m": 1.0
-    },
-    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+    "status": "unlocated",
+    "reason": "Missing or incompatible capture metadata."
    },
-   "capture_url": "https://www.google.com/maps/@42.209484,-79.4658319,418a,55y,233h,96t/data=!3m7!1e1!3m5!1s2yhLWETGAJOy10Ro0AUynQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-6%26panoid%3D2yhLWETGAJOy10Ro0AUynQ%26yaw%3D233!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "2yhLWETGAJOy10Ro0AUynQ",
+   "capture_url": "https://www.google.com/maps/@42.2095209,-79.465748,418a,55y,234h,95t/data=!3m7!1e1!3m5!1sx7_4SLNjUEXGYjCoGNphOQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-5%26panoid%3Dx7_4SLNjUEXGYjCoGNphOQ%26yaw%3D234!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "x7_4SLNjUEXGYjCoGNphOQ",
    "additional_view": false,
    "caption": "SV4: requested face -v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/-7967716565/reference-4.jpg",
-   "sha256": "32527c152156d309aff84229def6ca0f2f5bd21ab46d4ba8cec13061a4e6fda0"
+   "path": "images/reference-4.jpg",
+   "sha256": "3817818718da3ac010c1df06714dfe9ac00d92e5c86e44506c1ecfdaa83df7a7"
   },
   {
    "id": "AERIAL",
-   "source_path": "data/chautauqua/research/aerial_-7967716565.png",
+   "source_path": "aerial.png",
    "kind": "aerial",
    "north_up": true,
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone.",
-   "path": "miniature/-7967716565/reference-5.jpg",
-   "sha256": "451adce5b5dcd35735383550158614b52c9aedcdf551acdbaa97bb0fbc3c9f0f"
+   "path": "images/reference-5.jpg",
+   "sha256": "d8a471e874e759955d5b04fc5fae0dac4fe03e83be73443b366386b1105671f6"
   },
   {
    "url": "https://chqdaily.com/wp-content/uploads/2026/07/021324_FountainBlueprints_DM_01.jpg",
@@ -315,14 +203,14 @@
    "title": "Original Bestor Plaza Fountain side elevation: 13 feet overall, 2 feet 3 inches basin wall; all four sides similar",
    "provider": "Chautauquan Daily",
    "id": "WEB1",
-   "source_path": "data/chautauqua/miniature/-7967716565/web-original-192bd5fc4e5f19a0",
+   "source_path": "images/web-original-707a09185da32c01",
    "kind": "web-image",
    "camera": {
     "status": "unlocated",
     "reason": "Web photo has no verified capture pose."
    },
    "caption": "Original Bestor Plaza Fountain side elevation: 13 feet overall, 2 feet 3 inches basin wall; all four sides similar (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
-   "path": "miniature/-7967716565/reference-6.jpg",
+   "path": "images/reference-6.jpg",
    "sha256": "192bd5fc4e5f19a0e9721dbbfacff2c8a095ba70d065f76685a9ef57c5ff4e44"
   },
   {
@@ -331,14 +219,14 @@
    "title": "Bestor Plaza Fountain restored limestone stepped cap and four-sided bas-relief pylon, 2024",
    "provider": "Chautauquan Daily",
    "id": "WEB2",
-   "source_path": "data/chautauqua/miniature/-7967716565/web-original-1dd2717e478b600c",
+   "source_path": "images/web-original-e933d5d398bdfc57",
    "kind": "web-image",
    "camera": {
     "status": "unlocated",
     "reason": "Web photo has no verified capture pose."
    },
    "caption": "Bestor Plaza Fountain restored limestone stepped cap and four-sided bas-relief pylon, 2024 (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
-   "path": "miniature/-7967716565/reference-7.jpg",
+   "path": "images/reference-7.jpg",
    "sha256": "1dd2717e478b600c3a2d6ecc5372fc412218479919da9e614d45b1dbbdc6053b"
   }
  ],
@@ -355,7 +243,22 @@
    "page_url": "https://chqdaily.com/2024/06/restoration-of-bestor-plaza-fountain-ensures-future-for-iconic-monument/",
    "title": "Bestor Plaza Fountain restored limestone stepped cap and four-sided bas-relief pylon, 2024",
    "provider": "Chautauquan Daily"
+  },
+  {
+   "url": "https://chqdaily.com/wp-content/uploads/2024/06/040924_FountainRestoration_DM_11.jpg",
+   "page_url": "https://chqdaily.com/2024/06/restoration-of-bestor-plaza-fountain-ensures-future-for-iconic-monument/",
+   "title": "Original August 1946 fountain drawing: 28 ft square, 13 ft high; brick seat wall with concrete courses, 2 ft ledge, basin rim 9 in higher, 6 ft pedestal block, chamfered shaft with fluted corners, palmette frieze, stepped cap",
+   "provider": "Chautauquan Daily"
+  },
+  {
+   "url": "https://chqdaily.com/wp-content/uploads/2025/08/080525_OFNCommunityBand_FILE_HGB_01.jpg",
+   "page_url": "https://chqdaily.com/2025/08/community-band-returns-to-bestor-plaza-for-beloved-ofn-concert/",
+   "title": "Bestor Plaza Fountain in use, August 2025: weathered pale stone pylon, seated crowd on the outer wall, detached brick bench wall in front",
+   "provider": "Chautauquan Daily"
   }
  ],
- "warnings": []
+ "warnings": [
+  "Capture frame differs from current footprint; camera metadata is untrusted.",
+  "Only 0/2 additional distinct oblique views available within the capture limit."
+ ]
 }

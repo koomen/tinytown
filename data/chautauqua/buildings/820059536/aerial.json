@@ -1,5 +1,5 @@
 {
- "source": "data/chautauqua--20260910-044859-38562b/satellite.jpg",
+ "source": "data/chautauqua/source/satellite.jpg",
  "source_metadata": {
   "z": 19,
   "px": [
@@ -16,9 +16,9 @@
  },
  "crop_pixels": [
   4525,
-  5220,
+  5219,
   4884,
-  5601
+  5602
  ],
  "source_pixels": [
   11264,

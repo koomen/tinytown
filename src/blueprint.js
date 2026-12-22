@@ -24,9 +24,12 @@ import { joinFlatRoofs } from './roof-union.js';
 import { buildBridge } from './bridge.js';
 import { brandSignMaterial, signBrand } from './landmarks.js';
 import { buildPavilion } from './pavilion.js';
+import { buildComposite, compositeFrontages } from './composites.js';
 import { buildBarrelRoof } from './barrel-roof.js';
 import { buildAmphitheater } from './amphitheater.js';
 import { buildFountain } from './fountain.js';
+import { flagEl } from './flag.js';
+import { classicalColumn, cornerQuoins, pediment, roofParapet } from './classical.js';
 import { buildBarrelAwning } from './awning.js';
 import { buildAthenaeumFront } from './athenaeum-front.js';
 import { buildAlumniHallBalcony } from './alumni-hall-balcony.js';
@@ -470,54 +473,6 @@ function parapetOutline(type, W, H) {
   return [[-W / 2, 0], [W / 2, 0], [W / 2, H], [-W / 2, H]]; // flat
 }
 
-// The Stars and Stripes as one shared canvas texture: 13 stripes, a canton
-// with the 50 stars as dots (the diorama is too small for points), on a gently
-// waving plane so it never reads as a stiff board.
-let _flagTex = null;
-function flagTexture() {
-  if (_flagTex) return _flagTex;
-  const cv = document.createElement('canvas');
-  cv.width = 512; cv.height = 270;
-  const ctx = cv.getContext('2d');
-  const sh = cv.height / 13;
-  for (let i = 0; i < 13; i++) { ctx.fillStyle = i % 2 ? '#f2efe8' : '#b8323a'; ctx.fillRect(0, i * sh, cv.width, sh + 1); }
-  const cw = cv.width * 0.4, ch = sh * 7;
-  ctx.fillStyle = '#2f3f6b'; ctx.fillRect(0, 0, cw, ch);
-  ctx.fillStyle = '#f2efe8';
-  const r = 5.5;
-  for (let row = 0; row < 9; row++) {
-    const n = row % 2 ? 5 : 6, x0 = row % 2 ? cw / 12 * 2 : cw / 12;
-    for (let k = 0; k < n; k++) { ctx.beginPath(); ctx.arc(x0 + k * (cw / 6), ch / 10 * (row + 1), r, 0, Math.PI * 2); ctx.fill(); }
-  }
-  _flagTex = new THREE.CanvasTexture(cv);
-  _flagTex.colorSpace = THREE.SRGBColorSpace;
-  _flagTex.anisotropy = 4;
-  return _flagTex;
-}
-
-function flagEl(height = 7, w = 1.6) {
-  const g = new THREE.Group();
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, height, 8), mat(0xdedbd2));
-  pole.position.y = height / 2;
-  g.add(pole);
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), mat(WALL_COLORS.gold));
-  ball.position.y = height + 0.08;
-  g.add(ball);
-  const h = w / 1.9;
-  const geo = new THREE.PlaneGeometry(w, h, 10, 4);
-  const pos = geo.attributes.position;
-  for (let i = 0; i < pos.count; i++) { // a soft ripple that grows toward the fly end
-    const x = pos.getX(i), t = (x + w / 2) / w;
-    pos.setZ(i, Math.sin(t * Math.PI * 2.2) * 0.08 * t);
-  }
-  geo.computeVertexNormals();
-  const flag = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: flagTexture(), roughness: 0.8, side: THREE.DoubleSide }));
-  flag.position.set(0.06 + w / 2, height - 0.1 - h / 2, 0);
-  flag.castShadow = false;
-  g.add(flag);
-  return g;
-}
-
 function crossEl(size = 1.2, color = 0xf0ece4) {
   const g = new THREE.Group();
   g.add(rbox(0.14, size, 0.14, color, 0.03, 0, size / 2, 0));
@@ -571,9 +526,13 @@ function openPorch(rng, po, fr, spec, c) {
   g.add(floor);
   // posts along the outer edge, one every ~2.4 m including both ends
   const np = Math.max(2, po.posts ?? Math.round(pw / 2.4) + 1);
+  // Classical columns are round, tapered and as stout as the photograph shows;
+  // their square plinths, rather than a slim post, stand flush with the edge.
+  const classical = po.postStyle === 'classical', postW = po.postW ?? (classical ? 0.5 : 0.2);
+  const inset = classical ? postW * 0.66 : Math.max(0.15, postW / 2);
   const px = [];
-  for (let i = 0; i < np; i++) px.push(-pw / 2 + 0.15 + (i * (pw - 0.3)) / (np - 1));
-  const pz = -pd + 0.15;
+  for (let i = 0; i < np; i++) px.push(-pw / 2 + inset + (i * (pw - 2 * inset)) / (np - 1));
+  const pz = -pd + inset;
   for (const x of px) {
     if (uncovered) {
       if (floorBottom > 0) {
@@ -586,19 +545,42 @@ function openPorch(rng, po, fr, spec, c) {
       }
       continue;
     }
-    const post=box(0.2, ph, 0.2, postC, x, fh + ph / 2, pz);
+    if (classical) {
+      const column = classicalColumn(ph, postW, postC, { fluted: po.fluted });
+      column.position.set(x, fh, pz); g.add(column);
+      continue;
+    }
+    const post=box(postW, ph, postW, postC, x, fh + ph / 2, pz);
     post.name='porch-post';g.add(post);
   }
   // roof: fascia + ceiling box in trim, then the roof form on top
   const ov = 0.25, rw = pw + 2 * ov, rd = pd + ov, ry = fh + ph;
   const rtype = po.roof || 'hip';
-  if (rtype !== 'main' && !uncovered) g.add(rbox(rw, 0.24, rd + 0.1, postC, 0.04, 0, ry + 0.12, -rd / 2 + 0.1));
+  // `fascia` deepens the band over the posts into a full entablature: a plain
+  // frieze above the columns, finished by a projecting cornice.
+  const band = po.fascia ?? 0.24;
+  if (rtype !== 'main' && !uncovered) {
+    if (band > 0.4) {
+      const crown = Math.min(0.32, band * 0.36), inner = rw - 2 * ov + 0.06;
+      const frieze = rbox(inner, band - crown + 0.03, pd + 0.06, postC, 0.03, 0, ry + (band - crown) / 2, -pd / 2);
+      frieze.name = 'porch-entablature'; g.add(frieze);
+      const cornice = rbox(rw + 0.3, crown, rd + 0.28, postC, 0.05, 0, ry + band - crown / 2, -rd / 2 + 0.1);
+      cornice.name = 'porch-entablature-cornice'; g.add(cornice);
+    } else g.add(rbox(rw, band, rd + 0.1, postC, 0.04, 0, ry + band / 2, -rd / 2 + 0.1));
+  }
   if (rtype === 'flat') {
-    g.add(rbox(rw - 0.1, 0.14, rd, roofC, 0.04, 0, ry + 0.3, -rd / 2 + 0.05));
+    g.add(rbox(rw - 0.1, 0.14, rd, roofC, 0.04, 0, ry + band + 0.06, -rd / 2 + 0.05));
+    if (po.parapet) {
+      const pa = po.parapet, wallColor = wall(pa.color, c.wallC);
+      const parapet = roofParapet({ width: pw + 0.1, depth: pd, height: pa.height ?? 0.8, color: wallColor,
+        cap: wall(pa.cap, c.trimC), material: facadeMaterial(wallColor, 'house', pa.color, pa.material),
+        faces: ['-v', '-u', '+u'] });
+      parapet.position.set(0, ry + band, -pd / 2 + 0.02); g.add(parapet);
+    }
   } else if (rtype === 'shed') {
     const pitch = po.pitch ?? .25, rise = rd * pitch;
     const roof = rbox(rw, .16, Math.hypot(rd, rise), roofC, .035,
-      0, ry + .24 + rise / 2, -rd / 2 + .05);
+      0, ry + band + rise / 2, -rd / 2 + .05);
     roof.rotation.x = -Math.atan(pitch); // high edge meets the wall at z = 0
     roof.material = surfaceMaterial('shingles', roofC);
     roof.name = 'porch-shed-roof'; g.add(roof);
@@ -606,15 +588,15 @@ function openPorch(rng, po, fr, spec, c) {
     const gh = Math.min(pw, 2 * pd) * (po.pitch || 0.45) / 2;
     const rg = gableRoof(rng, pw, pd, gh, roofC, 0.25, { bodyOverhang: 0.0 });
     rg.rotation.y = Math.PI / 2;                                     // ridge runs out from the wall
-    rg.position.set(0, ry + 0.24, -pd / 2);
+    rg.position.set(0, ry + band, -pd / 2);
     g.add(rg);
     const s = pw / 2 + 0.13, tri = new THREE.ExtrudeGeometry(shapeOf([[-s, 0], [s, 0], [0, gh - 0.12]]), { depth: 0.2, bevelEnabled: false });
     const end = new THREE.Mesh(tri, mat(wall(po.gableColor, c.wallC)));
-    end.position.set(0, ry + 0.24, -pd - 0.1);
+    end.position.set(0, ry + band, -pd - 0.1);
     g.add(end);
   } else if (rtype !== 'main' && !uncovered) {
     const rm = leanHip(rw, rd, po.pitch || 0.4, roofC).mesh;
-    rm.position.y = ry + 0.22;
+    rm.position.y = ry + band - 0.02;
     g.add(rm);
   }
   // steps, centred on the first door inside the porch (else the porch centre)
@@ -819,6 +801,7 @@ export function blueprintFrontages(b, { floorDatumOnly = false } = {}) {
     return [{point:(f,out=0)=>{const u=z[0]+f*(a[0]-z[0])+n[0]*out,v=z[1]+f*(a[1]-z[1])+n[1]*out;return [b.obb.cx+c*u-s*v,b.obb.cz+s*u+c*v];},
       n:[c*n[0]-s*n[1],s*n[0]+c*n[1]],length:L,storefront:false,doors:[.5],depth:2.8,pathAt:.5}];
   }
+  if (bp.composite?.entrances) return compositeFrontages(bp.composite, b.obb);
   for (const vol of bp.volumes || []) for (const key of faceKeys(vol)) {
     const spec = vol.faces?.[key] ?? vol.faces?.default;
     if (!spec || typeof spec !== 'object') continue;
@@ -879,6 +862,24 @@ function footprintSlab(pts, bottom, top, color, outset = 0, name = '') {
   return mesh;
 }
 
+// Faceted roof over a polygon volume: every eave edge rises to one apex, by
+// default over the middle of the outline (a turret, kiosk or apse).
+function spireRoof(polygon, eave, { rise = 2, overhang = 0.3, apex, color }) {
+  const ring = overhang ? offsetOutline(polygon, overhang) : polygon, n = ring.length;
+  const [au, av] = apex || [0, 1].map(k => polygon.reduce((sum, p) => sum + p[k], 0) / n);
+  const positions = [];
+  for (let i = 0; i < n; i++) {
+    const [a, b] = [ring[i], ring[(i + 1) % n]];
+    positions.push(b[0], eave, b[1], a[0], eave, a[1], au, eave + rise, av);
+  }
+  const under = THREE.ShapeUtils.triangulateShape(ring.map(([u, v]) => new THREE.Vector2(u, v)), []);
+  for (const t of under) for (const k of t) positions.push(ring[k][0], eave, ring[k][1]);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3)); geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(geo, surfaceMaterial('shingles', color)); mesh.name = 'spire-roof';
+  return mesh;
+}
+
 function place(g, el, frame, f, y, out = 0.1) {
   el.position.copy(frame.at(f, out, y));
   el.rotation.y = frame.rotY;
@@ -929,7 +930,7 @@ function arcadeWalls(vol, key, spec, bottom, H, wallC, trimC, kind, material) {
 function buildVolume(rng, vol, ctx) {
   const polygon = vol.polygon;
   if (polygon) {
-    if (vol.roof?.type && !['flat','none'].includes(vol.roof.type)) throw new Error('Polygon blueprint volumes require a flat roof or explicit roofless base');
+    if (vol.roof?.type && !['flat','none', 'spire'].includes(vol.roof.type)) throw new Error('Polygon blueprint volumes require a flat or spire roof or explicit roofless base');
     vol = { ...vol, u: [Math.min(...polygon.map(p => p[0])), Math.max(...polygon.map(p => p[0]))],
       v: [Math.min(...polygon.map(p => p[1])), Math.max(...polygon.map(p => p[1]))] };
   }
@@ -978,6 +979,13 @@ function buildVolume(rng, vol, ctx) {
     g.add(polygon ? footprintSlab(polygon, -0.4, ph, wall(vol.plinth.color, WALL_COLORS.stone), 0.08)
       : rbox(W + 0.16, ph + 0.4, D + 0.16, wall(vol.plinth.color, WALL_COLORS.stone), 0.05, uc, ph / 2 - 0.2, vc));
   }
+  // Alternating dressed stones at the corners of a masonry volume
+  if (vol.quoins) {
+    if (polygon) throw new Error('Quoins require a rectangular volume');
+    const q = vol.quoins, stones = cornerQuoins({ width: W, depth: D, bottom: q.y ?? vol.plinth?.height ?? 0,
+      top: q.top ?? H - (vol.cornice?.height ?? 0.45), color: wall(q.color, trimC), w: q.w, h: q.h, corners: q.corners });
+    stones.position.set(uc, 0, vc); g.add(stones);
+  }
   // Belt courses
   for (const bc of vol.beltCourses || []) {
     const bh = bc.height || 0.22;
@@ -1023,6 +1031,25 @@ function buildVolume(rng, vol, ctx) {
     deck.material = surfaceMaterial('membrane', new THREE.Color(roofC).lerp(new THREE.Color(0x86827b),0.12).getHex());
     if (!polygon) deck.userData.flatRoofPart = 'deck';
     g.add(deck); // deck sits proud of the lip so the roof colour shows from above
+    if (roof.parapet) {
+      if (polygon) throw new Error('A roof parapet requires a rectangular volume');
+      const pa = roof.parapet, wallColor = pa.color ? wall(pa.color) : wallC;
+      const parapet = roofParapet({ width: W, depth: D, height: pa.height ?? 0.9, color: wallColor, cap: wall(pa.cap, trimC),
+        material: facadeMaterial(wallColor, ctx.kind, pa.color ?? vol.wall ?? ctx.wall, pa.material ?? vol.wallMaterial ?? ctx.wallMaterial), faces: pa.faces });
+      parapet.position.set(uc, H + 0.03, vc); g.add(parapet);
+    }
+  } else if (roof.type === 'spire') {
+    if (!polygon) throw new Error('A spire roof requires a polygon volume');
+    const c = vol.cornice || { height: 0.3, overhang: 0.12 }, ch = c.height ?? 0.3;
+    g.add(footprintSlab(polygon, H - ch, H + 0.02, wall(c.color, trimC), c.overhang ?? 0.12, 'cornice'));
+    ridgeH = roof.h ?? 2;
+    g.add(spireRoof(polygon, H, { rise: ridgeH, overhang: roof.overhang, apex: roof.apex, color: roofC }));
+    if (roof.finial) {
+      const [au, av] = roof.apex || [0, 1].map(k => polygon.reduce((sum, p) => sum + p[k], 0) / polygon.length), fh = roof.finialH ?? 0.8;
+      const rod = new THREE.Mesh(new THREE.ConeGeometry(0.07, fh, 8), mat(wall(roof.finial))); rod.position.set(au, H + ridgeH + fh / 2 - 0.08, av);
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), mat(wall(roof.finial))); ball.position.set(au, H + ridgeH, av);
+      rod.name = ball.name = 'spire-finial'; g.add(rod, ball);
+    }
   } else if (roof.type === 'gable') {
     const span = ridgeAlongU ? D : W, length = ridgeAlongU ? W : D;
     ridgeH = Math.min(span * (roof.pitch || 0.55), roof.maxH || 9);
@@ -1036,6 +1063,7 @@ function buildVolume(rng, vol, ctx) {
     endGeo.translate(0, 0, -endLen / 2);
     endGeo.rotateY(Math.PI / 2);
     rg.add(new THREE.Mesh(endGeo, mat(wall(roof.gableColor, wallC))));
+    if (roof.pediment) rg.add(pediment({ span: span + 2 * (roof.overhang ?? 0.5) - 0.24, rise: ridgeH - 0.12, length, color: wall(roof.pediment) }));
     if (roof.cross) { const cr = crossEl(roof.crossSize || 1.4, wall(roof.crossColor, trimC)); cr.position.set(-length / 2 * (roof.crossEnd === '+' ? -1 : 1), ridgeH, 0); cr.rotation.y = Math.PI / 2; rg.add(cr); } // bar parallel to the gable face
     rg.position.set(uc, H, vc);
     if (!ridgeAlongU) rg.rotation.y = Math.PI / 2;
@@ -1509,6 +1537,7 @@ export function buildBlueprint(rng, b, bp, baseY, smokes, wallBottom = -1.2) {
     root.add(m);
   }
   if (bp.athenaeumFront) root.add(buildAthenaeumFront(bp.athenaeumFront, b.athenaeumGround));
+  if (bp.composite) root.add(buildComposite(bp.composite, b.compositeGround));
   if (bp.alumniHallBalcony) root.add(buildAlumniHallBalcony());
   if (bp.lennaHall) root.add(buildLennaHall(bp.lennaHall,b.lennaGround));
   if (bp.hultquistCenter) root.add(buildHultquistCenter(bp.hultquistCenter,b.hultquistGround));

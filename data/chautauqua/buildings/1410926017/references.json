@@ -1,0 +1,176 @@
+{
+ "version": 3,
+ "id": "1410926017",
+ "name": "Amphitheater entry canopy",
+ "location": "Chautauqua Institution, Chautauqua, New York",
+ "address": null,
+ "source_tags": {
+  "building": "roof"
+ },
+ "street_view_counts": {
+  "directional": 0,
+  "additional": 0
+ },
+ "frame": {
+  "width_u": 7.777,
+  "depth_v": 3.302,
+  "footprint_uv": [
+   [
+    -3.9,
+    -1.7
+   ],
+   [
+    3.9,
+    -1.7
+   ],
+   [
+    3.9,
+    1.7
+   ],
+   [
+    1.1,
+    1.7
+   ],
+   [
+    -3.9,
+    1.6
+   ]
+  ],
+  "faces": {
+   "+u": {
+    "bearing": 98,
+    "compass": "E",
+    "left_bearing": 188,
+    "right_bearing": 8,
+    "nearest_road_outward": {
+     "name": "Palestine Avenue",
+     "circular": false,
+     "distance_m": 12.9
+    },
+    "nearest_road_hint": false
+   },
+   "-u": {
+    "bearing": 278,
+    "compass": "W",
+    "left_bearing": 8,
+    "right_bearing": 188,
+    "nearest_road_outward": {
+     "name": "Clark Brick Walk",
+     "circular": false,
+     "distance_m": 14.3
+    },
+    "nearest_road_hint": false
+   },
+   "+v": {
+    "bearing": 188,
+    "compass": "S",
+    "left_bearing": 278,
+    "right_bearing": 98,
+    "nearest_road_outward": {
+     "name": "Palestine Avenue",
+     "circular": false,
+     "distance_m": 8.4
+    },
+    "nearest_road_hint": true
+   },
+   "-v": {
+    "bearing": 8,
+    "compass": "N",
+    "left_bearing": 98,
+    "right_bearing": 278,
+    "nearest_road_outward": {
+     "name": "Bowman Avenue",
+     "circular": false,
+     "distance_m": 78.9
+    },
+    "nearest_road_hint": false
+   }
+  },
+  "rule": "Face names describe outward normals, camera heading looks inward. The nearest-road hint and postal address do not establish the principal entrance."
+ },
+ "attachments": [
+  {
+   "id": "MAP",
+   "kind": "orientation-map",
+   "path": "images/orientation.png",
+   "caption": "North-up map: footprint, blueprint face normals, named roads, numbered Street View camera positions and viewing arrows."
+  },
+  {
+   "id": "AERIAL",
+   "kind": "aerial",
+   "path": "images/reference-1.jpg",
+   "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone."
+  },
+  {
+   "id": "WEB1",
+   "kind": "web-image",
+   "path": "images/reference-2.jpg",
+   "caption": "Current entry canopy (2017) in front of the Amphitheater: a small low-pitched metal roof on slim dark posts, open below. The July 2012 Street Views show its demolished brick-pier predecessor. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
+  },
+  {
+   "id": "WEB2",
+   "kind": "web-image",
+   "path": "images/reference-3.jpg",
+   "caption": "Current entry canopy at the lower left: low metal roof on slim posts, open below. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)"
+  }
+ ],
+ "images": [
+  {
+   "id": "AERIAL",
+   "source_path": "aerial.png",
+   "kind": "aerial",
+   "north_up": true,
+   "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone.",
+   "path": "images/reference-1.jpg",
+   "sha256": "a46c14c5307540c22ff6eb4d98c3c5ca8fae00bbddbc48ac0b43c00a6cac794a"
+  },
+  {
+   "url": "https://www.chq.org/wp-content/uploads/2021/09/072321_JohnnyMathis_AmpFeat_DM_01.jpg",
+   "page_url": "https://www.chq.org/visit/plan-your-visit/attachment/072321_johnnymathis_ampfeat_dm_01/",
+   "title": "Current entry canopy (2017) in front of the Amphitheater: a small low-pitched metal roof on slim dark posts, open below. The July 2012 Street Views show its demolished brick-pier predecessor.",
+   "provider": "Chautauqua Institution",
+   "id": "WEB1",
+   "source_path": "images/web-original-b56eabea0821779d",
+   "kind": "web-image",
+   "camera": {
+    "status": "unlocated",
+    "reason": "Web photo has no verified capture pose."
+   },
+   "caption": "Current entry canopy (2017) in front of the Amphitheater: a small low-pitched metal roof on slim dark posts, open below. The July 2012 Street Views show its demolished brick-pier predecessor. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
+   "path": "images/reference-2.jpg",
+   "sha256": "dcb8fcdace45e7c1fc80d3d07f3705d1f0ece29b8ce49bc8d36739c567e9dd1e"
+  },
+  {
+   "url": "https://www.chq.org/wp-content/uploads/2026/03/02_Amphitheater_Entertainment.jpg",
+   "page_url": "https://www.chq.org/blog/institution-news/community-update-continuing-our-amphitheater-pilot-in-2026/attachment/02_amphitheater_entertainment/",
+   "title": "Current entry canopy at the lower left: low metal roof on slim posts, open below.",
+   "provider": "Chautauqua Institution",
+   "id": "WEB2",
+   "source_path": "images/web-original-af9488a173f8d511",
+   "kind": "web-image",
+   "camera": {
+    "status": "unlocated",
+    "reason": "Web photo has no verified capture pose."
+   },
+   "caption": "Current entry canopy at the lower left: low metal roof on slim posts, open below. (unlocated detail reference; verify identity and locate the facade using geolocated photographs before placing features)",
+   "path": "images/reference-3.jpg",
+   "sha256": "dc0d2f413971feb5525f794924cfc2f8755fd4315a13391084b1ed1c67b0c0c3"
+  }
+ ],
+ "search_query": "Amphitheater entry canopy Chautauqua Institution, Chautauqua, New York building exterior",
+ "search_candidates": [
+  {
+   "url": "https://www.chq.org/wp-content/uploads/2021/09/072321_JohnnyMathis_AmpFeat_DM_01.jpg",
+   "page_url": "https://www.chq.org/visit/plan-your-visit/attachment/072321_johnnymathis_ampfeat_dm_01/",
+   "title": "Current entry canopy (2017) in front of the Amphitheater: a small low-pitched metal roof on slim dark posts, open below. The July 2012 Street Views show its demolished brick-pier predecessor.",
+   "provider": "Chautauqua Institution"
+  },
+  {
+   "url": "https://www.chq.org/wp-content/uploads/2026/03/02_Amphitheater_Entertainment.jpg",
+   "page_url": "https://www.chq.org/blog/institution-news/community-update-continuing-our-amphitheater-pilot-in-2026/attachment/02_amphitheater_entertainment/",
+   "title": "Current entry canopy at the lower left: low metal roof on slim posts, open below.",
+   "provider": "Chautauqua Institution"
+  }
+ ],
+ "warnings": []
+}

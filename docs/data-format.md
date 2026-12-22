@@ -44,7 +44,7 @@ One JSON object, written compactly by `town accept`. Every section is optional.
 | `notes` | `{id: text}` | Provenance notes per building (what the blueprint was authored from). |
 | `roads` | `{name-or-way-id: {width?, lanes?, marking?, surface?, pts?}}` | Road overrides. Way ids take precedence over names and can target unnamed driveways; `lanes: 2` enables centre markings; crossings may set `marking: "ladder"`. |
 | `authored_roads` | `[road]` | Roads OSM lacks: `{id, class, name, width, oneway, circular, pts}` in local metres. |
-| `extras` | `[prop]` | Props placed in local metres: `{"type": "memorial" \| "monument" \| "plaza" \| "clock" \| "canopy" \| "tree", "x", "z", …}`. |
+| `extras` | `[prop]` | Props placed in local metres: `{"type": "memorial" \| "monument" \| "plaza" \| "clock" \| "canopy" \| "tree", "x", "z", …}`. A tree with `"broadleaf": true` uses the street-tree models at its exact position and `scale`, and never a conifer. |
 | `areas` | `[area]` | Extra land-cover polygons: `{"id", "kind": "parking" \| …, "name", "pts"}`. |
 | `landmarks` | `[feature]` | Landmark features in local metres (`water`, `pitch`, `track`, `playground`, `pier`, `paving`, `barrier`, `gate-barrier`, `garden`, …). Plugin-authored features with the same id replace these; see [landmarks.md](landmarks.md). |
 | `footprints` | `{id: {pts, obb}}` | Footprint polygons frozen for buildings whose OSM geometry should not move under an accepted blueprint (or that were hand-drawn). |
@@ -70,8 +70,8 @@ repair loop.
 | `author.json` | `town author` | The author call: response, usage, canonical blueprint, validation errors, cues, uncertainties, entrance plan, packet hash, frame, attempts, `terminal`. |
 | `repair-<n>.json` | `town author` | Repair pass n (same shape, role `repair`, `base_hash`). At most `review.MAX_REPAIRS` (2). |
 | `review.json` | `town author`, `town review --record` | Verdict, findings, `draft_hash`, `passed`, renderer signature, scene critique and follow-up. |
-| `comparison.json` | `town author` | For a re-authored building: `{verdict, reason, baseline_hash, candidate_hash, …}` against the accepted blueprint. |
-| `renders/<view>.png`, `renders/<view>.png.json` | `town render`, `town author` | Screenshots and their provenance (blueprint, frame, context and renderer fingerprints, neighbours). PNGs gitignored; `compare-<face>.png` puts render and photo side by side. |
+| `comparison.json` | `town author` | For a re-authored building: `{verdict, reason, baseline_hash, candidate_hash, …}` against the accepted blueprint. Gitignored, like `self-check-<n>.json`. |
+| `renders/<view>.png`, `renders/<view>.png.json` | `town render`, `town author` | Screenshots and their provenance (blueprint, frame, context and renderer fingerprints, neighbours). `compare-<face>.png` puts render and photo side by side. The whole folder is gitignored. |
 
 A building's **status** (`town status`) is derived from these files, never
 stored: `unreferenced`, `referenced`, `drafted`, `needs-repair`, `reviewed`,
@@ -97,7 +97,8 @@ config: `{"avon": {"dist": "dist/avon", "wrangler": "wrangler.avon.jsonc"}, …}
 | Pattern | Why |
 | --- | --- |
 | `data/*/source/satellite.jpg` | Esri World Imagery is research reference only and may not be redistributed. `town fetch` restores it (cached responses live in `data/.town-cache/`, also ignored). |
-| `data/*/buildings/*/fronts/`, `images/`, `*.png`, `*.jpg`, `web-original-*` | Street View captures, aerial crops, web photos and renders are third-party or regenerable. Only the JSON records describing them are committed, so `town render --compare` and `town review` fail closed until you re-render or re-capture. |
+| `data/*/buildings/*/fronts/`, `images/`, `*.png`, `*.jpg`, `web-original-*` | Street View captures, aerial crops, and web photos are third-party or regenerable. Only the JSON records describing them are committed, so `town render --compare` and `town review` fail closed until you re-render or re-capture. |
+| `data/*/buildings/*/renders/`, `comparison.json`, `self-check-*.json` | Working files of one authoring run: hundreds of thousands of lines, no use without the images, rebuilt by `town render` and `town author`. |
 | `data/*/stream/`, `data/*/surfaces.json`, `data/*/surfaces-*.bin.gz` | Baked runtime assets: build output of `town bake` and `town stage`, which Cloudflare runs on every deploy ([deploy.md](deploy.md)). |
 | `/runs/` | The private headless browser runtime and model-call scratch (`runs/model-calls/`). |
 | `/dist/`, `.wrangler/` | Deploy staging; Cloudflare rebuilds it. |

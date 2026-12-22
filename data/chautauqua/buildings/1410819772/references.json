@@ -2,14 +2,14 @@
  "version": 3,
  "id": "1410819772",
  "name": "Main Gate gatehouse",
- "location": "Chautauqua Institution New York",
+ "location": "Chautauqua Institution, Chautauqua, New York",
  "address": null,
  "source_tags": {
   "building": "yes"
  },
  "street_view_counts": {
   "directional": 4,
-  "additional": 0
+  "additional": 2
  },
  "frame": {
   "width_u": 15.695,
@@ -104,32 +104,211 @@
   {
    "id": "MAP",
    "kind": "orientation-map",
-   "path": "miniature/1410819772/orientation.png",
+   "path": "images/orientation.png",
    "caption": "North-up map: footprint, blueprint face normals, named roads, numbered Street View camera positions and viewing arrows."
   },
   {
    "id": "STREET-VIEWS",
    "kind": "street-view-atlas",
-   "path": "miniature/1410819772/street-views.jpg",
+   "path": "images/street-views.jpg",
    "caption": "Labeled camera views; SV numbers match the orientation map.",
    "members": [
     "SV1",
     "SV2",
     "SV3",
-    "SV4"
+    "SV4",
+    "SV5",
+    "SV6"
    ]
   },
   {
    "id": "AERIAL",
    "kind": "aerial",
-   "path": "miniature/1410819772/reference-5.jpg",
+   "path": "images/reference-7.jpg",
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone."
   }
  ],
  "images": [
   {
    "id": "SV1",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_1410819772_+u.png",
+   "source_path": "fronts/+u-3.png",
+   "kind": "street-view",
+   "face": "+u",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2076689,
+    "lon": -79.468697,
+    "position_xz": [
+     -210.84,
+     190.48
+    ],
+    "position_uv": [
+     42.92,
+     13.77
+    ],
+    "looking_bearing": 341.0,
+    "looking_compass": "NNW",
+    "image_left_bearing": 251.0,
+    "image_right_bearing": 71.0,
+    "target_center_offset_deg": -3.8,
+    "geometrically_facing_camera": [
+     "+u",
+     "+v"
+    ],
+    "requested_face": "+u",
+    "off_axis_deg": 21,
+    "fov": 55,
+    "tilt": 93,
+    "near_road": {
+     "name": "Massey Avenue",
+     "circular": false,
+     "distance_m": 30.6
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2076689,-79.468697,424a,55y,341h,93t/data=!3m7!1e1!3m5!1sKoNGbJqr4NURP6SLxmAvPg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3%26panoid%3DKoNGbJqr4NURP6SLxmAvPg%26yaw%3D341!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "KoNGbJqr4NURP6SLxmAvPg",
+   "additional_view": false,
+   "caption": "SV1: requested face +u; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-1.jpg",
+   "sha256": "9f93c60d78fb8755a1e9326bd579ed8a31d69f1b8e633c77b450892db50c61d2"
+  },
+  {
+   "id": "SV2",
+   "source_path": "fronts/-u-3.png",
+   "kind": "street-view",
+   "face": "-u",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.208343,
+    "lon": -79.4692653,
+    "position_xz": [
+     -257.69,
+     115.44
+    ],
+    "position_uv": [
+     -44.56,
+     0.58
+    ],
+    "looking_bearing": 139.0,
+    "looking_compass": "SE",
+    "image_left_bearing": 49.0,
+    "image_right_bearing": 229.0,
+    "target_center_offset_deg": -0.3,
+    "geometrically_facing_camera": [
+     "-u"
+    ],
+    "requested_face": "-u",
+    "off_axis_deg": 1,
+    "fov": 55,
+    "tilt": 94,
+    "near_road": {
+     "name": "Ramble Avenue",
+     "circular": false,
+     "distance_m": 18.4
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.208343,-79.4692653,425a,55y,139h,94t/data=!3m7!1e1!3m5!1sX_P-3lgevo2TfDukQUnaSg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-4%26panoid%3DX_P-3lgevo2TfDukQUnaSg%26yaw%3D139!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "X_P-3lgevo2TfDukQUnaSg",
+   "additional_view": false,
+   "caption": "SV2: requested face -u; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-2.jpg",
+   "sha256": "2f7bed291d45533b18df0f747ed71bd8fe9c8cc7c7d6abbca17ab6f48422c81e"
+  },
+  {
+   "id": "SV3",
+   "source_path": "fronts/+v.png",
+   "kind": "street-view",
+   "face": "+v",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2079455,
+    "lon": -79.469002,
+    "position_xz": [
+     -235.98,
+     159.69
+    ],
+    "position_uv": [
+     3.18,
+     12.86
+    ],
+    "looking_bearing": 32.0,
+    "looking_compass": "NNE",
+    "image_left_bearing": 302.0,
+    "image_right_bearing": 122.0,
+    "target_center_offset_deg": 3.6,
+    "geometrically_facing_camera": [
+     "+v"
+    ],
+    "requested_face": "+v",
+    "off_axis_deg": 17,
+    "fov": 80,
+    "tilt": 100,
+    "near_road": {
+     "name": "Ramble Avenue",
+     "circular": false,
+     "distance_m": 30.3
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2079455,-79.469002,425a,80y,32h,100t/data=!3m7!1e1!3m5!1sdDz8MzE42VxQ-qcvzonlmQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DdDz8MzE42VxQ-qcvzonlmQ%26yaw%3D32!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "dDz8MzE42VxQ-qcvzonlmQ",
+   "additional_view": false,
+   "caption": "SV3: requested face +v; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-3.jpg",
+   "sha256": "e41818b0f0c56e99314785d7a5c6beab17501d7b0f5d46757d7b1d7b1409bcfe"
+  },
+  {
+   "id": "SV4",
+   "source_path": "fronts/-v-2.png",
+   "kind": "street-view",
+   "face": "-v",
+   "camera": {
+    "status": "located",
+    "source": "resolved-panorama-url",
+    "lat": 42.2082208,
+    "lon": -79.4686193,
+    "position_xz": [
+     -204.43,
+     129.04
+    ],
+    "position_uv": [
+     0.41,
+     -31.04
+    ],
+    "looking_bearing": 230.0,
+    "looking_compass": "SW",
+    "image_left_bearing": 140.0,
+    "image_right_bearing": 320.0,
+    "target_center_offset_deg": 0.2,
+    "geometrically_facing_camera": [
+     "-v"
+    ],
+    "requested_face": "-v",
+    "off_axis_deg": 1,
+    "fov": 55,
+    "tilt": 95,
+    "near_road": {
+     "name": "Vincent Brick Walk",
+     "circular": false,
+     "distance_m": 1.7
+    },
+    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
+   },
+   "capture_url": "https://www.google.com/maps/@42.2082208,-79.4686193,425a,55y,230h,95t/data=!3m7!1e1!3m5!1ss53a1uLjGHWmcXxu1ceSqQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-5%26panoid%3Ds53a1uLjGHWmcXxu1ceSqQ%26yaw%3D230!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "s53a1uLjGHWmcXxu1ceSqQ",
+   "additional_view": false,
+   "caption": "SV4: requested face -v; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-4.jpg",
+   "sha256": "ee1056cc84834600d820e4ba0b2d05caf25c471410e540eb89713b4166d3cae9"
+  },
+  {
+   "id": "SV5",
+   "source_path": "fronts/+u.png",
    "kind": "street-view",
    "face": "+u",
    "camera": {
@@ -165,156 +344,69 @@
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2078714,-79.4689126,425a,55y,23h,100t/data=!3m7!1e1!3m5!1smK8axQHTbbz-d1tk1uHxiQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DmK8axQHTbbz-d1tk1uHxiQ%26yaw%3D23!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
+   "capture_url": "https://www.google.com/maps/@42.2078714,-79.4689126,425a,55y,23h,100t/data=!3m7!1e1!3m5!1smK8axQHTbbz-d1tk1uHxiQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DmK8axQHTbbz-d1tk1uHxiQ%26yaw%3D23!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
    "pano": "mK8axQHTbbz-d1tk1uHxiQ",
-   "additional_view": false,
-   "caption": "SV1: requested face +u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/1410819772/reference-1.jpg",
-   "sha256": "b0244bed282c4e2ca292d256db15873fd32d0d23156aa68a90f4148a3d98938b"
+   "additional_view": true,
+   "caption": "SV5: additional oblique view; requested face +u; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-5.jpg",
+   "sha256": "aa165b41a107aae12b080d6d09b0afee32739474cfea0b9b8fe7fa82ff7ef10f"
   },
   {
-   "id": "SV2",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_1410819772_-u.png",
+   "id": "SV6",
+   "source_path": "fronts/-u-2.png",
    "kind": "street-view",
    "face": "-u",
    "camera": {
     "status": "located",
     "source": "resolved-panorama-url",
-    "lat": 42.20817,
-    "lon": -79.4690989,
+    "lat": 42.2082919,
+    "lon": -79.4690516,
     "position_xz": [
-     -243.97,
-     134.7
+     -240.07,
+     121.13
     ],
     "position_uv": [
-     -21.0,
-     2.68
+     -28.78,
+     -9.11
     ],
-    "looking_bearing": 128.0,
-    "looking_compass": "SE",
-    "image_left_bearing": 38.0,
-    "image_right_bearing": 218.0,
-    "target_center_offset_deg": 4.2,
+    "looking_bearing": 163.0,
+    "looking_compass": "SSE",
+    "image_left_bearing": 73.0,
+    "image_right_bearing": 253.0,
+    "target_center_offset_deg": -6.0,
     "geometrically_facing_camera": [
-     "-u"
-    ],
-    "requested_face": "-u",
-    "off_axis_deg": 12,
-    "fov": 55,
-    "tilt": 100,
-    "near_road": {
-     "name": "Ramble Avenue",
-     "circular": false,
-     "distance_m": 14.9
-    },
-    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
-   },
-   "capture_url": "https://www.google.com/maps/@42.20817,-79.4690989,425a,55y,128h,100t/data=!3m7!1e1!3m5!1sK5sq9gTu1JtB4OS0CQqxLg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DK5sq9gTu1JtB4OS0CQqxLg%26yaw%3D128!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "K5sq9gTu1JtB4OS0CQqxLg",
-   "additional_view": false,
-   "caption": "SV2: requested face -u; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/1410819772/reference-2.jpg",
-   "sha256": "1bca9eff792e9c620494ac9857fe365a40581e741807e2334298fd11af259e60"
-  },
-  {
-   "id": "SV3",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_1410819772_+v.png",
-   "kind": "street-view",
-   "face": "+v",
-   "camera": {
-    "status": "located",
-    "source": "resolved-panorama-url",
-    "lat": 42.2079455,
-    "lon": -79.469002,
-    "position_xz": [
-     -235.98,
-     159.69
-    ],
-    "position_uv": [
-     3.18,
-     12.86
-    ],
-    "looking_bearing": 32.0,
-    "looking_compass": "NNE",
-    "image_left_bearing": 302.0,
-    "image_right_bearing": 122.0,
-    "target_center_offset_deg": 3.6,
-    "geometrically_facing_camera": [
-     "+v"
-    ],
-    "requested_face": "+v",
-    "off_axis_deg": 17,
-    "fov": 80,
-    "tilt": 100,
-    "near_road": {
-     "name": "Ramble Avenue",
-     "circular": false,
-     "distance_m": 30.3
-    },
-    "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
-   },
-   "capture_url": "https://www.google.com/maps/@42.2079455,-79.469002,425a,80y,32h,100t/data=!3m7!1e1!3m5!1sdDz8MzE42VxQ-qcvzonlmQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10%26panoid%3DdDz8MzE42VxQ-qcvzonlmQ%26yaw%3D32!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "dDz8MzE42VxQ-qcvzonlmQ",
-   "additional_view": false,
-   "caption": "SV3: requested face +v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/1410819772/reference-3.jpg",
-   "sha256": "fd794833ce023b8f54b2869d4d3d84ea04d438d72c7133e5aa8cea986f16326c"
-  },
-  {
-   "id": "SV4",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/front_1410819772_-v.png",
-   "kind": "street-view",
-   "face": "-v",
-   "camera": {
-    "status": "located",
-    "source": "resolved-panorama-url",
-    "lat": 42.2081149,
-    "lon": -79.4687124,
-    "position_xz": [
-     -212.1,
-     140.83
-    ],
-    "position_uv": [
-     4.38,
-     -17.55
-    ],
-    "looking_bearing": 246.0,
-    "looking_compass": "WSW",
-    "image_left_bearing": 156.0,
-    "image_right_bearing": 336.0,
-    "target_center_offset_deg": -2.5,
-    "geometrically_facing_camera": [
+     "-u",
      "-v"
     ],
-    "requested_face": "-v",
-    "off_axis_deg": 16,
-    "fov": 66,
-    "tilt": 99,
+    "requested_face": "-u",
+    "off_axis_deg": 24,
+    "fov": 55,
+    "tilt": 96,
     "near_road": {
-     "name": "Massey Avenue",
+     "name": "Ramble Avenue",
      "circular": false,
-     "distance_m": 0.6
+     "distance_m": 2.8
     },
     "limitation": "Approximate panorama pose; facing-camera sides are not proof of visibility, identity or lack of occlusion."
    },
-   "capture_url": "https://www.google.com/maps/@42.2081149,-79.4687124,425a,66y,246h,99t/data=!3m7!1e1!3m5!1s3pzLJEuv4eQvRLGHbw5phw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-9%26panoid%3D3pzLJEuv4eQvRLGHbw5phw%26yaw%3D246!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-   "pano": "3pzLJEuv4eQvRLGHbw5phw",
-   "additional_view": false,
-   "caption": "SV4: requested face -v; use resolved camera, not filename, to interpret visible sides.",
-   "path": "miniature/1410819772/reference-4.jpg",
-   "sha256": "fc531bafa417026cf5abfe39c8034037989c2e731765cb66385582863fef5a3d"
+   "capture_url": "https://www.google.com/maps/@42.2082919,-79.4690516,425a,55y,163h,96t/data=!3m7!1e1!3m5!1snaM0RMpTm9WBDwXCdWNRRw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-6%26panoid%3DnaM0RMpTm9WBDwXCdWNRRw%26yaw%3D163!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+   "pano": "naM0RMpTm9WBDwXCdWNRRw",
+   "additional_view": true,
+   "caption": "SV6: additional oblique view; requested face -u; use resolved camera, not filename, to interpret visible sides.",
+   "path": "images/reference-6.jpg",
+   "sha256": "dfe4ed84401f4dfac7647d398ff8039b6f54005259a9ffff4f5d2c597892587c"
   },
   {
    "id": "AERIAL",
-   "source_path": "data/chautauqua--20260910-044859-38562b/research/aerial_1410819772.png",
+   "source_path": "aerial.png",
    "kind": "aerial",
    "north_up": true,
    "caption": "Aerial: north up. Match roof wings to the separate labeled footprint map; no facade orientation can be inferred from image-left alone.",
-   "path": "miniature/1410819772/reference-5.jpg",
+   "path": "images/reference-7.jpg",
    "sha256": "e949405cfca386cef737a8d5b874d98d82ea234e06ccd804b17f8d123dae7e40"
   }
  ],
- "search_query": "Main Gate gatehouse Chautauqua Institution New York building exterior",
+ "search_query": "Main Gate gatehouse Chautauqua Institution, Chautauqua, New York building exterior",
  "search_candidates": [],
  "warnings": [
   "No useful image-search candidates; using available Street View/aerial evidence."

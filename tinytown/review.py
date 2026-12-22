@@ -43,16 +43,20 @@ FACES = FACE_NAMES
 PROTRUDING = re.compile(r"porch|stoop|portico|canopy|step|vestibule|bay", re.I)  # volumes allowed outside the footprint
 
 KEYS = {
-    "top": {"wall", "wallMaterial", "trim", "roofColor", "volumes", "porches", "details", "notes", "id", "name", "_comment", "bridge", "pavilion", "fountain", "amphitheater", "athenaeumFront", "alumniHallBalcony", "lennaHall", "hultquistCenter"},
-    "fountain": {"height", "basinHeight", "rimWidth", "pylonWidth", "stoneColor", "brickColor", "waterColor", "jets"},
-    "amphitheater": {"axis", "stageEnd", "height", "roofRise", "backstageDepth", "bowlDepth", "audienceChamfer", "rearWingChamfer", "porchDepth", "houseWidth", "rows", "monitor", "wallColor", "trimColor", "roofColor", "seatColor", "stringLightSpacing", "interiorLighting"},
-    "pavilion": {"axis", "height", "pitch", "postWidth", "bents", "floorH", "floorColor", "furniture", "columns", "columnColor", "trimColor", "endPosts", "roofType", "seatingRows", "entranceEnd", "railing", "railingStyle", "entranceStairs", "wallH"},
+    "top": {"wall", "wallMaterial", "trim", "roofColor", "volumes", "porches", "details", "notes", "id", "name", "_comment", "bridge", "pavilion", "fountain", "amphitheater", "athenaeumFront", "alumniHallBalcony", "lennaHall", "hultquistCenter", "composite"},
+    "fountain": {"height", "basinHeight", "rimHeight", "ledgeWidth", "plaque", "rimWidth", "pylonWidth", "stoneColor", "brickColor", "waterColor", "jets"},
+    "amphitheater": {"axis", "stageEnd", "height", "roofRise", "backstageDepth", "bowlDepth", "audienceChamfer", "rearWingChamfer", "porchDepth", "houseWidth", "rows", "monitor", "wallColor", "trimColor", "roofColor", "seatColor", "stringLightSpacing", "interiorLighting",
+                     "roofForm", "skirtRise", "gableRise", "gableColor", "audienceChamferSpan", "rearWingChamferSpan", "concourseWidth"},
+    "pavilion": {"form", "axis", "height", "pitch", "postWidth", "bents", "floorH", "floorColor", "furniture", "columns", "columnColor", "trimColor", "endPosts", "roofType", "seatingRows", "entranceEnd", "railing", "railingStyle", "entranceStairs", "wallH"},
     "pavilion.stairs": {"length", "width", "bottomY", "foundationDepth", "railing"},
     "bridge": {"type", "axis", "height", "arches", "pierWidth", "archRise", "deckThickness", "tracks", "railing", "girderHeight", "abutmentWidth", "wingWalls", "approaches", "approachLength", "approachWidth", "approachPlateau"},
     "volume": {"id", "u", "v", "polygon", "height", "bottom", "wall", "wallMaterial", "upperWall", "split", "trim", "roof", "cornice", "plinth",
-               "beltCourses", "cupola", "towers", "chimneys", "faces", "_comment"},
+               "beltCourses", "quoins", "cupola", "towers", "chimneys", "faces", "_comment"},
     "roof": {"type", "ridge", "pitch", "maxH", "color", "overhang", "cross", "crossEnd", "crossSize", "crossColor",
-             "gableColor", "lip", "flatTop", "h", "run", "inset", "capColor", "dormers", "kneeH", "kneeIn"},
+             "gableColor", "lip", "flatTop", "h", "run", "inset", "capColor", "dormers", "kneeH", "kneeIn", "parapet",
+             "pediment", "apex", "finial", "finialH"},
+    "roofParapet": {"height", "color", "material", "cap", "faces"},
+    "quoins": {"color", "w", "h", "y", "top", "corners"},
     "dormers": {"faces", "count", "at", "w", "h", "type", "color", "trim", "roofColor", "y", "style", "depth"},
     "cornice": {"height", "overhang", "dentils", "color"},
     "plinth": {"height", "color"},
@@ -76,7 +80,7 @@ KEYS = {
     "pilasters": {"at", "w", "d", "height", "color", "cap", "capHeight", "capOverhang", "fitUnderEave"},
     "buttresses": {"at", "w", "d", "height", "color"},
     "porch": {"at", "range", "w", "d", "height", "pitch", "cross", "wall", "trim", "roofColor", "gableColor", "door",
-              "style", "floorH", "floorThickness", "floorColor", "posts", "postColor", "roof", "railing", "railSides", "sideRailGaps", "railingGap", "steps", "stepsAt", "stepsW",
+              "style", "floorH", "floorThickness", "floorColor", "posts", "postColor", "postStyle", "postW", "fluted", "fascia", "parapet", "roof", "railing", "railSides", "sideRailGaps", "railingGap", "steps", "stepsAt", "stepsW",
               "face", "u", "v", "wall_color", "_comment"},
     "detail": {"type", "text", "style", "u", "v", "w", "h", "rotation", "size", "height", "color", "y", "opts", "shape", "postHeight",
                "length", "dir", "landing", "railing", "railColor", "construction", "railSides", "foundationDepth"},
@@ -84,7 +88,7 @@ KEYS = {
 ENUMS = {
     "window.type": {"rect", "arch", "gothic", "round", "shop", "basement", "clock"},
     "door.type": {"rect", "arch", "gothic", "double", "garage"},
-    "roof.type": {"none", "flat", "gable", "hip", "mansard", "gambrel", "barrel"},
+    "roof.type": {"none", "flat", "gable", "hip", "mansard", "gambrel", "barrel", "spire"},
     "wallMaterial": {"siding", "vertical-wood", "brick", "stone", "plaster"},
     "roof.ridge": {"u", "v"},
     "parapet.type": {"pediment", "mission", "arch", "stepped", "flat"},
@@ -93,6 +97,7 @@ ENUMS = {
     "detail.type": {"lawnsign", "cross", "bush", "flag", "ramp", "stair", "landing", "keyboard-tribute"},
     "detail.construction": {"solid", "open"},
     "porch.style": {"open", "carport"},
+    "porch.postStyle": {"square", "classical"},
     "porch.roof": {"hip", "flat", "gable", "shed", "main", "none"},
     "bay.roof": {"hip", "flat", "none"},
     "awning.type": {"sloped", "barrel"},
@@ -107,40 +112,52 @@ ENUMS = {
 # `schema_errors` checks the parsed blueprint locally. Unknown keys stay lint's
 # job (its "unknown key" warnings are validation errors in author.validate).
 
+# Landmarks with a dedicated renderer, and the keys each one reads.
+COMPOSITE_FORMS = {
+    'deco-concert-hall': {'frontU', 'width', 'depth', 'wing', 'height', 'floorH', 'base', 'recess', 'archPitch', 'archWidth', 'flanks'},
+    'bell-tower': {'width', 'belt', 'eave', 'roofRise', 'clockY', 'slits', 'door', 'tile'},
+    'lakeside-pavilion': {'hall', 'end', 'eave', 'overhang', 'bays', 'block', 'recess', 'roofRise', 'wingH', 'wall', 'pergola'},
+    'brick-lecture-hall': {'terrace', 'clear', 'wallH', 'hall', 'roof', 'stage', 'stageEdge', 'pit', 'openings'},
+    'gate-canopy': {'u', 'half', 'clear', 'booth', 'roofRise'},
+    'gate-booths': {'v', 'height', 'booths'},
+    'welcome-center': {'u', 'v', 'porch', 'height', 'posts', 'carport', 'upper'},
+}
+
 CHILDREN = {
     'top': {'volumes': ('volume', 'array'), 'porches': ('porch', 'array'), 'details': ('detail', 'array'),
             'bridge': ('bridge', 'object'), 'pavilion': ('pavilion', 'object'), 'fountain': ('fountain', 'object'),
             'amphitheater': ('amphitheater', 'object')},
     'volume': {'roof': ('roof', 'object'), 'cornice': ('cornice', 'object'), 'plinth': ('plinth', 'object'),
-               'beltCourses': ('beltCourse', 'array'), 'cupola': ('cupola', 'object'), 'towers': ('tower', 'array'),
+               'beltCourses': ('beltCourse', 'array'), 'quoins': ('quoins', 'object'), 'cupola': ('cupola', 'object'), 'towers': ('tower', 'array'),
                'chimneys': ('chimney', 'array'), 'faces': ('face', 'map')},
-    'roof': {'dormers': ('dormers', 'object')},
+    'roof': {'dormers': ('dormers', 'object'), 'parapet': ('roofParapet', 'object')},
     'face': {'storeys': ('storey', 'array'), 'doors': ('door', 'array'), 'storefronts': ('storefront', 'array'),
              'awnings': ('awning', 'array'), 'parapets': ('parapet', 'array'), 'signs': ('sign', 'array'),
              'pilasters': ('pilasters', 'object'), 'buttresses': ('buttresses', 'object'), 'porches': ('porch', 'array'),
              'bays': ('bay', 'array'), 'arcade': ('arcade', 'object')},
     'storey': {'windows': ('windows', 'object')},
     'bay': {'storeys': ('storey', 'array')},
-    'porch': {'door': ('door', 'object')},
+    'porch': {'door': ('door', 'object'), 'parapet': ('roofParapet', 'object')},
 }
 SCHEMA_ENUMS = {('windows', 'type'): 'window.type', ('door', 'type'): 'door.type', ('roof', 'type'): 'roof.type',
                 ('top', 'wallMaterial'): 'wallMaterial', ('volume', 'wallMaterial'): 'wallMaterial',
                 ('roof', 'ridge'): 'roof.ridge', ('parapet', 'type'): 'parapet.type', ('sign', 'style'): 'sign.style',
                 ('sign', 'shape'): 'sign.shape', ('detail', 'type'): 'detail.type',
                 ('detail', 'construction'): 'detail.construction', ('porch', 'style'): 'porch.style',
+                ('porch', 'postStyle'): 'porch.postStyle', ('roofParapet', 'material'): 'wallMaterial',
                 ('porch', 'roof'): 'porch.roof', ('bay', 'roof'): 'bay.roof', ('awning', 'type'): 'awning.type',
                 ('dormers', 'style'): 'dormers.style'}
 NUMBER_KEYS = {'height', 'bottom', 'pitch', 'maxH', 'overhang', 'depth', 'floorH', 'floorThickness', 'rise',
-               'frameW', 'surroundW', 'spireH', 'kneeH', 'kneeIn', 'inset', 'margin', 'capHeight', 'capOverhang',
+               'frameW', 'surroundW', 'spireH', 'finialH', 'kneeH', 'kneeIn', 'inset', 'margin', 'capHeight', 'capOverhang',
                'postWidth', 'wallH', 'rotation', 'postHeight', 'length', 'foundationDepth', 'y0', 'y1', 'transomY',
-               'trimWidth', 'trimDepth', 'crossSize', 'basinHeight', 'rimWidth', 'pylonWidth', 'roofRise',
+               'trimWidth', 'trimDepth', 'crossSize', 'basinHeight', 'rimHeight', 'ledgeWidth', 'postW', 'fascia', 'rimWidth', 'pylonWidth', 'roofRise',
                'backstageDepth', 'archRise', 'deckThickness', 'pierWidth', 'girderHeight', 'abutmentWidth',
                'approachLength', 'approachWidth', 'approachPlateau', 'stepsW', 'approachDepth'}
 # Leaves that also take another form in the renderer (`fanlight:"dark"`,
 # `planter:"#hex"`, `width:"full"`, `posts:true`, `divisions:{...}`) stay untyped.
 INTEGER_KEYS = {'count', 'steps', 'bents', 'arches', 'rows', 'seatingRows', 'endPosts'}
 BOOLEAN_KEYS = {'lip', 'dentils', 'spire', 'cross', 'keystone', 'interior', 'jets', 'railing',
-                'furniture', 'monitor', 'tracks', 'groundEntrance', 'lights', 'flatTop', 'fitUnderEave'}
+                'furniture', 'monitor', 'tracks', 'groundEntrance', 'lights', 'flatTop', 'fitUnderEave', 'fluted'}
 PAIR_KEYS = {('volume', 'u'), ('volume', 'v'), ('storefront', 'range'), ('awning', 'range'), ('porch', 'range')}
 
 
@@ -549,10 +566,34 @@ def lint_face(L, spec, key, vol, where, L_face, H):
                     L.warn(w, "shared-roof column height is set by the main cornice; omit height")
             if "floorThickness" in p:
                 L.num(p["floorThickness"], w, "floorThickness", 0.05, 1, allow_none=False)
+            lint_porch_order(L, p, w)
             for c in ("wall", "trim", "roofColor", "gableColor", "floorColor", "postColor"):
                 L.color(p.get(c), f"{w}.{c}")
             if p.get("door"):
                 L.keys(p["door"], "door", w + ".door")
+
+
+def lint_roof_parapet(L, spec, where):
+    if L.keys(spec, "roofParapet", where):
+        L.num(spec.get("height"), where, "height", .2, 3)
+        L.enum(spec.get("material"), "wallMaterial", where)
+        L.color(spec.get("color"), where + ".color"); L.color(spec.get("cap"), where + ".cap")
+        for face in spec.get("faces") or []:
+            if face not in FACES:
+                L.err(where, f"face `{face}` not one of {FACES}")
+
+
+def lint_porch_order(L, porch, where):
+    """Column style, entablature and parapet of an open porch or portico."""
+    L.enum(porch.get("postStyle"), "porch.postStyle", where)
+    L.num(porch.get("postW"), where, "postW", .08, 1.4)
+    L.num(porch.get("fascia"), where, "fascia", .1, 2)
+    if porch.get("parapet") is not None:
+        if porch.get("roof") != "flat":
+            L.err(where, "a porch parapet needs `roof: \"flat\"`")
+        lint_roof_parapet(L, porch["parapet"], where + ".parapet")
+        if isinstance(porch["parapet"], dict) and "faces" in porch["parapet"]:
+            L.err(where + ".parapet", "`faces` belongs to a volume's roof parapet; a porch parapet follows its three open edges")
 
 
 def lint_side_rail_gaps(L, porch, where):
@@ -605,6 +646,23 @@ def lint_polygon(L, pts, where):
     return True
 
 
+def lint_composite(L, spec):
+    """A landmark drawn by its own renderer: `form` picks it (src/composites.js)."""
+    if not isinstance(spec, dict) or spec.get('form') not in COMPOSITE_FORMS:
+        L.err('composite', f'form must be one of {", ".join(sorted(COMPOSITE_FORMS))}')
+        return
+    form = COMPOSITE_FORMS[spec['form']]
+    for k in spec:
+        if k not in form | {'form', 'entrances', 'brick', 'roofColor'}: L.warn('composite', f'unknown key `{k}` (schema {spec["form"]} has: {", ".join(sorted(form))})')
+    for k in ('brick', 'wall', 'tile', 'roofColor'): L.color(spec.get(k), 'composite.'+k)
+    for i, door in enumerate(spec.get('entrances', [])):
+        where = f'composite.entrances[{i}]'
+        pair = lambda v: isinstance(v, list) and len(v) == 2 and all(type(x) in (int, float) for x in v)
+        if not isinstance(door, dict) or not pair(door.get('at')) or not pair(door.get('n')):
+            L.err(where, 'needs `at` [u, v] and an outward normal `n` [u, v]')
+        elif abs(math.hypot(*door['n']) - 1) > .02: L.err(where, '`n` must be a unit vector')
+
+
 def lint_blueprint(bp, b, label):
     L = Lint(label)
     def finite(value, where):
@@ -646,7 +704,10 @@ def lint_blueprint(bp, b, label):
             L.err('amphitheater', 'stringLightSpacing must be between 0.9 and 1.2 metres')
         if 'interiorLighting' in spec and type(spec['interiorLighting']) is not bool:
             L.err('amphitheater', 'interiorLighting must be boolean')
-        for k in ('wallColor','trimColor','roofColor','seatColor'): L.color(spec.get(k), 'amphitheater.'+k)
+        if spec.get('roofForm', 'hip') not in ('hip', 'nave'): L.err('amphitheater', 'roofForm must be hip or nave')
+        for k, lo, hi in [('skirtRise', .5, 5), ('gableRise', 1, 9), ('audienceChamferSpan', 3, span*.4), ('rearWingChamferSpan', 0, span*.15), ('concourseWidth', 1.5, 8)]:
+            if k in spec and (type(spec[k]) not in (int, float) or not lo <= spec[k] <= hi): L.err('amphitheater', f'{k} must be between {lo} and {hi:.4g}')
+        for k in ('wallColor','trimColor','roofColor','seatColor','gableColor'): L.color(spec.get(k), 'amphitheater.'+k)
         if min(b['obb']['w'], b['obb']['d']) < 20: L.err('amphitheater', 'auditorium footprint must be at least 20 metres across')
         return L
     if 'fountain' in bp:
@@ -654,14 +715,16 @@ def lint_blueprint(bp, b, label):
         if not L.keys(spec, 'fountain', 'fountain'): return L
         if any(bp.get(k) for k in ('volumes', 'porches', 'details', 'bridge', 'pavilion')):
             L.err('fountain', 'a fountain cannot also contain buildings, bridges or pavilions')
-        for k, default, lo, hi in [('height',4,2,8), ('basinHeight',.68,.25,1.2), ('rimWidth',.42,.2,.8), ('pylonWidth',1.65,.8,3)]:
+        for k, default, lo, hi in [('height',4,2,8), ('basinHeight',.68,.25,1.2), ('rimHeight',.23,.1,.6), ('ledgeWidth',.6,.2,1.2), ('rimWidth',.42,.2,.8), ('pylonWidth',1.65,.8,3)]:
             value = spec.get(k, default)
             if type(value) not in (int,float) or not lo <= value <= hi: L.err('fountain', f'{k} must be between {lo} and {hi}')
         for k in ('stoneColor','brickColor','waterColor'): L.color(spec.get(k), 'fountain.'+k)
+        if spec.get('plaque') is not None and not re.fullmatch(r"[A-EGIK-PR-UWZa-egik-pr-uwz ]{1,24}", str(spec['plaque'])):
+            L.err('fountain', 'plaque must be 1–24 letters the carved alphabet has (no F, H, J, Q, V, X, Y)')
         if 'jets' in spec and type(spec['jets']) is not bool: L.err('fountain', 'jets must be boolean')
         if L.errors: return L
         span = min(b['obb']['w'], b['obb']['d'])
-        if span < 5 or spec.get('pylonWidth',1.65) + 2*spec.get('rimWidth',.42) + 1 >= span:
+        if span < 5 or spec.get('pylonWidth',1.65) + 2*(spec.get('rimWidth',.42) + spec.get('ledgeWidth',min(.61,span*.07)) + .25) + 1 >= span:
             L.err('fountain', 'basin must leave open water around the pylon')
         if spec.get('height',4) <= spec.get('basinHeight',.68) + 1:
             L.err('fountain', 'pylon must rise above the basin')
@@ -714,7 +777,7 @@ def lint_blueprint(bp, b, label):
             if type(spec.get(k,default)) is not int or not lo <= spec.get(k,default) <= hi: L.err('pavilion', f'{k} must be an integer {lo}..{hi}')
         for k in ('furniture','railing'):
             if k in spec and type(spec[k]) is not bool: L.err('pavilion', f'{k} must be boolean')
-        for k, default, choices in [('columns','square',('square','classical')), ('roofType','gable',('gable','flat')), ('entranceEnd','positive',('positive','negative')), ('railingStyle','picket',('picket','ornamental'))]:
+        for k, default, choices in [('form','timber',('timber','temple','entry-canopy')), ('columns','square',('square','classical')), ('roofType','gable',('gable','flat')), ('entranceEnd','positive',('positive','negative')), ('railingStyle','picket',('picket','ornamental'))]:
             if spec.get(k,default) not in choices: L.err('pavilion', f'{k} must be one of {choices}')
         if 'entranceStairs' in spec and L.keys(spec['entranceStairs'], 'pavilion.stairs', 'pavilion.entranceStairs'):
             stairs = spec['entranceStairs']
@@ -733,8 +796,13 @@ def lint_blueprint(bp, b, label):
         for k in ('floorColor','columnColor','trimColor'): L.color(spec.get(k), 'pavilion.'+k)
         if min(b['obb']['w'], b['obb']['d']) < 2: L.err('pavilion', 'pavilion footprint must be at least 2 metres across')
         if L.errors: return L
-    vols = bp.get("volumes", [] if 'pavilion' in bp else None)
-    if not isinstance(vols, list) or (not vols and 'pavilion' not in bp):
+    if 'composite' in bp:
+        lint_composite(L, bp['composite'])
+        if bp.get('pavilion') or bp.get('bridge'): L.err('composite', 'a composite landmark cannot also be a pavilion or bridge')
+        if L.errors: return L
+    whole = 'pavilion' in bp or 'composite' in bp  # these carry their own walls and roofs
+    vols = bp.get("volumes", [] if whole else None)
+    if not isinstance(vols, list) or (not vols and not whole):
         L.err("top", "`volumes` must be a non-empty list")
         return L
     o = b["obb"]
@@ -785,11 +853,24 @@ def lint_blueprint(bp, b, label):
         if 'wallMaterial' in vol: L.enum(vol['wallMaterial'],'wallMaterial',where+'.wallMaterial')
         roof = vol.get("roof") or {}
         if L.keys(roof, "roof", where + ".roof"):
-            if polygon and roof.get("type") not in (None, "none", "flat"):
-                L.err(where + ".roof", "polygon volumes currently require a flat roof")
+            if polygon and roof.get("type") not in (None, "none", "flat", "spire"):
+                L.err(where + ".roof", "polygon volumes require a flat or spire roof")
                 continue
+            if roof.get("type") == "spire":
+                if not polygon:
+                    L.err(where + ".roof", "a spire roof requires a polygon volume")
+                L.num(roof.get("h", 2), where + ".roof", "h", .1, 20)
+                L.num(roof.get("overhang", .3), where + ".roof", "overhang", 0, 1.5)
+                L.num(roof.get("finialH", .8), where + ".roof", "finialH", .1, 4)
+                apex = roof.get("apex")
+                if apex is not None and not (isinstance(apex, list) and len(apex) == 2 and all(type(x) in (int, float) for x in apex)):
+                    L.err(where + ".roof", "apex must be [u, v] metres")
+            elif {"apex", "finial", "finialH"} & set(roof):
+                L.err(where + ".roof", "apex and finial belong to a spire roof")
+            if roof.get("pediment") is not None and roof.get("type") != "gable":
+                L.err(where + ".roof", "a pediment needs a gable roof")
             L.enum(roof.get("type"), "roof.type", where + ".roof"); L.enum(roof.get("ridge"), "roof.ridge", where + ".roof")
-            for c in ("color", "gableColor", "crossColor", "capColor"):
+            for c in ("color", "gableColor", "crossColor", "capColor", "pediment", "finial"):
                 L.color(roof.get(c), f"{where}.roof.{c}")
             L.num(roof.get("pitch"), where + ".roof", "pitch", 0.05, 1.5)
             if roof.get('type') == 'barrel':
@@ -797,6 +878,10 @@ def lint_blueprint(bp, b, label):
                 if ok and type(roof.get('h',1.4)) in (int,float) and roof.get('h',1.4) > min(vol['u'][1]-vol['u'][0],vol['v'][1]-vol['v'][0])/2:
                     L.err(where+'.roof','barrel rise must not exceed half the smaller span')
                 if roof.get('dormers'): L.err(where+'.roof','barrel roofs do not support dormers')
+            if roof.get("parapet") is not None:
+                if roof.get("type") not in (None, "flat") or polygon:
+                    L.err(where + ".roof.parapet", "a roof parapet needs a flat roof on a rectangular volume")
+                lint_roof_parapet(L, roof["parapet"], where + ".roof.parapet")
             if roof.get("dormers") is not None and L.keys(roof["dormers"], "dormers", where + ".roof.dormers"):
                 L.enum(roof["dormers"].get("style"), "dormers.style", where + ".roof.dormers")
                 if roof.get("type") in (None, "flat"):
@@ -814,6 +899,14 @@ def lint_blueprint(bp, b, label):
         for k, kind in (("cornice", "cornice"), ("plinth", "plinth"), ("cupola", "cupola")):
             if vol.get(k) is not None and L.keys(vol[k], kind, f"{where}.{k}"):
                 L.color(vol[k].get("color"), f"{where}.{k}.color")
+        if vol.get("quoins") is not None and L.keys(vol["quoins"], "quoins", where + ".quoins"):
+            q = vol["quoins"]
+            if polygon: L.err(where + ".quoins", "quoins require a rectangular volume")
+            L.color(q.get("color"), where + ".quoins.color")
+            L.num(q.get("w"), where + ".quoins", "w", .2, 1.5); L.num(q.get("h"), where + ".quoins", "h", .2, 1.2)
+            for corner in q.get("corners") or []:
+                if corner not in ("-u-v", "+u-v", "+u+v", "-u+v"):
+                    L.err(where + ".quoins", f"corner `{corner}` not one of -u-v, +u-v, +u+v, -u+v")
         for i2, bc in enumerate(vol.get("beltCourses") or []):
             if L.keys(bc, "beltCourse", f"{where}.beltCourses[{i2}]"):
                 L.num(bc.get("y"), f"{where}.beltCourses[{i2}]", "y", 0, 30, allow_none=False)
@@ -857,7 +950,7 @@ def lint_blueprint(bp, b, label):
                 outside += (not inp) and inb
         if inside_poly:
             cov = covered / inside_poly
-            if cov < 0.75:
+            if cov < 0.75 and 'composite' not in bp:
                 L.warn("volumes", f"volumes cover only {cov:.0%} of the footprint — u and v swapped, or a wing missing?")
             if outside > 0.35 * inside_poly:
                 L.warn("volumes", f"volumes spill over ~{outside / inside_poly:.0%} of the footprint area outside it")
@@ -874,7 +967,7 @@ def lint_blueprint(bp, b, label):
                     L.err(w, f"a porch on face {face} needs `{along}`: [lo, hi] in metres along the wall, got {r!r}")
                 L.num(p.get("wall"), w, "wall", allow_none=False)
             L.enum(p.get("style"), "porch.style", w); L.enum(p.get("roof"), "porch.roof", w)
-            lint_side_rail_gaps(L, p, w)
+            lint_side_rail_gaps(L, p, w); lint_porch_order(L, p, w)
             if "railSides" in p and (not isinstance(p["railSides"], list) or any(s not in ("front", "left", "right") for s in p["railSides"])):
                 L.err(w, "railSides must be an array of front/left/right (as viewed facing the wall)")
             if p.get("roof") == "shed": L.num(p.get("pitch", .25), w, "pitch", .05, 1)
@@ -1007,7 +1100,8 @@ def massing_signature(bp):
         shapes.append({**{k: v[k] for k in keys if k in v},
                        'roof': {k: v.get('roof', {})[k] for k in roof_keys if k in v.get('roof', {})},
                        'silhouette': silhouette})
-    return fingerprint({'volumes': shapes, 'porches': bp.get('porches', [])})
+    return fingerprint({'volumes': shapes, 'porches': bp.get('porches', []),
+                        **({'composite': bp['composite']} if bp.get('composite') else {})})
 
 
 # --- render evidence ------------------------------------------------------------

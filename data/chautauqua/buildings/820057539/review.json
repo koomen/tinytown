@@ -1,25 +1,79 @@
 {
- "verdict": "repair",
- "summary": "Recognizable warm-brick gate complex, but the dominant canopy reads as an oversized pavilion rather than the broad, low entrance canopy in SV3. Key traffic-gate identity cues also need strengthening.",
- "orientation": {
-  "status": "correct",
-  "summary": "The map assigns the NNE approach to +v, and located SV3 looks SSW directly toward that +v face, showing ENTER on the left and EXIT ONLY on the right. The four-face sheet places the canopy approach and the sole booth door on +v; the door inventory confirms one +v door, with no duplicated principal portal."
+ "draft_hash": "9eb1ba8273d9a80fb987ba5748d897ca35466264814b323975ce71b96f0af99e",
+ "frame": "bedc4f75c77c569f954defcdb9b424538485d96ccc188fcd4df9de357616b513",
+ "passed": true,
+ "findings": [],
+ "geometry": [],
+ "report": {
+  "verdict": "ready",
+  "summary": "The miniature reads clearly as the Main Gate: a broad low hipped canopy with pale eaves over two open vehicle lanes, a central brick booth, brick end supports and barrier arms. The adjoining flat-roofed pedestrian gate sits correctly to the ESE. The remaining edits are polish: warmer brick, legible lane signs and sturdier supports. The SSW (-v) elevation is not shown in any photo or render, and SV1 is mostly screened by trees, so those sides are accepted as reasonable approximations.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV3 stands NNE of the canopy looking 208 deg, so it shows the +v face (outward 23 deg) toward Ramble Avenue. Image-left is ESE (-u) and image-right is WNW (+u). The photo puts the ENTER lane at image-left (-u), EXIT ONLY at image-right (+u) and the glazed booth between them. The +v render matches: two open bays run through the canopy, with the booth front facing NNE and the pedestrian gate at image-left (-u). The empty door inventory is expected because the principal entrance is an open vehicle passage, not a door leaf. The openings on -v are the other ends of the same lanes, not a duplicated portal. No mirroring is visible."
+  },
+  "scores": {
+   "silhouette": 4,
+   "roof": 4,
+   "materials": 3,
+   "entrance": 4,
+   "details": 3,
+   "overall": 4
+  },
+  "issues": [
+   {
+    "severity": "minor",
+    "problem": "The canopy's brick booth and end supports render as a deep, saturated crimson, while SV3 shows warm orange-brown brick. The roof also reads as cool charcoal rather than weathered brown-grey.",
+    "fix": "On the canopy supports and gate_booth, change the brick colour to a muted warm orange-brown (about #9A5A42) with subtle lighter mortar. Shift the canopy hip roof shingles to a warm brown-grey (about #6F675C)."
+   },
+   {
+    "severity": "minor",
+    "problem": "The lane signs on the +v fascia are tiny, faint marks that cannot be read at diorama scale, so a signature gate cue is lost.",
+    "fix": "On the canopy +v fascia, enlarge the dark lettering to about 60-70% of the fascia height. Centre ENTER over the -u bay and EXIT ONLY over the +u bay, and deepen the cream fascia slightly if needed to fit them."
+   },
+   {
+    "severity": "minor",
+    "problem": "The central booth looks slim and the outer supports look like plain straight posts. In SV3 the booth is a stout brick mass reaching the soffit, and the outer brick piers visibly taper.",
+    "fix": "Widen gate_booth by about 20% along u, keeping both lanes open and its brick running up to the soffit. Give the canopy's four outer brick piers a visible taper, with bases about 25% wider than their tops."
+   }
+  ]
  },
- "issues": [
-  {
-   "severity": "major",
-   "problem": "The main canopy roof is too tall, steep, and bulky, weakening the characteristic broad, shallow silhouette visible in SV3.",
-   "fix": "Lower the hip ridge and reduce roof thickness while retaining the wide projection and pale fascia."
+ "renderer_signature": "c0910d0e7813c63a1aab64361144cedf4aa1955a34865ef2b95ec3a0641ff8a8",
+ "model": "claude-opus-5-6",
+ "stage": "detail",
+ "repairs": 0,
+ "orientation_policy": "lenient",
+ "timestamp": 1797925911.913655,
+ "call": {
+  "directory": "runs/model-calls/chautauqua/820057539/20261221-235134-eb7537-review",
+  "usage": {
+   "input_tokens": 12883,
+   "cached_input_tokens": 1228,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1789,
+   "reasoning_output_tokens": 0,
+   "total_tokens": 14672
   },
-  {
-   "severity": "major",
-   "problem": "The twin vehicle-lane identity is not immediately legible; the reference\u2019s ENTER-left and EXIT ONLY-right arrangement is a defining feature.",
-   "fix": "Clarify two open passages around the central brick booth and add bold miniature-scale ENTER and EXIT ONLY labels on the +v fascia."
+  "usage_complete": true,
+  "duration": 17.42232394218445,
+  "run": "20261221-234922-32490d",
+  "model": "claude-opus-5-6"
+ },
+ "renders": {
+  "pairs": "data/chautauqua/buildings/820057539/renders/initial-pairs.jpg",
+  "overview": "data/chautauqua/buildings/820057539/renders/initial-overview.png"
+ },
+ "phase": "initial",
+ "scene_review": {
+  "id": "820057539",
+  "verdict": "ready",
+  "summary": "The broad hipped canopy, two open lanes, central booth and barrier arms read clearly as a gate. Optional: warm the crimson brick, enlarge the nearly illegible lane signs and add stouter tapered piers.",
+  "orientation": {
+   "status": "correct",
+   "summary": "SV3 and the +v render agree on the NNE vehicle front, with the booth between two open lanes and the pedestrian gate at image-left. The -v openings are the other ends of the same lanes."
   },
-  {
-   "severity": "minor",
-   "problem": "Supports, booth, and fascia lack the crisp contrast of the reference, so the canopy mass visually overwhelms the gate details.",
-   "fix": "Emphasize brick piers/booth, light fascia and columns, and dark glazed booth openings with slightly exaggerated scale contrast."
-  }
- ]
+  "draft_hash": "9eb1ba8273d9a80fb987ba5748d897ca35466264814b323975ce71b96f0af99e",
+  "model": "claude-opus-5-6",
+  "run": "20261221-234922-32490d",
+  "timestamp": 1797926322.576493
+ }
 }

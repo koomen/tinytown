@@ -1,0 +1,14 @@
+{
+ "wall": "#554a40",
+ "trim": "#6b5f52",
+ "roofColor": "#a9afac",
+ "pavilion": {
+  "form": "entry-canopy",
+  "axis": "u",
+  "height": 3.1,
+  "floorH": 0,
+  "furniture": false
+ },
+ "volumes": [],
+ "details": []
+}

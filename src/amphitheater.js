@@ -5,6 +5,7 @@ import { buildBackstage } from './amphitheater-backstage.js';
 import { amphitheaterLayout } from './amphitheater-layout.js';
 import { surfaceMaterial } from './materials.js';
 import { pavementGeometry } from './pavement.js';
+import { buildNave, buildColumns, buildInnerColumns, buildChoir } from './amphitheater-roof.js';
 
 function mesh(positions, indices, color, name) {
   const geo=new THREE.BufferGeometry();
@@ -31,15 +32,17 @@ function beam(a,b,w,h,color,name,heightAt=null) {
   object.rotation.y=-Math.atan2(dz,dx);object.name=name;return object;
 }
 
-function perimeter(group,layout,groundAt,trim) {
+function perimeter(group,layout,groundAt,trim,open=false) {
   const {canopyEdge,seatingOutline}=layout,walk=.2,wallHeight=.64,height=1.22;
   const brick=surfaceMaterial('brick',0x895944),red='#8c3932',paving='#b7b09a';
   // Densely drape the concourse, including the wider stage-wing returns.
   // A few large triangles can cut through the curved hillside between their
   // endpoints even when every corner clears the terrain.
   const concourse=new THREE.Mesh(pavementGeometry([[...canopyEdge,...[...seatingOutline].reverse()]],
-    (x,z)=>groundAt(x,z)+walk,()=>new THREE.Color(paving),.5),mat(paving));
+    (x,z)=>groundAt(x,z)+walk,()=>new THREE.Color(open?'#ffffff':paving),1),open?surfaceMaterial('paving-brick','#a06a56'):mat(paving));
   concourse.name='amphitheater-concourse';group.add(concourse);
+  // The rebuilt hall has no barrier under its drip line: people walk straight in.
+  if(open)return;
   for(let edge=0;edge<canopyEdge.length-1;edge++) {
     const a=canopyEdge[edge],b=canopyEdge[edge+1],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
     const point=t=>[a[0]+t*dx,a[1]+t*dz];
@@ -126,7 +129,8 @@ export function buildAmphitheater(obb,spec={},ground=null) {
   const add=(o,name)=>{if(name)o.name=name;g.add(o);return o;};
   const floor=-depth,rows=spec.rows??18;
   add(slab(outline,floor-.55,floor-.28,'#b7b09a','amphitheater-floor'));
-  perimeter(g,L,groundAt,trim);
+  const nave=spec.roofForm==='nave',skirtRise=spec.skirtRise??rise*.33;
+  perimeter(g,L,groundAt,trim,nave);
   const stageX=start+length*.07,stageW=span*.4,stageD=length*.135;
   add(box(stageD,.65,stageW,'#bca782',stageX,floor+.325,0),'amphitheater-stage');
   // Three-sided, faceted horseshoe contours follow the chamfered outside walls.
@@ -165,26 +169,35 @@ export function buildAmphitheater(obb,spec={},ground=null) {
   // Rear choir balcony, stage wall and an abstract organ screen behind it.
   const houseWidth=span*(spec.houseWidth??.62),houseEnd=start-1;
   const backstage=buildBackstage(L,spec,groundAt);g.add(backstage.root);
-  add(box(5,.4,houseWidth*.86,trim,start+1,floor+3.4,0),'amphitheater-choir-balcony');
-  for(let r=0;r<3;r++)add(box(.5,.15,houseWidth*.8,seat,start-r*1.15,floor+3.8+r*.3,0),'amphitheater-choir-bench');
-  for(let i=0;i<13;i++) {
-    const h=2.1+1.1*(1-Math.abs(i-6)/6);
-    add(box(.35,h,.32,'#c0b084',houseEnd+.25,floor+4+h/2,(i-6)*.72),'amphitheater-organ');
+  if(nave)g.add(buildChoir({x:start+2.4,floor,half:houseWidth/2-.6,trim,seat}));
+  else {
+    add(box(5,.4,houseWidth*.86,trim,start+1,floor+3.4,0),'amphitheater-choir-balcony');
+    for(let r=0;r<3;r++)add(box(.5,.15,houseWidth*.8,seat,start-r*1.15,floor+3.8+r*.3,0),'amphitheater-choir-bench');
+    for(let i=0;i<13;i++) {
+      const h=2.1+1.1*(1-Math.abs(i-6)/6);
+      add(box(.35,h,.32,'#c0b084',houseEnd+.25,floor+4+h/2,(i-6)*.72),'amphitheater-organ');
+    }
   }
   // Posts and fascia follow both sets of clipped corners. The short rear
   // returns stop at the stage-house roof instead of crossing the interior.
   const houseHalf=houseWidth/2+1;
   for(let i=0;i<canopyEdge.length-1;i++) {
     const a=canopyEdge[i],b=canopyEdge[i+1],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/6));
-    for(let j=0;j<n;j++) {
+    for(let j=0;j<n&&!nave;j++) {
       const t=j/n,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t;
       const bottom=groundAt(x,z);
       add(box(.34,eave-bottom,.34,trim,x,(eave+bottom)/2,z),'amphitheater-post');
     }
     add(beam([...a,eave-.12],[...b,eave-.12],.35,.3,trim,'amphitheater-fascia'));
   }
-  const canopy=add(roof(roofOutline,eave,rise,roofColor));
-  if(spec.monitor!==false) {
+  let canopy;
+  if(nave) {
+    const frame=buildNave(L,{eave,rise,skirtRise,roofColor,trim,gableColor:spec.gableColor});g.add(frame);
+    canopy=frame.getObjectByName('amphitheater-roof');
+    const columns=buildColumns(L,{eave,trim,groundAt});g.add(columns.group);
+    g.add(buildInnerColumns(columns.inner,{top:eave+skirtRise-.1,bottomAt:()=>floor,trim}));
+  } else canopy=add(roof(roofOutline,eave,rise,roofColor));
+  if(!nave&&spec.monitor!==false) {
     // Include the cap's end overhangs in the ridge length so neither end
     // extends above the sloping hips, where the monitor would float.
     const [ridgeMin,ridgeMax]=roofRidge(roofOutline),overhang=.4;
@@ -217,6 +230,9 @@ export function buildAmphitheater(obb,spec={},ground=null) {
       'amphitheater-stage':['#bca782',.35], 'amphitheater-choir-balcony':[trim,.23],
       'amphitheater-organ':['#c0b084',.20],
     };
+    if(nave)Object.assign(roles,{'amphitheater-organ':['#a98a63',.22],'amphitheater-organ-wall':['#d8cda9',.26],
+      'amphitheater-choir-front':['#d8cda9',.26],'amphitheater-stage-wing':['#d8cda9',.24],'amphitheater-organ-case':['#8b6a47',.18],
+      'amphitheater-post':[trim,.18],'amphitheater-post-brace':[trim,.22],'amphitheater-bowl-column':[trim,.2]});
     const materials=new Map();
     g.traverse(o=>{
       const role=roles[o.name];if(!role)return;
@@ -229,8 +245,8 @@ export function buildAmphitheater(obb,spec={},ground=null) {
     });
     // Warm soffit below the silver roof, sharing geometry; its back-facing
     // material cannot wash the exterior roof orange at night.
-    canopy.material.side=THREE.FrontSide;
-    const soffitMaterial=nightMaterial(trim,'#eac992',.13,'interior');
+    if(!nave)canopy.material.side=THREE.FrontSide;
+    const soffitMaterial=nightMaterial(trim,nave?'#e9a64f':'#eac992',nave?.34:.13,'interior');
     soffitMaterial.side=THREE.BackSide;
     add(new THREE.Mesh(canopy.geometry,soffitMaterial),'amphitheater-soffit');
     const downlights=[];
@@ -242,13 +258,13 @@ export function buildAmphitheater(obb,spec={},ground=null) {
   if(spec.axis==='v')root.rotation.y=-Math.PI/2;
   // These structural surfaces use plain materials. Explicitly retain them in
   // distant scenery, where the generic exporter otherwise keeps only brick.
-  const structure=new Set(['amphitheater-roof','amphitheater-backstage',
+  const structure=new Set(['amphitheater-roof','amphitheater-ridge-cap','amphitheater-backstage',
     'amphitheater-backstage-roof','amphitheater-post','amphitheater-fascia',
     'amphitheater-monitor','amphitheater-monitor-roof','amphitheater-back-porch',
     'amphitheater-porch-canopy','amphitheater-porch-post','amphitheater-concourse',
     'amphitheater-perimeter-cap','amphitheater-perimeter-pier-cap',
-    'amphitheater-floor','amphitheater-tier','amphitheater-riser',
-    'amphitheater-stage','amphitheater-soffit']);
+    'amphitheater-floor','amphitheater-tier',
+    'amphitheater-stage','amphitheater-soffit','amphitheater-gable','amphitheater-entry-roof']);
   root.traverse(o=>{if(o.isMesh){
     o.castShadow=o.userData.castShadow!==false;o.receiveShadow=true;
     if(structure.has(o.name))o.userData.streamCoarse=true;

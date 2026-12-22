@@ -28,7 +28,8 @@ Tiny Glade / Islands & Trains:
   gets a faint neutral patina so warm asphalt never turns mauve in the sun;
   water leans teal; instanced vegetation sways a few centimetres in a light
   wind while the viewer is awake. Tunable live via `window.__town.look`.
-- post-processing: GTAO ambient occlusion, tilt-shift depth of field whose focus
+- post-processing: GTAO ambient occlusion (read from the colour pass's own depth,
+  `src/shared-depth-ao.js`, so the town is drawn once per frame), tilt-shift depth of field whose focus
   and blur scale track the camera, bloom on lamps and windows, Neutral tone
   mapping (ACES pushed greens toward neon and roofs toward black), then a
   grade: a little saturation and contrast, a split tone
@@ -36,7 +37,7 @@ Tiny Glade / Islands & Trains:
   a warm vignette.
 - a faint world-space grain baked into the shared materials (`grainy` in
   `src/kit.js`) so flat vertex colour reads as plaster, asphalt or turf.
-- shared procedural brick, stone, siding, shingle and membrane-roof patterns
+- shared procedural brick, stone, siding, shingle, standing-seam and membrane-roof patterns
   (`src/materials.js`) that need no image downloads or texture allocations.
   Windows have open frames with recessed, muted daylight glass and stable
   per-pane variation in blinds, curtains, brightness and warmth.
@@ -182,6 +183,11 @@ parameter except `site`, which the path already fixes.
   five seconds without input it pauses entirely (smoke and grain hold). Hidden
   tabs pause immediately. Call `window.__town.renderLoop.wake()` after changing
   a visual setting from the console.
+- A slow desktop drops its canvas resolution by itself: when frames while the
+  camera moves average more than 21 ms, `src/adaptive-resolution.js` steps from
+  1.75 to 1.25 and then 1 canvas pixel per CSS pixel, for the rest of the visit.
+  An explicit `?resolution=` turns this off. `window.__town.pixelRatio` shows
+  the resolution in use.
 - Phones and tablets use the same geometry and terrain resolution as desktop
   with 1024-pixel shadows, simpler foliage and fewer tufts; ambient occlusion,
   depth of field and bloom are omitted. `window.__town.quality` shows the
