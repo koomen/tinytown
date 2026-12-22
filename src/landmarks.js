@@ -116,7 +116,7 @@ export function buildLandmarks(features = [], {grade = () => 0, grid = null,
     }
     if(f.kind==='garden' && f.garden?.type==='carnahan-jackson') {
       g.userData.streamKind='landmark';
-      g.add(buildAmphitheaterGarden(f,grade));
+      g.add(buildAmphitheaterGarden(f,grade,grid));
     }
     if(f.kind==='paving') g.add(buildOrnamentalPaving(f,grade,grid));
     if(f.kind==='basketball-hoop') g.add(buildBasketballHoop(f,grade));

@@ -65,7 +65,7 @@ export function amphitheaterGardenGrade(features,sample) {
       const entry=smooth((u+9.2)/3.3)*smooth((2.7-Math.abs(v-1.4))/1.3)
         *smooth((-1.5-u)/1.5);
       // The whole loop lies on the lowered floor, with a short batter beyond it.
-      const walk=smooth((1.5-distanceToPolyline(circuit,u,v))/.7);
+      const walk=smooth((1.75-distanceToPolyline(circuit,u,v))/.75);
       y-=g.depth*Math.max(pocket,entry,walk);
     }
     return y;
