@@ -10,7 +10,7 @@ so the miniature is recognisably *that* town. Everything is one Python package
 
 Live: **[avon.town](https://avon.town)** (Avon, New York, 3.3 × 3.6 km, 1,644
 structures) and **[chautauqua.town](https://chautauqua.town)**
-(Chautauqua Institution, 946 structures).
+(Chautauqua Institution, 951 structures).
 
 ![Avon, New York as a miniature](social-preview.jpg)
 

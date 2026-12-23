@@ -76,6 +76,11 @@ walls (e.g. shingled gables above clapboard).
   gives a continuously curved circular-segment metal roof with standing seams
   and wall-colored curved ends, for shallow curved metal roofs.
   `h` is its rise, at most half the smaller span; no dormers.
+- Shed: `{"type":"shed","high":"+v","h":1.4,"overhang":0.3}` is one slope falling
+  from the `high` face. That wall reaches `h` above the eave, so a storey there
+  can sit in the clerestory. Set several side by side for saw-tooth roofs; the
+  volume `trim` colors the fascia. No dormers.
+- Metal roofs: gable and shed roofs take `"material":"standing-seam"` instead of shingles.
 - Mansard: `{"type":"mansard","h":2,"inset":1,"overhang":0.2,"capColor":"#4d5256"}` gives
   perimeter slopes and a broad flat top, useful for historic schools and commercial blocks.
 - Dormers on ANY gable, hip, gambrel or mansard roof (not barrel):

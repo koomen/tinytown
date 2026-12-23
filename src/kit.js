@@ -172,7 +172,7 @@ export function gableRoof(rng, span, length, h, color, overhang = 0.55, opts = {
   // Two continuous slopes with filtered shingle courses. This replaces the
   // long raised strips and keeps roof detail out of the geometry budget.
   for (const side of [1, -1]) {
-    g.add(roofPanel(len, s, 0, 0, h, side, color));
+    g.add(roofPanel(len, s, 0, 0, h, side, color, opts.material));
     g.add(rbox(len, 0.09, 0.13, color, 0.025, 0, 0, side * s));
   }
   const capColor = new THREE.Color(color).lerp(new THREE.Color(P.trim), 0.12).getHex();
@@ -182,7 +182,7 @@ export function gableRoof(rng, span, length, h, color, overhang = 0.55, opts = {
 }
 
 // One outward-facing roof slope, also used by the four gambrel slopes.
-export function roofPanel(length, z0, y0, z1, y1, side, color) {
+export function roofPanel(length, z0, y0, z1, y1, side, color, material = 'shingles') {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute([
     -length/2,y0,side*z0, length/2,y0,side*z0,
@@ -193,8 +193,8 @@ export function roofPanel(length, z0, y0, z1, y1, side, color) {
   const n = geo.attributes.normal;
   const p = geo.attributes.position;
   for (let i=0;i<p.count;i++) p.setXYZ(i,p.getX(i)+n.getX(i)*0.045,p.getY(i)+n.getY(i)*0.045,p.getZ(i)+n.getZ(i)*0.045);
-  const mesh = new THREE.Mesh(geo,surfaceMaterial('shingles',color));
-  mesh.name = 'roof-shingles';
+  const mesh = new THREE.Mesh(geo,surfaceMaterial(material,color));
+  mesh.name = `roof-${material}`;
   return mesh;
 }
 

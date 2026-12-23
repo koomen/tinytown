@@ -1,0 +1,112 @@
+{
+ "wall": "#a2cbcf",
+ "wallMaterial": "vertical-wood",
+ "trim": "#eef0ec",
+ "roofColor": "#e6e8e4",
+ "volumes": [
+  {
+   "id": "garage",
+   "u": [
+    -7.8,
+    7.8
+   ],
+   "v": [
+    -9.4,
+    9.4
+   ],
+   "height": 4.2,
+   "roof": {
+    "type": "gable",
+    "ridge": "v",
+    "pitch": 0.075,
+    "overhang": 0.2,
+    "gableColor": "#a2cbcf",
+    "material": "standing-seam"
+   },
+   "faces": {
+    "+u": {
+     "storeys": [
+      {
+       "y": 1.5,
+       "windows": {
+        "type": "rect",
+        "w": 0.9,
+        "h": 0.9,
+        "at": [
+         0.24,
+         0.51,
+         0.85
+        ],
+        "trim": "#55646a",
+        "glass": "#5f7078",
+        "mullions": false
+       }
+      }
+     ],
+     "doors": [
+      {
+       "at": 0.09,
+       "type": "rect",
+       "w": 1.0,
+       "h": 2.1,
+       "color": "#eef0ec",
+       "surround": "#eef0ec"
+      }
+     ]
+    },
+    "-u": {
+     "storeys": [
+      {
+       "y": 1.5,
+       "windows": {
+        "type": "rect",
+        "w": 0.9,
+        "h": 0.9,
+        "at": [
+         0.35
+        ],
+        "trim": "#55646a",
+        "glass": "#5f7078",
+        "mullions": false
+       }
+      }
+     ]
+    },
+    "-v": {
+     "doors": [
+      {
+       "at": 0.19,
+       "type": "garage",
+       "w": 3.7,
+       "h": 3.3,
+       "color": "#eef0ec",
+       "surround": "#eef0ec",
+       "lights": false,
+       "panels": 7
+      },
+      {
+       "at": 0.5,
+       "type": "garage",
+       "w": 3.7,
+       "h": 3.3,
+       "color": "#4b5254",
+       "surround": "#eef0ec",
+       "lights": false,
+       "panels": 7
+      },
+      {
+       "at": 0.81,
+       "type": "garage",
+       "w": 3.7,
+       "h": 3.3,
+       "color": "#eef0ec",
+       "surround": "#eef0ec",
+       "lights": false,
+       "panels": 7
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

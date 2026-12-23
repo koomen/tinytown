@@ -1,0 +1,252 @@
+{
+ "wall": "#a79c8c",
+ "wallMaterial": "siding",
+ "trim": "#f1eee6",
+ "roofColor": "#857d70",
+ "volumes": [
+  {
+   "id": "living",
+   "u": [
+    -0.5,
+    8.6
+   ],
+   "v": [
+    -4.3,
+    6.3
+   ],
+   "height": 2.7,
+   "roof": {
+    "type": "gable",
+    "ridge": "u",
+    "pitch": 0.2,
+    "overhang": 0.45
+   },
+   "chimneys": [
+    {
+     "u": 5.0,
+     "v": 1.6
+    }
+   ],
+   "faces": {
+    "-v": {
+     "storeys": [
+      {
+       "y": 0.8,
+       "windows": {
+        "type": "rect",
+        "w": 2.6,
+        "h": 1.5,
+        "at": [
+         0.25
+        ],
+        "mullions": true,
+        "trim": "#f1eee6",
+        "glass": "#6f7c80"
+       }
+      }
+     ],
+     "doors": [
+      {
+       "at": 0.8,
+       "type": "rect",
+       "w": 1.0,
+       "h": 2.1,
+       "y": 0.15,
+       "color": "#8a4a3a",
+       "surround": "#f1eee6"
+      }
+     ]
+    },
+    "+u": {
+     "storeys": [
+      {
+       "y": 1.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.1,
+        "h": 1.2,
+        "at": [
+         0.3,
+         0.7
+        ],
+        "trim": "#f1eee6",
+        "glass": "#6f7c80"
+       }
+      }
+     ]
+    },
+    "+v": {
+     "storeys": [
+      {
+       "y": 1.0,
+       "windows": {
+        "type": "rect",
+        "w": 1.2,
+        "h": 1.2,
+        "at": [
+         0.3,
+         0.8
+        ],
+        "trim": "#f1eee6",
+        "glass": "#6f7c80"
+       }
+      }
+     ],
+     "doors": [
+      {
+       "at": 0.55,
+       "type": "double",
+       "w": 1.8,
+       "h": 2.1,
+       "color": "#e8e6df",
+       "surround": "#f1eee6",
+       "y": 0.15
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "bedrooms",
+   "u": [
+    -8.6,
+    0.1
+   ],
+   "v": [
+    -6.3,
+    4.5
+   ],
+   "height": 5.3,
+   "roof": {
+    "type": "gable",
+    "ridge": "v",
+    "pitch": 0.2,
+    "overhang": 0.45,
+    "gableColor": "#a79c8c"
+   },
+   "faces": {
+    "-v": {
+     "storeys": [
+      {
+       "y": 3.35,
+       "windows": {
+        "type": "rect",
+        "w": 2.0,
+        "h": 1.1,
+        "at": [
+         0.24,
+         0.745
+        ],
+        "trim": "#f1eee6",
+        "glass": "#6f7c80"
+       }
+      }
+     ],
+     "doors": [
+      {
+       "at": 0.29,
+       "type": "garage",
+       "w": 3.2,
+       "h": 2.2,
+       "color": "#f0eee8",
+       "surround": "#f0eee8",
+       "panels": 4,
+       "lights": true
+      },
+      {
+       "at": 0.71,
+       "type": "garage",
+       "w": 3.2,
+       "h": 2.2,
+       "color": "#f0eee8",
+       "surround": "#f0eee8",
+       "panels": 4,
+       "lights": true
+      }
+     ],
+     "awnings": [
+      {
+       "range": [
+        0,
+        1
+       ],
+       "y": 2.62,
+       "depth": 0.6,
+       "rise": 0.35,
+       "color": "#857d70",
+       "trim": "#f1eee6"
+      }
+     ]
+    },
+    "-u": {
+     "storeys": [
+      {
+       "y": 3.35,
+       "windows": {
+        "type": "rect",
+        "w": 1.0,
+        "h": 1.2,
+        "at": [
+         0.25,
+         0.72
+        ],
+        "trim": "#f1eee6",
+        "glass": "#6f7c80"
+       }
+      }
+     ]
+    },
+    "+v": {
+     "storeys": [
+      {
+       "y": 3.35,
+       "windows": {
+        "type": "rect",
+        "w": 1.0,
+        "h": 1.2,
+        "at": [
+         0.25,
+         0.72
+        ],
+        "trim": "#f1eee6",
+        "glass": "#6f7c80"
+       }
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "porches": [
+  {
+   "style": "open",
+   "face": "-v",
+   "u": [
+    0.2,
+    3.2
+   ],
+   "wall": -4.3,
+   "d": 2.1,
+   "height": 2.35,
+   "floorH": 0.15,
+   "posts": 2,
+   "postColor": "#f1eee6",
+   "roof": "shed",
+   "pitch": 0.18,
+   "roofColor": "#857d70",
+   "railing": false
+  }
+ ],
+ "details": [
+  {
+   "type": "landing",
+   "u": 5.2,
+   "v": 7.5,
+   "w": 5.4,
+   "length": 2.2,
+   "height": 0.18,
+   "color": "#8d5644",
+   "railing": false
+  }
+ ]
+}

@@ -13,6 +13,11 @@
   "-10004169957",
   "-13034184570",
   "-2026091301",
+  "-2026122201",
+  "-2026122202",
+  "-2026122203",
+  "-2026122204",
+  "-2026122205",
   "-7967716565",
   "1187072388",
   "1390089167",
@@ -964,7 +969,7 @@
   "source": "https://www.openstreetmap.org/node/7967716565",
   "footprint_note": "Local 11 m square authoring envelope, approximate from aerial; not an OSM building or survey."
  },
- "scope_note": "Full lakeside Institution grounds from Elm Gate to Bryant Gate, including Turner Center and the perimeter. Authored structures are limited to the existing models, requested halls and gates, and all 43 mapped detached practice cabins numbered 25–67 beside Lenna. Includes the requested Andriaccio’s restaurant across NY 394 and the seasonal dock margin within the authored diorama outline.",
+ "scope_note": "Full lakeside Institution grounds from Elm Gate to Bryant Gate, including Turner Center and the perimeter. Authored structures are limited to the existing models, requested halls and gates, and all 43 mapped detached practice cabins numbered 25–67 beside Lenna. Includes the requested Andriaccio’s restaurant across NY 394 and the seasonal dock margin within the authored diorama outline. Five structures missing from OpenStreetMap were traced on 2026-12-22: the maintenance garage and shed, the picnic pavilion beside the tennis courts, and the house and theater company building between Turner Gate and Hurst Avenue.",
  "bounds": {
   "west": -79.47863179470336,
   "east": -79.45765043078411,

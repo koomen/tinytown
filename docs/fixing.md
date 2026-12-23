@@ -57,6 +57,23 @@ review, a forced publication or an unapproved re-authoring refuses the whole
 call and changes nothing. `--no-rebuild` skips `town build` when you are
 accepting several buildings in a row.
 
+### Several plain buildings at once, by eye
+
+For ordinary buildings with clear photographs, skip the model calls: write every
+`draft.json` by hand, lint them, then open all of them in one page load with
+
+```
+?site=chautauqua&notrees=1&bp=ID,ID,ID&isolate=ID,ID,ID
+```
+
+`isolate` leaves out every other building. Compare with the photographs, edit,
+reload. `./town accept <site> IDs --force` publishes without a recorded review;
+`miniature_review` then marks them `operator-forced`, so say in each building's
+`notes.md` what was seen and what was inferred. Use the full loop, or
+`town author`, for landmarks and for anything the photographs leave in doubt.
+A building missing from the map first needs a traced footprint in
+`overrides.json` under `authored_buildings` (and its id in `scope.json`).
+
 ## Checking your work
 
 ```sh

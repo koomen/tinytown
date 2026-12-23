@@ -54,6 +54,8 @@ outside the building.
             "overhang": 0.4, "color": ..., "gableColor": ... },                                              // kneeH = knee height as a fraction of h; kneeIn = knee set in from the wall as a fraction of the half-span
   "roof": { "type": "mansard", "h": 2.6, "inset": 0.9, "color": ..., "capColor": ..., "overhang": 0.3 },   // steep frustum + flat cap
   "roof": { "type": "barrel", "ridge": "u"|"v", "h": 1.4, "overhang": 0.25, "color": ..., "gableColor": ... }, // continuous curved metal roof; h <= half the smaller span; no dormers
+  "roof": { "type": "shed", "high": "+v"|"-v"|"+u"|"-u", "h": rise m | "pitch": 0.15, "overhang": 0.3, "color": ... },   // one slope falling from the `high` face; that face's wall reaches H + rise, so clerestory storeys fit above H; the volume `trim` colors the fascia; no dormers
+                                                        // gable and shed roofs also take "material": "standing-seam"
   "roof": { ..., "dormers": { "faces": ["-v", ...], "count": n | "at": [f, ...], "w": 0.9, "h": 1.2,     // on ANY pitched roof (gable, hip, gambrel, mansard)
                               "type": "rect"|"arch", "style": "gable"|"shed", "color": wall, "trim": ..., "roofColor": ...,
                               "y": 0.5, "depth": m } },                                                  // y = sill above the eave; gable-end faces are skipped

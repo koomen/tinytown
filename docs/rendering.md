@@ -201,7 +201,7 @@ All parameters are read from `location.search` (`src/site-data.js`,
 | `free` | `1` | free orbit camera instead of the fixed isometric tilt |
 | `focus`, `side`, `dist`, `height` | id, face, metres, metres | aim at a building: `side` is `+u`/`-u`/`+v`/`-v`, `front`, or a compass bearing; defaults 45 m and 8 m |
 | `bp` | id[,id…] | preview `data/<site>/buildings/<id>/draft.json` in place of the accepted blueprint |
-| `isolate` | id | render only that building |
+| `isolate` | `<id>[,<id>]` | render only those buildings |
 | `stage` | `massing`, `detail` | massing renders volumes without facade detail |
 | `procedural` | present | ignore baked surfaces and regenerate terrain and pavement |
 | `notrees` | present | leave trees out so nothing blocks a facade |

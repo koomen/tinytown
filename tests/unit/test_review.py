@@ -43,6 +43,19 @@ class LintBasics(unittest.TestCase):
             bp = copy.deepcopy(self.bp); bp['volumes'][0]['faces'] = {'-v': spec}
             self.assertTrue(lint_blueprint(bp, self.b, '1').errors)
 
+    def test_a_shed_roof_takes_a_clerestory_on_its_high_side_only(self):
+        def said(roof, face='+v'):
+            volume = {'id': 'main', 'u': [-6, 6], 'v': [-4, 4], 'height': 4, 'roof': roof,
+                      'faces': {face: {'storeys': [{'y': 4.5, 'windows': {'type': 'rect', 'w': 1, 'h': .6, 'at': [.5]}}]}}}
+            L = lint_blueprint({'volumes': [volume]}, self.b, 'x')
+            return ' '.join([*L.errors, *L.warnings])
+        shed = {'type': 'shed', 'high': '+v', 'h': 1.4, 'material': 'standing-seam'}
+        self.assertNotIn('poke out', said(shed))
+        self.assertIn('poke out', said(shed, '-v'))
+        self.assertIn('tall side of a shed roof', said({'type': 'hip', 'high': '+v'}))
+        self.assertIn('material applies to', said({'type': 'hip', 'material': 'standing-seam'}))
+        self.assertIn('north', said({**shed, 'high': 'north'}))
+
     def test_spire_roofs_need_a_polygon_and_pediments_need_a_gable(self):
         octagon = [[2, 0], [1.4, 1.4], [0, 2], [-1.4, 1.4], [-2, 0], [-1.4, -1.4], [0, -2], [1.4, -1.4]]
         spire = {'type': 'spire', 'h': 3, 'overhang': .4, 'apex': [0, 0], 'finial': '#445544', 'finialH': .8}

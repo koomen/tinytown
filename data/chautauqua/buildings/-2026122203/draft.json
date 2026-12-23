@@ -1,0 +1,199 @@
+{
+ "wall": "#b08a5c",
+ "wallMaterial": "siding",
+ "trim": "#b08a5c",
+ "roofColor": "#7b5f4c",
+ "volumes": [
+  {
+   "id": "roof",
+   "u": [
+    -4.4,
+    0.9
+   ],
+   "v": [
+    -5.0,
+    5.0
+   ],
+   "bottom": 2.45,
+   "height": 2.75,
+   "roof": {
+    "type": "hip",
+    "ridge": "v",
+    "pitch": 0.36,
+    "overhang": 0.3
+   },
+   "cornice": {
+    "height": 0.18,
+    "overhang": 0.3,
+    "color": "#b08a5c",
+    "dentils": false
+   }
+  },
+  {
+   "id": "post1",
+   "u": [
+    -4.3,
+    -4.1
+   ],
+   "v": [
+    -4.9,
+    -4.7
+   ],
+   "bottom": -0.2,
+   "height": 2.5,
+   "roof": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "post2",
+   "u": [
+    -4.3,
+    -4.1
+   ],
+   "v": [
+    -2.5,
+    -2.3
+   ],
+   "bottom": -0.2,
+   "height": 2.5,
+   "roof": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "post3",
+   "u": [
+    -4.3,
+    -4.1
+   ],
+   "v": [
+    -0.1,
+    0.1
+   ],
+   "bottom": -0.2,
+   "height": 2.5,
+   "roof": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "post4",
+   "u": [
+    -4.3,
+    -4.1
+   ],
+   "v": [
+    2.3,
+    2.5
+   ],
+   "bottom": -0.2,
+   "height": 2.5,
+   "roof": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "post5",
+   "u": [
+    -4.3,
+    -4.1
+   ],
+   "v": [
+    4.7,
+    4.9
+   ],
+   "bottom": -0.2,
+   "height": 2.5,
+   "roof": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "post6",
+   "u": [
+    0.6,
+    0.8
+   ],
+   "v": [
+    -4.9,
+    -4.7
+   ],
+   "bottom": -0.2,
+   "height": 2.5,
+   "roof": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "post7",
+   "u": [
+    0.6,
+    0.8
+   ],
+   "v": [
+    -1.7,
+    -1.5
+   ],
+   "bottom": -0.2,
+   "height": 2.5,
+   "roof": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "post8",
+   "u": [
+    0.6,
+    0.8
+   ],
+   "v": [
+    1.5,
+    1.7
+   ],
+   "bottom": -0.2,
+   "height": 2.5,
+   "roof": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "post9",
+   "u": [
+    0.6,
+    0.8
+   ],
+   "v": [
+    4.7,
+    4.9
+   ],
+   "bottom": -0.2,
+   "height": 2.5,
+   "roof": {
+    "type": "none"
+   }
+  }
+ ],
+ "details": [
+  {
+   "type": "landing",
+   "u": -1.75,
+   "v": 0,
+   "w": 5.9,
+   "length": 10.6,
+   "height": 0.12,
+   "color": "#c9c5ba",
+   "railing": false
+  },
+  {
+   "type": "landing",
+   "u": 2.95,
+   "v": 1.05,
+   "w": 3.5,
+   "length": 6.5,
+   "height": 0.1,
+   "color": "#dedbd2",
+   "railing": false
+  }
+ ]
+}

@@ -601,7 +601,10 @@ for (const id of (params.get('bp') || '').split(',').filter(Boolean)) {
   if (b) b.blueprint = await r.json(); else console.warn(`?bp: no building ${id} in site`);
 }
 // Isolate reference elevations without changing the ordinary miniature.
-if(params.has('isolate'))siteData.buildings=siteData.buildings.filter(b=>String(b.id)===params.get('isolate'));
+if (params.has('isolate')) {
+  const only = params.get('isolate').split(',');
+  siteData.buildings = siteData.buildings.filter(b => only.includes(String(b.id)));
+}
 if (params.get('stage') === 'massing') {
   const {massingBlueprint} = await import('./massing.js');
   for (const b of siteData.buildings) if (b.blueprint) b.blueprint = massingBlueprint(b.blueprint);

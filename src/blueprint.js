@@ -1072,7 +1072,7 @@ function buildVolume(rng, vol, ctx) {
     const span = ridgeAlongU ? D : W, length = ridgeAlongU ? W : D;
     ridgeH = Math.min(span * (roof.pitch || 0.55), roof.maxH || 9);
     const rg = new THREE.Group();
-    rg.add(gableRoof(rng, span, length, ridgeH, roofC, roof.overhang ?? 0.5, { bodyOverhang: 0.0 }));
+    rg.add(gableRoof(rng, span, length, ridgeH, roofC, roof.overhang ?? 0.5, { bodyOverhang: 0.0, material: roof.material }));
     // wall-coloured gable ends
     const s = span / 2 + (roof.overhang ?? 0.5) - 0.12, hh = ridgeH - 0.12;
     const tri = shapeOf([[-s, 0], [s, 0], [0, hh]]);
@@ -1087,6 +1087,25 @@ function buildVolume(rng, vol, ctx) {
     if (!ridgeAlongU) rg.rotation.y = Math.PI / 2;
     g.add(rg);
     { const ovh = roof.overhang ?? 0.5, s0 = span / 2 + ovh, rh = ridgeH; slopeOut = (key, yy) => slopeFace(key) ? ovh - yy * s0 / rh : null; }
+  } else if (roof.type === 'shed') {
+    // One slope falling from the `high` face. The wall runs up under it, so
+    // the high face can carry clerestory windows above the eave.
+    const high = roof.high || '+v', alongU = high[1] === 'v', sign = high[0] === '-' ? -1 : 1;
+    const span = alongU ? D : W, length = alongU ? W : D, ovh = roof.overhang ?? 0.3;
+    ridgeH = roof.h ?? Math.min(span * (roof.pitch || 0.15), roof.maxH || 9);
+    const slope = ridgeH / span, half = span / 2, rg = new THREE.Group();
+    const wedge = new THREE.ExtrudeGeometry(shapeOf([[-half, -0.3], [half, -0.3], [half, ridgeH], [-half, 0]]), { depth: length, bevelEnabled: false });
+    wedge.translate(0, 0, -length / 2); wedge.rotateY(-Math.PI / 2);   // rises toward +z
+    const walls = new THREE.Mesh(wedge, facadeMaterial(wall(roof.gableColor, wallC), ctx.kind, roof.gableColor ?? vol.wall ?? ctx.wall, vol.wallMaterial ?? ctx.wallMaterial));
+    walls.name = 'shed-roof-wall'; rg.add(walls);
+    const reach = half + ovh, wide = length + 2 * ovh, y = z => (z + half) * slope + 0.02;
+    const board = new THREE.ExtrudeGeometry(shapeOf([[-reach, y(-reach)], [reach, y(reach)], [reach, y(reach) + 0.2], [-reach, y(-reach) + 0.2]]), { depth: wide, bevelEnabled: false });
+    board.translate(0, 0, -wide / 2); board.rotateY(-Math.PI / 2);
+    const deck = new THREE.Mesh(board, mat(trimC)); deck.name = 'shed-roof-deck'; rg.add(deck);
+    rg.add(roofPanel(wide, reach, y(-reach) + 0.2, -reach, y(reach) + 0.2, -1, roofc(roof.color ?? ctx.roofColor), roof.material));
+    rg.position.set(uc, H, vc);
+    rg.rotation.y = alongU ? (sign > 0 ? 0 : Math.PI) : sign * Math.PI / 2;
+    g.add(rg);
   } else if (roof.type === 'barrel') {
     const span = ridgeAlongU ? D : W, length = ridgeAlongU ? W : D, overhang = roof.overhang ?? .25;
     ridgeH = roof.h ?? 1.4;

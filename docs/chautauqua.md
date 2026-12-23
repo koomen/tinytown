@@ -31,7 +31,9 @@ Worker, `wrangler.chautauqua.jsonc`).
   (`-7967716565`, the 28-foot square of the 1946 drawing around OSM node
   7967716565) and open-lane envelopes around the Bryant and Elm gate nodes.
   These are authoring footprints, not surveyed outlines; the gate models are
-  small booths beside the lane.
+  small booths beside the lane. Ids `-2026122201` to `-2026122205` are five
+  buildings near Turner Gate traced from the aerial: the maintenance garage and
+  shed, the tennis picnic pavilion, a house and the theater company building.
 - **Curated references.** `sites/chautauqua/labels.json` names structures OSM
   does not, and `sites/chautauqua/web-references.json` points the model at
   known photographs and the original fountain drawing. `town author` picks

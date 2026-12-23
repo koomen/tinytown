@@ -52,7 +52,7 @@ KEYS = {
     "bridge": {"type", "axis", "height", "arches", "pierWidth", "archRise", "deckThickness", "tracks", "railing", "girderHeight", "abutmentWidth", "wingWalls", "approaches", "approachLength", "approachWidth", "approachPlateau"},
     "volume": {"id", "u", "v", "polygon", "height", "bottom", "wall", "wallMaterial", "upperWall", "split", "trim", "roof", "cornice", "plinth",
                "beltCourses", "quoins", "cupola", "towers", "chimneys", "faces", "_comment"},
-    "roof": {"type", "ridge", "pitch", "maxH", "color", "overhang", "cross", "crossEnd", "crossSize", "crossColor",
+    "roof": {"type", "ridge", "high", "material", "pitch", "maxH", "color", "overhang", "cross", "crossEnd", "crossSize", "crossColor",
              "gableColor", "lip", "flatTop", "h", "run", "inset", "capColor", "dormers", "kneeH", "kneeIn", "parapet",
              "pediment", "apex", "finial", "finialH"},
     "roofParapet": {"height", "color", "material", "cap", "faces"},
@@ -88,9 +88,11 @@ KEYS = {
 ENUMS = {
     "window.type": {"rect", "arch", "gothic", "round", "shop", "basement", "clock"},
     "door.type": {"rect", "arch", "gothic", "double", "garage"},
-    "roof.type": {"none", "flat", "gable", "hip", "mansard", "gambrel", "barrel", "spire"},
+    "roof.type": {"none", "flat", "gable", "hip", "mansard", "gambrel", "barrel", "spire", "shed"},
     "wallMaterial": {"siding", "vertical-wood", "brick", "stone", "plaster"},
     "roof.ridge": {"u", "v"},
+    "roof.material": {"shingles", "standing-seam"},
+    "roof.high": {"+u", "-u", "+v", "-v"},
     "parapet.type": {"pediment", "mission", "arch", "stepped", "flat"},
     "sign.style": {"gold-on-black", "carved", "stone", "board", "red", "navy", "green", "bronze", "ghost"},
     "sign.shape": {"plaque", "arch", "rect", "cutout"},
@@ -141,7 +143,7 @@ CHILDREN = {
 }
 SCHEMA_ENUMS = {('windows', 'type'): 'window.type', ('door', 'type'): 'door.type', ('roof', 'type'): 'roof.type',
                 ('top', 'wallMaterial'): 'wallMaterial', ('volume', 'wallMaterial'): 'wallMaterial',
-                ('roof', 'ridge'): 'roof.ridge', ('parapet', 'type'): 'parapet.type', ('sign', 'style'): 'sign.style',
+                ('roof', 'ridge'): 'roof.ridge', ('roof', 'high'): 'roof.high', ('roof', 'material'): 'roof.material', ('parapet', 'type'): 'parapet.type', ('sign', 'style'): 'sign.style',
                 ('sign', 'shape'): 'sign.shape', ('detail', 'type'): 'detail.type',
                 ('detail', 'construction'): 'detail.construction', ('porch', 'style'): 'porch.style',
                 ('porch', 'postStyle'): 'porch.postStyle', ('roofParapet', 'material'): 'wallMaterial',
@@ -448,6 +450,9 @@ def lint_face(L, spec, key, vol, where, L_face, H):
                 top_ok = H + (roof.get("h") or min((D if ridge_u else W) * (roof.get("pitch") or (0.62 if roof.get("type") == "gambrel" else 0.55)), roof.get("maxH") or 9))
         elif roof.get("type") == "mansard":
             top_ok = H + (roof.get("h") or 2.6)
+        elif roof.get("type") == "shed" and key == (roof.get("high") or "+v"):  # clerestory under the high edge
+            span = vol[key[1]][1] - vol[key[1]][0]
+            top_ok = H + (roof.get("h") or min(span * (roof.get("pitch") or 0.15), roof.get("maxH") or 9))
         if isinstance(st.get("y"), (int, float)) and st["y"] + wh > top_ok:
             L.warn(w, f"storey top {st['y'] + wh:.1f} m is above the eaves ({H} m) on a face that is not a gable end; it will poke out of the roof")
         for f in fr:
@@ -870,6 +875,12 @@ def lint_blueprint(bp, b, label):
             if roof.get("pediment") is not None and roof.get("type") != "gable":
                 L.err(where + ".roof", "a pediment needs a gable roof")
             L.enum(roof.get("type"), "roof.type", where + ".roof"); L.enum(roof.get("ridge"), "roof.ridge", where + ".roof")
+            L.enum(roof.get("high"), "roof.high", where + ".roof")
+            L.enum(roof.get("material"), "roof.material", where + ".roof")
+            if roof.get("material") is not None and roof.get("type") not in ("gable", "shed"):
+                L.err(where + ".roof", "material applies to gable and shed roofs")
+            if roof.get("high") is not None and roof.get("type") != "shed":
+                L.err(where + ".roof", "high names the tall side of a shed roof")
             for c in ("color", "gableColor", "crossColor", "capColor", "pediment", "finial"):
                 L.color(roof.get(c), f"{where}.roof.{c}")
             L.num(roof.get("pitch"), where + ".roof", "pitch", 0.05, 1.5)
@@ -884,7 +895,7 @@ def lint_blueprint(bp, b, label):
                 lint_roof_parapet(L, roof["parapet"], where + ".roof.parapet")
             if roof.get("dormers") is not None and L.keys(roof["dormers"], "dormers", where + ".roof.dormers"):
                 L.enum(roof["dormers"].get("style"), "dormers.style", where + ".roof.dormers")
-                if roof.get("type") in (None, "flat"):
+                if roof.get("type") in (None, "flat", "shed"):
                     L.err(where + ".roof.dormers", "dormers need a pitched roof (gable, hip, gambrel or mansard)")
                 for f in roof["dormers"].get("faces") or []:
                     if f not in FACES:

@@ -1,0 +1,136 @@
+{
+ "wall": "#a2cbcf",
+ "wallMaterial": "vertical-wood",
+ "trim": "#eef0ec",
+ "roofColor": "#e6e8e4",
+ "volumes": [
+  {
+   "id": "shed",
+   "u": [
+    -6.1,
+    6.1
+   ],
+   "v": [
+    -22.2,
+    22.2
+   ],
+   "height": 4.1,
+   "roof": {
+    "type": "gable",
+    "ridge": "v",
+    "pitch": 0.085,
+    "overhang": 0.2,
+    "gableColor": "#a2cbcf",
+    "material": "standing-seam"
+   },
+   "faces": {
+    "-u": {
+     "doors": [
+      {
+       "at": 0.056,
+       "type": "garage",
+       "w": 4.1,
+       "h": 3.1,
+       "color": "#eef0ec",
+       "surround": "#a2cbcf",
+       "lights": false,
+       "panels": 7
+      },
+      {
+       "at": 0.167,
+       "type": "garage",
+       "w": 4.1,
+       "h": 3.1,
+       "color": "#eef0ec",
+       "surround": "#a2cbcf",
+       "lights": false,
+       "panels": 7
+      },
+      {
+       "at": 0.278,
+       "type": "garage",
+       "w": 4.1,
+       "h": 3.1,
+       "color": "#eef0ec",
+       "surround": "#a2cbcf",
+       "lights": false,
+       "panels": 7
+      },
+      {
+       "at": 0.389,
+       "type": "garage",
+       "w": 4.1,
+       "h": 3.1,
+       "color": "#4b5254",
+       "surround": "#a2cbcf",
+       "lights": false,
+       "panels": 7
+      },
+      {
+       "at": 0.5,
+       "type": "garage",
+       "w": 4.1,
+       "h": 3.1,
+       "color": "#eef0ec",
+       "surround": "#a2cbcf",
+       "lights": false,
+       "panels": 7
+      },
+      {
+       "at": 0.611,
+       "type": "garage",
+       "w": 4.1,
+       "h": 3.1,
+       "color": "#eef0ec",
+       "surround": "#a2cbcf",
+       "lights": false,
+       "panels": 7
+      },
+      {
+       "at": 0.722,
+       "type": "garage",
+       "w": 4.1,
+       "h": 3.1,
+       "color": "#4b5254",
+       "surround": "#a2cbcf",
+       "lights": false,
+       "panels": 7
+      },
+      {
+       "at": 0.833,
+       "type": "garage",
+       "w": 4.1,
+       "h": 3.1,
+       "color": "#eef0ec",
+       "surround": "#a2cbcf",
+       "lights": false,
+       "panels": 7
+      },
+      {
+       "at": 0.944,
+       "type": "garage",
+       "w": 4.1,
+       "h": 3.1,
+       "color": "#eef0ec",
+       "surround": "#a2cbcf",
+       "lights": false,
+       "panels": 7
+      }
+     ]
+    },
+    "+v": {
+     "doors": [
+      {
+       "at": 0.14,
+       "type": "rect",
+       "w": 1.0,
+       "h": 2.1,
+       "color": "#4d5a5e",
+       "surround": "#eef0ec"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
