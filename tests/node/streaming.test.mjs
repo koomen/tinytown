@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { packSceneJSON, unpackSceneJSON } from '../../src/stream-format.js';
-import { selectDetailTiles, detailVisible, groundSampler, useStreaming } from '../../src/stream-policy.js';
+import { selectDetailTiles, detailVisible, groundSampler, useStreaming, revealDue, FIRST_WAVE } from '../../src/stream-policy.js';
 
 test('Every published miniature streams with explicit opt-out and complete authoring views',()=>{
   const mode=(query='',site='avon-extended')=>useStreaming(new URLSearchParams(query),site);
@@ -48,6 +48,15 @@ test('visible detail fits both memory and tile budgets, even when a nearby tile 
   assert.deepEqual(selectDetailTiles(tiles,{budgetBytes:100,maxTiles:2}),['near','small']);
   assert.deepEqual(selectDetailTiles(tiles,{budgetBytes:100,maxTiles:1}),['near']);
   assert.deepEqual(selectDetailTiles(tiles,{budgetBytes:0,maxTiles:6}),[]);
+});
+
+test('finished sectors appear together, or in waves on a slow connection',()=>{
+  const at=(staged,outstanding,waited,wave=FIRST_WAVE)=>revealDue({staged,outstanding,waited,wave});
+  assert.equal(at(0,0,9999),false,'nothing to show');
+  assert.equal(at(3,5,100),false,'wait for the rest of the view');
+  assert.equal(at(8,0,100),true,'the view is complete');
+  assert.equal(at(3,5,FIRST_WAVE),true,'a slow connection still sees progress');
+  assert.equal(at(3,5,FIRST_WAVE,FIRST_WAVE*2),false,'later waves gather more');
 });
 
 test('small boundary movements retain detail; moving to another neighborhood replaces it',()=>{

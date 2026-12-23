@@ -46,6 +46,15 @@ export function selectDetailTiles(candidates, { budgetBytes, maxTiles }) {
   return selected;
 }
 
+// Sectors arrive in whatever order the network likes. Showing each at once
+// makes trees and porches pop up one by one, so finished sectors wait for the
+// rest of the view. A slow connection still sees progress: a wait that runs
+// out shows what there is, and the next is twice as long.
+export const FIRST_WAVE=1500, LONGEST_WAVE=12000;
+export function revealDue({staged, outstanding, waited, wave}) {
+  return staged>0 && (outstanding===0 || waited>=wave);
+}
+
 // The exported grid samples the same triangle planes used by the continuous
 // terrain. Preserve its diagonal when following the ground with the camera.
 export function groundSampler({size, offset, ground:{nx,nz,heights,xs,zs}}) {

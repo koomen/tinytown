@@ -34,7 +34,7 @@ const CHUNK = /^(base(?:-part-\d+)?|(?:detail|region)--?\d+_-?\d+(?:q[0-3]+)?)-[
 // --- fingerprints -------------------------------------------------------------
 
 // Viewer and renderer modules; editing them does not change baked geometry.
-const VIEWER_ONLY = new Set(['main.js', 'site-data.js', 'streaming.js', 'stream-policy.js', 'stream-debug.js',
+const VIEWER_ONLY = new Set(['main.js', 'site-data.js', 'streaming.js', 'stream-policy.js', 'crossfade.js', 'stream-debug.js',
   'stream-loader.js', 'stream-worker.js', 'bootstrap.js', 'isocontrols.js', 'quality.js', 'context-recovery.js',
   'render-loop.js', 'loading-progress.js', 'lighting.js', 'look.js', 'camera-depth.js', 'shared-depth-bokeh.js']);
 

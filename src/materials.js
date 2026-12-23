@@ -3,6 +3,8 @@
 import * as THREE from 'three';
 import { NIGHT } from './lighting.js';
 
+export const LIGHT_STEPS = 32; // room light levels packed by night-rooms.js
+
 const cache = new Map();
 export const usesPaneUV = kind => kind === 'glass' || kind === 'shop';
 export const usesSurfaceUV = kind => usesPaneUV(kind) || kind === 'plowed';
@@ -62,8 +64,9 @@ export function surfaceMaterial(kind, color = 0xffffff, vertexColors = false, { 
     let treatment;
     if (glass) {
       treatment = `
-        float id = floor(vPaneUv.x/2.0);
-        vec2 uv = clamp(vec2(vPaneUv.x-id*2.0,vPaneUv.y),0.0,1.0);
+        float id = floor(vPaneUv.x/2.0), light = floor(vPaneUv.y/2.0);
+        vec2 uv = clamp(vPaneUv-2.0*vec2(id,light),0.0,1.0);
+        bool bare = light > 32.5;
         float choice = surfaceHash(vec2(id,17.0));
         float opening = surfaceHash(vec2(id,43.0));
         float tone = surfaceHash(vec2(id,91.0));
@@ -74,11 +77,11 @@ export function surfaceMaterial(kind, color = 0xffffff, vertexColors = false, { 
         float reflection = smoothstep(0.15+opening*0.3,1.15,uv.y+uv.x*0.12);
         diffuseColor.rgb = mix(diffuseColor.rgb,vec3(0.38,0.46,0.49),reflection*(0.04+tone*0.09));
         ${kind === 'glass' ? `
-          if (choice > 0.54 && choice < 0.82) {
+          if (!bare && choice > 0.54 && choice < 0.82) {
             float blind = smoothstep(0.0,0.025,uv.y-(0.18+opening*0.68));
             float folds = 0.96+0.04*cos(uv.y*105.0);
             diffuseColor.rgb = mix(diffuseColor.rgb,vec3(0.37,0.35,0.30)*folds,blind*edge*0.85);
-          } else if (choice >= 0.82) {
+          } else if (!bare && choice >= 0.82) {
             float left = 1.0-smoothstep(0.08+opening*0.14,0.12+opening*0.14,uv.x);
             float right = smoothstep(0.76+tone*0.12,0.81+tone*0.12,uv.x);
             diffuseColor.rgb = mix(diffuseColor.rgb,vec3(0.40,0.37,0.30),(left+right)*edge*0.70);
@@ -192,24 +195,28 @@ export function surfaceMaterial(kind, color = 0xffffff, vertexColors = false, { 
     `);
     if (glass) shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
       {
-        float id = floor(vPaneUv.x/2.0);
-        vec2 uv = clamp(vec2(vPaneUv.x-id*2.0,vPaneUv.y),0.0,1.0);
-        float tone = surfaceHash(vec2(id,91.0));
+        float id = floor(vPaneUv.x/2.0), light = floor(vPaneUv.y/2.0);
+        vec2 uv = clamp(vPaneUv-2.0*vec2(id,light),0.0,1.0);
         float choice = surfaceHash(vec2(id,17.0));
         float opening = surfaceHash(vec2(id,43.0));
         float edge = smoothstep(0.0,0.10,min(min(uv.x,1.0-uv.x),min(uv.y,1.0-uv.y)));
-        // A building can keep every room lit; otherwise some rooms are asleep.
-        float occupied = ${allOn ? '1.0' : `step(${kind === 'shop' ? '0.08' : '0.22'}, tone)`};
-        float shade = 1.0;
+        // night-rooms.js decides which rooms are lit; other glass stays on.
+        float bare = step(${LIGHT_STEPS}.5,light);
+        float level = light < 0.5 ? 0.85 : (light-1.0-bare*${LIGHT_STEPS}.0)/24.0;
+        ${allOn ? 'level = max(level,0.6);' : ''}
+        // A ceiling lamp: brightest above the middle, dimmer by the sill.
+        float shade = mix(0.72,1.12,smoothstep(0.0,0.75,uv.y));
         ${kind === 'glass' ? `
-          if (choice > 0.54 && choice < 0.82) {
-            shade = mix(1.0,0.38,smoothstep(0.0,0.025,uv.y-(0.18+opening*0.68)));
-            shade *= 0.94+0.06*cos(uv.y*105.0);
-          } else if (choice >= 0.82) {
-            shade = 0.4+0.6*smoothstep(0.16,0.29,uv.x)*(1.0-smoothstep(0.71,0.84,uv.x));
+          if (bare < 0.5) {
+            if (choice > 0.54 && choice < 0.82) {
+              shade *= mix(1.0,0.5,smoothstep(0.0,0.025,uv.y-(0.18+opening*0.68)));
+              shade *= 0.94+0.06*cos(uv.y*105.0);
+            } else if (choice >= 0.82) {
+              shade *= 0.5+0.5*smoothstep(0.16,0.29,uv.x)*(1.0-smoothstep(0.71,0.84,uv.x));
+            }
           }` : ''}
-        vec3 warm = mix(vec3(1.0,0.40,0.10),vec3(1.0,0.72,0.34),opening);
-        vec3 room = warm * (0.8+tone*1.1) * mix(0.4,1.0,edge) * shade * occupied;
+        vec3 warm = mix(vec3(1.0,0.46,0.14),vec3(1.0,0.70,0.33),opening);
+        vec3 room = warm * 1.45 * level * mix(0.55,1.0,edge) * shade;
         totalEmissiveRadiance = mix(totalEmissiveRadiance,room,nightAmount);
       }`);
   };

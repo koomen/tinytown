@@ -23,7 +23,7 @@ export function buildBackstage(layout,spec,groundAt) {
   const eave=spec.height??6.5,rise=spec.roofRise??5,wall=spec.wallColor??'#d9d0aa',trim=spec.trimColor??'#eee5ce';
   const roofColor=spec.roofColor??'#b8c0bd',width=span*(spec.houseWidth??.62),half=width/2;
   const porchDepth=spec.porchDepth??3.4,front=rear+.18,recess=front+porchDepth*.3,end=start-1;
-  const concrete='#8e8b83',iron='#2c2f2d',glass='#49666b';
+  const concrete='#8e8b83',iron='#2c2f2d',glass='#49666b',glazing=surfaceMaterial('glass',glass);
   // Storeys: ground colonnade/loading level, curved middle bay, balcony level.
   const deck=eave-4.3,bayBottom=deck-3.6;
   const bayHalf=width*.285,porchHalf=bayHalf*.75,balconyHalf=bayHalf;
@@ -64,7 +64,7 @@ export function buildBackstage(layout,spec,groundAt) {
   };
   const window=(x,z,y,w,h,rotation=0,door=false,panes=false)=>{
     const g=new THREE.Group(),t=.12;
-    g.add(box(.10,h,w,glass,-.04,0,0));
+    const pane=box(.10,h,w,glass,-.04,0,0);pane.material=glazing;g.add(pane);
     for(const zz of [-w/2-t/2,w/2+t/2])g.add(box(.16,h+2*t,t,trim,-.08,0,zz));
     for(const yy of [-h/2-t/2,h/2+t/2])g.add(box(.16,t,w,trim,-.08,yy,0));
     g.add(box(.18,h,.055,trim,-.10,0,0),box(.18,.055,w,trim,-.10,door?h*.22:0,0));
@@ -203,7 +203,9 @@ export function buildBackstage(layout,spec,groundAt) {
       pane.push(x,sill,a,x,arch(b),b,x,arch(a),a,x,sill,a,x,sill,b,x,arch(b),b);
       beam([x-.05,arch(a),a],[x-.05,arch(b),b],.14,.17,trim,'amphitheater-clerestory-trim');
     }
-    triangles(pane,mat(glass),'amphitheater-clerestory-glass',false);
+    const glazed=triangles(pane,glazing,'amphitheater-clerestory-glass',false),uv=[],top=arch(0);
+    for(let k=0;k<pane.length;k+=3)uv.push((pane[k+2]-z0)/(z1-z0),(pane[k+1]-sill)/(top-sill));
+    glazed.geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
     for(const z of [z0,z1])beam([x-.05,sill,z],[x-.05,arch(z),z],.14,.16,trim,'amphitheater-clerestory-trim');
     beam([x-.07,sill+.42,z0],[x-.07,sill+.42,z1],.045,.045,trim,'amphitheater-clerestory-mullion',false);
     beam([x-.07,sill,(z0+z1)/2],[x-.07,arch((z0+z1)/2),(z0+z1)/2],.045,.045,trim,'amphitheater-clerestory-mullion',false);

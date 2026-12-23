@@ -1,13 +1,16 @@
 import * as THREE from 'three';
 import { STREAM_VERSION } from './stream-format.js';
 import { decodeStream, StreamObjectLoader } from './stream-loader.js';
-import { selectDetailTiles, detailVisible, groundSampler } from './stream-policy.js';
+import { selectDetailTiles, detailVisible, groundSampler, revealDue, FIRST_WAVE, LONGEST_WAVE } from './stream-policy.js';
 import { surfaceMaterial } from './materials.js';
 import { grainy } from './kit.js';
 import { restoreCornSpriteMaterial } from './corn-sprites.js';
 import { applyLook } from './look.js';
 
 const MiB = 1024*1024;
+// How long the loading panel stays for the opening view's detail once its
+// landscape is complete.
+const OPENING_DETAIL_MS = 6000;
 // Tiles own their instance buffers, materials, textures and ordinary geometry.
 // The base owns shared tree geometry, which survives individual tile eviction.
 export function disposeStreamScene(root,sharedGeometries=new Set()) {
@@ -125,9 +128,14 @@ export async function loadStreamedSite(manifest,directory,{mobile=false,changed,
   for(const region of regions)for(const id of region.sectors)regionBySector.set(id,region);
   const resident=new Map(),cache=new Map(),failures=new Map();
   const budgetBytes=(mobile?40:200)*MiB,cacheBudgetBytes=(mobile?4:8)*MiB,maxTiles=mobile?6:24,reach=mobile?1:1.6;
-  let desired=[],visibleSectors=[],inflight=null,disposed=false,detailEnabled=true,cacheBytes=0,loads=0,evictions=0,downloadBytes=manifest.base.bytes,cacheHits=0;
+  // Fetches overlap to hide network latency; their inflated size is capped so
+  // staging memory cannot accumulate while the user pans.
+  const maxRequests=mobile?2:5,stagingBudgetBytes=(mobile?16:48)*MiB;
+  const inflight=new Map(),staged=new Map();
+  let desired=[],visibleSectors=[],disposed=false,detailEnabled=true,cacheBytes=0,loads=0,evictions=0,downloadBytes=manifest.base.bytes,cacheHits=0;
   let desiredRegions=[],preparing=false,selectionDirty=true;
-  let retryTimer;
+  let retryTimer,revealTimer,waitingSince=0,wave=FIRST_WAVE;
+  const stagingBytes=()=>[...inflight.values()].reduce((n,r)=>n+r.record.rawBytes,0);
   const residentBytes=()=>[...resident.keys()].reduce((n,id)=>n+byId.get(id).memoryBytes,0);
   function refreshed() {
     selectionDirty=true; // residency affects detail thresholds and priority
@@ -146,42 +154,53 @@ export async function loadStreamedSite(manifest,directory,{mobile=false,changed,
     cache.set(id,bytes);cacheBytes+=bytes.length;
     while(cacheBytes>cacheBudgetBytes){const oldest=cache.keys().next().value;cacheBytes-=cache.get(oldest).length;cache.delete(oldest);}
   }
-  async function pump() {
-    if(disposed||inflight||document.hidden)return;
-    const retryable=id=>!failures.has(id)||(failures.get(id).attempts<3 && failures.get(id).retryAt<=Date.now());
-    const region=desiredRegions.find(r=>!loadedRegions.has(r.id)&&retryable(`region:${r.id}`));
-    const id=region?`region:${region.id}`:!preparing&&desired.find(id=>!resident.has(id)&&retryable(id));
-    if(!id)return;
-    const record=region||byId.get(id);
-    // There is at most one fetch/decode in flight, so staging memory cannot
-    // accumulate while the user pans faster than the network can respond.
-    const request={id,record,region:!!region,controller:new AbortController()};inflight=request;
+  const attemptsLeft=id=>(failures.get(id)?.attempts||0)<3;
+  const retryable=id=>!failures.has(id)||(attemptsLeft(id) && failures.get(id).retryAt<=Date.now());
+  const missing=()=>desired.filter(id=>!resident.has(id)&&!staged.has(id));
+  // Sectors still on their way; ones waiting to retry do not hold up the rest.
+  const outstanding=()=>detailEnabled?missing().filter(id=>!failures.has(id)).length:0;
+  function next() {
+    const region=desiredRegions.find(r=>!loadedRegions.has(r.id)&&!inflight.has(`region:${r.id}`)&&retryable(`region:${r.id}`));
+    if(region)return {id:`region:${region.id}`,record:region,region:true};
+    const id=missing().find(id=>!inflight.has(id)&&retryable(id));
+    return id&&{id,record:byId.get(id),region:false};
+  }
+  function pump() {
+    while(!disposed && !document.hidden && inflight.size<maxRequests) {
+      const request=next();
+      if(!request || inflight.size&&stagingBytes()+request.record.rawBytes>stagingBudgetBytes)return;
+      request.controller=new AbortController();
+      inflight.set(request.id,request);
+      fetchScenery(request);
+    }
+  }
+  async function fetchScenery(request) {
+    const {id,record,region}=request,{signal}=request.controller;
     let tile;
     try {
       let bytes=region?null:cache.get(id);
       if(bytes){cacheHits++;remember(id,bytes);}
-      else {bytes=await download(directory,record,{signal:request.controller.signal});downloadBytes+=bytes.length;if(!region)remember(id,bytes);}
-      request.controller.signal.throwIfAborted();
+      else {bytes=await download(directory,record,{signal});downloadBytes+=bytes.length;if(!region)remember(id,bytes);}
+      signal.throwIfAborted();
       // The worker takes ownership. Only retain an additional compressed
       // copy when this tile fits the small revisit cache.
-      tile=await decode(cache.has(id)?bytes.slice():bytes,record.rawBytes,{signal:request.controller.signal},sharedGeometries);
-      request.controller.signal.throwIfAborted();
+      tile=await decode(cache.has(id)?bytes.slice():bytes,record.rawBytes,{signal},sharedGeometries);
+      signal.throwIfAborted();
       if(disposed)return;
+      failures.delete(id);
       if(region) {
-        if(!desiredRegions.includes(region))return;
+        if(!desiredRegions.includes(record))return;
         for(const sector of tile.group.children) {
           coarseById.set(sector.name,sector);
           sector.visible=visibleSectors.includes(sector.name)&&!resident.has(sector.name);
         }
-        coarse.add(tile.group);loadedRegions.add(region.id);tile=null;
+        coarse.add(tile.group);loadedRegions.add(record.id);tile=null;
+        refreshed();
       } else {
         if(!desired.includes(id))return;
-        street.group.add(tile.group);resident.set(id,tile);tile=null;
-        const fallback=coarseById.get(id);if(fallback)fallback.visible=false;
-        loads++;
+        if(!staged.size)waitingSince=performance.now();
+        staged.set(id,tile);tile=null;
       }
-      failures.delete(id);
-      refreshed();
     } catch(error) {
       if(error.name!=='AbortError'&&!disposed){
         const attempts=(failures.get(id)?.attempts||0)+1;
@@ -192,19 +211,41 @@ export async function loadStreamedSite(manifest,directory,{mobile=false,changed,
       }
     } finally {
       if(tile)disposeStreamScene(tile.group,sharedGeometrySet);
-      inflight=null;
-      if(!disposed)pump();
+      inflight.delete(id);
+      if(!disposed){scheduleReveal();pump();}
     }
+  }
+  const due=()=>revealDue({staged:staged.size,outstanding:outstanding(),waited:performance.now()-waitingSince,wave});
+  // The view may be asleep when a sector completes; wake it for the frame that
+  // shows it.
+  function scheduleReveal() {
+    clearTimeout(revealTimer);
+    if(!staged.size||preparing)return; // the loading panel shows its sectors itself
+    if(due())changed();
+    else revealTimer=setTimeout(()=>{if(!disposed)changed();},Math.max(0,waitingSince+wave-performance.now())+5);
+  }
+  function reveal() {
+    if(!staged.size)return;
+    wave=outstanding()?Math.min(LONGEST_WAVE,wave*2):FIRST_WAVE;
+    for(const [id,tile] of staged) {
+      street.group.add(tile.group);resident.set(id,tile);loads++;
+      const fallback=coarseById.get(id);if(fallback)fallback.visible=false;
+    }
+    staged.clear();clearTimeout(revealTimer);
+    refreshed();
+  }
+  function discard(id) {
+    disposeStreamScene(staged.get(id).group,sharedGeometrySet);staged.delete(id);
   }
   const frustum=new THREE.Frustum(),projection=new THREE.Matrix4(),point=new THREE.Vector3();
   const lastView=new THREE.Matrix4(),lastProjection=new THREE.Matrix4(),lastFocus=new THREE.Vector3();
   const streaming={
-    // Wait only for the opening camera's landscape. Regions stay resident once
+    // Wait for the opening camera's landscape and, for a few seconds, its
+    // detail: the panel should lift on a finished picture. Regions stay resident once
     // visited, so revisiting or zooming out cannot evict a landmark's silhouette.
     // Their combined memory is bounded by the former always-resident base.
     async prepare(camera,focus,onProgress=()=>{}) {
-      if(!regions.length)return;
-      preparing=true;
+      preparing=true; // the panel hides arrivals: show them together at the end
       try {
         streaming.update(camera,focus);
         const total=desiredRegions.reduce((n,r)=>n+r.bytes,0);
@@ -212,13 +253,25 @@ export async function loadStreamedSite(manifest,directory,{mobile=false,changed,
           if(disposed)throw new DOMException('Scene disposed','AbortError');
           const failed=desiredRegions.map(r=>failures.get(`region:${r.id}`)).find(Boolean);
           if(failed)throw new Error(failed.message);
-          onProgress(total?desiredRegions.reduce((n,r)=>n+(loadedRegions.has(r.id)?r.bytes:0),0)/total:1);
+          onProgress(total?desiredRegions.reduce((n,r)=>n+(loadedRegions.has(r.id)?r.bytes:0),0)/total*.5:.5);
           pump(); // resume a background-tab startup when it becomes visible
           await new Promise(resolve=>setTimeout(resolve,25));
         }
+        const landscape=performance.now();
+        while(!disposed&&outstanding()&&performance.now()-landscape<OPENING_DETAIL_MS) {
+          onProgress(.5+.5*(1-outstanding()/Math.max(1,desired.length)));
+          pump();
+          await new Promise(resolve=>setTimeout(resolve,25));
+        }
+        if(disposed)throw new DOMException('Scene disposed','AbortError');
+        reveal();
         onProgress(1);
       } finally {preparing=false;}
     },
+    // True when loaded sectors should join the scene. The viewer then keeps its
+    // current picture, calls reveal() and dissolves to the next one.
+    get revealReady() {return !preparing && due();},
+    reveal,
     setDetailEnabled(enabled) { detailEnabled=!!enabled; selectionDirty=true; changed(); },
     update(camera,focus) {
       if(disposed)return;
@@ -269,22 +322,25 @@ export async function loadStreamedSite(manifest,directory,{mobile=false,changed,
       desired=selectDetailTiles(candidates,{budgetBytes,maxTiles});
       desiredRegions=[...new Set(candidates.sort((a,b)=>a.distance-b.distance)
         .map(t=>regionBySector.get(t.id)).filter(Boolean))];
-      if(inflight && !(inflight.region?desiredRegions.includes(inflight.record):desired.includes(inflight.id)))inflight.controller.abort();
+      for(const request of inflight.values())
+        if(!(request.region?desiredRegions.includes(request.record):desired.includes(request.id)))request.controller.abort();
+      for(const id of staged.keys())if(!desired.includes(id))discard(id);
       let removed=false;
       for(const id of resident.keys())if(!desired.includes(id)){evict(id);removed=true;}
       if(removed)refreshed();else if(visibilityChanged)changed();
-      pump();
+      scheduleReveal();pump();
     },
     get stats() {return {
-      detailEnabled,totalTiles:tiles.length,visibleSectors:[...visibleSectors],resident:[...resident.keys()],desired:[...desired],loading:inflight?.id??null,
+      detailEnabled,totalTiles:tiles.length,visibleSectors:[...visibleSectors],resident:[...resident.keys()],desired:[...desired],loading:inflight.keys().next().value??null,staged:[...staged.keys()],
       baseBytes:manifest.base.memoryBytes+regions.filter(r=>loadedRegions.has(r.id)).reduce((n,r)=>n+r.memoryBytes,0),residentBytes:residentBytes(),residentWeight:[...resident.keys()].reduce((n,id)=>{const area=byId.get(id).area;return n+(area?(area[2]/100)**2:1);},0),maxTiles,budgetBytes,cacheBytes,cacheBudgetBytes,
       loadedRegions:[...loadedRegions],desiredRegions:desiredRegions.map(r=>r.id),totalRegions:regions.length,
       sharedTreeGeometries:sharedGeometrySet.size,
-      stagingRawBytes:inflight?.record.rawBytes??0,downloadBytes,loads,evictions,cacheHits,
+      stagingRawBytes:stagingBytes(),stagingBudgetBytes,maxRequests,downloadBytes,loads,evictions,cacheHits,
       failures:[...failures].map(([id,f])=>({id,...f})),
     };},
     dispose() {
-      disposed=true;inflight?.controller.abort();clearTimeout(retryTimer);
+      disposed=true;for(const r of inflight.values())r.controller.abort();clearTimeout(retryTimer);clearTimeout(revealTimer);
+      for(const id of [...staged.keys()])discard(id);
       for(const id of resident.keys())evict(id);
       cache.clear();cacheBytes=0;street.smokes=[];
       disposeStreamScene(street.group);

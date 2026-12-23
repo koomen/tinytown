@@ -76,7 +76,7 @@ never move between visits.
 ### Day and night
 
 The **Day / Night** button changes the scene in place: cool moonlight, a blue
-evening sky and haze, warm windows with per-room variation and curtains, and
+evening sky and haze, warm windows lit room by room, and
 streetlights with a soft halo and a pool of light following the terrain (six
 nearby real lights, three on phones, also light walls and trees). The camera
 and geometry stay put; the transition respects reduced motion and the choice
@@ -86,6 +86,14 @@ precedence. Fades follow elapsed time and resume after slow shader compilation.
 `window.__town.lighting.setMode('night')` switches from the console.
 Streetlights are procedural placements, not surveyed locations; a style's
 `nightWindows: "all"` keeps every window of a building lit.
+
+`src/night-rooms.js` decides which windows glow. It groups a building's panes
+into windows, then rooms (sashes that nearly touch, one ~5 m bay of one storey,
+both walls of a corner), and lights whole rooms by use: homes mostly downstairs
+and never upstairs only, some houses away, attics and cellars rarely, garages
+never, hotels along the ground floor, chapels and halls all or nothing. The
+choice is a fixed roll on the building id. It is stored in the whole-number part
+of each pane's UV, so near, far and unbaked windows agree.
 
 ### Landscape
 
@@ -111,6 +119,11 @@ first and swaps in detail sectors as they come into view.
   shadow traversal; panning prioritises the new view and unloads distant detail.
 - Repeated trees share one canopy library per miniature and are instanced per
   sector; distant crowns keep shape and colour without leaf dabs.
+- Finished detail waits for the rest of the view and appears together. The
+  loading panel stays up to 6 s for the opening view's detail once its landscape
+  is in; later arrivals dissolve in over 0.7 s (`src/crossfade.js` fades out a
+  copy of the last picture). On a slow connection a wave shows what is ready
+  after 1.5 s, then after twice as long each time (`revealDue`).
 - Streetlamp poles and bulbs share geometry; instanced bulbs retain their
   original emissive material and day/night behavior.
 - Large maps split the distant landscape into 400 m regions. Dense smaller
@@ -139,7 +152,8 @@ first and swaps in detail sectors as they come into view.
 | Maximum resident detail tiles (100 m each) | 6 | 24 |
 | Detail radius round the target | up to 240 m | up to 384 m |
 | Compressed tile cache | 4 MiB | 8 MiB |
-| Concurrent fetch/decode operations | 1 | 1 |
+| Concurrent fetch/decode operations | 2 | 5 |
+| Inflated bytes in flight | 16 MiB | 48 MiB |
 
 Those limits are in addition to the resident coarse base, decoding buffers and
 renderer allocations. Every exported asset must stay under 25 MiB compressed

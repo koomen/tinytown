@@ -133,34 +133,3 @@ export function buildEntryCanopy({length=8,depth=3.6,height=3.1,roofColor='#aab0
   g.traverse(o=>{if(o.isMesh&&/roof|post/.test(o.name))o.userData.streamCoarse=true;});
   return g;
 }
-
-// Pipe organ, choir loft and panelled stage walls beneath the rear of the nave.
-export function buildChoir({x,floor,half,trim,seat}) {
-  const g=new THREE.Group(),add=(o,name)=>{o.name=name;g.add(o);return o;};
-  const wood='#8b6a47',pipe='#a98a63',screen='#d8cda9',deck=floor+3.3;
-  add(box(.4,8.2,half*2,screen,x-2.3,floor+6.4,0),'amphitheater-organ-wall');
-  for(let i=0;i<10;i++)add(box(.05,.05,half*2,'#c4b88f',x-2.07,floor+2.8+i*.8,0),'amphitheater-organ-wall-joint');
-  add(box(3.9,.35,half*1.72,trim,x+.2,deck,0),'amphitheater-choir-balcony');
-  add(box(.18,1.05,half*1.72,screen,x+2.1,deck+.55,0),'amphitheater-choir-front');
-  add(box(.26,.1,half*1.72,wood,x+2.1,deck+1.1,0),'amphitheater-choir-rail');
-  for(let r=0;r<4;r++)add(box(.62,.42+.34*r,half*1.62,seat,x+1.35-r*.85,deck+.3+.17*r,0),'amphitheater-choir-bench');
-  for(let r=0;r<4;r++)add(box(.1,.5,half*1.62,'#6d4f38',x+1.1-r*.85,deck+.75+.34*r,0),'amphitheater-choir-back');
-  // Three bays of brown pipes; the tops dip toward the middle of each bay.
-  const bay=half*.42;
-  for(const b of [-1,0,1]) {
-    const cz=b*(bay+.35);
-    add(box(.7,1.5,bay,wood,x-1.95,deck+2.2,cz),'amphitheater-organ-case');
-    for(const s of [-1,1])add(box(.75,6.1,.2,wood,x-1.95,deck+4,cz+s*(bay/2+.1)),'amphitheater-organ-case');
-    for(let i=0;i<13;i++) {
-      const u=(i-6)/6,h=2.6+1.0*u*u,o=new THREE.Mesh(new THREE.CylinderGeometry(bay/30,bay/30,h,8),mat(pipe));
-      o.position.set(x-1.72,deck+2.95+h/2,cz+u*bay*.46);add(o,'amphitheater-organ');
-    }
-  }
-  // Angled returns either side of the stage opening.
-  for(const s of [-1,1]) {
-    const o=box(6.6,6.4,.3,screen,x+3.4,floor+4.6,s*(half*.98));o.rotation.y=s*.22;add(o,'amphitheater-stage-wing');
-  }
-  return g;
-}
-
-export {strut};

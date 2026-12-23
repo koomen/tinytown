@@ -5,7 +5,8 @@ import { buildBackstage } from './amphitheater-backstage.js';
 import { amphitheaterLayout } from './amphitheater-layout.js';
 import { surfaceMaterial } from './materials.js';
 import { pavementGeometry } from './pavement.js';
-import { buildNave, buildColumns, buildInnerColumns, buildChoir } from './amphitheater-roof.js';
+import { buildNave, buildColumns, buildInnerColumns } from './amphitheater-roof.js';
+import { buildStage } from './amphitheater-stage.js';
 
 function mesh(positions, indices, color, name) {
   const geo=new THREE.BufferGeometry();
@@ -133,7 +134,7 @@ export function buildAmphitheater(obb,spec={},ground=null) {
   const nave=spec.roofForm==='nave',skirtRise=spec.skirtRise??rise*.33;
   perimeter(g,L,groundAt,trim,nave);
   const stageX=start+length*.07,stageW=span*.4,stageD=length*.135;
-  add(box(stageD,.65,stageW,'#bca782',stageX,floor+.325,0),'amphitheater-stage');
+  if(!nave)add(box(stageD,.65,stageW,'#bca782',stageX,floor+.325,0),'amphitheater-stage');
   // Three-sided, faceted horseshoe contours follow the chamfered outside walls.
   // Inner seats begin beside the stage; each outward row rises toward ground.
   const outer=L.seatingOutline;
@@ -170,7 +171,14 @@ export function buildAmphitheater(obb,spec={},ground=null) {
   // Rear choir balcony, stage wall and an abstract organ screen behind it.
   const houseWidth=span*(spec.houseWidth??.62),houseEnd=start-1;
   const backstage=buildBackstage(L,spec,groundAt);g.add(backstage.root);
-  if(nave)g.add(buildChoir({x:start+2.4,floor,half:houseWidth/2-.6,trim,seat}));
+  const ceilingAt=z=>eave+skirtRise+(rise-skirtRise)*Math.max(0,1-Math.abs(z)/L.naveHalf);
+  if(nave)g.add(buildStage({start,floor,trim,seat,roofAt:ceilingAt,
+    material:(color,night,options={})=>{
+      // Lamplight takes the colour of whatever it falls on: oak stays oak.
+      const lit=new THREE.Color(color).multiply(new THREE.Color('#ffe2b4')).lerp(new THREE.Color('#eac992'),.22);
+      const {emissive=lit,...rest}=options,material=spec.interiorLighting&&night?nightMaterial(color,emissive,night*1.45,'interior'):mat(color).clone();
+      material.side=THREE.DoubleSide;return Object.assign(material,rest);
+    }}));
   else {
     add(box(5,.4,houseWidth*.86,trim,start+1,floor+3.4,0),'amphitheater-choir-balcony');
     for(let r=0;r<3;r++)add(box(.5,.15,houseWidth*.8,seat,start-r*1.15,floor+3.8+r*.3,0),'amphitheater-choir-bench');
@@ -231,9 +239,9 @@ export function buildAmphitheater(obb,spec={},ground=null) {
       'amphitheater-stage':['#bca782',.35], 'amphitheater-choir-balcony':[trim,.23],
       'amphitheater-organ':['#c0b084',.20],
     };
-    if(nave)Object.assign(roles,{'amphitheater-organ':['#a98a63',.22],'amphitheater-organ-wall':['#d8cda9',.26],
-      'amphitheater-choir-front':['#d8cda9',.26],'amphitheater-stage-wing':['#d8cda9',.24],'amphitheater-organ-case':['#8b6a47',.18],
-      'amphitheater-post':[trim,.18],'amphitheater-post-brace':[trim,.22],'amphitheater-bowl-column':[trim,.2]});
+    // The nave's stage arrives with its own lamplit materials.
+    if(nave)for(const name of Object.keys(roles))if(/-(stage|choir|organ)/.test(name))delete roles[name];
+    if(nave)Object.assign(roles,{'amphitheater-post':[trim,.18],'amphitheater-post-brace':[trim,.22],'amphitheater-bowl-column':[trim,.2]});
     const materials=new Map();
     g.traverse(o=>{
       const role=roles[o.name];if(!role)return;
@@ -251,7 +259,10 @@ export function buildAmphitheater(obb,spec={},ground=null) {
     soffitMaterial.side=THREE.BackSide;
     add(new THREE.Mesh(canopy.geometry,soffitMaterial),'amphitheater-soffit');
     const downlights=[];
-    for(let i=0;i<5;i++)for(const z of [-half*.62,0,half*.62])
+    // The nave's lamps are recessed in its sloping ceiling.
+    if(nave)for(let i=0;i<7;i++)for(const z of [-13,-7.5,-2.6,2.6,7.5,13])
+      downlights.push([start+5+i*(L.naveX-start-8)/6,ceilingAt(z)-.16,z]);
+    else for(let i=0;i<5;i++)for(const z of [-half*.62,0,half*.62])
       downlights.push([start+10+i*(front-start-20)/4,eave-.38,z]);
     add(fixtures(downlights,new THREE.CylinderGeometry(.16,.18,.09,10),bulbMaterial,'amphitheater-downlights'));
   }

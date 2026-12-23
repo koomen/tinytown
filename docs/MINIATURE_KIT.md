@@ -310,7 +310,8 @@ a low skirt roof: `height` is the skirt eave, `skirtRise` the skirt's climb to
 the nave, `gableRise` the nave's own rise, `gableColor` its boarded end wall.
 `audienceChamferSpan` and `rearWingChamferSpan` clip the corners across the span
 (`audienceChamfer` and `rearWingChamfer` clip along the axis);
-`concourseWidth` is the brick walk behind the last row.
+`concourseWidth` is the brick walk behind the last row. A nave also gets the
+full stage: bowed oak platform, faceted choir loft and three bays of organ pipes.
 Use photographs of the structure as it stands today, not a demolished
 predecessor. The long axis and stage end are evidence-driven.
 

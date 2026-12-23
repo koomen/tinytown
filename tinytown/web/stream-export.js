@@ -104,7 +104,11 @@ export function farPane(geometry) {
   const {min,max}=geometry.boundingBox,w=max.x-min.x,h=max.y-min.y;
   if(w*h<.45||max.z-min.z>.2)return null;
   if(geometry.type!=='BoxGeometry')return geometry.attributes.position.count<=40?geometry:null;
-  return new THREE.PlaneGeometry(w,h).translate((min.x+max.x)/2,(min.y+max.y)/2,max.z);
+  const pane=new THREE.PlaneGeometry(w,h).translate((min.x+max.x)/2,(min.y+max.y)/2,max.z);
+  // Keep the pane's room, so a window is lit alike near and far.
+  const from=geometry.attributes.uv,to=pane.attributes.uv,room=[from.getX(0),from.getY(0)].map(v=>Math.floor(v/2)*2);
+  for(let i=0;i<to.count;i++)to.setXY(i,.002+.996*to.getX(i)+room[0],.002+.996*to.getY(i)+room[1]);
+  return pane;
 }
 export function farColumn(geometry) {
   geometry.computeBoundingBox();

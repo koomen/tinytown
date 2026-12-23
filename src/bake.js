@@ -104,6 +104,8 @@ class Batch {
       // Pack a stable per-pane ID into the unused integer part of U. This
       // survives merging without another attribute buffer or material.
       const paneId = 1 + Math.floor((Math.sin(e[12]*12.9898 + e[13]*37.719 + e[14]*78.233)*43758.5453 % 1 + 1) % 1 * 4096);
+      // Panes of buildings already carry their room (night-rooms.js).
+      const own = uv && s.geo.attributes.uv && usesPaneUV(this.material.userData.surface) && s.geo.attributes.uv.getX(s.start) < 2;
       nm.getNormalMatrix(s.matrix);
       const m = nm.elements;
       const tr = s.tint ? s.tint[0] : 1, tg = s.tint ? s.tint[1] : 1, tb = s.tint ? s.tint[2] : 1;
@@ -113,7 +115,7 @@ class Batch {
         const px = e[0] * x + e[4] * y + e[8] * z + e[12], py = e[1] * x + e[5] * y + e[9] * z + e[13], pz = e[2] * x + e[6] * y + e[10] * z + e[14];
         pos[o] = px; pos[o + 1] = py; pos[o + 2] = pz;
         if (uv && s.geo.attributes.uv) {
-          uv[(vo+i)*2] = s.geo.attributes.uv.getX(si) + (usesPaneUV(this.material.userData.surface) ? paneId*2 : 0);
+          uv[(vo+i)*2] = s.geo.attributes.uv.getX(si) + (own ? paneId*2 : 0);
           uv[(vo+i)*2+1] = s.geo.attributes.uv.getY(si);
         }
         if (px < minX) minX = px; if (px > maxX) maxX = px;

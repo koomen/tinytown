@@ -40,6 +40,7 @@ import { shiftLandmark } from './landmark-frame.js';
 import { buildRailways } from './railways.js';
 import { buildLandscapeTree, treeSpacing } from './vegetation.js';
 import { smoothWatercourse } from './watercourse.js';
+import { lightRooms } from './night-rooms.js';
 import { createDioramaOutline, clipDioramaObject, applyDioramaOutline } from './diorama-outline.js';
 export { WALL_COLORS, ROOF_COLORS };
 
@@ -1696,6 +1697,7 @@ export async function generateSite(site, seed = 'site', opts = {}) {
     // independent, so one model's extra windows don't shift later vegetation.
     const buildingRng = site.seed !== undefined ? makeRng(`${seed}:building:${b.id}`) : rng;
     const model = buildBuilding(buildingRng, b, b.base, smokes, hasFoundation ? foundationTop - b.base : -1.2);
+    lightRooms(model, b);
     if (b.style.nightWindows === 'all') model.traverse(o => {
       if (!o.material) return;
       // Replace shared glass with a cached variant; neighbouring buildings

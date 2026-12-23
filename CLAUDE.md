@@ -142,7 +142,7 @@ bundled, so the OS does not matter); the gzip bytes follow Node's bundled zlib. 
 baked streams need `./town bake avon-extended` first (`streaming`,
 `streaming-startup`, `streaming-regions`, `regional-streaming`,
 `streaming-zoom`, `firehouse-lod`, `camera-depth`, `viewer-cache`) or
-`./town bake chautauqua` (`chautauqua-streaming`). The default `viewer` suite
+`./town bake chautauqua` (`chautauqua-streaming`, `detail-reveal`). The default `viewer` suite
 needs no bake.
 
 ## Deploy checklist

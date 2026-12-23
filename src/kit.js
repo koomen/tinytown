@@ -264,6 +264,7 @@ export function buildChimney(rng, roofH, H, x, z) {
       new THREE.SphereGeometry(0.22, 8, 6),
       new THREE.MeshStandardMaterial({ color: P.smoke, emissive: P.smoke, emissiveIntensity: 0.6, roughness: 1, transparent: true, opacity: 0.4, depthWrite: false })
     );
+    m.material.userData.nightEmission = {day: 0.08, night: 0.02}; // smoke, not a lamp
     m.castShadow = false;
     m.receiveShadow = false;
     m.position.set(x, H + ch - 0.4, z);

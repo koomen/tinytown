@@ -243,6 +243,7 @@ function garageDoorEl(spec) {
       g.add(box(lw + 0.08, lh + 0.08, 0.03, sur, lx, ly, -0.095));
       const gl = new THREE.Mesh(new THREE.BoxGeometry(lw, lh, 0.03), glowMat);
       gl.position.set(lx, ly, -0.11);
+      gl.userData.unlit = true; // nobody leaves the garage light on
       g.add(gl);
     }
   }

@@ -28,6 +28,7 @@ import { renderQuality } from './quality.js';
 import { installContextRecovery } from './context-recovery.js';
 import { createLighting, DAY, NIGHT_SCENE } from './lighting.js';
 import { applyLook, LOOK } from './look.js';
+import { createCrossfade } from './crossfade.js';
 
 const T0 = performance.now(); // module start (after imports resolved)
 const timing = { moduleStart: Math.round(T0) };
@@ -56,6 +57,8 @@ renderer.shadowMap.autoUpdate = false;
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.toneMappingExposure = DAY.exposure;
 container.appendChild(renderer.domElement);
+const crossfade = createCrossfade(renderer.domElement);
+window.addEventListener('resize', () => crossfade.clear());
 
 const scene = new THREE.Scene();
 
@@ -653,6 +656,7 @@ const resolution = quality.adaptive ? adaptiveResolution({ pixelRatio, apply(rat
   composer.setPixelRatio(ratio);
 } }) : null;
 let animationTime = 0, startupFinished = false;
+const renderedView = new THREE.Matrix4();
 function render(dt = 0, pace = null) {
   if (graphicsLost) return;
   if (pace && startupFinished) resolution?.frame(pace.elapsed, pace.moving);
@@ -685,6 +689,10 @@ function render(dt = 0, pace = null) {
   vignette.uniforms.time.value = animationTime % 60;
   LOOK.time.value = animationTime % 3600;
   composer.render();
+  crossfade.rendered(!renderedView.equals(camera.matrixWorldInverse));
+  renderedView.copy(camera.matrixWorldInverse);
+  // Newly loaded scenery joins after this picture, which dissolves into the next.
+  if (streaming?.revealReady) { crossfade.capture(); streaming.reveal(); }
 }
 // Draw the base immediately and repaint as opening regions arrive, so the
 // miniature takes shape behind the progress panel during preparation.
