@@ -26,7 +26,7 @@ import { GRAIN } from './kit.js';
 import { params, siteName, siteRequest, streamEnabled, streamDirectory } from './site-data.js';
 import { renderQuality } from './quality.js';
 import { installContextRecovery } from './context-recovery.js';
-import { createLighting, DAY, NIGHT_SCENE } from './lighting.js';
+import { createLighting, DAY, NIGHT, NIGHT_SCENE } from './lighting.js';
 import { applyLook, LOOK } from './look.js';
 import { createCrossfade, createMotionSense } from './crossfade.js';
 
@@ -660,7 +660,7 @@ const resolution = quality.adaptive ? adaptiveResolution({ pixelRatio, apply(rat
   renderer.setPixelRatio(ratio);
   composer.setPixelRatio(ratio);
 } }) : null;
-let animationTime = 0, startupFinished = false;
+let animationTime = 0, startupFinished = false, soundscape = null;
 function render(dt = 0, pace = null) {
   if (graphicsLost) return;
   if (pace && startupFinished) resolution?.frame(pace.elapsed, pace.moving);
@@ -694,6 +694,7 @@ function render(dt = 0, pace = null) {
   animateSmoke(dt, animationTime);
   vignette.uniforms.time.value = animationTime % 60;
   LOOK.time.value = animationTime % 3600;
+  soundscape?.look(camera, controls.target);
   composer.render();
   crossfade.rendered(motion.frame(camera, dist));
   // Newly loaded scenery joins after this picture. At rest it arrives together
@@ -728,5 +729,14 @@ progress(1);
 startupFinished = true;
 loadingDone();
 
+// A place with recordings of its own (data/<site>/sounds) says so in its
+// document; nothing is fetched for them until the visitor turns sound on.
+const soundRevision = document.querySelector('meta[name="town-sounds"]')?.content;
+if (soundRevision) import('./soundscape.js').then(({ createSoundscape }) => {
+  soundscape = createSoundscape({ directory: `./data/${encodeURIComponent(siteName)}/sounds`, revision: soundRevision,
+    button: document.getElementById('sound-toggle'), groundHeight: groundAt, night: () => NIGHT.value, limit: quality.memoryOptimized ? 8 : 14 });
+  soundscape.look(camera, controls.target);
+}, error => console.warn('Sound unavailable:', error.message));
+
 // Handy for poking at the scene from the console
-window.__town = { scene, camera, motion, renderer, composer, controls, sun, hemi, gtao, bokeh, bloom, vignette, lighting, look: LOOK, grain: GRAIN, quality, get pixelRatio() { return renderer.getPixelRatio(); }, renderLoop, build, frameCamera, lookAtBuilding, get siteData() { return siteData; }, get street() { return street; }, get streaming() { return streaming; }, timing };
+window.__town = { scene, camera, motion, renderer, composer, controls, sun, hemi, gtao, bokeh, bloom, vignette, lighting, look: LOOK, grain: GRAIN, quality, get pixelRatio() { return renderer.getPixelRatio(); }, renderLoop, build, frameCamera, lookAtBuilding, get siteData() { return siteData; }, get street() { return street; }, get streaming() { return streaming; }, get soundscape() { return soundscape; }, timing };

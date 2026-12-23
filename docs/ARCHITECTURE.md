@@ -136,6 +136,7 @@ data/<site>/
   surfaces.json  surfaces-<hash>.bin.gz      baked terrain and pavement (gitignored build output)
   stream/manifest.json  stream/<chunk>-<hash>.bin.gz   baked geometry chunks (gitignored build output)
   textures/                curated images referenced from blueprints
+  sounds/                  optional: sounds.json (clips, places, credits) and its mp3 clips
   frame_review.json        ids whose footprint frame drifted under an accepted blueprint (written by build)
   buildings/<id>/          everything about one structure
     brief.md  footprint.png   human-readable brief for the author (footprint, faces, context) and its card
@@ -230,6 +231,7 @@ class SitePaths:
     request, osm, elevation, satellite, satellite_meta, sv_index, composition: Path   # under source/
     def extra_source(self, name) -> Path       # source/<name>-osm.json
     overrides: Path; scene: Path; surfaces_index: Path; stream: Path; stream_manifest: Path; textures: Path
+    sounds: Path; sounds_index: Path           # optional: sounds/, sounds/sounds.json
     def surfaces(self, digest) -> Path         # surfaces-<digest>.bin.gz
     buildings: Path
     def building(self, bid) -> BuildingPaths

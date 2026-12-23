@@ -110,6 +110,56 @@ export function japaneseMaple(core, fine, rng, x, y, z, r, h) {
   }
 }
 
+// A mature weeping cherry or beech: a crooked trunk, limbs that arch out in
+// tiers, and leafy curtains hanging from every limb almost to the ground.
+// `clear(x, z)` keeps the crown off whatever it stands against, as [x, z].
+export function weepingTree(core, fine, rng, x, y, z, { h = 9, r = 3.3, clear = (a, b) => [a, b], greens = ['#4f7440', '#5b8248', '#456839', '#678f4e'] } = {}) {
+  const bark = '#5f5044', shade = new THREE.Color(greens[2]).multiplyScalar(.85);
+  const limb = (points, thick) => {
+    for (let i = 1; i < points.length; i++) {
+      const [p, q] = [points[i - 1], points[i]], axis = q.clone().sub(p), k = thick * (1 - .62 * (i - 1) / (points.length - 1)), tip = thick * (1 - .62 * i / (points.length - 1));
+      core.add(new THREE.CylinderGeometry(tip, k, axis.length() * 1.06, 6, 1, true), bark, new THREE.Matrix4().compose(p.clone().add(q).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), axis.normalize()), V(1, 1, 1)), rng);
+    }
+  };
+  const lean = rng.range(0, TAU), trunk = t => V(x + Math.cos(lean) * .32 * Math.sin(t * 4.2), y + t * h * .86, z + Math.sin(lean) * .32 * Math.sin(t * 3.1));
+  limb([0, .16, .32, .48, .64, .8, 1].map((t, i) => i ? trunk(t) : trunk(0).setY(y - .3)), .25);
+  // One curtain: a hanging, tapering mass with leaves lapped down its outside.
+  const curtain = (px, py, pz, drop, w) => {
+    const cx = px, cz = pz, a = Math.atan2(cz - z, cx - x), turn = rng.range(0, TAU), rows = Math.max(4, Math.round(drop / .5));
+    const wide = t => w * (t < .16 ? .55 + 2.8 * t : 1 - .62 * Math.pow((t - .16) / .84, 1.4)), sway = rng.range(-.12, .12), sides = 9;
+    const tip = clear(cx, cz), verts = [tip[0], py + w * .4, tip[1]], faces = [], id = (k, i) => 1 + k * sides + i % sides;
+    for (let k = 0; k <= rows; k++) for (let i = 0; i < sides; i++) {
+      const t = k / rows, b = turn + i * TAU / sides, d = wide(t) * (.86 + .12 * Math.sin(i * 2.1 + k * 1.3) + rng.range(-.05, .05)), [qx, qz] = clear(cx + Math.cos(b) * d + sway * t, cz + Math.sin(b) * d);
+      verts.push(qx, py - t * drop + .12 * Math.sin(i * 3.1 + turn) * (.4 + t), qz);
+      if (!k) faces.push(0, id(0, i + 1), id(0, i)); else faces.push(id(k - 1, i), id(k - 1, i + 1), id(k, i + 1), id(k - 1, i), id(k, i + 1), id(k, i));
+    }
+    const mass = new THREE.BufferGeometry(); mass.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3)); mass.setIndex(faces); mass.computeVertexNormals();
+    core.add(mass, shade, undefined, rng);
+    for (let i = 0; i < 26 * w; i++) {   // leaves lying over the shoulder of the bough
+      const b = rng.range(0, TAU), q = Math.sqrt(rng.range(0, 1)), [lx, lz] = clear(cx + Math.cos(b) * q * w * .7, cz + Math.sin(b) * q * w * .7), k = rng.range(.1, .15);
+      fine.add(leaf, rng.pick(greens), at(lx, py + w * .4 * (1 - q * q) + .03, lz, k, k * .3, k * .55, -b, 0, -.5 * q), rng, true);
+    }
+    // Strands: narrow leaves in pairs down a cord, longer than the mass behind.
+    for (let i = 0, n = Math.round(12 + w * 18); i < n; i++) {
+      const b = a + rng.range(-2.6, 2.6), long = drop * rng.range(.72, 1.16), color = rng.pick(greens), c = Math.cos(b), s = Math.sin(b);
+      for (let d = rng.range(0, .2); d < long; d += .19) {
+        const t = d / drop, out = wide(Math.min(1, t)) * 1.04 + .03, side = (Math.round(d / .19) % 2 ? 1 : -1) * .06, l = rng.range(.19, .27), k = .062;
+        const [lx, lz] = clear(cx + c * out - s * side + sway * t, cz + s * out + c * side), ly = py - d;
+        const p = (u, v, o) => V(lx - s * u + c * o, ly + v, lz + c * u + s * o);
+        quad(fine, p(0, .03, 0), p(k, -l * .45, .035), p(side * .9, -l, .05), p(-k, -l * .45, .035), color, rng);
+      }
+    }
+  };
+  // Tiers from the lowest, widest boughs up to the leader.
+  for (const [at0, reach, rise, n, phase] of [[.4, 1, .1, 9, 0], [.6, .82, .13, 8, .5], [.8, .54, .1, 5, .2]]) for (let i = 0; i < n; i++) {
+    const a = lean + (i + phase + rng.range(-.2, .2)) * TAU / n, start = trunk(at0 * rng.range(.94, 1.06)), R = r * reach * rng.range(.86, 1.08), up = h * rise * rng.range(.8, 1.25);
+    const along = t => { const q = [start.x + Math.cos(a) * R * t, start.z + Math.sin(a) * R * t]; return V(q[0], start.y + up * Math.sin(Math.min(1, t * 1.25) * Math.PI * .62), q[1]); };
+    limb([0, .22, .45, .7, 1].map(t => { const p = along(t); return V(clear(p.x, p.z)[0], p.y, clear(p.x, p.z)[1]); }), .11 * (1.25 - at0 * .5));
+    for (const t of [.5, .98]) { const p = along(t), floor = y + rng.range(.7, 1.9) + (1 - t) * 1.6; curtain(p.x, p.y + .08, p.z, Math.min(p.y - floor, h * .52), r * (t > .7 ? .25 : .3) * rng.range(.85, 1.15)); }
+  }
+  const crown = trunk(1); curtain(crown.x, crown.y + h * .1, crown.z, h * .4, r * .3);
+}
+
 // Arching fronds, drawn from above and below.
 export function fern(b, rng, x, y, z, r) {
   const fronds = rng.int(7, 9), turn = rng.range(0, TAU);

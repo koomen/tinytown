@@ -37,6 +37,7 @@ HEADERS = '_headers'
 SURFACE_FILE = re.compile(r'surfaces-[0-9a-f]+\.bin\.gz')
 STREAM_FILE = re.compile(r'(?:base(?:-part-\d+)?|(?:detail|region)--?\d+_-?\d+(?:q[0-3]+)?)-[0-9a-f]+\.bin\.gz')
 TEXTURE = re.compile(rf'data/{SITE_NAME.pattern}/textures/[^/]+')
+SOUND_FILE = re.compile(r'[a-z0-9][a-z0-9-]*\.mp3')
 DEFAULT_PORT = 8734
 
 
@@ -48,6 +49,31 @@ def site_asset(site, name, root=ROOT):
         if path.is_file():
             return path
     return None
+
+
+def sound_files(paths):
+    """A site's sound index and the clips it names; empty for a silent site."""
+    if not paths.sounds_index.is_file():
+        return []
+    names = sorted(clip['file'] for clip in json.loads(paths.sounds_index.read_text())['clips'].values())
+    for name in names:
+        if not SOUND_FILE.fullmatch(name):
+            raise ValueError('Invalid sound clip name: ' + name)
+    return [paths.sounds_index, *(paths.sounds / name for name in names)]
+
+
+def sound_revision(paths):
+    """Digest of the sounds, or None. It versions their URLs, so they can be cached for good."""
+    files = sound_files(paths)
+    digest = hashlib.sha256()
+    for path in files:
+        digest.update(path.name.encode() + hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()[:12] if files else None
+
+
+def _sound_tag(paths):
+    revision = sound_revision(paths)
+    return f'\n  <meta name="town-sounds" content="{revision}" />' if revision else ''
 
 
 def _origin(domain):
@@ -78,7 +104,7 @@ def render_document(site, root=ROOT, *, domain=None, page_path='/', asset_prefix
     esc = partial(html_escape.escape, quote=True)
     title, description = esc(settings['title']), esc(settings['description'])
     document = re.sub(r'<title>.*?</title>', lambda _: f'<title>{title}</title>', document)
-    document = document.replace('<head>', f'<head>\n  <meta name="town-site" content="{site}" />')
+    document = document.replace('<head>', f'<head>\n  <meta name="town-site" content="{site}" />' + _sound_tag(paths))
     # Replace the viewer's default social metadata. Absolute canonical URLs
     # are emitted only when a deployment domain is configured.
     document = re.sub(r'^.*<(?:meta (?:name="(?:description|twitter:[^"]+)"|property="og:[^"]+")|link rel="canonical")[^>]*>\s*\n',
@@ -183,7 +209,7 @@ def preview_document(url, root=ROOT, target=None):
                 raise ValueError('Invalid authoring site name')
             if site in table.values():
                 return route_document(site, root, target, fixed_site=False)
-            return versioned_html(root)[1].replace('<head>', '<head>\n  <base href="/" />', 1)
+            return versioned_html(root)[1].replace('<head>', '<head>\n  <base href="/" />' + _sound_tag(SitePaths(site, root)), 1)
     site = table.get(path)
     return route_document(site, root, target) if site else None
 
@@ -218,7 +244,7 @@ def runtime_images(value):
 
 
 def copy_scene(root, destination, site):
-    """Copy one site's runtime files: scene, baked surfaces, stream chunks, textures."""
+    """Copy one site's runtime files: scene, baked surfaces, stream chunks, sounds, textures."""
     paths = SitePaths(site, root)
     scene_bytes = paths.scene.read_bytes()
     scene = json.loads(scene_bytes)
@@ -244,6 +270,8 @@ def copy_scene(root, destination, site):
         if not STREAM_FILE.fullmatch(record['file']):
             raise ValueError('Invalid stream payload name')
         copy_file(root, destination, paths.relative(paths.stream / record['file']), record)
+    for path in sound_files(paths):
+        copy_file(root, destination, paths.relative(path))
     for image in set(runtime_images(scene)):
         url = urlsplit(image)
         if url.scheme in ('https', 'http', 'data'):

@@ -8,6 +8,8 @@ import {assembler,archPath,rectPath,outline,both,glassOf} from './assembly.js';
 import {lettering} from './lettering.js';
 import {surfaceMaterial} from './materials.js';
 import {makeRng} from './rng.js';
+import {batch} from './batch.js';
+import {weepingTree} from './garden-planting.js';
 
 const C={wall:'#dedbd0',trim:'#ebe7dc',shade:'#cbc7ba',relief:'#d3cfc3',rose:'#b9807c',door:'#46352b',bronze:'#4c5a4e',step:'#a9a698',lattice:'#6d6c66'};
 const SKIN=mat(0xe9e5da);
@@ -38,20 +40,6 @@ function relief(kit,x,y,w,h,poses) {
   });
 }
 
-// A weeping cherry: a short leaning trunk and long switches hung from a dome.
-export function weepingTree(k,rng,x,z,h=6.2,r=2.3) {
-  const bark='#5d4c3f',greens=['#6f8f4b','#5f8143','#83a058'],hung=greens.map(()=>[]),top=h*.8;
-  k.rod([x,-.3,z],[x+.14,h*.46,z],.17,bark,'tree-trunk',7,true);k.rod([x+.14,h*.44,z],[x,top,z],.12,bark,'tree-trunk',6);
-  for(let i=0;i<6;i++){const a=i*Math.PI/3+.3;k.rod([x+.06,h*.6,z],[x+Math.cos(a)*r*.62,top+.1,z+Math.sin(a)*r*.62],.05,bark,'tree-bough',4);}
-  const put=(g,i,...at)=>{g.deleteAttribute('uv');g.translate(...at);hung[i].push(g.index?g.toNonIndexed():g);};
-  for(let i=0;i<16;i++){const a=rng.range(0,6.28),d=r*rng.range(.1,.7),s=rng.range(.34,.6);put(new THREE.SphereGeometry(s,7,5).scale(1.2,.75,1.2),i%3,x+Math.cos(a)*d,top+.45*(1-d/r),z+Math.sin(a)*d);}
-  for(let i=0;i<120;i++) {
-    const a=rng.range(0,6.28),t=Math.sqrt(rng.range(.12,1)),d=r*t,y=top+.5*(1-t*t),L=rng.range(.5,.92)*(y-.5)*(.45+.55*t),w=rng.range(.07,.13);
-    put(new THREE.ConeGeometry(w,L,4,1,true).rotateX(Math.PI).scale(1.5,1,.8).rotateY(a),i%3,x+Math.cos(a)*d*(1+.06*L),y-L/2,z+Math.sin(a)*d*(1+.06*L));
-  }
-  hung.forEach((g,i)=>k.add(mergeGeometries(g),greens[i],'tree-switches',true));
-}
-
 // From the street: broad low steps between splayed kerbs, a brick terrace,
 // four more steps, then a brick landing with paths off to either side.
 function forecourt(k,spec,{frontU,floorH:F,flight}) {
@@ -62,7 +50,7 @@ function forecourt(k,spec,{frontU,floorH:F,flight}) {
   const rect=(w,z0,z1)=>[[-w,z0],[w,z0],[w,z1],[-w,z1]];
   slab(rect(half+.6,.1,a),0,.7,brick,'landing');
   k.block(half*2+1.2,.1,.36,stone,0,-.035,a-.16,'landing-nosing');
-  k.steps(0,half*2-.6,a,b,0,T,C.step,'terrace-step',{base:T-.5});
+  k.steps(0,half*2-.6,a,b,0,T,C.step,'terrace-step',{base:T-.5,onto:true});
   // The terrace widens toward the street in a quarter curve.
   const side=s=>Array.from({length:9},(_,i)=>{const t=i/8,q=c-2.6+2.6*t;return [s*(half-.3+(mouth-half+.3)*(1-Math.cos(t*Math.PI/2))),q];});
   const edge=s=>[[s*(half-.3),a+.02],...side(s)];
@@ -77,7 +65,11 @@ function forecourt(k,spec,{frontU,floorH:F,flight}) {
     const rng=makeRng('norton-planter'+s);
     for(let i=0;i<14;i++)k.add(new THREE.IcosahedronGeometry(rng.range(.1,.19),0).translate(s*(half-.05)+rng.range(-.36,.36),.8+rng.range(0,.16),a-.75+rng.range(-.36,.36)),rng.pick(['#5f8b40','#4f7a3d','#d9688f','#f2ede2']),'forecourt-planter-plants');
     const x=s*(half-.95),q=b+2.1;k.block(.7,.95,.7,'#8b7a62',x,T+.48,q,'forecourt-bin');for(let i=0;i<5;i++)for(const o of [-.36,.36])k.block(.1,.95,.03,'#75664f',x-.28+i*.14,T+.48,q+o,'forecourt-bin-slat');k.block(.5,.1,.5,'#33363a',x,T+1,q,'forecourt-bin-lid');
-    weepingTree(k,makeRng('norton-weeping'+s),s*(half+2.1),2.7);
+    // A tall weeping tree before each end tower, its crown drawn in on the sides
+    // toward the wall and the torchère.
+    const leaves=batch(),crown=batch(),X=12.1,Z=1.5;
+    weepingTree(crown,leaves,makeRng('norton-weeping'+s),s*X,-.1,Z,{h:9.4,r:3.3,clear:(x,z)=>{const u=s*x-X,v=z-Z;return [s*(X+(u<0?u*.42:u)),Z+(v<0?v*.3:v)];}});
+    k.parent.add(crown.mesh('norton-weeping-tree'),leaves.mesh('norton-weeping-leaves',false));
     // Rails: a pair on each flight.
     const rail=(x,z0,y0,z1,y1)=>{k.rod([x,y0+.9,z0],[x,y1+.9,z1],.03,'#2f3231','forecourt-rail',5);for(const [q,y] of [[z0,y0],[z1,y1]])k.rod([x,y-.1,q],[x,y+.9,q],.03,'#2f3231','forecourt-rail',5);};
     rail(s*3.6,flight[0]+.25,F,flight[1]+.1,0);rail(s*3.6,a,0,b+.15,T);
@@ -92,9 +84,9 @@ export function buildNortonHall(spec) {
   const pitch=spec.archPitch??2.95,open=spec.archWidth??1.95,crown=5.45,xs=[-2,-1,0,1,2].map(i=>i*pitch);
 
   // Pierced centre, then the porch behind it: floor, rose walls, warm ceiling.
-  const face=outline(-cw/2,base,cw/2,height);for(const x of xs)face.holes.push(archPath(x,F,open,crown));
+  const face=outline(-cw/2,base,cw/2,height);for(const x of xs)face.holes.push(archPath(x,F-.08,open,crown+.08)); // sills stay under the porch floor
   k.plate(face,.8,plane,C.wall,'arcade',true,14);
-  k.block(cw,.3,recess+.8,C.step,0,F-.15,plane-.4-recess/2,'porch-floor',true);
+  k.block(cw,.3,recess+.9,C.step,0,F-.15,plane-.35-recess/2,'porch-floor',true); // its nosing stands proud of the piers
   const rose=nightMat(C.rose,'#ff8f5a',.5),back=plane-.8-recess;
   k.block(cw,height-F,.3,C.wall,0,F+(height-F)/2,back-.15,'porch-back',true);
   k.block(cw,6.3,.05,rose,0,F+3.15,back+.03,'porch-back-paint',true);
@@ -175,7 +167,7 @@ export function buildNortonHall(spec) {
 
   // Porch steps, and the forecourt they land on.
   if(spec.forecourt) {
-    const flight=[plane+.12,2.95];k.steps(0,cw-.2,flight[0],flight[1],F,0,C.step,'porch-step',{base:-.6});
+    const flight=[plane+.12,2.95];k.steps(0,cw-.2,flight[0],flight[1],F,0,C.step,'porch-step',{base:-.6,onto:true});
     forecourt(k,spec.forecourt,{frontU:spec.frontU,floorH:F,flight});
   }
 

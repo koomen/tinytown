@@ -56,7 +56,7 @@ For each target it:
    and for each site copies `data/<site>/site.json`, `surfaces.json` and its
    `surfaces-<hash>.bin.gz`, `stream/manifest.json` and every chunk it lists
    (each verified against the manifest's sha256 and size), and only the
-   textures the scene references. A scoped site must match its
+   textures the scene references, plus the clips `sounds/sounds.json` names. A scoped site must match its
    `sites/<site>/scope.json` exactly and have no unauthored structure.
 3. Publishes icons and `social-preview.jpg`: the root site's own (or the repo
    root fallbacks) at the dist root, other sites' under `sites/<site>/`.
@@ -78,15 +78,18 @@ never needed to deploy.
 /data/:site/surfaces.json          no-cache
 /data/:site/stream/*.bin.gz        public, max-age=31536000, immutable
 /data/:site/stream/manifest.json   no-cache
+/data/:site/sounds/*               public, max-age=31536000, immutable
 ```
 
 Fingerprinted binaries are immutable; documents and manifests revalidate.
+Sounds are fetched with `?v=<digest of the sounds>`, which the route document
+carries in `<meta name="town-sounds">`.
 Viewer modules carry a `?v=<hash of src/>` stamp in the import map (written by
 `town bake --viewer`) so a cached pre-update `main.js` can never consume a newer
 manifest. When you add a route, add its `no-cache` line here.
 
 Only the staged `dist/<target>` directory is uploaded, and `town stage`
-copies runtime files alone (viewer, scenes, surfaces, streams, textures,
+copies runtime files alone (viewer, scenes, surfaces, streams, sounds, textures,
 icons). Nothing under `data/*/source`, `data/*/buildings`, or `overrides.json`
 ever reaches Cloudflare.
 

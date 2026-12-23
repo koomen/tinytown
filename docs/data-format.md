@@ -23,6 +23,7 @@ building formats are in [STYLE_SCHEMA.md](STYLE_SCHEMA.md) and
 | `surfaces.json`, `surfaces-<hash>.bin.gz` | `town bake`, `town stage` | **Gitignored** build output; Cloudflare bakes it on deploy. Baked terrain and pavement. The index records `inputSha256` (of `site.json`), `sourceSha256` (of `src/*.js` + the precompute page), `compressedSha256`, byte counts and the build profile. Only one `surfaces-*.bin.gz` is kept per site. |
 | `stream/manifest.json`, `stream/<chunk>-<hash>.bin.gz` | `town bake`, `town stage` | **Gitignored** build output, like surfaces. Camera-sector geometry: `base[-part-N]`, `detail-<x>_<z>` tiles and, for large maps, `region-<x>_<z>` chunks. The manifest records `inputSha256`, `sourceSha256`, per-file sha256 and sizes; `town stage` verifies every file against it. |
 | `textures/` | you | Curated images referenced from blueprints (`signs[].image`, murals). Paths in blueprints are repository-relative (`data/avon-extended/textures/…`). Only referenced textures are deployed. |
+| `sounds/sounds.json`, `sounds/*.mp3` | you | Optional recordings and where on the map each is heard (below). Their presence adds the viewer's sound toggle. |
 | `buildings/<id>/` | stages 3–6 | Everything about one structure (below). |
 | `frame_review.json` | `town build` | Ids whose footprint frame changed since their blueprint was accepted; `town plan` lists them as `review-frame`. |
 
@@ -54,6 +55,31 @@ Hand edits to styles, roads, extras, areas and landmarks are normal. Blueprints
 should arrive through `town accept` so `blueprint_frames` and
 `miniature_review` stay consistent; see [fixing.md](fixing.md) for the manual
 repair loop.
+
+### `sounds/sounds.json`
+
+```json
+{"credits": [{"id": "616969", "title": "…", "author": "…", "url": "https://freesound.org/s/616969/", "licence": "CC0 1.0"}],
+ "clips": {"robin-1": {"file": "robin-1.mp3", "loop": [0.25, 26.25], "credits": ["616969"]}},
+ "gain": 12,
+ "roof": {"at": [132.2, 115.5], "radius": 34, "edge": 16, "gain": -4, "cutoff": 1500},
+ "voices": [{"name": "robins", "clip": ["robin-1", "robin-2"], "when": "day", "level": -7, "ref": 15, "at": [[-75.2, 43.1, 6.2]]}]}
+```
+
+- `clips`: mono mp3 (32 kHz is enough). `loop` is `[start, end]` in seconds;
+  keep a quarter second of the wrapped recording outside each end, because mp3
+  decoders shift the start. A clip without `loop` plays once.
+- `voices[].at`: `[x, z, metres above the ground]`, one voice per place;
+  `absolute: true` makes the third number a scene height. A list of clips is
+  dealt out in turn.
+- `level` is the gain in dB within `ref` metres; beyond it the sound falls off
+  as `(ref / distance) ^ rolloff` (default 1). `gain` raises the whole mix.
+- `when`: `day`, `night` or `both`. `every` and `first` ring a clip once every
+  so many seconds. `orbit: {r, period, rise}` circles birds round their place.
+- `sync: true` keeps voices recorded together in step. `roof: true` puts a voice
+  under the document's `roof`, which muffles it for a listener outside.
+
+Use recordings whose licence allows republishing, and credit every one.
 
 ### `buildings/<id>/`
 
@@ -112,4 +138,4 @@ Code in this repository is MIT licensed (see `LICENSE`). The derived data
 under the Open Database License (ODbL) 1.0 with that attribution. Elevation
 comes from the USGS 3D Elevation Program (public domain). Imagery from Esri,
 Google Street View and the web is used locally as reference only and is never
-committed or deployed.
+committed or deployed. Recordings in `data/*/sounds/` are CC0; `sounds.json` names each author and source.

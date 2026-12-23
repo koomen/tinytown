@@ -254,7 +254,10 @@ plus its shop wing).
   rail with thin balusters that leaves a gap in front of the steps. `range`
   spans face fractions (`[0, 1]` = full width) instead of `at` + `w`; `d` is
   the depth outward. `steps: n` are centred on `stepsAt`, defaulting to the
-  first door of that face inside the porch (else the porch centre). Doors and
+  first door of that face inside the porch (else the porch centre). They are
+  solid on a grounded porch; a raised deck (`floorThickness` set, `floorH` 1.2 or
+  more) gets an open timber stair with handrails instead, doubling back at a half
+  landing above 4.5 m. Doors and
   windows behind the porch stay on the main face: give the door `y: floorH`
   so it stands on the floor. Without `style` the porch is the gabled entry box.
 

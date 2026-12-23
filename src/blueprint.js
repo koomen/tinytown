@@ -605,7 +605,24 @@ function openPorch(rng, po, fr, spec, c) {
   const sAt = po.stepsAt ?? doorF ?? fc;
   const sx = -(sAt - fc) * fr.L;                                  // the group's local +x is the face's screen LEFT (rotY maps -z to n), so mirror fractions
   const ns = po.steps ?? 0;
-  if (ns > 0) {
+  if (ns > 0 && po.floorThickness !== undefined && fh >= 1.2) {
+    // A raised deck on posts comes down by an open timber stair, not a masonry
+    // pile: treads between two stringers with a handrail either side.
+    // Anything above one storey doubles back at a half landing.
+    const w = po.stepsW ?? 1.2, flights = fh > 4.5 ? 2 : 1, rise = fh / flights, L = rise * 1.2;
+    const railColor = po.railColor ?? po.postColor ?? c.trimC;
+    const flight = (x, y, z, turn) => {
+      const stair = accessEl({ type: 'stair', construction: 'open', length: L, height: rise, w, color: po.floorColor, railColor });
+      stair.name = 'porch-open-stair'; stair.rotation.y = turn; stair.position.set(x, y, z); g.add(stair);
+    };
+    flight(sx, fh - rise, -pd - L - 0.03, Math.PI);                  // climbs back to the deck
+    if (flights > 1) {
+      const side = sx > 0 ? -1 : 1, x = sx + side * (w + 0.15), out = -pd - L - 0.05;
+      flight(x, 0, out + L, 0);
+      const landing = stairLanding({ w: 2 * w + 0.15, length: w, height: rise, color: po.floorColor ?? '#7a746c', railColor, railSides: ['back', 'left', 'right'] });
+      landing.name = 'porch-stair-landing'; landing.position.set((sx + x) / 2, 0, out - w / 2 - 0.02); g.add(landing);
+    }
+  } else if (ns > 0) {
     const sh = fh / (ns + 1), sw = po.stepsW ?? 1.6;
     for (let i = 0; i < ns; i++) {
       const top = fh - (i + 1) * sh, dep = 0.34 * (i + 1);

@@ -62,15 +62,27 @@ export function soil(ring, height, lift, color) {
   // A low planted mound: soil rises from the lawn edge to `lift` a little way in.
   const cx = ring.reduce((s, p) => s + p[0], 0) / ring.length, cz = ring.reduce((s, p) => s + p[1], 0) / ring.length;
   const b = batch(), V = (x, z, y) => new THREE.Vector3(x, height(x, z) + y, z), ccw = signedArea(ring) > 0;
+  // An edge over uneven ground is halved until it follows the lawn, which would
+  // otherwise show through the middle of the bed.
+  const reach = (p, q) => {
+    const L = Math.hypot(p[0] - q[0], p[1] - q[1]), [a, z] = [height(p[0], p[1]), height(q[0], q[1])];
+    return L > .8 && [.25, .5, .75].some(t => Math.abs(height(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t) - a * (1 - t) - z * t) > .012) ? L : 0;
+  };
+  const put = (p, q, r) => {
+    const longest = [[p, q, r], [q, r, p], [r, p, q]].map(e => [reach(e[0], e[1]), e]).sort((a, b) => b[0] - a[0])[0];
+    if (!longest[0]) { b.triangle(V(...p), V(...q), V(...r), color); return; }
+    const [a, z, apex] = longest[1], m = a.map((v, i) => (v + z[i]) / 2);
+    put(a, m, apex); put(m, z, apex);
+  };
   ring.forEach((p, i) => {
     const q = ring[(i + 1) % ring.length], pi = [p[0] + (cx - p[0]) * .1, p[1] + (cz - p[1]) * .1], qi = [q[0] + (cx - q[0]) * .1, q[1] + (cz - q[1]) * .1];
-    const tri = (x, y, z) => ccw ? b.triangle(x, z, y, color) : b.triangle(x, y, z, color);
-    tri(V(...p, .0), V(...q, .0), V(...qi, lift)); tri(V(...p, .0), V(...qi, lift), V(...pi, lift));
+    const tri = (x, y, z) => ccw ? put(x, z, y) : put(x, y, z);
+    tri([...p, 0], [...q, 0], [...qi, lift]); tri([...p, 0], [...qi, lift], [...pi, lift]);
   });
   const inner = ring.map(p => [p[0] + (cx - p[0]) * .1, p[1] + (cz - p[1]) * .1]), index = triangulate(inner);
   for (let i = 0; i < index.length; i += 3) {
-    const t = index.slice(i, i + 3).map(k => V(...inner[k], lift)), up = new THREE.Vector3().crossVectors(t[1].clone().sub(t[0]), t[2].clone().sub(t[0])).y > 0;
-    b.triangle(t[0], up ? t[1] : t[2], up ? t[2] : t[1], color);
+    const t = index.slice(i, i + 3).map(k => [...inner[k], lift]), up = (t[1][1] - t[0][1]) * (t[2][0] - t[0][0]) > (t[1][0] - t[0][0]) * (t[2][1] - t[0][1]);
+    put(t[0], up ? t[1] : t[2], up ? t[2] : t[1]);
   }
   return b.mesh('plaza-bed-soil');
 }

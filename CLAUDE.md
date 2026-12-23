@@ -71,6 +71,7 @@ codex login                                           # `town author` with OpenA
 | `data/<site>/source/` | stage-1 inputs (`satellite.jpg` gitignored; cache in `data/.town-cache/`) |
 | `data/<site>/overrides.json` | the authored truth: `buildings`, `blueprints`, `blueprint_frames`, `miniature_review`, `roads`, `extras`, `areas`, `landmarks`, `footprints`, `authored_buildings`, `authored_roads`, `notes`, `seed`, `title` |
 | `data/<site>/site.json`, `textures/` | built scene and textures (committed, deployed) |
+| `data/<site>/sounds/` | optional clips and `sounds.json`, which places them on the map (committed, deployed) |
 | `data/<site>/surfaces*`, `stream/` | baked runtime assets (gitignored build output of `bake`/`stage`; deployed) |
 | `scripts/cloudflare-build.sh` | Workers Builds entry point (wrangler `build.command`): `npm ci`, `town stage` |
 | `data/<site>/buildings/<id>/` | per-building records; images gitignored |

@@ -95,6 +95,20 @@ never, hotels along the ground floor, chapels and halls all or nothing. The
 choice is a fixed roll on the building id. It is stored in the whole-number part
 of each pane's UV, so near, far and unbaked windows agree.
 
+### Sound
+
+A site with `data/<site>/sounds/sounds.json` gets a speaker button beside
+**Day / Night**. Sound is off until asked for, and nothing is fetched before
+then; the choice is saved in `localStorage` (`town-sound`), and a visitor who
+left it on hears it from their next click or key press, since browsers allow
+no earlier. `src/soundscape.js` gives every voice its own place through an HRTF
+panner, so headphones keep a bird in its tree as the view turns. The listener
+hovers between the camera and the ground it looks at (`earsFor`). Ten times a
+second the loudest 14 voices (8 on phones) are chosen; the rest stop, and rejoin
+later where the recording would have been. Clips load when first audible and are
+dropped after 90 seconds unused. Day and night voices cross over with the light.
+`window.__town.soundscape.playing` lists what is heard.
+
 ### Landscape
 
 Lawns, woodland floors and agricultural fields are separated, with fine

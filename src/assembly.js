@@ -56,10 +56,12 @@ const r=w/2,R=r+band,c=y+h-r,s=new THREE.Shape();
         for(const k of [.3,.66])for(let i=0;i<8;i++){const a=Math.PI*i/8,b=Math.PI*(i+1)/8;beam([x+Math.cos(a)*r*k,spring+Math.sin(a)*r*k,z+.05],[x+Math.cos(b)*r*k,spring+Math.sin(b)*r*k,z+.05],bar,frame,'window-bar',false,.04);}}
       if(sill)block(w+band*2+.16,.09,.22,frame,x,y-band-.04,z+.08,'window-sill');
     };
-    // Steps descending outward (+z) from `top` at z0 to `bottom` at z1.
-    const steps=(x,w,z0,z1,top,bottom,c,name,{base=bottom-.6,coarse=true}={})=>{
+    // Steps descending outward (+z) from `top` at z0 to `bottom` at z1. `onto`
+    // leaves the last tread to the paving the flight lands on: drawn as well, the
+    // two lie in one plane and flicker.
+    const steps=(x,w,z0,z1,top,bottom,c,name,{base=bottom-.6,coarse=true,onto=false}={})=>{
       const n=Math.max(1,Math.round((top-bottom)/.165)),run=(z1-z0)/n;
-      for(let i=0;i<n;i++){const y=top-(top-bottom)*(i+1)/n;block(w,y-base,run+.02,c,x,(y+base)/2,z0+run*(i+.5),name,coarse);}
+      for(let i=0;i<n-(onto?1:0);i++){const y=top-(top-bottom)*(i+1)/n;block(w,y-base,run+.02,c,x,(y+base)/2,z0+run*(i+.5),name,coarse);}
     };
     return {parent,add,block,soft,beam,rod,plate,facing,ring,sash,steps};
   };

@@ -123,6 +123,8 @@ class SitePaths:
     stream = property(lambda self: self.data / 'stream')
     stream_manifest = property(lambda self: self.stream / 'manifest.json')
     textures = property(lambda self: self.data / 'textures')
+    sounds = property(lambda self: self.data / 'sounds')
+    sounds_index = property(lambda self: self.sounds / 'sounds.json')
     buildings = property(lambda self: self.data / 'buildings')
     frame_review = property(lambda self: self.data / 'frame_review.json')
 
