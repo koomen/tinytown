@@ -1,7 +1,9 @@
 // Newly loaded detail dissolves in instead of popping. The last picture is
 // laid over the canvas and faded by the browser's compositor, so shadows,
 // ambient occlusion and focus change together and no material needs a blend.
-export function createCrossfade(canvas, {duration = 700, moving = 140} = {}) {
+// Only a view at rest can dissolve: over a moving one the old picture is a
+// ghost, so any movement removes it at once.
+export function createCrossfade(canvas, {duration = 700} = {}) {
   const overlay = document.createElement('canvas'), context = overlay.getContext('2d');
   overlay.setAttribute('aria-hidden', 'true');
   overlay.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none';
@@ -28,18 +30,34 @@ export function createCrossfade(canvas, {duration = 700, moving = 140} = {}) {
       overlay.style.transition = 'none'; overlay.style.opacity = '1'; overlay.style.display = 'block';
       state = 'held';
     },
-    // The next picture is on the canvas: let it through. A still copy would
-    // smear over a moving view, so a moving camera cuts the dissolve short.
+    // The next picture is on the canvas: let it through.
     rendered(cameraMoving) {
       if (state === 'idle') return;
-      const time = cameraMoving ? moving : duration;
-      if (state === 'fading' && !(cameraMoving && overlay.dataset.crossfade === 'slow')) return;
+      if (cameraMoving) { clear(); return; }
+      if (state === 'fading') return;
       overlay.getBoundingClientRect(); // commit the starting opacity
-      overlay.style.transition = `opacity ${time}ms ${cameraMoving ? 'linear' : 'ease-in-out'}`;
+      overlay.style.transition = `opacity ${duration}ms ease-in-out`;
       overlay.style.opacity = '0';
-      overlay.dataset.crossfade = cameraMoving ? 'quick' : 'slow';
-      state = 'fading'; clearTimeout(timer); timer = setTimeout(clear, time + 60);
+      state = 'fading'; clearTimeout(timer); timer = setTimeout(clear, duration + 60);
     },
     clear,
+  };
+}
+
+// Is the view being driven? Easing ends in seconds of movement too small to
+// see, which counts as rest. A pause inside a drag does not: `settleMs` must
+// pass without movement first.
+export function createMotionSense({settleMs = 250, now = () => performance.now()} = {}) {
+  let last = null, movedAt = -Infinity;
+  return {
+    // Call once per rendered frame. Returns whether the picture has moved.
+    frame(camera, distance) {
+      const {position:p, quaternion:q} = camera, next = [p.x, p.y, p.z, q.x, q.y, q.z, q.w, camera.fov];
+      const moved = !!last && next.some((v, i) => Math.abs(v - last[i]) > 5e-5 * (i < 3 ? Math.max(1, distance) : 1));
+      last = next;
+      if (moved) movedAt = now();
+      return moved;
+    },
+    get settled() { return now() - movedAt >= settleMs; },
   };
 }

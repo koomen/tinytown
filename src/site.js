@@ -41,7 +41,7 @@ import { buildRailways } from './railways.js';
 import { buildLandscapeTree, treeSpacing } from './vegetation.js';
 import { smoothWatercourse } from './watercourse.js';
 import { lightRooms } from './night-rooms.js';
-import { createDioramaOutline, clipDioramaObject, applyDioramaOutline } from './diorama-outline.js';
+import { createDioramaOutline, rootedOnDiorama, clipDioramaObject, applyDioramaOutline } from './diorama-outline.js';
 export { WALL_COLORS, ROOF_COLORS };
 
 const FLOOR_H = { house: 3.0, garage: 2.7, commercial: 3.5, church: 5.0, civic: 3.8, pavilion: 3.2 };
@@ -1179,6 +1179,7 @@ export async function generateSite(site, seed = 'site', opts = {}) {
   site={...site,landmarks:(site.landmarks||[]).map(f=>f.kind==='water'&&!f.closed
     ? {...f,pts:smoothWatercourse(f.pts,f.width||3)} : f)};
   const dioramaOutline=createDioramaOutline(site.outline);
+  site.extras=rootedOnDiorama(site.extras,dioramaOutline);
   const emitModel=async model=>{
     if(dioramaOutline)clipDioramaObject(model,dioramaOutline);
     const emitted=opts.onModel ? await opts.onModel(model) : model;

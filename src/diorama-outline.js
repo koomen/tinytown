@@ -60,6 +60,11 @@ export function createDioramaOutline(record) {
   return {pts,edges,triangles,queryEdges,queryTriangles,contains,classify,bounds:boundsAll};
 }
 
+// Surveys and hand placements cover the source rectangle, which is larger than
+// the display: anything rooted off the model would stand on empty air.
+export const rootedOnDiorama = (extras,outline) =>
+  outline ? (extras||[]).filter(e=>outline.contains(e.x||0,e.z||0)) : extras||[];
+
 // Clip a triangle against one convex piece of the outline. Barycentric weights
 // interpolate every source attribute, including colours, UVs and smooth normals.
 function clipTriangle(vertices, triangle) {

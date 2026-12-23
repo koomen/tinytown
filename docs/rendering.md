@@ -122,7 +122,10 @@ first and swaps in detail sectors as they come into view.
 - Finished detail waits for the rest of the view and appears together. The
   loading panel stays up to 6 s for the opening view's detail once its landscape
   is in; later arrivals dissolve in over 0.7 s (`src/crossfade.js` fades out a
-  copy of the last picture). On a slow connection a wave shows what is ready
+  copy of the last picture). Only a view at rest dissolves: while the camera
+  moves, finished sectors join one per frame and any dissolve ends at once,
+  because an old picture over a moving one reads as ghosting. Shadow redraws
+  caused by arriving or departing sectors share one per 160 ms on the move. On a slow connection a wave shows what is ready
   after 1.5 s, then after twice as long each time (`revealDue`).
 - Streetlamp poles and bulbs share geometry; instanced bulbs retain their
   original emissive material and day/night behavior.

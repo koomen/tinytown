@@ -224,14 +224,22 @@ export async function loadStreamedSite(manifest,directory,{mobile=false,changed,
     if(due())changed();
     else revealTimer=setTimeout(()=>{if(!disposed)changed();},Math.max(0,waitingSince+wave-performance.now())+5);
   }
+  function show(id) {
+    const tile=staged.get(id);staged.delete(id);
+    street.group.add(tile.group);resident.set(id,tile);loads++;
+    const fallback=coarseById.get(id);if(fallback)fallback.visible=false;
+  }
   function reveal() {
     if(!staged.size)return;
     wave=outstanding()?Math.min(LONGEST_WAVE,wave*2):FIRST_WAVE;
-    for(const [id,tile] of staged) {
-      street.group.add(tile.group);resident.set(id,tile);loads++;
-      const fallback=coarseById.get(id);if(fallback)fallback.visible=false;
-    }
-    staged.clear();clearTimeout(revealTimer);
+    for(const id of [...staged.keys()])show(id);
+    clearTimeout(revealTimer);
+    refreshed();
+  }
+  // A moving view takes one finished sector per frame.
+  function revealNext() {
+    if(preparing||!staged.size)return;
+    show(staged.keys().next().value);
     refreshed();
   }
   function discard(id) {
@@ -271,7 +279,7 @@ export async function loadStreamedSite(manifest,directory,{mobile=false,changed,
     // True when loaded sectors should join the scene. The viewer then keeps its
     // current picture, calls reveal() and dissolves to the next one.
     get revealReady() {return !preparing && due();},
-    reveal,
+    reveal,revealNext,
     setDetailEnabled(enabled) { detailEnabled=!!enabled; selectionDirty=true; changed(); },
     update(camera,focus) {
       if(disposed)return;

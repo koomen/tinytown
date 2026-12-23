@@ -28,7 +28,7 @@ import { renderQuality } from './quality.js';
 import { installContextRecovery } from './context-recovery.js';
 import { createLighting, DAY, NIGHT_SCENE } from './lighting.js';
 import { applyLook, LOOK } from './look.js';
-import { createCrossfade } from './crossfade.js';
+import { createCrossfade, createMotionSense } from './crossfade.js';
 
 const T0 = performance.now(); // module start (after imports resolved)
 const timing = { moduleStart: Math.round(T0) };
@@ -58,6 +58,11 @@ renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.toneMappingExposure = DAY.exposure;
 container.appendChild(renderer.domElement);
 const crossfade = createCrossfade(renderer.domElement);
+const motion = createMotionSense();
+// Sectors come and go on most frames of a moving view, and each redraw of the
+// shadow map walks the town again: while moving, let several changes share one.
+const MOVING_SHADOW_MS = 160;
+let shadowsStale = false, shadowsDrawn = 0;
 window.addEventListener('resize', () => crossfade.clear());
 
 const scene = new THREE.Scene();
@@ -382,7 +387,7 @@ async function build() {
     ({street,streaming} = await loadStreamedSite(siteResult.manifest,streamDirectory,{
       mobile:quality.memoryOptimized,
       onProgress(p,label) { progress(BUILD_FROM+(BUILD_TO-BUILD_FROM)*p,label); },
-      changed() { lighting.refreshMaterials(street); renderer.shadowMap.needsUpdate=true; wakeRendering(); },
+      changed() { lighting.refreshMaterials(street); shadowsStale=true; wakeRendering(); },
     }));
     if (params.get('stream')==='1' || params.get('tiles')==='1') {
       const {createStreamDebug}=await import('./stream-debug.js');
@@ -656,7 +661,6 @@ const resolution = quality.adaptive ? adaptiveResolution({ pixelRatio, apply(rat
   composer.setPixelRatio(ratio);
 } }) : null;
 let animationTime = 0, startupFinished = false;
-const renderedView = new THREE.Matrix4();
 function render(dt = 0, pace = null) {
   if (graphicsLost) return;
   if (pace && startupFinished) resolution?.frame(pace.elapsed, pace.moving);
@@ -681,6 +685,8 @@ function render(dt = 0, pace = null) {
   // saved view or focus link jumps from the regional overview to a building.
   streaming?.update(camera,controls.target);
   streamDebug?.update();
+  if (shadowsStale && (motion.settled || performance.now() - shadowsDrawn >= MOVING_SHADOW_MS)) renderer.shadowMap.needsUpdate = true;
+  if (renderer.shadowMap.needsUpdate) { shadowsStale = false; shadowsDrawn = performance.now(); }
   // Haze relative to what you're looking at: clear up to the target, then
   // softening into the distance, whatever the window or diorama size
   scene.fog.near = Math.max(dist * 1.1, dist + 35);
@@ -689,10 +695,12 @@ function render(dt = 0, pace = null) {
   vignette.uniforms.time.value = animationTime % 60;
   LOOK.time.value = animationTime % 3600;
   composer.render();
-  crossfade.rendered(!renderedView.equals(camera.matrixWorldInverse));
-  renderedView.copy(camera.matrixWorldInverse);
-  // Newly loaded scenery joins after this picture, which dissolves into the next.
-  if (streaming?.revealReady) { crossfade.capture(); streaming.reveal(); }
+  crossfade.rendered(motion.frame(camera, dist));
+  // Newly loaded scenery joins after this picture. At rest it arrives together
+  // and dissolves in; on the move it slips in sector by sector, so no frame
+  // carries an old picture or the cost of a whole wave.
+  if (!motion.settled) streaming?.revealNext();
+  else if (streaming?.revealReady) { crossfade.capture(); streaming.reveal(); }
 }
 // Draw the base immediately and repaint as opening regions arrive, so the
 // miniature takes shape behind the progress panel during preparation.
@@ -721,4 +729,4 @@ startupFinished = true;
 loadingDone();
 
 // Handy for poking at the scene from the console
-window.__town = { scene, camera, renderer, composer, controls, sun, hemi, gtao, bokeh, bloom, vignette, lighting, look: LOOK, grain: GRAIN, quality, get pixelRatio() { return renderer.getPixelRatio(); }, renderLoop, build, frameCamera, lookAtBuilding, get siteData() { return siteData; }, get street() { return street; }, get streaming() { return streaming; }, timing };
+window.__town = { scene, camera, motion, renderer, composer, controls, sun, hemi, gtao, bokeh, bloom, vignette, lighting, look: LOOK, grain: GRAIN, quality, get pixelRatio() { return renderer.getPixelRatio(); }, renderLoop, build, frameCamera, lookAtBuilding, get siteData() { return siteData; }, get street() { return street; }, get streaming() { return streaming; }, timing };
