@@ -14,7 +14,7 @@ import { WALK_LEVEL } from './street-grade.js';
 const TAU = Math.PI * 2;
 
 const cube = new THREE.BoxGeometry(1, 1, 1), leaf = new THREE.OctahedronGeometry(1), bloom = new THREE.IcosahedronGeometry(1, 0);
-const inside = (ring, x, z) => {
+export const inside = (ring, x, z) => {
   let hit = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
     const [ax, az] = ring[i], [bx, bz] = ring[j];
@@ -58,7 +58,7 @@ export function buildLawn(feature, grade = () => 0, grid = null) {
   return root;
 }
 
-function soil(ring, height, lift, color) {
+export function soil(ring, height, lift, color) {
   // A low planted mound: soil rises from the lawn edge to `lift` a little way in.
   const cx = ring.reduce((s, p) => s + p[0], 0) / ring.length, cz = ring.reduce((s, p) => s + p[1], 0) / ring.length;
   const b = batch(), V = (x, z, y) => new THREE.Vector3(x, height(x, z) + y, z), ccw = signedArea(ring) > 0;
@@ -74,7 +74,7 @@ function soil(ring, height, lift, color) {
   }
   return b.mesh('plaza-bed-soil');
 }
-const signedArea = ring => ring.reduce((s, [x, z], i) => { const [u, v] = ring[(i + 1) % ring.length]; return s + x * v - u * z; }, 0) / 2;
+export const signedArea = ring => ring.reduce((s, [x, z], i) => { const [u, v] = ring[(i + 1) % ring.length]; return s + x * v - u * z; }, 0) / 2;
 
 function plant(b, rng, x, y, z, color, size, foliage = '#4f7238') {
   b.add(leaf, foliage, at(x, y + size * .45, z, size * 1.05, size * .6, size * 1.05, rng.range(0, TAU)), rng, true);
@@ -116,7 +116,7 @@ export function buildFlowerBed(feature, grade = () => 0) {
 
 // Clipped hedge along straight runs: flat-topped, slightly battered, with a
 // broken leaf texture instead of a smooth green box.
-function hedgeRun(b, leaves, rng, p, q, width, height, ground) {
+export function hedgeRun(b, leaves, rng, p, q, width, height, ground) {
   const length = Math.hypot(q[0] - p[0], q[1] - p[1]); if (length < .2) return;
   const ux = (q[0] - p[0]) / length, uz = (q[1] - p[1]) / length, n = Math.max(1, Math.round(length / .85)), greens = ['#4e763a', '#527a3d', '#4a7137'];
   const profile = [[-.5, 0], [-.52, .45], [-.47, .9], [-.36, 1], [0, 1.02], [.36, 1], [.47, .9], [.52, .45], [.5, 0]];
@@ -144,8 +144,8 @@ export function buildHedgeLine(feature, grade = () => 0) {
 }
 
 // `core` is the plain lump seen from afar; the lobes and leaves in `b` hide it up close.
-function shrub(core, b, rng, x, y, z, r) {
-  const green = rng.pick(['#4f7a3d', '#5f8746', '#6d9150', '#3f6836']), flowers = rng.chance(.4) ? rng.pick(['#e6a3bd', '#f1ece0', '#b98ad0', '#e7c25a']) : null;
+function shrub(core, b, rng, x, y, z, r, { foliage = ['#4f7a3d', '#5f8746', '#6d9150', '#3f6836'], blossom = ['#e6a3bd', '#f1ece0', '#b98ad0', '#e7c25a'], flowering = .4 } = {}) {
+  const green = rng.pick(foliage), flowers = rng.chance(flowering) ? rng.pick(blossom) : null;
   for (let i = 0; i < 4; i++) {
     const a = rng.range(0, TAU), d = i ? r * .5 : 0, s = r * rng.range(.62, .9);
     (i ? b : core).add(i ? new THREE.IcosahedronGeometry(1, 1) : bloom, green, at(x + Math.cos(a) * d, y + s * .72, z + Math.sin(a) * d, s, s * .85, s, a), rng, true);
@@ -174,16 +174,17 @@ export function buildHedgedBed(feature, grade = () => 0) {
     return (x, z) => { const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz))); return Math.hypot(x - ax - dx * t, z - az - dz * t); }; };
   const edges = ring.map((_, i) => ({ distance: segment(i), hedged: !open.includes(i) }));
   const crowded = (x, z, r) => edges.some(e => e.distance(x, z) < (e.hedged ? width + r * .8 : r * .7));
+  const low = feature.palette?.low || ['#e39a3c', '#e8cf5e', '#d9688f', '#f2ede2', '#9d7cc9'];
   const area = Math.abs(signedArea(ring)), wanted = Math.round(area * (feature.planting ?? .28));
   for (let tries = 0; placed.length < wanted && tries < wanted * 30; tries++) {
     const x = rng.range(Math.min(...xs), Math.max(...xs)), z = rng.range(Math.min(...zs), Math.max(...zs)), r = rng.range(small, large);
     if (!inside(ring, x, z) || crowded(x, z, r) || placed.some(o => Math.hypot(o[0] - x, o[1] - z) < (o[2] + r) * .85)) continue;
-    placed.push([x, z, r]); shrub(shrubs, plants, rng, x, ground(x, z) + .06, z, r);
+    placed.push([x, z, r]); shrub(shrubs, plants, rng, x, ground(x, z) + .06, z, r, feature.palette);
   }
   for (let i = 0; i < area * 1.5; i++) {
     const x = rng.range(Math.min(...xs), Math.max(...xs)), z = rng.range(Math.min(...zs), Math.max(...zs));
     if (!inside(ring, x, z) || crowded(x, z, .19) || placed.some(o => Math.hypot(o[0] - x, o[1] - z) < o[2])) continue;
-    plant(plants, rng, x, ground(x, z) + .06, z, rng.pick(['#e39a3c', '#e8cf5e', '#d9688f', '#f2ede2', '#9d7cc9']), rng.range(.12, .17));
+    plant(plants, rng, x, ground(x, z) + .06, z, rng.pick(low), rng.range(.12, .17));
   }
   root.add(shrubs.mesh('plaza-bed-shrubs'), plants.mesh('plaza-bed-planting', false)); return root;
 }
@@ -374,15 +375,62 @@ const PIECES = {
     if (bikes) { const rack = PIECES['bike-rack']({ bikes }, rng); rack.position.z = -.5; g.add(rack); }
     return g;
   },
+  // Timber arbor: paired posts, long beams and close-set rafters. With a
+  // `radius` it follows an arc centred `radius` metres in front of it (+z).
+  pergola({ length = 6, depth = 2.2, height = 2.7, radius = 0, color = '#eeece4', vines = 0 }, rng) {
+    const g = new THREE.Group(), b = batch(), near = batch(), bays = Math.max(1, Math.round(length / 2.4));
+    const spot = (s, d) => { // s metres along, d metres back from the front edge
+      if (!radius) return [s, depth / 2 - d, 0];
+      const a = s / radius, r = radius - depth / 2 + d; return [Math.sin(a) * r, radius - Math.cos(a) * r, -a];
+    };
+    for (let i = 0; i <= bays; i++) for (const d of [.18, depth - .18]) {
+      const [x, z, a] = spot((i / bays - .5) * (length - .4), d);
+      b.add(cube, color, at(x, height / 2 - .14, z, .15, height + .28, .15, a));
+    }
+    const pieces = radius ? bays * 2 : bays;
+    for (let i = 0; i < pieces; i++) for (const d of [.18, depth - .18]) {
+      const p = spot((i / pieces - .5) * length, d), q = spot(((i + 1) / pieces - .5) * length, d), L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      b.add(cube, color, at((p[0] + q[0]) / 2, height + .08, (p[1] + q[1]) / 2, L + .06, .17, .07, -Math.atan2(q[1] - p[1], q[0] - p[0])));
+    }
+    const rafters = Math.round(length / .42);
+    for (let i = 0; i <= rafters; i++) {
+      const [x, z, a] = spot((i / rafters - .5) * (length + .2), depth / 2);
+      (i % 2 ? near : b).add(cube, color, at(x, height + .23, z, .06, .14, depth + .7, a));
+    }
+    for (let i = 0; i < length * vines; i++) {
+      const [x, z] = spot(rng.range(-length / 2, length / 2), rng.range(0, depth)), k = rng.range(.12, .24);
+      near.add(leaf, rng.pick(['#4f7a3d', '#5f8746', '#6d9150']), at(x, height + .3 + rng.range(-.12, .1), z, k, k * .7, k, rng.range(0, TAU)), rng, true);
+    }
+    g.add(b.mesh('plaza-pergola'), near.mesh('plaza-pergola-rafters', false)); return g;
+  },
+  // Low curved step of pale stone, for sitting on; its centre lies toward +z
+  'stone-seat'({ length = 6, radius = 12, height = .4, depth = .5 }) {
+    const g = new THREE.Group(), b = batch(), n = Math.max(2, Math.round(length / 1.1));
+    for (let i = 0; i < n; i++) {
+      const a = ((i + .5) / n - .5) * length / radius, w = length / n - .03;
+      b.add(cube, i % 3 ? '#c3bba8' : '#b8b09d', at(Math.sin(a) * radius, height / 2 - .14, radius - Math.cos(a) * radius, w, height + .28, depth, -a));
+    }
+    g.add(b.mesh('plaza-stone-seat')); return g;
+  },
+  // Slatted garden swing under its own small frame
+  swing({ color = '#8a6d4e' }) {
+    const g = new THREE.Group(), b = batch(), near = batch();
+    for (const x of [-1.15, 1.15]) for (const s of [-1, 1]) b.add(cube, color, at(x, 1.1, s * .42, .1, 2.3, .1, 0, -s * .36));
+    b.add(cube, color, at(0, 2.18, 0, 2.7, .13, .13));
+    for (let i = 0; i < 4; i++) b.add(cube, color, at(0, .5, .2 - i * .13, 1.6, .03, .11));
+    for (let i = 0; i < 3; i++) b.add(cube, color, at(0, .66 + i * .14, -.25 - i * .03, 1.6, .1, .03, 0, -.18));
+    for (const x of [-.76, .76]) for (const z of [.18, -.22]) near.add(cube, '#5a5a55', at(x, 1.33, z / 2, .02, 1.68, .02, 0, -z / 1.68));
+    g.add(b.mesh('plaza-swing'), near.mesh('plaza-swing-chains', false)); return g;
+  },
   bollard({ color = '#a8423a' }) {
     const g = new THREE.Group(), b = batch();
     b.add(new THREE.CylinderGeometry(.075, .085, .85, 10), color, at(0, .425, 0)).add(new THREE.SphereGeometry(.078, 10, 5, 0, TAU, 0, Math.PI / 2), color, at(0, .85, 0));
     g.add(b.mesh('plaza-bollard')); return g;
   },
   // Ring of pale boulders with a few low plants between them
-  'boulder-ring'({ radius = 1.5 }, rng) {
+  'boulder-ring'({ radius = 1.5, stones = 1 }, rng) {
     const g = new THREE.Group(), b = batch(), low = batch(), stone = new THREE.IcosahedronGeometry(1, 1);
-    for (let i = 0; i < 17; i++) { const a = i / 11 * TAU, r = i < 11 ? radius : radius * rng.range(.1, .6), s = rng.range(.24, .4); b.add(stone, rng.pick(['#cfc4ab', '#bdb4a0', '#d9cfb8', '#a99f8c']), at(Math.cos(a) * r, s * .3, Math.sin(a) * r, s, s * .62, s * .85, a), rng); }
+    for (let i = 0; i < 17; i++) { const a = i / 11 * TAU, r = i < 11 ? radius : radius * rng.range(.1, .6), s = stones * rng.range(.24, .4); b.add(stone, rng.pick(['#cfc4ab', '#bdb4a0', '#d9cfb8', '#a99f8c']), at(Math.cos(a) * r, s * .3, Math.sin(a) * r, s, s * .62, s * .85, a), rng); }
     for (let i = 0; i < 26; i++) { const a = rng.range(0, TAU), r = radius * Math.sqrt(rng.next()) * .9; plant(low, rng, Math.cos(a) * r, .05, Math.sin(a) * r, rng.pick(['#e8cf5e', '#d9688f', '#f2ede2']), .14); }
     g.add(b.mesh('plaza-boulder-ring'), low.mesh('plaza-boulder-planting', false)); return g;
   },

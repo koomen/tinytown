@@ -6,6 +6,8 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {mat,nightMat} from './kit.js';
 import {assembler,archPath,rectPath,outline,both,glassOf} from './assembly.js';
 import {lettering} from './lettering.js';
+import {surfaceMaterial} from './materials.js';
+import {makeRng} from './rng.js';
 
 const C={wall:'#dedbd0',trim:'#ebe7dc',shade:'#cbc7ba',relief:'#d3cfc3',rose:'#b9807c',door:'#46352b',bronze:'#4c5a4e',step:'#a9a698',lattice:'#6d6c66'};
 const SKIN=mat(0xe9e5da);
@@ -34,6 +36,52 @@ function relief(kit,x,y,w,h,poses) {
     const g=figure(h*(p.h??.92),p);g.translate(x-w/2+w*(i+.5)/poses.length,y+.02,.05);
     kit.add(g,SKIN,'relief-figure');
   });
+}
+
+// A weeping cherry: a short leaning trunk and long switches hung from a dome.
+export function weepingTree(k,rng,x,z,h=6.2,r=2.3) {
+  const bark='#5d4c3f',greens=['#6f8f4b','#5f8143','#83a058'],hung=greens.map(()=>[]),top=h*.8;
+  k.rod([x,-.3,z],[x+.14,h*.46,z],.17,bark,'tree-trunk',7,true);k.rod([x+.14,h*.44,z],[x,top,z],.12,bark,'tree-trunk',6);
+  for(let i=0;i<6;i++){const a=i*Math.PI/3+.3;k.rod([x+.06,h*.6,z],[x+Math.cos(a)*r*.62,top+.1,z+Math.sin(a)*r*.62],.05,bark,'tree-bough',4);}
+  const put=(g,i,...at)=>{g.deleteAttribute('uv');g.translate(...at);hung[i].push(g.index?g.toNonIndexed():g);};
+  for(let i=0;i<16;i++){const a=rng.range(0,6.28),d=r*rng.range(.1,.7),s=rng.range(.34,.6);put(new THREE.SphereGeometry(s,7,5).scale(1.2,.75,1.2),i%3,x+Math.cos(a)*d,top+.45*(1-d/r),z+Math.sin(a)*d);}
+  for(let i=0;i<120;i++) {
+    const a=rng.range(0,6.28),t=Math.sqrt(rng.range(.12,1)),d=r*t,y=top+.5*(1-t*t),L=rng.range(.5,.92)*(y-.5)*(.45+.55*t),w=rng.range(.07,.13);
+    put(new THREE.ConeGeometry(w,L,4,1,true).rotateX(Math.PI).scale(1.5,1,.8).rotateY(a),i%3,x+Math.cos(a)*d*(1+.06*L),y-L/2,z+Math.sin(a)*d*(1+.06*L));
+  }
+  hung.forEach((g,i)=>k.add(mergeGeometries(g),greens[i],'tree-switches',true));
+}
+
+// From the street: broad low steps between splayed kerbs, a brick terrace,
+// four more steps, then a brick landing with paths off to either side.
+function forecourt(k,spec,{frontU,floorH:F,flight}) {
+  const {upper,lower,half}=spec,brick=surfaceMaterial('paving-brick','#a26c58'),z=u=>u-frontU,T=-upper.drop,S=T-lower.drop;
+  const [a,b]=upper.u.map(z),[c,d]=lower.u.map(z),mouth=half+.9,stone='#b9b5a6';
+  // Extruded downward from its top, so no gap opens where the lawn dips.
+  const slab=(pts,top,thick,m,name)=>{const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(...p)));k.add(new THREE.ExtrudeGeometry(s,{depth:thick,bevelEnabled:false}).rotateX(Math.PI/2).translate(0,top,0),m,name,true);};
+  const rect=(w,z0,z1)=>[[-w,z0],[w,z0],[w,z1],[-w,z1]];
+  slab(rect(half+.6,.1,a),0,.7,brick,'landing');
+  k.block(half*2+1.2,.1,.36,stone,0,-.035,a-.16,'landing-nosing');
+  k.steps(0,half*2-.6,a,b,0,T,C.step,'terrace-step',{base:T-.5});
+  // The terrace widens toward the street in a quarter curve.
+  const side=s=>Array.from({length:9},(_,i)=>{const t=i/8,q=c-2.6+2.6*t;return [s*(half-.3+(mouth-half+.3)*(1-Math.cos(t*Math.PI/2))),q];});
+  const edge=s=>[[s*(half-.3),a+.02],...side(s)];
+  slab([...edge(1),...edge(-1).reverse()],T,.7,brick,'terrace');
+  k.steps(0,mouth*2-.1,c,d,T,S,C.step,'street-step',{base:S-.5});k.block(mouth*2-.1,.1,.34,stone,0,T-.03,c-.15,'terrace-nosing');
+  for(const s of [-1,1]) {
+    const line=[...edge(s),[s*(mouth+.25),d+.25]],h=q=>q<b?T+.12+(q<a+.4?.16:0):q<c?T+.12:S+.14+(T-S)*Math.max(0,1-(q-c)/(d-c));
+    for(let i=1;i<line.length;i++){const p=line[i-1],q=line[i];k.beam([p[0],h(p[1])-.24,p[1]],[q[0],h(q[1])-.24,q[1]],.34,stone,'terrace-kerb',true,.5);}
+    k.soft(1.3,.12,1.5,stone,s*(mouth+.75),S+.1,d-.35,'terrace-kerb-foot');
+    // Square planters end the landing; slatted tubs stand beside the terrace.
+    k.soft(1.05,.72,1.05,stone,s*(half-.05),.36,a-.75,'forecourt-planter',true);k.block(.85,.05,.85,'#4e3d2f',s*(half-.05),.72,a-.75,'forecourt-planter-soil');
+    const rng=makeRng('norton-planter'+s);
+    for(let i=0;i<14;i++)k.add(new THREE.IcosahedronGeometry(rng.range(.1,.19),0).translate(s*(half-.05)+rng.range(-.36,.36),.8+rng.range(0,.16),a-.75+rng.range(-.36,.36)),rng.pick(['#5f8b40','#4f7a3d','#d9688f','#f2ede2']),'forecourt-planter-plants');
+    const x=s*(half-.95),q=b+2.1;k.block(.7,.95,.7,'#8b7a62',x,T+.48,q,'forecourt-bin');for(let i=0;i<5;i++)for(const o of [-.36,.36])k.block(.1,.95,.03,'#75664f',x-.28+i*.14,T+.48,q+o,'forecourt-bin-slat');k.block(.5,.1,.5,'#33363a',x,T+1,q,'forecourt-bin-lid');
+    weepingTree(k,makeRng('norton-weeping'+s),s*(half+2.1),2.7);
+    // Rails: a pair on each flight.
+    const rail=(x,z0,y0,z1,y1)=>{k.rod([x,y0+.9,z0],[x,y1+.9,z1],.03,'#2f3231','forecourt-rail',5);for(const [q,y] of [[z0,y0],[z1,y1]])k.rod([x,y-.1,q],[x,y+.9,q],.03,'#2f3231','forecourt-rail',5);};
+    rail(s*3.6,flight[0]+.25,F,flight[1]+.1,0);rail(s*3.6,a,0,b+.15,T);
+  }
 }
 
 export function buildNortonHall(spec) {
@@ -125,14 +173,21 @@ export function buildNortonHall(spec) {
     for(let i=0;i<7;i++){const a=-1.65+i*.47;f.beam([a,9.66,.08],[a+.235,10.2,.08],.07,C.trim,'zigzag');f.beam([a+.235,10.2,.08],[a+.47,9.66,.08],.07,C.trim,'zigzag');}
   }
 
+  // Porch steps, and the forecourt they land on.
+  if(spec.forecourt) {
+    const flight=[plane+.12,2.95];k.steps(0,cw-.2,flight[0],flight[1],F,0,C.step,'porch-step',{base:-.6});
+    forecourt(k,spec.forecourt,{frontU:spec.frontU,floorH:F,flight});
+  }
+
   // Pedestals with bronze torchères flank the steps.
-  const glowLamp=nightMat('#96554f','#ff8a5c',3);
+  const glowLamp=nightMat('#5c4b42','#ff8a5c',3);
   for(const s of [-1,1]) {
     const x=s*(cw/2+.55),z=1.15;
-    k.soft(1.5,2.6-base-1.2,2,C.wall,x,(1.4+base)/2,z,'pedestal',true);k.soft(1.7,.18,2.2,C.trim,x,1.45,z,'pedestal-cap',true);
-    for(let i=0;i<6;i++){const a=i*Math.PI/3;k.rod([x+Math.cos(a)*.2,1.5,z+Math.sin(a)*.2],[x+Math.cos(a)*.13,3.2,z+Math.sin(a)*.13],.035,C.bronze,'torchere-stem',5);}
-    k.add(new THREE.CylinderGeometry(.3,.38,.12,6).translate(x,1.58,z),C.bronze,'torchere-foot');
-    for(const [w,h,y] of [[.3,1.05,3.78],[.46,.72,3.6],[.2,.3,4.42]]){k.block(w,h,w,glowLamp,x,y,z,'torchere-glass');for(const e of [-1,1])k.block(w+.05,.045,w+.05,C.bronze,x,y+e*h/2,z,'torchere-band');}
+    const P=F+.2; // cap level
+    k.soft(1.5,P-base,2,C.wall,x,(P+base)/2,z,'pedestal',true);k.soft(1.7,.18,2.2,C.trim,x,P+.05,z,'pedestal-cap',true);
+    for(let i=0;i<6;i++){const a=i*Math.PI/3;k.rod([x+Math.cos(a)*.2,P+.1,z+Math.sin(a)*.2],[x+Math.cos(a)*.13,P+1.8,z+Math.sin(a)*.13],.035,C.bronze,'torchere-stem',5);}
+    k.add(new THREE.CylinderGeometry(.3,.38,.12,6).translate(x,P+.18,z),C.bronze,'torchere-foot');
+    for(const [w,h,y] of [[.3,1.05,P+2.38],[.46,.72,P+2.2],[.2,.3,P+3.02]]){k.block(w,h,w,glowLamp,x,y,z,'torchere-glass');for(const e of [-1,1])k.block(w+.05,.045,w+.05,C.bronze,x,y+e*h/2,z,'torchere-band');}
   }
 
   // Auditorium flanks: pilasters between tall round-headed windows.

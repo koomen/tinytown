@@ -124,7 +124,7 @@ export async function loadStreamedSite(manifest,directory,{mobile=false,changed,
   const regions=manifest.regions||[],regionBySector=new Map(),loadedRegions=new Set();
   for(const region of regions)for(const id of region.sectors)regionBySector.set(id,region);
   const resident=new Map(),cache=new Map(),failures=new Map();
-  const budgetBytes=(mobile?40:80)*MiB,cacheBudgetBytes=(mobile?4:8)*MiB,maxTiles=mobile?6:12;
+  const budgetBytes=(mobile?40:200)*MiB,cacheBudgetBytes=(mobile?4:8)*MiB,maxTiles=mobile?6:24,reach=mobile?1:1.6;
   let desired=[],visibleSectors=[],inflight=null,disposed=false,detailEnabled=true,cacheBytes=0,loads=0,evictions=0,downloadBytes=manifest.base.bytes,cacheHits=0;
   let desiredRegions=[],preparing=false,selectionDirty=true;
   let retryTimer;
@@ -261,7 +261,7 @@ export async function loadStreamedSite(manifest,directory,{mobile=false,changed,
         const depthRadius=Math.abs(view[2])*extent.x+Math.abs(view[6])*extent.y+Math.abs(view[10])*extent.z;
         const visible=detailEnabled && detailVisible({
           cameraDepth:-point.z,depthRadius,projectionScale:camera.projectionMatrix.elements[5],
-          focusDistance:near,viewDistance:distance,resident:resident.has(t.id),
+          focusDistance:near,viewDistance:distance,resident:resident.has(t.id),reach,
         });
         candidates.push({id:t.id,memoryBytes:t.memoryBytes,weight:t.weight,visible,distance:near,
           centerDistance,focused:focused(t),resident:resident.has(t.id)});

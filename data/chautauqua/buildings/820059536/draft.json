@@ -13,7 +13,7 @@
     -12.7,
     12.3
    ],
-   "height": 10.4,
+   "height": 11.3,
    "roof": {
     "type": "flat",
     "lip": false
@@ -40,7 +40,7 @@
     -12.7,
     4.9
    ],
-   "height": 9.0,
+   "height": 8.8,
    "roof": {
     "type": "flat",
     "lip": true
@@ -53,7 +53,7 @@
    },
    "beltCourses": [
     {
-     "y": 7.7,
+     "y": 7.5,
      "height": 0.18,
      "color": "#eee8d9"
     }
@@ -140,7 +140,7 @@
     4.5,
     6.7
    ],
-   "height": 9.0,
+   "height": 8.8,
    "roof": {
     "type": "flat",
     "lip": false
@@ -156,24 +156,42 @@
     6.4,
     9
    ],
-   "height": 9.0,
+   "height": 8.8,
    "roof": {
     "type": "flat",
     "lip": false
    }
   },
   {
+   "id": "stage_step",
+   "u": [
+    -13.3,
+    -10.5
+   ],
+   "v": [
+    -7.4,
+    4.6
+   ],
+   "bottom": 8.7,
+   "height": 12.2,
+   "roof": {
+    "type": "flat",
+    "lip": false
+   },
+   "faces": {}
+  },
+  {
    "id": "raised_stage_roof",
    "u": [
-    -19.5,
-    -9.5
+    -10.7,
+    -1.3
    ],
    "v": [
     -8.8,
     7.8
    ],
-   "bottom": 8.9,
-   "height": 14.6,
+   "bottom": 8.7,
+   "height": 16.6,
    "roof": {
     "type": "flat",
     "lip": true
@@ -188,15 +206,15 @@
   {
    "id": "stage_skylight",
    "u": [
-    -17.4,
-    -11.6
+    -8.6,
+    -3.2
    ],
    "v": [
-    -5.8,
-    4.8
+    -4.8,
+    1.8
    ],
-   "bottom": 14.5,
-   "height": 15.2,
+   "bottom": 16.5,
+   "height": 18.0,
    "wall": "#eeece4",
    "wallMaterial": "plaster",
    "roof": {
@@ -218,8 +236,8 @@
     -8.7,
     -6.1
    ],
-   "bottom": 10.3,
-   "height": 10.95,
+   "bottom": 11.2,
+   "height": 11.85,
    "wall": "#8b6552",
    "wallMaterial": "plaster",
    "roof": {
@@ -239,8 +257,8 @@
     -9.6,
     -7
    ],
-   "bottom": 10.3,
-   "height": 10.95,
+   "bottom": 11.2,
+   "height": 11.85,
    "wall": "#8b6552",
    "wallMaterial": "plaster",
    "roof": {
@@ -260,8 +278,8 @@
     4.4,
     7
    ],
-   "bottom": 10.3,
-   "height": 10.95,
+   "bottom": 11.2,
+   "height": 11.85,
    "wall": "#8b6552",
    "wallMaterial": "plaster",
    "roof": {
@@ -274,15 +292,15 @@
   {
    "id": "roof_hatch_stage",
    "u": [
-    -1.6,
-    1
+    0.2,
+    2.8
    ],
    "v": [
     -3.7,
     -1.3
    ],
-   "bottom": 10.3,
-   "height": 10.95,
+   "bottom": 11.2,
+   "height": 11.85,
    "wall": "#8b6552",
    "wallMaterial": "plaster",
    "roof": {
@@ -293,79 +311,16 @@
    "faces": {}
   }
  ],
- "details": [
-  {
-   "type": "landing",
-   "u": 33.75,
-   "v": 0,
-   "w": 17.2,
-   "length": 0.7,
-   "rotation": 1.5707963267948966,
-   "y": 0,
-   "height": 0.7,
-   "color": "#b7b3a4",
-   "construction": "solid",
-   "foundationDepth": 4.5,
-   "railing": false
-  },
-  {
-   "type": "stair",
-   "u": 38.58,
-   "v": 0,
-   "dir": [
-    -1,
-    0
-   ],
-   "length": 4.48,
-   "height": 2.52,
-   "w": 17.2,
-   "y": -1.82,
-   "color": "#b7b3a4",
-   "foundationDepth": 2.9,
-   "railing": true,
-   "railColor": "#514e43"
-  },
-  {
-   "type": "landing",
-   "u": 39.48,
-   "v": 0,
-   "w": 18.6,
-   "length": 1.8,
-   "rotation": 1.5707963267948966,
-   "y": -2,
-   "height": 0.18,
-   "color": "#a88c76",
-   "construction": "solid",
-   "foundationDepth": 2.5,
-   "railing": false
-  },
-  {
-   "type": "stair",
-   "u": 44.06,
-   "v": 0,
-   "dir": [
-    -1,
-    0
-   ],
-   "length": 3.68,
-   "height": 2.3,
-   "w": 20,
-   "y": -4.12,
-   "color": "#b7b3a4",
-   "foundationDepth": 0.6,
-   "railing": true,
-   "railColor": "#514e43"
-  }
- ],
+ "details": [],
  "composite": {
   "form": "deco-concert-hall",
   "frontU": 33.4,
   "width": 25.4,
   "depth": 4.4,
   "wing": 4.4,
-  "height": 11.4,
-  "floorH": 0.7,
-  "base": -3.2,
+  "height": 11.65,
+  "floorH": 1.5,
+  "base": -1.4,
   "flanks": [
    {
     "u": [
@@ -374,7 +329,7 @@
     ],
     "v": -12.7,
     "bays": 8,
-    "height": 10.3,
+    "height": 11.2,
     "door": 0
    },
    {
@@ -384,7 +339,7 @@
     ],
     "v": 12.3,
     "bays": 8,
-    "height": 10.3,
+    "height": 11.2,
     "door": 0
    }
   ],
@@ -399,7 +354,7 @@
      0
     ],
     "width": 25.4,
-    "depth": 10.66,
+    "depth": 15,
     "doors": [
      0.27,
      0.385,
@@ -408,6 +363,30 @@
      0.73
     ]
    }
-  ]
+  ],
+  "forecourt": {
+   "upper": {
+    "u": [
+     37.9,
+     39.2
+    ],
+    "drop": 0.65
+   },
+   "lower": {
+    "u": [
+     47.0,
+     48.4
+    ],
+    "drop": 0.5
+   },
+   "half": 9.8,
+   "street": 51,
+   "yard": [
+    -34,
+    57,
+    15
+   ],
+   "rise": 0.8
+  }
  }
 }

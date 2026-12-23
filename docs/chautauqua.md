@@ -54,6 +54,14 @@ Worker, `wrangler.chautauqua.jsonc`).
   ([landmarks.md](landmarks.md#plaza-grounds)); the maples are `broadleaf`
   trees in `overrides.json → extras`. Positions were traced from NY State
   orthoimagery. Bicycles, chairs, bins and parked cars are illustrative.
+- **Gardens and trees.** `garden-*` features plant the grounds round the
+  Athenaeum, the Amphitheater and its fountain garden, Odland Plaza, Lenna,
+  McKnight and Norton Halls and the Bird, Tree & Garden Club's named gardens.
+  Outlines follow NY State orthoimagery and the club's garden guide; the plant
+  kinds are illustrative. The trees tagged `laser survey of 2017` in
+  `overrides.json → extras` take their positions and sizes from USGS lidar,
+  moved or left out where they would stand on a path or against a wall, and
+  left out straight ahead of Norton Hall to keep its front in view.
 - **Perimeter fencing.** Eight mapped fence ways define the Institution
   boundary. Gate nodes cut openings and short panels follow the terrain; source
   tags and Street View show chain-link, so the renderer keeps it open mesh at

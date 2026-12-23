@@ -121,7 +121,9 @@ first and swaps in detail sectors as they come into view.
 - Zooming out simplifies sectors by projected screen size, central detail
   outlasting peripheral. At the usual 26° field of view central detail loads
   to about 1800 m and stays until about 2075 m (`src/stream-policy.js`).
-- Far geometry uses compact normals and millimetre rounding; exact surface
+- Far models keep walls, roofs, large windows as flat panes and tall columns as
+  plain shafts, so a colonnade still reads before its detail arrives.
+- Far geometry uses compact normals and positions rounded to 1/64 m; exact surface
   seams, bridge beds and loaded detail keep their positions. Coarse terrain
   keeps exact tile edges; streetlights and central monuments stay resident so
   night lighting is consistent.
@@ -133,8 +135,9 @@ first and swaps in detail sectors as they come into view.
 
 | Resource | Phone profile | Desktop profile |
 | --- | ---: | ---: |
-| Resident detail budget, geometry and textures | 40 MiB | 80 MiB |
-| Maximum resident detail tiles | 6 | 12 |
+| Resident detail budget, geometry and textures | 40 MiB | 200 MiB |
+| Maximum resident detail tiles (100 m each) | 6 | 24 |
+| Detail radius round the target | up to 240 m | up to 384 m |
 | Compressed tile cache | 4 MiB | 8 MiB |
 | Concurrent fetch/decode operations | 1 | 1 |
 

@@ -63,7 +63,7 @@ await withBrowser(root+'dist/avon',async page=>{
       assert.equal(state.lost,false);assert.deepEqual(state.failures,[]);
       assert.ok(state.resident.length>0 && state.resident.length<state.totalTiles,
         JSON.stringify({site,mobile,i,x,z,state}));
-      assert.ok(state.residentWeight<=(mobile?6:12)+1e-9,'a split quadrant counts a quarter sector');
+      assert.ok(state.residentWeight<=(mobile?6:24)+1e-9,'a split quadrant counts a quarter sector');
       assert.ok(state.residentBytes<=state.budgetBytes && state.cacheBytes<=state.cacheBudgetBytes);
       assert.ok(state.resident.every(id=>state.visibleSectors.includes(id)));
       assert.ok(state.visibleSectors.length<state.totalTiles,'Offscreen sectors must be culled');

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export function coarseCanopy(source) {
   // Sample the existing lobed canopy onto a small sphere. This retains each
@@ -26,7 +27,10 @@ export function coarseCanopy(source) {
     geo.attributes.normal.setXYZ(i,v.x,v.y,v.z);
   }
   geo.setAttribute('color',new THREE.BufferAttribute(color,3));
-  return geo;
+  // The sphere comes as separate faces. Neighbours agree at every corner, so
+  // sharing the corners keeps the picture and drops four vertices in five.
+  geo.deleteAttribute('uv');
+  return mergeVertices(geo,1e-5);
 }
 export function coarseConifer(source) {
   const segs=source.index.array[1],rows=source.attributes.position.count/segs-1;

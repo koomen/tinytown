@@ -114,7 +114,7 @@ ENUMS = {
 
 # Landmarks with a dedicated renderer, and the keys each one reads.
 COMPOSITE_FORMS = {
-    'deco-concert-hall': {'frontU', 'width', 'depth', 'wing', 'height', 'floorH', 'base', 'recess', 'archPitch', 'archWidth', 'flanks'},
+    'deco-concert-hall': {'frontU', 'width', 'depth', 'wing', 'height', 'floorH', 'base', 'recess', 'archPitch', 'archWidth', 'flanks', 'forecourt'},
     'bell-tower': {'width', 'belt', 'eave', 'roofRise', 'clockY', 'slits', 'door', 'tile'},
     'lakeside-pavilion': {'hall', 'end', 'eave', 'overhang', 'bays', 'block', 'recess', 'roofRise', 'wingH', 'wall', 'pergola'},
     'brick-lecture-hall': {'terrace', 'clear', 'wallH', 'hall', 'roof', 'stage', 'stageEdge', 'pit', 'openings'},

@@ -44,7 +44,7 @@ One JSON object, written compactly by `town accept`. Every section is optional.
 | `notes` | `{id: text}` | Provenance notes per building (what the blueprint was authored from). |
 | `roads` | `{name-or-way-id: {width?, lanes?, marking?, surface?, pts?}}` | Road overrides. Way ids take precedence over names and can target unnamed driveways; `lanes: 2` enables centre markings; crossings may set `marking: "ladder"`. |
 | `authored_roads` | `[road]` | Roads OSM lacks: `{id, class, name, width, oneway, circular, pts}` in local metres. |
-| `extras` | `[prop]` | Props placed in local metres: `{"type": "memorial" \| "monument" \| "plaza" \| "clock" \| "canopy" \| "tree", "x", "z", …}`. A tree with `"broadleaf": true` uses the street-tree models at its exact position and `scale`, and never a conifer. |
+| `extras` | `[prop]` | Props placed in local metres: `{"type": "memorial" \| "monument" \| "plaza" \| "clock" \| "canopy" \| "tree", "x", "z", …}`. A tree with `"broadleaf": true` uses the street-tree models at its exact position and `scale`, and never a conifer; `"conifer": true` always plants one. |
 | `areas` | `[area]` | Extra land-cover polygons: `{"id", "kind": "parking" \| …, "name", "pts"}`. |
 | `landmarks` | `[feature]` | Landmark features in local metres (`water`, `pitch`, `track`, `playground`, `pier`, `paving`, `barrier`, `gate-barrier`, `garden`, …). Plugin-authored features with the same id replace these; see [landmarks.md](landmarks.md). |
 | `footprints` | `{id: {pts, obb}}` | Footprint polygons frozen for buildings whose OSM geometry should not move under an accepted blueprint (or that were hand-drawn). |

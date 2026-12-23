@@ -39,9 +39,10 @@ function perimeter(group,layout,groundAt,trim,open=false) {
   // A few large triangles can cut through the curved hillside between their
   // endpoints even when every corner clears the terrain.
   const concourse=new THREE.Mesh(pavementGeometry([[...canopyEdge,...[...seatingOutline].reverse()]],
-    (x,z)=>groundAt(x,z)+walk,()=>new THREE.Color(open?'#ffffff':paving),1),open?surfaceMaterial('paving-brick','#a06a56'):mat(paving));
+    (x,z)=>groundAt(x,z)+walk,()=>new THREE.Color(open?'#ffffff':paving),1),open?surfaceMaterial('paving-concrete','#c3beb0'):mat(paving));
   concourse.name='amphitheater-concourse';group.add(concourse);
-  // The rebuilt hall has no barrier under its drip line: people walk straight in.
+  // The rebuilt hall has no wall under its drip line. Its iron fence stands on
+  // the outer edge of the concrete and is mapped with the grounds.
   if(open)return;
   for(let edge=0;edge<canopyEdge.length-1;edge++) {
     const a=canopyEdge[edge],b=canopyEdge[edge+1],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);

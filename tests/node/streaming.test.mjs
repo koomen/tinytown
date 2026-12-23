@@ -123,6 +123,14 @@ test('zooming out simplifies peripheral sectors before central sectors',()=>{
   assert.equal(detailAt(50,100),false,'close views keep a smaller detail radius');
 });
 
+test('a desktop keeps the far side of a square in detail',()=>{
+  // Chautauqua's Colonnade stands 135 m beyond a target by the library.
+  const view={cameraDepth:260,viewDistance:120,focusDistance:135,projectionScale};
+  assert.equal(detailVisible(view),false,'the phone radius stops short of it');
+  assert.equal(detailVisible({...view,reach:1.6}),true);
+  assert.equal(detailVisible({...view,focusDistance:400,viewDistance:900,reach:1.6}),false,'the radius still has a limit');
+});
+
 test('zoom hysteresis retains detail through small reversals while accounting for field of view',()=>{
   assert.equal(detailAt(1900),false,'do not load tiny detail');
   assert.equal(detailAt(1900,0,true),true,'keep a resident tile through the same zoom');

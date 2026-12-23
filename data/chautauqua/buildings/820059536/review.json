@@ -1,5 +1,5 @@
 {
- "draft_hash": "92562a23cca12d75efffb38701c6f9f330572bddb0e8eab795b00688f4ecae6e",
+ "draft_hash": "14e0f62130bed101ea95a362632f1b77a4331988ba4988715912f97ef1fa8eec",
  "frame": "31961e8036f81fa077e489ba42233095035bdce0b01f1e9b18b6a6ee4cd1d009",
  "passed": true,
  "findings": [],
@@ -17,76 +17,105 @@
    "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
   }
  ],
- "report": {
-  "verdict": "ready",
-  "summary": "Instantly recognizable as Norton Hall: a pale monolithic front with five tall arches, raised corner pylons with relief panels, a lettered frieze, a long flat white roof with brown hatches, and a taller stage house near the stepped rear. Massing, palette and miniature style are coherent, and no broken geometry is visible. The remaining edits are polish. The -u, +v and -v comparison renders are blocked by neighboring buildings, so those sides were judged from the overview where visible. No photograph clearly shows the auditorium's long sides, so the tall arched side windows and the small -v side door are plausible approximations, not confirmed features or faults.",
-  "orientation": {
-   "status": "correct",
-   "summary": "SV1 stands off the NE end near Pratt Avenue at uv (55.8, -2.5), looking 209 deg, so it sees the face with outward bearing 35 deg, +u. It shows the five-arch portal, stairs and brick forecourt, and WEB1 matches that appearance. The +u render places the single five-arch portal with dark doors on this same face, and the overview shows the forecourt at the same end. The door inventory lists only the -u service door at bearing 215, consistent with the loading opening in SV2 and SV6; the front doors are visible in the render although not itemized. No duplicated or mirrored principal portal is visible."
-  },
-  "scores": {
-   "silhouette": 4,
-   "roof": 4,
-   "materials": 4,
-   "entrance": 4,
-   "details": 4,
-   "overall": 4
-  },
-  "issues": [
-   {
-    "severity": "minor",
-    "problem": "The entrance stair on +u reads as a low, thin strip, and the brick forecourt looks like a shallow band. SV1 and WEB1 show a broad, tall flight rising to the arches from a deep red-brick terrace.",
-    "fix": "On the entrance volume's +u face, widen the stair to span all five arches, add a few chunky steps with low pale cheek blocks at each end, and deepen the brick forecourt toward Pratt Avenue as far as the site allows."
-   },
-   {
-    "severity": "minor",
-    "problem": "The corner relief panels on +u render as bright white, high-contrast figures. In SV1 they are muted pinkish-taupe rectangles that stand out from the pale wall as flat color fields.",
-    "fix": "On both +u corner pylons, recolor the upper relief panels' backing and figures to a dusty mauve-taupe, reduce the relief depth, and use the same tint on the narrow ornamental panels between the arches."
-   },
-   {
-    "severity": "minor",
-    "problem": "The stage-house skylight is a prominent rounded barrel vault. SV2 and SV6 show a low, angular, ridged skylight with sloping sides.",
-    "fix": "On the stage-house roof, replace the barrel-vault skylight with a low hipped or gabled glazed monitor on a rectangular curb, with pale ribs and a lower overall height."
-   }
-  ]
- },
- "renderer_signature": "c0910d0e7813c63a1aab64361144cedf4aa1955a34865ef2b95ec3a0641ff8a8",
- "model": "claude-opus-5-6",
+ "report": null,
+ "renderer_signature": "74081e93b1fa79fab63433d3d4a86d118ff9152fab6fa1d9d812214985e35d13",
+ "model": null,
  "stage": "detail",
  "repairs": 0,
  "orientation_policy": "strict",
- "timestamp": 1797925893.285525,
- "call": {
-  "directory": "runs/model-calls/chautauqua/820059536/20261221-235115-e85d3b-review",
-  "usage": {
-   "input_tokens": 14627,
-   "cached_input_tokens": 1228,
-   "cache_write_input_tokens": 0,
-   "output_tokens": 1802,
-   "reasoning_output_tokens": 0,
-   "total_tokens": 16429
-  },
-  "usage_complete": true,
-  "duration": 18.283936023712158,
-  "run": "20261221-234922-32490d",
-  "model": "claude-opus-5-6"
- },
- "renders": {
-  "pairs": "data/chautauqua/buildings/820059536/renders/initial-pairs.jpg",
-  "overview": "data/chautauqua/buildings/820059536/renders/initial-overview.png"
- },
- "phase": "initial",
- "scene_review": {
-  "id": "820059536",
-  "verdict": "ready",
-  "summary": "The pale monolithic front, five arches, relief pylons and raised stage house read clearly. Optional: build up the thin entrance stair, deepen the brick forecourt and mute the bright relief panels to mauve-taupe.",
-  "orientation": {
-   "status": "correct",
-   "summary": "SV1 and the +u render both place the five-arch portal on the NE face. The inventory lists only the SW service door, but the dark front doors are plainly visible within the arches."
-  },
-  "draft_hash": "92562a23cca12d75efffb38701c6f9f330572bddb0e8eab795b00688f4ecae6e",
-  "model": "claude-opus-5-6",
-  "run": "20261221-234922-32490d",
-  "timestamp": 1797926322.573917
- }
+ "timestamp": 1797984126.084096,
+ "history": [
+  {
+   "draft_hash": "92562a23cca12d75efffb38701c6f9f330572bddb0e8eab795b00688f4ecae6e",
+   "frame": "31961e8036f81fa077e489ba42233095035bdce0b01f1e9b18b6a6ee4cd1d009",
+   "passed": true,
+   "findings": [],
+   "geometry": [
+    {
+     "id": "auditorium/rear/v-coplanar",
+     "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
+    },
+    {
+     "id": "rear/rear_step/u-coplanar",
+     "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
+    },
+    {
+     "id": "rear_step/rear_shoulder/u-coplanar",
+     "finding": "Wall planes coincide over a shared extent; inspect exposed faces for z-fighting."
+    }
+   ],
+   "report": {
+    "verdict": "ready",
+    "summary": "Instantly recognizable as Norton Hall: a pale monolithic front with five tall arches, raised corner pylons with relief panels, a lettered frieze, a long flat white roof with brown hatches, and a taller stage house near the stepped rear. Massing, palette and miniature style are coherent, and no broken geometry is visible. The remaining edits are polish. The -u, +v and -v comparison renders are blocked by neighboring buildings, so those sides were judged from the overview where visible. No photograph clearly shows the auditorium's long sides, so the tall arched side windows and the small -v side door are plausible approximations, not confirmed features or faults.",
+    "orientation": {
+     "status": "correct",
+     "summary": "SV1 stands off the NE end near Pratt Avenue at uv (55.8, -2.5), looking 209 deg, so it sees the face with outward bearing 35 deg, +u. It shows the five-arch portal, stairs and brick forecourt, and WEB1 matches that appearance. The +u render places the single five-arch portal with dark doors on this same face, and the overview shows the forecourt at the same end. The door inventory lists only the -u service door at bearing 215, consistent with the loading opening in SV2 and SV6; the front doors are visible in the render although not itemized. No duplicated or mirrored principal portal is visible."
+    },
+    "scores": {
+     "silhouette": 4,
+     "roof": 4,
+     "materials": 4,
+     "entrance": 4,
+     "details": 4,
+     "overall": 4
+    },
+    "issues": [
+     {
+      "severity": "minor",
+      "problem": "The entrance stair on +u reads as a low, thin strip, and the brick forecourt looks like a shallow band. SV1 and WEB1 show a broad, tall flight rising to the arches from a deep red-brick terrace.",
+      "fix": "On the entrance volume's +u face, widen the stair to span all five arches, add a few chunky steps with low pale cheek blocks at each end, and deepen the brick forecourt toward Pratt Avenue as far as the site allows."
+     },
+     {
+      "severity": "minor",
+      "problem": "The corner relief panels on +u render as bright white, high-contrast figures. In SV1 they are muted pinkish-taupe rectangles that stand out from the pale wall as flat color fields.",
+      "fix": "On both +u corner pylons, recolor the upper relief panels' backing and figures to a dusty mauve-taupe, reduce the relief depth, and use the same tint on the narrow ornamental panels between the arches."
+     },
+     {
+      "severity": "minor",
+      "problem": "The stage-house skylight is a prominent rounded barrel vault. SV2 and SV6 show a low, angular, ridged skylight with sloping sides.",
+      "fix": "On the stage-house roof, replace the barrel-vault skylight with a low hipped or gabled glazed monitor on a rectangular curb, with pale ribs and a lower overall height."
+     }
+    ]
+   },
+   "renderer_signature": "c0910d0e7813c63a1aab64361144cedf4aa1955a34865ef2b95ec3a0641ff8a8",
+   "model": "claude-opus-5-6",
+   "stage": "detail",
+   "repairs": 0,
+   "orientation_policy": "strict",
+   "timestamp": 1797925893.285525,
+   "call": {
+    "directory": "runs/model-calls/chautauqua/820059536/20261221-235115-e85d3b-review",
+    "usage": {
+     "input_tokens": 14627,
+     "cached_input_tokens": 1228,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 1802,
+     "reasoning_output_tokens": 0,
+     "total_tokens": 16429
+    },
+    "usage_complete": true,
+    "duration": 18.283936023712158,
+    "run": "20261221-234922-32490d",
+    "model": "claude-opus-5-6"
+   },
+   "renders": {
+    "pairs": "data/chautauqua/buildings/820059536/renders/initial-pairs.jpg",
+    "overview": "data/chautauqua/buildings/820059536/renders/initial-overview.png"
+   },
+   "phase": "initial",
+   "scene_review": {
+    "id": "820059536",
+    "verdict": "ready",
+    "summary": "The pale monolithic front, five arches, relief pylons and raised stage house read clearly. Optional: build up the thin entrance stair, deepen the brick forecourt and mute the bright relief panels to mauve-taupe.",
+    "orientation": {
+     "status": "correct",
+     "summary": "SV1 and the +u render both place the five-arch portal on the NE face. The inventory lists only the SW service door, but the dark front doors are plainly visible within the arches."
+    },
+    "draft_hash": "92562a23cca12d75efffb38701c6f9f330572bddb0e8eab795b00688f4ecae6e",
+    "model": "claude-opus-5-6",
+    "run": "20261221-234922-32490d",
+    "timestamp": 1797926322.573917
+   }
+  }
+ ]
 }

@@ -1,6 +1,7 @@
 // Deterministic landmark details. Geometry consumes surveyed/map coordinates;
 // no random recreation grounds or guessed stream courses are introduced here.
 import * as THREE from 'three';
+import {buildBorderBed,borderPlants} from './borders.js';
 import { mat, box } from './kit.js';
 import { ribbonStrip } from './landmark-ribbon.js';
 import { drapeTriangles } from './landmark-drape.js';
@@ -101,6 +102,11 @@ export function buildLandmarks(features = [], {grade = () => 0, grid = null,
     if(f.kind==='cropland') {
       root.add(buildCroplandSurface(f,grade,grid));
       if(f.crop?.type==='corn')root.add(buildCornfield(f,grade));
+      continue;
+    }
+    if(f.kind==='border') {
+      root.add(buildBorderBed(f,grade));
+      for(const plant of borderPlants(f,grade)) {plant.userData.streamKind='tree';root.add(plant);}
       continue;
     }
     if(f.kind==='furniture') {

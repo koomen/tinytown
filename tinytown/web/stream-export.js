@@ -75,7 +75,16 @@ export function sceneJSON(root, extra = {}, sharedGeometries = new Set()) {
   return {metadata:{version:4.7,type:'Object'}, object, ...Object.fromEntries(
     ['geometries','materials','textures','images'].map(k=>[k,Object.values(meta[k]).filter(record=>!record.shared)])), ...extra};
 }
-const TYPES = {Float32Array,Uint16Array,Uint32Array,Int16Array,Uint8Array};
+// Every view needs the tree library first. A millimetre of position and a
+// degree of normal are invisible on a leaf and halve its download.
+const MM=1/1024;
+export function compactSharedTree(geometry) {
+  const {position,normal}=geometry.attributes;
+  if(!(position.array instanceof Float32Array)||!(normal?.array instanceof Float32Array))return;
+  geometry.setAttribute('position',new THREE.BufferAttribute(position.array.map(v=>Math.round(v/MM)*MM),3));
+  geometry.setAttribute('normal',new THREE.BufferAttribute(Int8Array.from(normal.array,v=>Math.max(-127,Math.min(127,Math.round(v*127)))),3,true));
+}
+const TYPES = {Float32Array,Uint16Array,Uint32Array,Int16Array,Uint8Array,Int8Array};
 function resources(root,sharedGeometries=new Set()) {
   const arrays = new Set(), textures = new Set();
   root.traverse(o=>{
@@ -87,6 +96,22 @@ function resources(root,sharedGeometries=new Set()) {
     }
   });
   return [...arrays].reduce((n,b)=>n+b.byteLength,0)+[...textures].reduce((n,t)=>n+(t.image?.width||0)*(t.image?.height||0)*4*4/3,0);
+}
+// Windows and tall columns give a building its face, so a distant one keeps
+// them at a few triangles each: a flat pane, an eight-sided plain shaft.
+export function farPane(geometry) {
+  geometry.computeBoundingBox();
+  const {min,max}=geometry.boundingBox,w=max.x-min.x,h=max.y-min.y;
+  if(w*h<.45||max.z-min.z>.2)return null;
+  if(geometry.type!=='BoxGeometry')return geometry.attributes.position.count<=40?geometry:null;
+  return new THREE.PlaneGeometry(w,h).translate((min.x+max.x)/2,(min.y+max.y)/2,max.z);
+}
+export function farColumn(geometry) {
+  geometry.computeBoundingBox();
+  const {min,max}=geometry.boundingBox,h=max.y-min.y;
+  if(h<3.5)return null;
+  const r=(max.x-min.x)/2/1.31; // the lathe is widest at its base torus
+  return new THREE.CylinderGeometry(r*.9,r*1.04,h,8,1,true).translate(0,(min.y+max.y)/2,0);
 }
 export function coarseModel(root) {
   if(root.userData.landscapeVariant) return landscapeTreeProxy(root);
@@ -104,8 +129,10 @@ export function coarseModel(root) {
     const keep = !tree
       ? o.userData.streamCoarse || o.userData.streamCoarseOnly || (Array.isArray(o.material) ? o.material : [o.material]).some(m=>m?.userData?.surface && !['glass','shop'].includes(m.userData.surface))
       : true;
-    if (!keep) return;
-    const geometry=tree&&o.geometry.attributes.color
+    const glazed=!tree&&!keep&&!Array.isArray(o.material)&&['glass','shop'].includes(o.material?.userData?.surface);
+    const far=glazed?farPane(o.geometry):!tree&&!keep&&o.name==='column-shaft'?farColumn(o.geometry):null;
+    if (!keep && !far) return;
+    const geometry=far?far:tree&&o.geometry.attributes.color
       ? (o.parent!==root ? coarseCanopy(o.geometry) : coarseConifer(o.geometry)) : o.geometry;
     const clone = new THREE.Mesh(geometry,o.material);
     clone.name=o.name;
@@ -354,6 +381,7 @@ export async function exportStream(source, seed, write, {codec = webCodec, ...ge
     const added=[];
     model.traverse(o=>{
       if(!o.userData.instanceVegetation || sharedTrees.has(o.geometry))return;
+      compactSharedTree(o.geometry);
       sharedTrees.add(o.geometry);added.push(o.geometry);
       treeLibrary.add(new THREE.Mesh(o.geometry,o.material));
     });
@@ -394,7 +422,7 @@ export async function exportStream(source, seed, write, {codec = webCodec, ...ge
   fixedFarPositions.clear();
   const {nx,nz,xs,zs}=street.terrainGrid,offset=street.offset||{x:0,z:0};
   const heights=new Float32Array((nx+1)*(nz+1));
-  for (let j=0;j<=nz;j++) for(let i=0;i<=nx;i++) heights[j*(nx+1)+i]=street.surfaces.grade(offset.x+xs[i],offset.z+zs[j]);
+  for (let j=0;j<=nz;j++) for(let i=0;i<=nx;i++) heights[j*(nx+1)+i]=Math.round(street.surfaces.grade(offset.x+xs[i],offset.z+zs[j])/MM)*MM;
   const lampPoolHeights=[];
   for (const lamp of street.lamps) for(let j=0;j<=12;j++) for(let i=0;i<=12;i++) {
     const x=Math.max(offset.x-street.size.w/2,Math.min(offset.x+street.size.w/2,lamp.x+(i/12*2-1)*7));

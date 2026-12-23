@@ -8,6 +8,12 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {box,mat,nightMat} from './kit.js';
 import {frameGeometry,paneUV,surfaceMaterial} from './materials.js';
 import {flagEl} from './flag.js';
+import {batch} from './batch.js';
+import {makeRng} from './rng.js';
+import {lettering} from './lettering.js';
+import {floweringShrub} from './garden-planting.js';
+import {porticoKerb,PAVING_LIFT} from './athenaeum-grade.js';
+import {WALK_LEVEL} from './street-grade.js';
 
 const UP=new THREE.Vector3(0,1,0),TAU=Math.PI*2;
 const C={trim:0xf0e6cf,accent:0xa07a70,column:0xead9c3,floor:0xb9b6a6,roof:0x55565a,slate:0x5b5752,glass:0x496577,cream:0xe9d9a6,wine:0x7d2338};
@@ -67,10 +73,10 @@ export function buildAthenaeumFront(spec={},ground={}) {
   const flags=[];
   // A run of veranda: deck and pierced skirt, columns, entablature and roof.
   // `tiers` 2 inserts an upper gallery between shorter columns.
-  const veranda=(u0,u1,depth,xs,{tiers=1,gap=null,railing=true,ends=[true,true],flag=[],roofDeck=false,soffit=true}={})=>{
+  const veranda=(u0,u1,depth,xs,{tiers=1,gap=null,railing=true,ends=[true,true],flag=[],roofDeck=false,street=false}={})=>{
     const front=depth-.18,eave=floorH+EAVE,w=u1-u0,mid=(u0+u1)/2;
     block(w,.2,depth,C.floor,mid,floorH-.1,depth/2,'athenaeum-veranda-deck');
-    block(w+.1,.24,.12,C.accent,mid,floorH-.13,depth+.01,'athenaeum-deck-fascia');
+    if(!street)block(w+.1,.24,.12,C.accent,mid,floorH-.13,depth+.01,'athenaeum-deck-fascia');
     const drop=roofDeck?.1:.75,roofMat=roofDeck?surfaceMaterial('membrane',0x6a6a68):surfaceMaterial('shingles',C.roof),run=Math.hypot(depth+.7,drop);
     const roof=add(new THREE.BoxGeometry(w+.7,.12,run),roofMat,'athenaeum-veranda-roof');roof.position.set(mid,eave+.42+drop/2,(depth+.7)/2-.02);roof.rotation.x=Math.atan2(drop,depth+.7);
     const under=nightMat('#d9c993','#ffb75c',.4),lid=block(w+.2,.06,depth,C.cream,mid,eave+.3,depth/2,'athenaeum-veranda-ceiling',false);lid.material=under;
@@ -83,9 +89,12 @@ export function buildAthenaeumFront(spec={},ground={}) {
       if(tiers===1)column(x,front,floorH,eave);
       else {column(x,front,floorH,floorH+upper-.2,{w:.3,reach:.62});column(x,front,floorH+upper,eave,{w:.26,reach:.55,pedestal:false});}
     }
+    // The street porch has two black pipe rails in place of a balustrade.
+    const pipes=(a,b)=>{for(const y of [.5,1.0])beam([a[0],floorH+y,a[1]],[b[0],floorH+y,b[1]],.055,0x2b2c2e,'athenaeum-pipe-rail',false);};
     const rails=y=>{for(let i=1;i<xs.length;i++){
       const a=xs[i-1]+.24,b=xs[i]-.24;if(b-a<.5)continue;
-      if(gap&&y===floorH&&a<gap[1]&&b>gap[0]){if(gap[0]-a>.2)pierced([a,front],[gap[0],front],y,y);if(b-gap[1]>.2)pierced([gap[1],front],[b,front],y,y);}
+      if(street){if(!(a<gap[1]&&b>gap[0]))pipes([a,front],[b,front]);}
+      else if(gap&&y===floorH&&a<gap[1]&&b>gap[0]){if(gap[0]-a>.2)pierced([a,front],[gap[0],front],y,y);if(b-gap[1]>.2)pierced([gap[1],front],[b,front],y,y);}
       else pierced([a,front],[b,front],y,y,y===floorH?{}:{height:.8});
     }};
     if(railing)rails(floorH);
@@ -96,14 +105,18 @@ export function buildAthenaeumFront(spec={},ground={}) {
     }
     if(roofDeck)for(let i=1;i<xs.length;i++)pierced([xs[i-1],front],[xs[i],front],eave+.5,eave+.5,{height:.85});
     for(const s of [0,1])if(ends[s]){
-      const x=s?u1-.12:u0+.12;pierced([x,.1],[x,front-.2],floorH,floorH);if(tiers>1)pierced([x,.1],[x,front-.2],floorH+upper,floorH+upper,{height:.8});
+      const x=s?u1-.12:u0+.12;if(street){pipes([x,.1],[x,front-.25]);continue;}
+      pierced([x,.1],[x,front-.2],floorH,floorH);if(tiers>1)pierced([x,.1],[x,front-.2],floorH+upper,floorH+upper,{height:.8});
     }
     // Below the deck, boards pierced by rows of round holes reach the ground.
     const skirt=(a,b)=>{
       const n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/2.2));
       for(let i=0;i<n;i++){
         const p=[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n],q=[a[0]+(b[0]-a[0])*(i+1)/n,a[1]+(b[1]-a[1])*(i+1)/n];
-        const low=Math.min(yAt(...p),yAt(...q))-.12,h=floorH-.24-low;if(h<.35)continue;
+        const low=Math.min(yAt(...p),yAt(...q))-.12,h=floorH-.24-low;
+        // Beside the pavement the slab stands on a plain concrete footing.
+        if(street){const high=Math.max(.1,floorH-.1-low);block(Math.abs(q[0]-p[0])+.1,high,Math.abs(q[1]-p[1])+.1,C.floor,(p[0]+q[0])/2,low+high/2,(p[1]+q[1])/2,'athenaeum-porch-footing');continue;}
+        if(h<.35)continue;
         pierced(p,q,low,low,{height:h,pitch:.36,rows:Math.max(1,Math.round(h/.42)),r:.1});
       }
     };
@@ -131,13 +144,46 @@ export function buildAthenaeumFront(spec={},ground={}) {
     const {u,from,to,depth}=spec.portico,length=to-from,n=Math.round(length/3.9),door=spec.portico.door??(from+to)/2;
     facade([u,(from+to)/2],Math.PI/2,()=>{
       const list=Array.from({length:n+1},(_,i)=>-length/2+.3+(length-.6)*i/n),x=(from+to)/2-door;
-      veranda(-length/2,length/2,depth,list,{roofDeck:true,gap:[x-1.7,x+1.7]});
+      veranda(-length/2,length/2,depth,list,{roofDeck:true,street:Boolean(spec.portico.kerb),gap:[x-1.7,x+1.7]});
       // Balcony over the street door, with an arched centre window above it.
       const y=floorH+4.1;block(3.6,.2,1.2,C.accent,x,y,.62,'athenaeum-door-balcony');pierced([x-1.7,1.16],[x+1.7,1.16],y+.1,y+.1,{height:.75});
       for(const s of [-1,1]){pierced([x+s*1.72,.08],[x+s*1.72,1.12],y+.1,y+.1,{height:.75});block(.16,.7,.9,C.trim,x+s*1.3,y-.42,.45,'athenaeum-balcony-bracket',false);
         const pole=beam([x+s*1.75,floorH+2.3,.15],[x+s*2.0,floorH+3.7,1.5],.045,0xc9b48a,'athenaeum-door-flagpole',false);
         const cloth=flagEl(1.5,1.35);cloth.position.set(x+s*2.0,floorH+2.75,1.42);cloth.rotation.z=s*-.12;target.add(cloth);}
     });
+  }
+  if(spec.portico?.kerb) {
+    const {u,from,to,depth,door}=spec.portico,edge=u+depth+.04,start=from-1.7,span=to-from+2.2,n=Math.round(span/1.5);
+    // Pavement from the porch to the kerb. It climbs with the street while the
+    // porch stays level, so it steps up beside the porch above the door.
+    const walk=batch(),row=v=>{const k=porticoKerb(spec.portico,v),y=heightAt(k,v)+WALK_LEVEL+PAVING_LIFT,low=Math.min(y,heightAt(edge,v),heightAt(k,v))-.5;
+      return [[edge,low],[edge,y],[k,y],[k,low]].map(([x,h])=>new THREE.Vector3(x,h,v));};
+    for(let i=0;i<n;i++) {
+      const v0=start+span*i/n,a=row(v0+.012),b=row(v0+span/n-.012),tone=i%3===1?0xaaa79b:0xb1aea2;
+      const face=(p,q,r,s)=>walk.triangle(p,q,r,tone).triangle(p,r,s,tone);
+      face(a[1],b[1],b[2],a[2]);face(a[0],b[0],b[1],a[1]);face(a[2],b[2],b[3],a[3]);face(a[0],a[1],a[2],a[3]);face(b[3],b[2],b[1],b[0]);
+    }
+    root.add(walk.mesh('athenaeum-street-walk'));
+    // Doormat, potted shrubs either side of the way in, and wicker seats.
+    block(depth-.5,.024,2.7,C.wine,u+depth/2+.05,floorH+.012,door,'athenaeum-doormat');
+    const mat0=lettering(['ATHENAEUM','HOTEL'],2.0,.9,{bg:'#7d2338',fg:'#c9a7a0'});mat0.name='athenaeum-doormat-lettering';
+    mat0.rotation.set(-Math.PI/2,0,Math.PI/2);mat0.position.set(u+depth-1.6,floorH+.03,door);root.add(mat0);
+    const rng=makeRng('athenaeum-portico'),core=batch(),fine=batch();
+    for(const s of [-1,1])for(const [du,dv,r,flower] of [[depth-.75,2.35,.42,null],[.75,2.1,.45,null],[depth-.7,4.3,.32,'#d4574f'],[depth-.7,5.7,.32,'#d96a78']]) {
+      const pu=u+du,pv=door+s*dv,h=flower?.34:.5;
+      block(.5,h,.5,flower?0x7a6a58:0x2e302f,pu,floorH+h/2,pv,'athenaeum-planter');
+      floweringShrub(core,fine,rng,pu,floorH+h-.06,pv,r,{flower,azalea:true,green:'#4d7a3c'});
+    }
+    // Globe lamps flank the door, and a bulb hangs under the canopy.
+    for(const [x,y,z,r] of [[u+.34,2.05,door-1.62,.19],[u+.34,2.05,door+1.62,.19],[u+depth+1.5,4.6,door,.14],[u+depth+5.5,4.6,door,.14]]) {
+      const o=add(new THREE.SphereGeometry(r,12,9),nightMat('#fff3d8','#ffd592',4),'athenaeum-door-globe',false);o.position.set(x,floorH+y,z);
+    }
+    root.add(core.mesh('athenaeum-potted-shrubs'),fine.mesh('athenaeum-potted-foliage',false));
+    for(const [v,w] of [[door+4.2,1.7],[door+6.3,.75],[door+7.5,.75]]) {
+      const x=u+.95;block(.7,.14,w,0xf1eee4,x,floorH+.42,v,'athenaeum-wicker-seat',false);block(.12,.62,w,0xf1eee4,x-.33,floorH+.7,v,'athenaeum-wicker-seat',false);
+      block(.62,.36,w-.08,0xe4e0d4,x,floorH+.18,v,'athenaeum-wicker-seat',false);for(const s of [-1,1])block(.66,.24,.1,0xf1eee4,x,floorH+.6,v+s*(w/2-.05),'athenaeum-wicker-seat',false);
+      block(.56,.1,w-.24,0xb56a62,x+.03,floorH+.54,v,'athenaeum-wicker-cushion',false);
+    }
   }
   for(const [parent,x,y,z] of flags){const o=flagEl(1.75,.8);o.position.set(x,y,z);o.rotation.x=.16;parent.add(o);}
 

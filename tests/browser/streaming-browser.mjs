@@ -119,7 +119,7 @@ await withBrowser(root,async page=>{
   await page.send('Emulation.setDeviceMetricsOverride',{width:1440,height:960,deviceScaleFactor:1,mobile:false,screenWidth:1440,screenHeight:960});
   await page.go('/avon?quality=desktop&time=night');await ready();
   assert.equal(await page.evaluate('!!document.getElementById("stream-debug")'),false);
-  assert.equal((await checkBudget()).budgetBytes,80*1048576);
+  assert.equal((await checkBudget()).budgetBytes,200*1048576);
   assert.equal(await page.evaluate('__town.renderer.info.programs.every(p=>p.diagnostics?.runnable!==false)'),true);
   const night=await page.send('Page.captureScreenshot',{format:'png'});
   await writeFile('/tmp/avon-streaming-night.png',Buffer.from(night.data,'base64'));

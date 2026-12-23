@@ -1,7 +1,7 @@
 // Binary fractions leave exact trailing zero bits in Float32 coordinates,
-// unlike decimal centimetres. Unfixed far vertices move at most 3.91 mm per axis;
+// unlike decimal centimetres. Unfixed far vertices move at most 7.82 mm per axis;
 // nearby tile geometry and resident street furniture never pass through here.
-export const FAR_POSITION_STEP = 1 / 128;
+export const FAR_POSITION_STEP = 1 / 64;
 export const farPositionKey=(x,y,z)=>`${x},${y},${z}`;
 export function compactFarAttributes(attributes,{preservePosition=()=>false}={}) {
   return Object.fromEntries(Object.entries(attributes).map(([name,a])=>{

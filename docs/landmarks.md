@@ -83,7 +83,8 @@ their positions.
 | `lawn` | closed polygon | `stripes: {width, angle, colors}`: mower passes along `angle` (radians from +x toward +z) |
 | `flowerbed` | one point | `radius`, optional `rings: [{to, color, foliage}]` from the centre outward (`to` is a fraction of the radius) |
 | `hedge` | open or closed line | `width`, `height` |
-| `hedged-bed` | closed polygon | `hedge: {width, height, open: [edge]}`, `planting` (shrubs per m²), `shrubs: [min, max]` radius |
+| `hedged-bed` | closed polygon | `hedge: {width, height, open: [edge]}`, `planting` (shrubs per m²), `shrubs: [min, max]` radius, `palette` (blossom colours) |
+| `border` | closed polygon | `mix: {shrubs, clumps}` (names from `src/borders.js`), `density` (shrubs per m²), `fill` (clumps per m²), `size: [min, max]` shrub radius, optional `soil` colour and `hedge` as above |
 | `crosswalk` | two points across the street | `width` |
 | `furniture` | one anchor point | `items: [{type, coordinates, rotation?, paved?, …}]` |
 
@@ -91,11 +92,16 @@ Furniture types are `lamp` (`style`: `globe` or `acorn`), `bench` (`color`),
 `bench-bank` (`rows`, `seats`, `color`), `pedestal`, `bench-wall` (`length`), `planter`,
 `picnic-table`, `adirondack` (`color`), `bin` (`style`: `trash` or
 `recycling`), `sundial`, `flagpole` (`height`, `flag`), `cafe-table` (`color`),
-`bike-rack` (`bikes`), `boulder-ring` (`radius`), `bollard` (`color`),
-`tile-pavilion` (`size`, `height`, `bikes`) and `relief-fountain` (`length`,
-`radius`). A piece faces +z (south) at `rotation: 0`; `paved: true`
+`bike-rack` (`bikes`), `boulder-ring` (`radius`, `stones` scale), `bollard` (`color`),
+`tile-pavilion` (`size`, `height`, `bikes`), `relief-fountain` (`length`,
+`radius`), `pergola` (`length`, `depth`, `radius`, `vines`), `stone-seat`
+(`length`, `radius`) and `swing`. A piece faces +z (south) at `rotation: 0`; `paved: true`
 stands it on brick instead of grass. Lamps light at night and keep automatic
 street lamps at a distance. Each piece streams as its own model.
+
+Border plants are instances of a few shared models per species, so a long
+border costs little more than its positions. Shrubs keep a simple crown in the
+far view; perennials and ferns appear only up close.
 
 ## Outlines
 

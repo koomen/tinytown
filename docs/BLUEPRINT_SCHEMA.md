@@ -386,10 +386,12 @@ and a central stair flight to a shared landing with two curved lower flights.
 Keep the lakefront and wing porch specifications as
 frontage metadata; this renderer replaces their geometry. The site supplies
 `athenaeumGround.heightAt(u,v)` in the building's local frame, relative to its
-unchanged floor base, to support the veranda and stair feet on the real terrain.
+floor base, to support the veranda and stair feet on the real terrain.
 `wallV` is the hotel's front wall; `main` (`from`, `to`, `depth`) and `wings` with
 `wingDepth` lay out the veranda, `tower` the central mansard, `portico` the
-street-side porch, `terraces` the round awninged dining decks and `chimneys`
+street-side porch (its `kerb`, `[[u, v], …]`, traces the road edge: the porch is
+then level with the pavement at `door`, which sets the height of the whole hotel,
+and `src/athenaeum-grade.js` cuts the uphill side into the slope), `terraces` the round awninged dining decks and `chimneys`
 the brick stacks. The masonry foundation stops at the wall, because the veranda
 stands on open skirts.
 Optional `fountain: { "u": 1, "v": 35.25, "radius": 1.15 }` places the
@@ -424,7 +426,12 @@ measurements in building-local metres. A composite may stand alone
 positions along it from 0 to 1. The site uses them for floor levels and paths.
 `terrace: true` sets the floor at the highest ground under the footprint and
 leaves the base wall to the renderer. `pit` lowers the terrain for raked
-seating (`src/composite-grade.js`). `lint` lists the keys each form reads
+seating (`src/composite-grade.js`). `forecourt` sets a hall above its street
+on paved terraces: `upper` and `lower` give each flight's `{u: [head, foot],
+drop}`, `half` the paved half-width, `street` the `u` of the level street that
+serves as datum, and `yard: [u0, u1, v1]` the graded ground, which rises by
+`rise` toward the back. The floor is then the landing at the foot of the porch
+steps, and `floorH` is the porch's height above it. `lint` lists the keys each form reads
 (`COMPOSITE_FORMS` in `tinytown/review.py`).
 
 `pavilion.form` is `timber` (default), `temple` (the Hall of Philosophy,

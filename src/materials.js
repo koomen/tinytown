@@ -122,6 +122,15 @@ export function surfaceMaterial(kind, color = 0xffffff, vertexColors = false, { 
         float footprint=max(length(dFdx(p)),length(dFdy(p)));
         diffuseColor.rgb*=1.0+(grain-.5)*.06*(1.0-smoothstep(.03,.22,footprint));
       `;
+    } else if (kind === 'paving-concrete') {
+      // Poured slabs: broad square bays with sawn joints and a faint mottle.
+      treatment = `
+        vec2 p = vec2(dot(vSurfacePos.xz,vec2(.8572,-.5150)),dot(vSurfacePos.xz,vec2(.5150,.8572)))/2.4;
+        vec2 aa = max(fwidth(p),vec2(.0001)), q = abs(fract(p)-.5);
+        vec2 joint = smoothstep(vec2(.488)-aa,vec2(.488)+aa,q)*(1.0-smoothstep(.1,.5,max(aa.x,aa.y)));
+        diffuseColor.rgb *= 1.0-.16*max(joint.x,joint.y);
+        diffuseColor.rgb *= .96+.08*landNoise(vSurfacePos.xz*.9+vec2(11,5));
+      `;
     } else if (kind === 'water') {
       treatment = `
         vec2 p=vSurfacePos.xz;

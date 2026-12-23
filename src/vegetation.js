@@ -21,15 +21,24 @@ function template(key) {
     o.matrixWorld.decompose(part.position,part.quaternion,part.scale);
     simple.add(part);
   });
+  return register(key,source,simple);
+}
+function register(key,source,simple) {
   const detail=bake(source),coarse=bake(simple);
   detail.traverse(o=>{if(o.isMesh)o.userData.instanceVegetation=true;});
   const result={detail,coarse};templates.set(key,result);return result;
 }
+// Garden plants are instanced and simplified like the trees. `make` returns
+// the full plant and its distant stand-in the first time a key is used.
+export function sharedPlant(key,make) {
+  const {detail}=templates.get(key)??register(key,...make());
+  const plant=detail.clone();plant.userData.landscapeVariant=key;return plant;
+}
 
-export function buildLandscapeTree(rng,{riparian=false,broadleaf=false}={}) {
+export function buildLandscapeTree(rng,{riparian=false,broadleaf=false,conifer=false}={}) {
   let key=String(rng.int(0,15));
   // buildTree's first draw decides whether a template is a conifer.
-  if(broadleaf)while(makeRng('avon-canopy:'+key).chance(.22))key=String((Number(key)+1)%16);
+  if(broadleaf||conifer)while(makeRng('avon-canopy:'+key).chance(.22)!==conifer)key=String((Number(key)+1)%16);
   const tree=template(key).detail.clone();
   tree.userData.landscapeVariant=key;
   tree.rotation.y=rng.range(0,Math.PI*2);

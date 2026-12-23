@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {compactFarAttributes,FAR_POSITION_STEP} from '../../src/far-geometry.js';
 import {packSceneJSON,unpackSceneJSON} from '../../src/stream-format.js';
 
-test('far geometry has bounded millimetre error and preserves source/detail buffers',async()=>{
+test('far geometry moves by less than a centimetre and preserves source/detail buffers',async()=>{
   const attributes={
     position:{array:Float32Array.from({length:3000},(_,i)=>Math.sin(i*13.71)*2100),itemSize:3},
     normal:{array:new Int16Array([0,32767,0,-20000,25000,7000]),itemSize:3,normalized:true},
@@ -51,4 +51,18 @@ test('host checks enumerate multipart base files rather than its oversized aggre
   assert.deepEqual(streamAssetRecords(manifest).map(p=>p.file),['one','two']);
   assert.throws(()=>streamAssetRecords({base:{bytes:3,parts:[]},tiles:[]}),/Invalid/);
   assert.throws(()=>streamAssetRecords({base:{bytes:3,parts:[{bytes:2}]},tiles:[]}),/Invalid/);
+});
+
+import * as THREE from 'three';
+import {farPane,farColumn} from '../../tinytown/web/stream-export.js';
+test('far models keep large windows as flat panes and tall columns as plain shafts',()=>{
+  const pane=farPane(new THREE.BoxGeometry(1.2,1.8,.06));
+  assert.equal(pane.index.count,6);
+  pane.computeBoundingBox();assert.ok(Math.abs(pane.boundingBox.max.z-.03)<1e-6,'the pane sits at the outer face');
+  assert.equal(farPane(new THREE.BoxGeometry(.4,.6,.06)),null,'small lights are dropped');
+  assert.equal(farPane(new THREE.BoxGeometry(2,2,1)),null,'so are glass solids');
+  const shaft=farColumn(new THREE.CylinderGeometry(.5,.5,7,32));
+  assert.ok(shaft.index.count<=48);
+  shaft.computeBoundingBox();assert.ok(Math.abs(shaft.boundingBox.max.y-shaft.boundingBox.min.y-7)<1e-6);
+  assert.equal(farColumn(new THREE.CylinderGeometry(.1,.1,2.4,12)),null,'porch posts are dropped');
 });

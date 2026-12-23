@@ -10,13 +10,15 @@ export function useStreaming(params, siteName) {
 // viewport height. At the usual 26° FOV, central detail loads out to ~1800 m
 // and stays until ~2075 m. Peripheral sectors simplify sooner, spreading the
 // transition across the view instead of dropping every tile at one distance.
-export function detailVisible({cameraDepth, depthRadius=0, projectionScale, focusDistance, viewDistance, resident=false}) {
+// `reach` stretches the radius round the target on machines with memory to spare:
+// in a tall window the far side of a square is still in plain view.
+export function detailVisible({cameraDepth, depthRadius=0, projectionScale, focusDistance, viewDistance, resident=false, reach=1}) {
   // A sector's center can pass behind the eye while its foreground buildings
   // remain visible. Reject only bounds entirely behind the camera. Sectors
   // crossing the eye plane need nearby detail; distant thresholds stay intact.
-  if (cameraDepth+depthRadius<=0 || focusDistance>=Math.min(240,viewDistance*0.75+40)) return false;
+  if (cameraDepth+depthRadius<=0 || focusDistance>=reach*Math.min(240,viewDistance*0.75+40)) return false;
   const projectedSpan=100*projectionScale/(2*Math.max(1,cameraDepth));
-  const threshold=0.12*(1+focusDistance/240);
+  const threshold=0.12*(1+focusDistance/(240*reach));
   // Separate enter/leave thresholds keep small zoom reversals from reloading
   // a tile that just switched to its silhouette.
   return projectedSpan>=threshold/(resident?1.15:1);

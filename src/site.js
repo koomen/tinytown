@@ -29,6 +29,7 @@ import { bridgeGrade } from './bridge-grade.js';
 import { compositeFloor, compositeGrade } from './composite-grade.js';
 import { amphitheaterGrade } from './amphitheater-grade.js';
 import { amphitheaterGardenGrade } from './amphitheater-garden-grade.js';
+import { athenaeumBase, athenaeumGrade } from './athenaeum-grade.js';
 import { roadWaterCrossings } from './road-water-crossings.js';
 import { lakeGrade } from './lake-grade.js';
 import { terrainGrid, axisFraction, townDensity, pavementGrid } from './terrain-grid.js';
@@ -1222,7 +1223,7 @@ export async function generateSite(site, seed = 'site', opts = {}) {
   const grid = terrainGrid(W,H,site.townCenter,site.buildings);
   const auditoriums=amphitheaterGrade(site.buildings,bridgeTerrain.sample);
   const compositeTerrain=compositeGrade(site.buildings,auditoriums.sample);
-  const gardenTerrain=amphitheaterGardenGrade(site.landmarks,compositeTerrain);
+  const gardenTerrain=amphitheaterGardenGrade(site.landmarks,athenaeumGrade(site.buildings,compositeTerrain));
   const grade = createStreetGrade(gardenTerrain,W,H,grid);
   const roadCrossings=roadWaterCrossings(site.roads,site.landmarks||[],grade);
   const terrain = {raw:roadCrossings.crossings.length?createStreetGrade(roadCrossings.bed,W,H,grid):grade};
@@ -1372,7 +1373,8 @@ export async function generateSite(site, seed = 'site', opts = {}) {
     // Open halls expose their whole floor. Put the terrace above the uphill
     // corner; averaging the frontage lets terrain emerge through the slab.
     const terrace=compositeFloor(b,auditoriums.sample);
-    const base=terrace!==null ? terrace+WALK_LEVEL : b.blueprint?.pavilion ? Math.max(...hs)+WALK_LEVEL : b.blueprint?.amphitheater ? auditoriums.floors.get(String(b.id)) : b.blueprint?.bridge ? bridgeTerrain.floors.get(String(b.id)) : (entranceHeights.length ? Math.max(...entranceHeights) : front.length ? front.reduce((a,v)=>a+v,0)/front.length : hs.reduce((a,v)=>a+v,0)/hs.length)+WALK_LEVEL;
+    const portico=athenaeumBase(b,grade);
+    const base=portico!==null ? portico : terrace!==null ? terrace+WALK_LEVEL : b.blueprint?.pavilion ? Math.max(...hs)+WALK_LEVEL : b.blueprint?.amphitheater ? auditoriums.floors.get(String(b.id)) : b.blueprint?.bridge ? bridgeTerrain.floors.get(String(b.id)) : (entranceHeights.length ? Math.max(...entranceHeights) : front.length ? front.reduce((a,v)=>a+v,0)/front.length : hs.reduce((a,v)=>a+v,0)/hs.length)+WALK_LEVEL;
     return { ...b, footingPts, base, minT: Math.min(...hs), bb: bboxOf(b.pts, 2.5),
       amphitheaterGround: auditoriums.profiles?.get(String(b.id)),
       lennaGround: b.blueprint?.lennaHall ? {heightAt:(u,v)=>grade(o.cx+u*c-v*sn,o.cz+u*sn+v*c)-base} : undefined,
@@ -1413,7 +1415,7 @@ export async function generateSite(site, seed = 'site', opts = {}) {
 
   // Mapped horizontal features sit only a few centimetres above the grade;
   // their clearance must also remove grass bumps under sand, water and courts.
-  const landmarkPatches=(site.landmarks||[]).filter(f=>['track','gravel','water','pitch','playground','beach','pier','garden','paving','bleachers','cropland','lawn','hedged-bed'].includes(f.kind)).map(f=>{
+  const landmarkPatches=(site.landmarks||[]).filter(f=>['track','gravel','water','pitch','playground','beach','pier','garden','paving','bleachers','cropland','lawn','hedged-bed','border'].includes(f.kind)).map(f=>{
     const line=f.kind==='track'||(['water','pier'].includes(f.kind)&&!f.closed),width=(f.width||4)/2;
     const pts=line&&f.closed&&f.pts.length?[...f.pts,f.pts[0]]:f.pts;
     return {pts,holes:f.holes,line,width,bb:bboxOf(pts,(line?width:0)+1.2)};
@@ -1688,7 +1690,7 @@ export async function generateSite(site, seed = 'site', opts = {}) {
     // sloping ground without a flat foundation intersecting the terrain.
     const pavedSupport = pavingFeatures.some(f => String(f.supportsBuildingId) === String(b.id)
       && b.footingPts.every(([x,z]) => polygonFeatureDistance(f,x,z) < 0));
-    const hasFoundation = !pavedSupport && !b.tags?.['miniature:open_lane'] && !b.blueprint?.bridge && !b.blueprint?.fountain && !b.blueprint?.amphitheater && !b.blueprint?.composite?.terrace && b.base - b.minT > 0.05;
+    const hasFoundation = !pavedSupport && !b.tags?.['miniature:open_lane'] && !b.blueprint?.bridge && !b.blueprint?.fountain && !b.blueprint?.amphitheater && b.blueprint?.pavilion?.form!=='entry-canopy' && !b.blueprint?.composite?.terrace && b.base - b.minT > 0.05;
     if (hasFoundation) g.add(new THREE.Mesh(extrudeFootprint(b.footingPts, foundationTop, foundationTop - b.minT + 0.6), surfaceMaterial('stone',P.foundation)));
     // Explicitly seeded comparison scenes keep each building's random choices
     // independent, so one model's extra windows don't shift later vegetation.
@@ -1710,7 +1712,7 @@ export async function generateSite(site, seed = 'site', opts = {}) {
 
   // Lawns, beds and hedges laid out by hand take no scattered trees or tufts.
   const tended = (x, z, pad = 0) => (site.landmarks||[]).some(f =>
-    ['lawn','hedged-bed'].includes(f.kind) ? signedDistToPoly(f.pts,x,z) < pad
+    ['lawn','hedged-bed','border'].includes(f.kind) ? signedDistToPoly(f.pts,x,z) < pad
       : f.kind==='flowerbed' ? Math.hypot(x-f.pts[0][0],z-f.pts[0][1]) < (f.radius ?? 2.2)+pad
       : f.kind==='hedge' && distToPolyline(f.closed?[...f.pts,f.pts[0]]:f.pts,x,z) < (f.width ?? .7)/2+pad);
   // --- blocked test for scattering things -----------------------------------
@@ -1828,7 +1830,7 @@ export async function generateSite(site, seed = 'site', opts = {}) {
   for(const e of site.extras||[])if(e.type==='tree')admitTree(e.x,e.z,4);
   const treeSpots = []; // [x, z, canopy radius]: the grass round each tree is shaded and tufted below
   // Trees a survey placed individually keep their position, size and form.
-  for(const e of site.extras||[])if(e.type==='tree'&&e.broadleaf)treeSpots.push([e.x,e.z,1.7*(e.scale||1.5)]);
+  for(const e of site.extras||[])if(e.type==='tree'&&(e.broadleaf||e.conifer))treeSpots.push([e.x,e.z,1.7*(e.scale||1.5)]);
   const treeCounts={riparian:0,woodland:0,yards:0,mapped:0,scattered:0};
   const treeCandidates=[],treeOrder=makeRng(`${seed}:tree-order`);
   const placeTree = (x,z,scale,riparian=false,woodland=false,priority=2) => {
@@ -2048,7 +2050,7 @@ export async function generateSite(site, seed = 'site', opts = {}) {
     let m = null;
     if (ex.type === 'monument') m = buildMonument(rng, ex);
     else if (ex.type === 'gazebo') m = buildGazebo(rng, ex);
-    else if (ex.type === 'tree' && ex.broadleaf) { m = buildLandscapeTree(makeRng(`${seed}:tree:${ex.x}:${ex.z}`), {broadleaf:true}); m.scale.multiplyScalar(ex.scale || 1.5); if (opts.onScene) m.userData.streamKind = 'tree'; }
+    else if (ex.type === 'tree' && (ex.broadleaf || ex.conifer)) { m = buildLandscapeTree(makeRng(`${seed}:tree:${ex.x}:${ex.z}`), {broadleaf:!ex.conifer,conifer:!!ex.conifer}); m.scale.multiplyScalar(ex.scale || 1.5); if (opts.onScene) m.userData.streamKind = 'tree'; }
     else if (ex.type === 'tree') { m = buildTree(rng, { lowDetail: opts.memoryOptimized }); m.scale.multiplyScalar(ex.scale || 1.5); if (opts.onScene) m.userData.streamKind = 'tree'; }
     else if (ex.type === 'wall') { m = buildStoneWall(rng, -ex.length / 2, ex.length / 2, 0); m.rotation.y = ex.angle || 0; }
     else if (ex.type === 'flowers') m = buildFlowerCluster(rng, ex.count || 12);

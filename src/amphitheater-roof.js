@@ -127,7 +127,7 @@ export function buildEntryCanopy({length=8,depth=3.6,height=3.1,roofColor='#aab0
     add(strut([side*half*.96,top-.2,z],[0,top-.2,z],.08,.12,edge,'amphitheater-entry-tie'),'amphitheater-entry-tie');
   }
   for(const x of [-half*.62,half*.62])for(const z of [-d*.75,d*.75]) {
-    add(box(.17,top+.3,.17,dark,x,(top-.5)/2,z),'amphitheater-entry-post');
+    add(box(.17,top+1.4,.17,dark,x,(top-1.6)/2,z),'amphitheater-entry-post'); // reaches the paving on a slope
     for(const side of [-1,1])add(strut([x,top-1.05,z],[x+side*.95,top-.18,z],.09,.09,dark,'amphitheater-entry-brace'),'amphitheater-entry-brace');
   }
   g.traverse(o=>{if(o.isMesh&&/roof|post/.test(o.name))o.userData.streamCoarse=true;});
