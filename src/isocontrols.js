@@ -1,6 +1,7 @@
 // IsoControls: a diorama camera with a fixed downward tilt.
 //
 //   wheel up / down          zoom (dolly along the view axis)
+//   trackpad pinch           zoom, as far as the fingers spread
 //   wheel left / right       rotate around the point you're looking at
 //   drag                     grab the ground: the point under the cursor stays
 //                            under the cursor, so pulling down brings the
@@ -19,6 +20,8 @@
 
 import * as THREE from 'three';
 
+const GESTURES = ['gesturestart', 'gesturechange', 'gestureend'];
+
 export class IsoControls extends THREE.EventDispatcher {
   constructor(camera, dom, { azimuth = Math.PI / 4, elevation = THREE.MathUtils.degToRad(35.264) } = {}) {
     super();
@@ -32,6 +35,10 @@ export class IsoControls extends THREE.EventDispatcher {
     this.maxDistance = 5000;
     this.rotateSpeed = 0.004;   // radians per horizontal wheel unit
     this.zoomSpeed = 0.0012;    // log-distance per wheel unit
+    // Browsers send a trackpad pinch as ctrl + wheel worth 100 units per e-fold,
+    // so .01 keeps pace with the fingers. The cap is for ctrl + a mouse wheel.
+    this.pinchSpeed = 0.01;
+    this.maxPinchStep = 0.25;
     this.damping = 0.18;
     this.enabled = true;
     this.groundHeight = null; // optional terrain sampler, installed by the viewer
@@ -83,18 +90,33 @@ export class IsoControls extends THREE.EventDispatcher {
       if (!this.enabled) return;
       e.preventDefault();
       // vertical wheel zooms, horizontal wheel (trackpad swipe) rotates
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) this._goal.theta -= e.deltaX * this.rotateSpeed;
+      if (e.ctrlKey) this._zoomBy(THREE.MathUtils.clamp(e.deltaY * this.pinchSpeed, -this.maxPinchStep, this.maxPinchStep));
+      else if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) this._goal.theta -= e.deltaX * this.rotateSpeed;
       else this._zoomBy(e.deltaY * this.zoomSpeed);
-      clearTimeout(this._endTimer);
-      this._endTimer = setTimeout(() => this.dispatchEvent({ type: 'end' }), 250);
+      this._endSoon();
+    };
+    // Safari on a Mac reports a trackpad pinch as gesture events instead. On a
+    // touch screen they come with pointers, which already drive the pinch.
+    this._onGesture = (e) => {
+      e.preventDefault();
+      if (!this.enabled || this._pointers.size || !(e.scale > 0)) return;
+      if (e.type === 'gesturechange' && this._gestureScale) this._zoomBy(Math.log(this._gestureScale / e.scale));
+      this._gestureScale = e.type === 'gestureend' ? 0 : e.scale;
+      this._endSoon();
     };
     dom.addEventListener('pointerdown', this._onDown);
     dom.addEventListener('pointermove', this._onMove);
     dom.addEventListener('pointerup', this._onUp);
     dom.addEventListener('pointercancel', this._onUp);
     dom.addEventListener('wheel', this._onWheel, { passive: false });
+    for (const type of GESTURES) dom.addEventListener(type, this._onGesture, { passive: false });
     dom.addEventListener('contextmenu', (e) => e.preventDefault());
     dom.style.touchAction = 'none';
+  }
+
+  _endSoon() {
+    clearTimeout(this._endTimer);
+    this._endTimer = setTimeout(() => this.dispatchEvent({ type: 'end' }), 250);
   }
 
   _setGrabbing(on) {
@@ -254,5 +276,6 @@ export class IsoControls extends THREE.EventDispatcher {
     d.removeEventListener('pointerup', this._onUp);
     d.removeEventListener('pointercancel', this._onUp);
     d.removeEventListener('wheel', this._onWheel);
+    for (const type of GESTURES) d.removeEventListener(type, this._onGesture);
   }
 }

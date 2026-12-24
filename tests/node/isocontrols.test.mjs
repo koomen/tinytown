@@ -39,3 +39,19 @@ test('turning at the closest zoom keeps the ground at the centre of the screen f
     assert.ok(Math.hypot(p.x, p.y) < 1e-3, 'the pivot left the centre of the view');
   }
 });
+
+test('a trackpad pinch zooms as far as the fingers spread, in every browser', () => {
+  const event = more => ({ deltaX: 0, deltaY: 0, preventDefault() {}, ...more });
+  const zoom = act => { const { controls } = view(0), from = controls._goal.distance; act(controls); clearTimeout(controls._endTimer); return from / controls._goal.distance; };
+  // Chrome and Firefox: spreading to twice the spacing arrives as ctrl + wheel, 100 ln 2 units in small steps.
+  const wheel = zoom(c => { for (let i = 0; i < 20; i++) c._onWheel(event({ ctrlKey: true, deltaY: -100 * Math.LN2 / 20 })); });
+  assert.ok(Math.abs(wheel - 2) < 1e-6, `${wheel}`);
+  // Safari: gesture events carry the scale itself.
+  const pinch = c => { for (const [type, scale] of [['gesturestart', 1], ['gesturechange', 1.4], ['gesturechange', 2], ['gestureend', 2]]) c._onGesture(event({ type, scale })); };
+  assert.ok(Math.abs(zoom(pinch) - 2) < 1e-6);
+  assert.equal(zoom(c => { c._pointers.set(1, { x: 0, y: 0 }); pinch(c); }), 1, 'touch screens zoom through their pointers alone');
+  // A comfortable scroll and a comfortable pinch cover similar ground; one notch of ctrl + mouse wheel does not leap.
+  const scroll = zoom(c => { for (let i = 0; i < 30; i++) c._onWheel(event({ deltaY: -20 })); });
+  assert.ok(scroll > 1.8 && scroll < 2.3, `${scroll}`);
+  assert.ok(zoom(c => c._onWheel(event({ ctrlKey: true, deltaY: -120 }))) < 1.3);
+});

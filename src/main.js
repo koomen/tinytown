@@ -101,7 +101,7 @@ if (FREE_CAMERA) {
 // must also wake IsoControls before its next update can move the camera.
 const wakeRendering = () => { if (!graphicsLost) renderLoop?.wake(); };
 for (const event of ['start', 'change', 'end']) controls.addEventListener(event, wakeRendering);
-renderer.domElement.addEventListener('wheel', wakeRendering, { passive: true });
+for (const type of ['wheel', 'gesturechange']) renderer.domElement.addEventListener(type, wakeRendering, { passive: true });
 
 // --- Sky -----------------------------------------------------------------
 // One gradient shader serves both the visible dome and the environment map.
