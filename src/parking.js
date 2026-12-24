@@ -11,6 +11,7 @@
 
 import * as THREE from 'three';
 import { buildCar } from './kit.js';
+import { makeRng } from './rng.js';
 
 const SCALE = 1.3;                 // the kit car is 3.7 m long; this makes it a real sedan
 const CAR_L = 3.7 * SCALE, CAR_W = 1.75 * SCALE;
@@ -60,11 +61,15 @@ function inside(ring, x, z) {
 // lots: parking polygons ({ pts } in local metres). surfaceY(x, z): height of
 // the paving. roadEdge(x, z): signed distance from the nearest road's edge
 // (negative on the road). W, H: site size.
-export function buildParking(rng, { lots, surfaceY, roadEdge, W, H }) {
+// A lot's `occupancy` (0..1) says how full it is instead of leaving it to chance.
+export function buildParking(shared, { lots, surfaceY, roadEdge, W, H }) {
   const group = new THREE.Group();
   const HW = W / 2, HH = H / 2;
 
   for (const lot of lots) {
+    if (lot.occupancy === 0) continue;
+    // A lot of known occupancy draws from its own numbers, so changing it moves nothing else
+    const rng = lot.occupancy === undefined ? shared : makeRng(`parking:${lot.id}`);
     const ring = lot.pts.length > 2 && lot.pts[0][0] === lot.pts[lot.pts.length - 1][0] && lot.pts[0][1] === lot.pts[lot.pts.length - 1][1] ? lot.pts.slice(0, -1) : lot.pts;
     const box = ring.length >= 3 ? obb(ring) : null;
     if (!box || box.lenU < CAR_L + 1) continue;
@@ -96,7 +101,7 @@ export function buildParking(rng, { lots, surfaceY, roadEdge, W, H }) {
 
     // How full: the street's own bays are busy, each lot has its own quiet or
     // busy afternoon
-    const occupancy = onStreet ? 0.3 : rng.range(0.06, 0.28);
+    const occupancy = lot.occupancy ?? (onStreet ? 0.3 : rng.range(0.06, 0.28));
     // Edges of a real lot are rarely parallel to its box: slide a stall inward
     // a little until all four corners are on the paving
     const settle = (u, v, ax, az, dvx, dvz) => {

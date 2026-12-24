@@ -1,5 +1,5 @@
 // The sound toggle: silent and unfetched until asked for, then positioned
-// sound that turns with the camera, changes at night and is remembered.
+// sound that turns with the camera and changes at night. Every visit starts off.
 import assert from 'node:assert/strict';
 import {withBrowser,waitFor} from '../../tinytown/browser.mjs';
 
@@ -52,12 +52,19 @@ await withBrowser(root,async page=>{
 
   await press();await waitFor(async()=>{s=await state();return s.context==='suspended';},'silence');
   assert.equal(s.pressed,'false');await press();await waitFor(async()=>(await state()).context==='running','sound again');
+  // A phone can cut the sound itself; the button must say so, and bring it back.
+  await page.evaluate('__town.soundscape.context.suspend().then(()=>1)');
+  await waitFor(async()=>(await state()).pressed==='false','the button shows a held sound as off');
+  await press();await waitFor(async()=>{s=await state();return s.context==='running'&&s.pressed==='true';},'one press brings it back');
+  console.log('PASS the button shows what is heard');
+
+  await page.evaluate("localStorage.setItem('town-sound','on')");   // left by an earlier version
   await page.go('/?site=chautauqua&time=day');await lifted();s=await state();
-  assert.ok(s.on&&s.pressed==='true'&&!s.context,'remembered, but quiet until a gesture');
+  assert.ok(!s.on&&s.pressed==='false'&&!s.context,'a new visit starts off');
   for(const type of ['mousePressed','mouseReleased'])await page.send('Input.dispatchMouseEvent',{type,x:400,y:400,button:'left',clickCount:1});
-  await waitFor(async()=>(await state()).context==='running','the first gesture starts it');
-  await press();await waitFor(async()=>!(await state()).on,'and the toggle turns it off');
-  console.log('PASS the choice is remembered');
+  await pause(500);s=await state();
+  assert.ok(!s.on&&s.pressed==='false'&&!s.context,'and touching the map leaves it off');
+  console.log('PASS every visit starts off');
 
   await page.go('/?site=avon-extended&stream=0');await waitFor(()=>page.evaluate('!!window.__town'),'a town without recordings');
   assert.ok(await page.evaluate("document.getElementById('sound-toggle').hidden && !__town.soundscape"));

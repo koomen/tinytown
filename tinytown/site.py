@@ -936,6 +936,13 @@ def build(paths, *, write=True):
         cx, cz = centroid(area['pts'])
         if inside(cx, cz, 60):
             site['areas'].append(area)
+    parking = ov.get('parking') or {}
+    for area in site['areas']:
+        full = parking.get(str(area['id']), parking.get('default')) if area.get('kind') == 'parking' else None
+        if full is not None:
+            if type(full) not in (int, float) or not 0 <= full <= 1:
+                raise ValueError(f'parking occupancy of {area["id"]} must be between 0 and 1')
+            area['occupancy'] = full
     if "seed" in ov:
         site["seed"] = ov["seed"]
     # Last so the key order matches the published scenes.

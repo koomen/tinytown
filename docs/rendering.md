@@ -98,10 +98,9 @@ of each pane's UV, so near, far and unbaked windows agree.
 ### Sound
 
 A site with `data/<site>/sounds/sounds.json` gets a speaker button beside
-**Day / Night**. Sound is off until asked for, and nothing is fetched before
-then; the choice is saved in `localStorage` (`town-sound`), and a visitor who
-left it on hears it from their next click or key press, since browsers allow
-no earlier. `src/soundscape.js` gives every voice its own place through an HRTF
+**Day / Night**. Every visit starts silent, and nothing is fetched until the
+button is pressed; the choice is not remembered. The button follows the audio
+itself, so it shows off whenever the browser or phone holds the sound. `src/soundscape.js` gives every voice its own place through an HRTF
 panner, so headphones keep a bird in its tree as the view turns. The listener
 hovers between the camera and the ground it looks at (`earsFor`). Ten times a
 second the loudest 14 voices (8 on phones) are chosen; the rest stop, and rejoin

@@ -66,18 +66,21 @@ export function createSoundscape({ directory, revision, button, groundHeight, ni
   const url = name => `${directory}/${encodeURIComponent(name)}?v=${revision}`;
   const clips = new Map(), playing = new Map(), due = new Map();
   let doc = null, voices = [], ctx = null, master = null, output = null, timer = 0, view = null, on = false, loading = null, resting = 0;
-  try { on = localStorage.getItem('town-sound') === 'on'; } catch { /* storage unavailable */ }
 
+  // The button shows what is heard, not what was asked for: a phone may hold
+  // or cut the sound (a call, another app) without the button being touched.
+  const sounding = () => on && ctx?.state === 'running';
   function sync() {
-    button.setAttribute('aria-pressed', String(on));
-    button.title = on ? 'Turn sound off' : 'Turn sound on';
+    button.setAttribute('aria-pressed', String(sounding()));
+    button.title = sounding() ? 'Turn sound off' : 'Turn sound on';
   }
   function open() {
     if (ctx) return;
-    try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch { /* keep the default */ }
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* keep the default */ }   // heard even with an iPhone's ringer off
     const Context = globalThis.AudioContext || globalThis.webkitAudioContext;
     // The clips hold nothing above 16 kHz; a lower rate decodes to less memory.
     try { ctx = new Context({ sampleRate: 32000, latencyHint: 'playback' }); } catch { ctx = new Context(); }
+    ctx.addEventListener('statechange', sync);
     master = ctx.createGain(); master.gain.value = 0;
     output = ctx.createDynamicsCompressor(); output.threshold.value = -16; output.ratio.value = 4; output.knee.value = 12; output.attack.value = .01; output.release.value = .3;
     master.connect(output).connect(ctx.destination);
@@ -141,7 +144,7 @@ export function createSoundscape({ directory, revision, button, groundHeight, ni
     }
     for (const [name, entry] of clips) if (entry.buffer && now - entry.used > KEEP) clips.delete(name);
   }
-  // Browsers allow sound only from a click, tap or key press.
+  // Browsers allow sound only from a click, tap or key press on the page.
   async function start() {
     clearTimeout(resting); open();
     ctx.resume().catch(() => {});
@@ -149,7 +152,8 @@ export function createSoundscape({ directory, revision, button, groundHeight, ni
     loading ||= fetch(url('sounds.json')).then(r => { if (!r.ok) throw new Error(`sounds.json: ${r.status}`); return r.json(); })
       .then(data => { doc = data; voices = expandVoices(doc, groundHeight); }).catch(error => { loading = null; console.warn('Sound unavailable:', error.message); });
     await loading;
-    if (!on || !doc) return;
+    if (!doc) { set(false); return; }
+    if (!on) return;
     master.gain.cancelScheduledValues(ctx.currentTime); move(master.gain, 10 ** ((doc.gain ?? 0) / 20), ctx.currentTime, .35);
     tick();
   }
@@ -161,13 +165,10 @@ export function createSoundscape({ directory, revision, button, groundHeight, ni
   }
   function set(next) {
     on = next; sync();
-    try { localStorage.setItem('town-sound', on ? 'on' : 'off'); } catch { /* storage unavailable */ }
     return on ? start() : stop();
   }
-  // A visitor who left sound on hears it again from their first gesture.
-  const gesture = event => { if (on && ctx?.state !== 'running' && !button.contains(event.target)) start(); };
-  for (const type of ['pointerup', 'touchend', 'keydown']) window.addEventListener(type, gesture, { passive: true });
-  button.addEventListener('click', () => on && ctx?.state !== 'running' ? start() : set(!on));
+  // Every visit starts silent; only the button turns sound on.
+  button.addEventListener('click', () => set(!sounding()));
   document.addEventListener('visibilitychange', () => {
     if (!ctx || !on) return;
     if (document.hidden) { clearInterval(timer); timer = 0; ctx.suspend(); } else start();

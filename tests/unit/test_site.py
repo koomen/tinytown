@@ -237,6 +237,16 @@ class BuildTests(TempRoot):
         self.assertNotIn("outline", site)
         self.assertIn("road pieces", S.summary(site))
 
+    def test_parking_occupancy_is_set_by_lot_with_a_default(self):
+        ring = [[-5, -5], [5, -5], [5, 5], [-5, 5]]
+        lots = [{"id": i, "kind": kind, "pts": ring} for i, kind in (("a", "parking"), ("b", "parking"), ("lawn", "grass"))]
+        paths = self.make(overrides={"areas": lots, "parking": {"default": 0, "b": .1}})
+        got = {a["id"]: a.get("occupancy") for a in S.build(paths)["areas"]}
+        self.assertEqual(got, {"a": 0, "b": .1, "lawn": None})
+        self.write(paths.overrides, {"areas": lots, "parking": {"b": 2}})
+        with self.assertRaisesRegex(ValueError, "between 0 and 1"):
+            S.build(paths)
+
     def test_frame_review_hides_blueprints_whose_footprint_moved(self):
         lon, lat = REQUEST["center"]["lon"], REQUEST["center"]["lat"]
         blueprint = {"volumes": [{"u": [-5, 5], "v": [-4, 4], "height": 6}]}

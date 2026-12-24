@@ -44,6 +44,7 @@ One JSON object, written compactly by `town accept`. Every section is optional.
 | `miniature_review` | `{id: record}` | The review record published with each blueprint: `status` (`ready` / `needs-attention`), `run`, the `publication` record (`published`, `forced`, `inspection_passed`, repair counts, inspection snapshots), and any `user_edits`. |
 | `notes` | `{id: text}` | Provenance notes per building (what the blueprint was authored from). |
 | `roads` | `{name-or-way-id: {width?, lanes?, marking?, surface?, pts?}}` | Road overrides. Way ids take precedence over names and can target unnamed driveways; `lanes: 2` enables centre markings; crossings may set `marking: "ladder"`. |
+| `parking` | `{"default": 0, id: 0..1}` | How full each parking lot is, written to its area as `occupancy`; lots without a value fill at random. Lots with `parking-row` landmarks use the rows' own `occupancy`. |
 | `authored_roads` | `[road]` | Roads OSM lacks: `{id, class, name, width, oneway, circular, pts}` in local metres. |
 | `extras` | `[prop]` | Props placed in local metres: `{"type": "memorial" \| "monument" \| "plaza" \| "clock" \| "canopy" \| "tree", "x", "z", …}`. A tree with `"broadleaf": true` uses the street-tree models at its exact position and `scale`, and never a conifer; `"conifer": true` always plants one. |
 | `areas` | `[area]` | Extra land-cover polygons: `{"id", "kind": "parking" \| …, "name", "pts"}`. |
