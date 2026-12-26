@@ -5,6 +5,12 @@ import {terrainGrid, axisFraction} from './terrain-grid.js';
 export const ROAD_LEVEL = 0.04;
 export const WALK_LEVEL = 0.18;
 
+// Height of a pool of lamplight. Its vertices are just over a metre apart, so
+// it drops to the road only a full cell inside the asphalt; sooner, and the
+// triangles crossing the edge would sink beneath the kerb or paving there.
+export const lampPoolY = ({ roadDistance, roadY, walkY }, x, z) =>
+  roadDistance(x, z) < -1.65 ? roadY(x, z) : walkY(x, z);
+
 export function createStreetGrade(sample, width, depth, grid = terrainGrid(width, depth)) {
   const {nx,nz,xs,zs}=grid,heights=new Float32Array((nx+1)*(nz+1));
   for(let j=0;j<=nz;j++) for(let i=0;i<=nx;i++) heights[j*(nx+1)+i]=sample(xs[i],zs[j]);

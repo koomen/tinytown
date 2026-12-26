@@ -5,6 +5,7 @@ import { partitionSurface, isDrapedSurface } from '../../src/surface-lod.js';
 import { bakeMobile } from '../../src/bake.js';
 import { coarseCanopy, coarseConifer } from '../../src/tree-lod.js';
 import { landscapeTreeProxy } from '../../src/vegetation.js';
+import { lampPoolY } from '../../src/street-grade.js';
 import { packSceneJSON, STREAM_VERSION, STREAM_PART_BYTES } from '../../src/stream-format.js';
 
 const CELL = 100;
@@ -431,7 +432,7 @@ export async function exportStream(source, seed, write, {codec = webCodec, ...ge
   for (const lamp of street.lamps) for(let j=0;j<=12;j++) for(let i=0;i<=12;i++) {
     const x=Math.max(offset.x-street.size.w/2,Math.min(offset.x+street.size.w/2,lamp.x+(i/12*2-1)*7));
     const z=Math.max(offset.z-street.size.d/2,Math.min(offset.z+street.size.d/2,lamp.z+(j/12*2-1)*7));
-    lampPoolHeights.push(street.surfaces.roadDistance(x,z)<0?street.surfaces.roadY(x,z):street.surfaces.walkY(x,z));
+    lampPoolHeights.push(lampPoolY(street.surfaces,x,z));
   }
   const info={size:street.size,offset,bottom:street.bottom,landscape:street.landscape,lamps:street.lamps.map(p=>p.toArray()),
     ground:{nx,nz,xs,zs,heights},lampPoolHeights:new Float32Array(lampPoolHeights)};

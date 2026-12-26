@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { lampPoolY } from './street-grade.js';
 
 // Shared by the batched glass shaders, lamp halos, and pools of lamplight.
 // Changing time of day never rebuilds geometry or recompiles a material.
@@ -72,7 +73,6 @@ function streetLighting(street, count) {
   const group = new THREE.Group();
   group.name = 'night-streetlights';
   const positions = [], uv = [], indices = [], bulbs = [];
-  const { roadDistance, roadY, walkY } = street.surfaces;
   const hw = street.size.w / 2, hd = street.size.d / 2, offset = street.offset || { x: 0, z: 0 };
   const steps = 12, radius = 7;
   for (const lamp of street.lamps) {
@@ -82,7 +82,7 @@ function streetLighting(street, count) {
       const x = Math.max(offset.x-hw, Math.min(offset.x+hw, lamp.x + (i/steps*2-1)*radius));
       const z = Math.max(offset.z-hd, Math.min(offset.z+hd, lamp.z + (j/steps*2-1)*radius));
       const y = street.lampPoolHeights?.[positions.length/3]
-        ?? (roadDistance(x,z) < 0 ? roadY(x,z) : walkY(x,z));
+        ?? lampPoolY(street.surfaces,x,z);
       positions.push(x, y + 0.045, z);
       uv.push(i/steps, j/steps);
       if (i < steps && j < steps) {
