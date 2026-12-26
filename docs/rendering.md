@@ -28,9 +28,9 @@ Tiny Glade / Islands & Trains:
   gets a faint neutral patina so warm asphalt never turns mauve in the sun;
   water leans teal; instanced vegetation sways a few centimetres in a light
   wind while the viewer is awake. Tunable live via `window.__town.look`.
-- post-processing: GTAO ambient occlusion (read from the colour pass's own depth,
-  `src/shared-depth-ao.js`, so the town is drawn once per frame), tilt-shift depth of field whose focus
-  and blur scale track the camera, bloom on lamps and windows, Neutral tone
+- post-processing: tilt-shift depth of field whose focus and blur scale track
+  the camera (read from the colour pass's own depth,
+  `src/shared-depth-bokeh.js`, so the town is drawn once per frame), bloom on lamps and windows, Neutral tone
   mapping (ACES pushed greens toward neon and roofs toward black), then a
   grade: a little saturation and contrast, a split tone
   (shadows lifted and cooled, highlights warmed), fine animated film grain and
@@ -48,8 +48,8 @@ Tiny Glade / Islands & Trains:
 - trees as Tiny Glade draws them: a gently lobed canopy volume wearing a few
   hundred small domed leaf-cluster dabs, each taking its shading normal mostly
   from the canopy so hundreds of strokes light as one soft ball. Opaque
-  geometry throughout (no alpha cards), so ambient occlusion and depth of field
-  see what the eye sees. One surface per canopy matters: blurred VSM shadows
+  geometry throughout (no alpha cards), so depth of field
+  sees what the eye sees. One surface per canopy matters: blurred VSM shadows
   paint a dark splotch wherever two shadow-receiving surfaces intersect.
   Heavier lobing and darker crevices read as small and busy; keep the volume
   gentle and let the dabs carry the detail. `IcosahedronGeometry` `detail` is
@@ -78,7 +78,7 @@ never move between visits.
 The **Day / Night** button changes the scene in place: cool moonlight, a blue
 evening sky and haze, warm windows lit room by room, and
 streetlights with a soft halo and a pool of light following the terrain (six
-nearby real lights, three on phones, also light walls and trees). The camera
+nearby real lights also light walls and trees). The camera
 and geometry stay put; the transition respects reduced motion and the choice
 is saved in `localStorage` (`town-time`). `?time=day|night` in the URL takes
 precedence. Fades follow elapsed time and resume after slow shader compilation.
@@ -192,8 +192,8 @@ All parameters are read from `location.search` (`src/site-data.js`,
 | --- | --- | --- |
 | `site` | site name | which `data/<site>/site.json` to load; a route document pins it with `<meta name="town-site">` |
 | `time` | `day`, `night` | opening scene; overrides the saved preference |
-| `quality` | `mobile`, `desktop` | force the phone or desktop rendering profile |
-| `resolution` | `desktop`, `mobile`, or a number 0.25–2 | canvas pixels per CSS pixel (desktop caps at 1.75, mobile at 1); below 1 uses crisp pixelated scaling |
+| `resolution` | a number 0.25–2 | canvas pixels per CSS pixel (default: the screen's own, at most 1.75, lowered on a slow device); below 1 uses crisp pixelated scaling |
+| `memory` | `low`, `full` | try the phone or laptop limit on loaded detail on any device |
 | `stream` | `0`, `1` | `0` uses the in-browser generator; `1` streams an unpublished site and opens the Streaming demo panel |
 | `tiles` | `1` | open with sector outlines visible (green loaded, amber pending, grey base) |
 | `diagnose` | present | keep a streaming failure visible instead of falling back |
@@ -216,15 +216,18 @@ parameter except `site`, which the path already fixes.
   five seconds without input it pauses entirely (smoke and grain hold). Hidden
   tabs pause immediately. Call `window.__town.renderLoop.wake()` after changing
   a visual setting from the console.
-- A slow desktop drops its canvas resolution by itself: when frames while the
+- A slow device drops its canvas resolution by itself: when frames while the
   camera moves average more than 21 ms, `src/adaptive-resolution.js` steps from
   1.75 to 1.25 and then 1 canvas pixel per CSS pixel, for the rest of the visit.
   An explicit `?resolution=` turns this off. `window.__town.pixelRatio` shows
   the resolution in use.
-- Phones and tablets use the same geometry and terrain resolution as desktop
-  with 1024-pixel shadows, simpler foliage and fewer tufts; ambient occlusion,
-  depth of field and bloom are omitted. `window.__town.quality` shows the
-  active settings. A lost WebGL context pauses and offers a reload button.
+- Every device draws the same picture: one set of effects, a 2048-pixel shadow
+  map and the same lights. There is no ambient occlusion: it took a
+  quarter to a half of each frame for a slight darkening in corners. Phones and tablets differ only
+  in how much they hold in memory (`quality.memoryOptimized`): at most 40 MiB and
+  6 sectors of streamed detail instead of 200 MiB and 24, fewer sounds at once,
+  and simpler foliage when the in-browser generator is used.
+  `window.__town.quality` shows the active settings. A lost WebGL context pauses and offers a reload button.
 - A loading bar runs from first paint to first frame, paced by how long each
   build section took on the last visit (`src/loading-progress.js`). Startup
   failures show a message and a **Try again** button.
@@ -249,7 +252,7 @@ and `PIPELINE_PYTHON` are optional.
 ## Console handles
 
 `window.__town` exposes `scene`, `camera`, `renderer`, `composer`, `controls`,
-`sun`, the passes (`gtao`, `bokeh`, `bloom`, `vignette` with `lift`/`grain`
+`sun`, the passes (`bokeh`, `bloom`, `vignette` with `lift`/`grain`
 uniforms), `grain.value`, `lighting`, `quality`, `streaming.stats`,
 `renderLoop`, `lookAtBuilding(id, face, dist, eye)`, `street.surfaces.grade(x, z)`,
 `street.prof` (per-section build timings) and `timing`.

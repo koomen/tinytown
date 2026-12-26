@@ -47,7 +47,7 @@ export async function checkLighting(page, waitFor, { mobile = false } = {}) {
   assert.equal(night.pressed, 'true');
   assert.ok(night.programsValid, 'night shaders compile');
   assert.ok(night.luminance < day.luminance*0.8, `night must change scene pixels (${day.luminance} → ${night.luminance})`);
-  assert.ok(night.lights > 0 && night.lights <= (mobile ? 3 : 6), 'bounded real lights on both profiles');
+  assert.ok(night.lights > 0 && night.lights <= 6, 'bounded real lights on every device');
   assert.ok(night.lightPower > 0, 'streetlights illuminate their surroundings');
   assert.deepEqual(night.camera, day.camera, 'switching time must preserve the camera');
   assert.deepEqual(night.target, day.target);

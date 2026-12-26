@@ -24,10 +24,18 @@ test('it stops falling once frames are quick enough', () => {
   assert.deepEqual(seen, [1.25]);
 });
 
-test('an explicit resolution or the phone profile is left alone', () => {
-  assert.equal(renderQuality({ devicePixelRatio: 2 }).adaptive, true);
-  assert.equal(renderQuality({ devicePixelRatio: 2, resolution: '1.5' }).adaptive, false);
-  assert.equal(renderQuality({ devicePixelRatio: 3, mobile: true }).adaptive, false);
+test('every device gets the same picture and only an explicit resolution is left alone', () => {
+  const laptop = renderQuality({ devicePixelRatio: 2 }), phone = renderQuality({ devicePixelRatio: 3, mobile: true });
+  assert.deepEqual(laptop, { pixelRatio: 1.75, adaptive: true, pixelated: false, memoryOptimized: false });
+  assert.deepEqual(phone, { ...laptop, memoryOptimized: true });
+  assert.equal(renderQuality({ devicePixelRatio: 1 }).pixelRatio, 1);
+  assert.equal(renderQuality({ devicePixelRatio: 2, memory: 'low' }).memoryOptimized, true);
+  assert.equal(renderQuality({ devicePixelRatio: 3, mobile: true, memory: 'full' }).memoryOptimized, false);
+  for (const [resolution, pixelRatio] of [['1.5', 1.5], ['9', 2], ['0.1', .25]]) {
+    const quality = renderQuality({ devicePixelRatio: 3, resolution });
+    assert.equal(quality.pixelRatio, pixelRatio); assert.equal(quality.adaptive, false);
+  }
+  for (const resolution of [null, '', 'desktop', '-1']) assert.deepEqual(renderQuality({ devicePixelRatio: 2, resolution }), laptop);
 });
 
 test('the render loop reports real frame gaps and whether the view is moving', () => {

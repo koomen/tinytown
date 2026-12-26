@@ -19,7 +19,7 @@ const camera=new THREE.PerspectiveCamera(32,1200/900,.1,300);camera.position.set
 const sun=new THREE.DirectionalLight(),hemi=new THREE.HemisphereLight();sun.position.set(-20,40,30);scene.add(sun,hemi);
 const skyUniforms=Object.fromEntries(['zenith','horizon','ground'].map(k=>[k,{value:new THREE.Color(DAY[k])}]));skyUniforms.nightAmount={value:0};
 const vignette={uniforms:Object.fromEntries(['saturation','contrast','lift','warmth','strength'].map(k=>[k,{value:0}]))};
-const lighting=createLighting({scene,renderer,sun,hemi,skyUniforms,environments:{day:null,night:null},vignette,bloom:null,quality:{memoryOptimized:true},wake:()=>{}});
+const lighting=createLighting({scene,renderer,sun,hemi,skyUniforms,environments:{day:null,night:null},vignette,bloom:null,wake:()=>{}});
 const model=buildFountain({w:8.53,d:8.53},{height:3.96,basinHeight:.686,rimWidth:.457,pylonWidth:1.46,plaque:'Bestor Plaza'});scene.add(model);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshStandardMaterial({color:'#9cac7b',roughness:1}));
 ground.rotation.x=-Math.PI/2;ground.position.y=-.2;scene.add(ground);

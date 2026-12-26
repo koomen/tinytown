@@ -5,7 +5,7 @@ await withBrowser(process.cwd(),async page=>{
   await waitFor(()=>page.evaluate('typeof exportStream === "function"'),'modules');
   console.log('PASS landscape',await page.evaluate("import('/tests/browser/checks/landscape.js').then(m=>m.checkLandscape())"));
   console.log('PASS rural pavement',await page.evaluate("import('/tests/browser/checks/rural-surfaces.js').then(m=>m.checkRuralSurfaces())"));
-  await page.go('/avon?stream=0&quality=desktop&time=day');
+  await page.go('/avon?stream=0&memory=full&time=day');
   await waitFor(()=>page.evaluate('!!window.__town?.street && !document.getElementById("loading")'),'desktop fallback');
   const fallback=await page.evaluate(`(()=>{
     let trees=0;const geometries=new Set();

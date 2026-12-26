@@ -23,7 +23,7 @@ await withBrowser(root,async page=>{
   for(const mobile of [false,true]) {
     await page.send('Emulation.setDeviceMetricsOverride',{width:mobile?390:1440,height:mobile?844:960,
       deviceScaleFactor:mobile?2:1,mobile});
-    await page.go('/?site=avon-extended&time=day&quality='+(mobile?'mobile':'desktop'));await ready();
+    await page.go('/?site=avon-extended&time=day&memory='+(mobile?'low':'full'));await ready();
     // Portrait framing widens the vertical FOV. Compare equal projected
     // sector sizes instead of expecting the same metre cutoff in both views.
     const zoomScale=await page.evaluate('__town.camera.projectionMatrix.elements[5]')*Math.tan(13*Math.PI/180);

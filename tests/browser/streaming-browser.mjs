@@ -110,21 +110,21 @@ await withBrowser(root,async page=>{
   console.log('PASS rapid pan cancels stale requests');
 
   // Fresh page/cache: a failed detail transfer must leave a usable coarse map.
-  fault='failure';await page.go('/avon?quality=mobile');
+  fault='failure';await page.go('/avon?memory=low');
   await waitFor(()=>page.evaluate('!!window.__town && __town.streaming.stats.failures.length>0'),'failed detail fallback');
   assert.equal(await page.evaluate("__town.street.group.getObjectByName('stream-coarse').children.flatMap(o=>o.name?[o]:o.children).every(o=>o.visible===(__town.streaming.stats.visibleSectors.includes(o.name)&&!__town.streaming.stats.resident.includes(o.name)))"),true);
   fault='';await ready();await checkBudget();
   console.log('PASS interrupted tile stays coarse and retries successfully');
 
   await page.send('Emulation.setDeviceMetricsOverride',{width:1440,height:960,deviceScaleFactor:1,mobile:false,screenWidth:1440,screenHeight:960});
-  await page.go('/avon?quality=desktop&time=night');await ready();
+  await page.go('/avon?memory=full&time=night');await ready();
   assert.equal(await page.evaluate('!!document.getElementById("stream-debug")'),false);
   assert.equal((await checkBudget()).budgetBytes,200*1048576);
   assert.equal(await page.evaluate('__town.renderer.info.programs.every(p=>p.diagnostics?.runnable!==false)'),true);
   const night=await page.send('Page.captureScreenshot',{format:'png'});
   await writeFile('/tmp/avon-streaming-night.png',Buffer.from(night.data,'base64'));
   console.log('Desktop opening',JSON.stringify(await stats()));
-  await page.go('/avon?stream=1&tiles=1&quality=mobile');await ready();
+  await page.go('/avon?stream=1&tiles=1&memory=low');await ready();
   assert.equal(await page.evaluate('getComputedStyle(document.getElementById("stream-debug")).position'), 'fixed');
   assert.equal(await page.evaluate('__town.scene.getObjectByName("stream-tile-overlay").visible'),true);
   const comparisonCamera=await page.evaluate('__town.camera.position.toArray()');

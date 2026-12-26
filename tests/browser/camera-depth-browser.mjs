@@ -6,7 +6,7 @@ const output=new URL('../../runs/model-edits-20260913/kraft-roof/',import.meta.u
 await mkdir(output,{recursive:true});
 await withBrowser(new URL('../../',import.meta.url).pathname,async page=>{
   const errors=[];page.events.add(m=>{if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);});
-  await page.go('/?site=avon-extended&focus=248275311&side=15&dist=10000&quality=mobile&time=day');
+  await page.go('/?site=avon-extended&focus=248275311&side=15&dist=10000&memory=low&time=day');
   await waitFor(()=>page.evaluate('!!window.__town'),'extended scene',300000);
   await page.evaluate('__town.streaming.setDetailEnabled(false)');
   await waitFor(()=>page.evaluate('__town.renderLoop.sleeping'),'idle scene');

@@ -35,7 +35,7 @@ await withBrowser(root+'dist/avon',async page=>{
   for(const [site,mobile] of [['avon-extended',false],['avon-extended',true]]) { // Chautauqua has its own domain: chautauqua-streaming-browser.mjs
     await page.send('Emulation.setDeviceMetricsOverride',{width:mobile?390:1440,height:mobile?844:960,
       deviceScaleFactor:mobile?2:1,mobile});
-    await page.go('/'+site+'?time=day&quality='+(mobile?'mobile':'desktop'));await ready(page);
+    await page.go('/'+site+'?time=day&memory='+(mobile?'low':'full'));await ready(page);
     if(site==='avon-extended'&&!mobile) {
       await move(page,-30,12);await ready(page);
       assert.deepEqual(await page.evaluate('({camera:__town.camera.position.toArray(),target:__town.controls.target.toArray()})'),reference);

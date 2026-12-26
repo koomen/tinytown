@@ -1,6 +1,6 @@
 // Newly loaded detail dissolves in instead of popping. The last picture is
-// laid over the canvas and faded by the browser's compositor, so shadows,
-// ambient occlusion and focus change together and no material needs a blend.
+// laid over the canvas and faded by the browser's compositor, so shadows
+// and focus change together and no material needs a blend.
 // Only a view at rest can dissolve: over a moving one the old picture is a
 // ghost, so any movement removes it at once.
 export function createCrossfade(canvas, {duration = 700} = {}) {

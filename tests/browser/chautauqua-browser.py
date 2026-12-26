@@ -40,13 +40,13 @@ def main():
             tab.ev("import('/tests/browser/checks/amphitheater.js').then(m => m.checkAmphitheater())")
             tab.ev("import('/tests/browser/checks/chautauqua-geometry.js').then(m => [m.checkLakefront(),m.checkUpperPorches()])")
             tab.ev("import('/tests/browser/checks/open-halls.js').then(m => [m.checkOpenHallsAndPerimeter(),m.checkHallFoundations(window.__town)])")
-            for width, height, quality in [(1200,800,'desktop'), (390,844,'mobile')]:
+            for width, height, device in [(1200,800,'desktop'), (390,844,'mobile')]:
                 tab.send('Emulation.setDeviceMetricsOverride', sid=tab.sid,
                          width=width, height=height, screenWidth=width, screenHeight=height,
-                         deviceScaleFactor=1, mobile=quality == 'mobile')
+                         deviceScaleFactor=1, mobile=device == 'mobile')
                 tab.send('Emulation.setTouchEmulationEnabled', sid=tab.sid,
-                         enabled=quality == 'mobile')
-                tab.go(url + '?quality=' + quality)
+                         enabled=device == 'mobile')
+                tab.go(url)
                 tab.wait_town()
                 tab.ev('window.__town.frameCamera()')
                 result = tab.ev("""(async () => {
@@ -73,8 +73,8 @@ def main():
                 tab.ev("window.__town.lighting.setMode('day'); window.__town.renderLoop.wake()")
                 time.sleep(.5)
                 # Diagnostic captures live under runs/, not in the miniature's data.
-                tab.shot(str(ROOT / f'runs/chautauqua/release-{quality}.png'))
-                print(f'{quality}: {len(expected)} authored structures, independent default scene and metadata, day/night OK')
+                tab.shot(str(ROOT / f'runs/chautauqua/release-{device}.png'))
+                print(f'{device}: {len(expected)} authored structures, independent default scene and metadata, day/night OK')
             tab.send('Emulation.setDeviceMetricsOverride', sid=tab.sid, width=1200, height=630,
                      screenWidth=1200, screenHeight=630, deviceScaleFactor=1, mobile=False)
             tab.send('Emulation.setTouchEmulationEnabled', sid=tab.sid, enabled=False)

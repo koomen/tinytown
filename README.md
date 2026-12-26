@@ -64,7 +64,7 @@ capture and the Three.js CDN.
 
 A soft sky dome lights the scene alongside one honeyed, low sun with soft VSM
 shadows; a runtime look layer (`src/look.js`) cools the shade toward teal,
-lets lawns and crowns drift in hue and sways the trees; GTAO, tilt-shift depth
+lets lawns and crowns drift in hue and sways the trees; tilt-shift depth
 of field, bloom, Neutral tone mapping and a split-tone grade finish the frame. Materials are procedural (brick, stone, siding, shingles)
 with a faint world-space grain so flat vertex colour reads as plaster, asphalt
 or turf. Trees are gently lobed canopies wearing hundreds of small leaf dabs

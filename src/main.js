@@ -2,10 +2,9 @@
 // bar. Shows a real place (data/<site>/site.json).
 //
 // The look is built in layers: a soft gradient sky that also lights the scene
-// (via PMREM), warm sunlight with defined VSM shadows, ambient occlusion
-// (GTAO) for contact darkening in the corners, a gentle tilt-shift depth of
-// field so the street reads as a miniature, a whisper of bloom on the lamps
-// and windows, and a warm vignette on top.
+// (via PMREM), warm sunlight with defined VSM shadows, a gentle tilt-shift
+// depth of field so the street reads as a miniature, a whisper of bloom on the
+// lamps and windows, and a warm vignette on top.
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -14,8 +13,7 @@ import { createRenderLoop } from './render-loop.js';
 import { viewNearPlane } from './camera-depth.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { SharedDepthBokehPass } from './shared-depth-bokeh.js';
-import { SharedDepthGTAOPass, depthBuffer } from './shared-depth-ao.js';
+import { SharedDepthBokehPass, depthBuffer } from './shared-depth-bokeh.js';
 import { adaptiveResolution } from './adaptive-resolution.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
@@ -36,8 +34,10 @@ const container = document.getElementById('app');
 
 const MOBILE = window.matchMedia('(hover: none) and (pointer: coarse)').matches || Math.min(screen.width, screen.height) < 500;
 const quality = renderQuality({ mobile: MOBILE, devicePixelRatio: window.devicePixelRatio,
-  override: params.get('quality'), resolution: params.get('resolution') });
-const renderer = new THREE.WebGLRenderer({ antialias: quality.antialias, powerPreference: quality.memoryOptimized ? 'default' : 'high-performance' });
+  memory: params.get('memory'), resolution: params.get('resolution') });
+// The scene is drawn into the composer's buffers, so canvas antialiasing would
+// only cost memory.
+const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
 const pixelRatio = quality.pixelRatio;
 if (MOBILE) { // the caption assumes a mouse and keyboard otherwise
   const how = document.querySelector('#place .how');
@@ -50,7 +50,6 @@ if (quality.pixelated) renderer.domElement.style.imageRendering = 'pixelated';
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.VSMShadowMap;
 // Cache shadows between changes to geometry, lighting, or the covered region.
-// The color and GTAO passes can reuse the same shadow map.
 renderer.shadowMap.autoUpdate = false;
 // Neutral keeps the pastel hues of a painted toy; ACES pushed greens toward
 // neon and roofs toward black.
@@ -186,10 +185,10 @@ sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
 sun.shadow.bias = 0;        // VSM wants zero bias — negative bias kills the shadows entirely
 sun.shadow.normalBias = 0.1; // scaled to the shadow texel size when the view is fitted
-// A lower-resolution map needs a smaller blur in texels to keep tree and
-// porch shadows legible instead of spreading them across several metres.
-sun.shadow.radius = quality.memoryOptimized ? DAY.shadowRadiusMobile : DAY.shadowRadius;
-sun.shadow.blurSamples = quality.memoryOptimized ? 6 : 16;
+// The blur is in texels of that map: wider would spread tree and porch shadows
+// across several metres.
+sun.shadow.radius = DAY.shadowRadius;
+sun.shadow.blurSamples = 8;
 scene.add(sun);
 scene.add(sun.target);
 
@@ -234,35 +233,17 @@ function updateSunShadow(distance) {
 
 // --- Post-processing --------------------------------------------------------
 
-const composer = new EffectComposer(renderer, quality.postprocessing ? depthBuffer(1, 1) : undefined);
+const composer = new EffectComposer(renderer, depthBuffer(1, 1));
 composer.setPixelRatio(pixelRatio);
 composer.setSize(window.innerWidth, window.innerHeight);
 
 composer.addPass(new RenderPass(scene, camera));
 
-// Do not construct disabled passes: their constructors allocate render targets.
-let gtao = null, bokeh = null, bloom = null;
-if (quality.postprocessing) {
-  gtao = new SharedDepthGTAOPass(scene, camera, window.innerWidth, window.innerHeight, composer.readBuffer.depthTexture);
-  gtao.blendIntensity = 0.85;
-  gtao.updateGtaoMaterial({
-    radius: 0.9,
-    distanceExponent: 1,
-    thickness: 1,
-    scale: 1.1,
-    samples: 16,
-    distanceFallOff: 1,
-    screenSpaceRadius: false,
-  });
-  gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4, radiusExponent: 1, rings: 2, samples: 16 });
-  composer.addPass(gtao);
+const bokeh = new SharedDepthBokehPass(camera);
+composer.addPass(bokeh);
 
-  bokeh = new SharedDepthBokehPass(camera, gtao);
-  composer.addPass(bokeh);
-
-  bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.22, 0.7, 0.85);
-  composer.addPass(bloom);
-}
+const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.22, 0.7, 0.85);
+composer.addPass(bloom);
 
 composer.addPass(new OutputPass());
 
@@ -301,8 +282,8 @@ const vignette = new ShaderPass({
 });
 composer.addPass(vignette);
 const lighting = createLighting({ scene, renderer, sun, hemi, skyUniforms, environments,
-  vignette, bloom, quality, wake: wakeRendering });
-if (quality.memoryOptimized) installContextRecovery(renderer.domElement, {
+  vignette, bloom, wake: wakeRendering });
+installContextRecovery(renderer.domElement, {
   pause() { graphicsLost = true; renderLoop?.setVisible(false); },
   resume() {
     graphicsLost = false;
@@ -329,7 +310,7 @@ const nextFrame = () => new Promise((r) => { requestAnimationFrame(() => setTime
 // visit uses a profile measured on Avon). Only the bar reads this, so a stale
 // profile just makes it uneven.
 const BUILD_FROM = 0.22, BUILD_TO = 0.92;
-const PROF_KEY = `town-build-prof-v3:${quality.name}`;
+const PROF_KEY = 'town-build-prof-v4';
 let expectedProf = [['ground', 193], ['streets and curbs', 640], ['centre lines', 656], ['sidewalks', 658], ['paths', 914], ['buildings', 1125], ['trees, lamps, cars', 1640], ['extras, tufts', 1802], ['edge', 1825], ['bake', 2009]];
 try {
   const saved = JSON.parse(localStorage.getItem(PROF_KEY));
@@ -423,15 +404,12 @@ async function build() {
   camera.far = skyR * 3; // far barely affects depth precision; near does
   camera.updateProjectionMatrix();
   if (!FREE_CAMERA) controls.groundHeight = groundAt;
-  const shadowRes = Math.min(quality.shadowSize, L > 150 ? 4096 : 2048);
-  sun.shadow.mapSize.set(shadowRes, shadowRes);
   fitSunShadow(R, new THREE.Vector3(offset.x, 0, offset.z));
   skyUniforms.sunDir.value.copy(sun.position).sub(sun.target.position).normalize();
   if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
   renderer.shadowMap.needsUpdate = true; // one shadow render for this build
   // Depth of field follows the view scale in render(), so expanding the town
   // no longer washes out the miniature effect at the same camera position.
-  gtao?.updateGtaoMaterial({ radius: 0.9 * Math.max(1, L / 160) });
 
   controls.maxDistance = Math.max(R * 4, fittedCameraDistance());
   wakeRendering();
@@ -672,11 +650,9 @@ function render(dt = 0, pace = null) {
   controls.update();
   const dist = camera.position.distanceTo(controls.target);
   updateSunShadow(dist);
-  if (bokeh) {
-    bokeh.uniforms.focus.value = dist;
-    bokeh.uniforms.aperture.value = 0.0068 / Math.max(12, dist * 0.25);
-    bokeh.uniforms.maxblur.value = 0.0068;
-  }
+  bokeh.uniforms.focus.value = dist;
+  bokeh.uniforms.aperture.value = 0.0068 / Math.max(12, dist * 0.25);
+  bokeh.uniforms.maxblur.value = 0.0068;
   lighting.update(dt, camera, controls.target);
   // Preserve centimetre-separated surfaces even at regional overview scale.
   const near = viewNearPlane(dist, !FREE_CAMERA);
@@ -742,4 +718,4 @@ if (soundRevision) import('./soundscape.js').then(({ createSoundscape }) => {
 }, error => console.warn('Sound unavailable:', error.message));
 
 // Handy for poking at the scene from the console
-window.__town = { scene, camera, motion, renderer, composer, controls, sun, hemi, gtao, bokeh, bloom, vignette, lighting, look: LOOK, grain: GRAIN, quality, get pixelRatio() { return renderer.getPixelRatio(); }, renderLoop, build, frameCamera, lookAtBuilding, get siteData() { return siteData; }, get street() { return street; }, get streaming() { return streaming; }, get soundscape() { return soundscape; }, timing };
+window.__town = { scene, camera, motion, renderer, composer, controls, sun, hemi, bokeh, bloom, vignette, lighting, look: LOOK, grain: GRAIN, quality, get pixelRatio() { return renderer.getPixelRatio(); }, renderLoop, build, frameCamera, lookAtBuilding, get siteData() { return siteData; }, get street() { return street; }, get streaming() { return streaming; }, get soundscape() { return soundscape; }, timing };

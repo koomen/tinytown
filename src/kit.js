@@ -436,7 +436,7 @@ export function canopyCore(rng, surf, detail, green) {
 // stroke shows a touch differently; per-dab colour jitter and a lighter centre
 // give the stippled, hand-painted surface, and the dabs standing proud at the
 // edge give the outline its fuzz. Opaque geometry, no alpha and no texture, so
-// the ambient-occlusion and depth passes see exactly what the eye sees.
+// the depth-of-field pass sees exactly what the eye sees.
 export function canopyDabs(rng, surf, { count, size, green, stride = 1 }) {
   const { r, squash } = surf;
   const RIM = 6;

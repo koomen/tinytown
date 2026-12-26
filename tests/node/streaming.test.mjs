@@ -10,7 +10,7 @@ test('Every published miniature streams with explicit opt-out and complete autho
   assert.equal(mode('','chautauqua'),true);
   assert.equal(mode('stream=0','chautauqua'),false);
   assert.equal(mode('stream=0','avon-extended'),false);
-  assert.equal(mode('time=night&quality=mobile'),true);
+  assert.equal(mode('time=night&memory=low'),true);
   assert.equal(mode('stream=0'),false);
   assert.equal(mode('stream=1'),true);
   assert.equal(mode('','unprepared'),false);

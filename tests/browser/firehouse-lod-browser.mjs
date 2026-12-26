@@ -53,7 +53,7 @@ await withBrowser(root,async page=>{
   for(const mobile of [true,false]) {
     await page.send('Emulation.setDeviceMetricsOverride',{width:mobile?390:1440,height:mobile?844:960,
       deviceScaleFactor:mobile?2:1,mobile,screenWidth:mobile?390:1440,screenHeight:mobile?844:960});
-    await page.go('/avon?time=day&quality='+(mobile?'mobile':'desktop'));await ready();
+    await page.go('/avon?time=day&memory='+(mobile?'low':'full'));await ready();
     // Arrive from the neighboring block first: resident tiles used to win
     // every equal-distance comparison, starving the firehouse on phones.
     await move(-30,12,190);

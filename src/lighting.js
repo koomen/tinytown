@@ -56,14 +56,14 @@ export const DAY = {
   key: 0xffe4bc, keyIntensity: 3.6, sky: 0xb4c6ee, bounce: 0xbfa582,
   fill: 0.46, environment: 0.34, exposure: 1.0,
   bloom: 0.16, threshold: 0.92, saturation: 1.05, contrast: 1.06, lift: 0.02,
-  shadowRadius: 4, shadowRadiusMobile: 1.5,
+  shadowRadius: 2,
 };
 export const NIGHT_SCENE = {
   zenith: 0x111b38, horizon: 0x374461, ground: 0x19253b, haze: 0x202f4b,
   key: 0x9ebaff, keyIntensity: 0.72, sky: 0x829bce, bounce: 0x343953,
   fill: 0.34, environment: 0.22, exposure: 0.94,
   bloom: 0.44, threshold: 0.85, saturation: 1.05, contrast: 1.04, lift: 0.016,
-  shadowRadius: 7, shadowRadiusMobile: 2,
+  shadowRadius: 3.5,
 };
 
 // All lamps get a terrain-following pool and a soft halo in two draw calls.
@@ -133,7 +133,7 @@ function streetLighting(street, count) {
   };
 }
 
-export function createLighting({ scene, renderer, sun, hemi, skyUniforms, environments, vignette, bloom, quality, wake }) {
+export function createLighting({ scene, renderer, sun, hemi, skyUniforms, environments, vignette, bloom, wake }) {
   let mode = document.documentElement.dataset.time === 'night' ? 'night' : 'day';
   let target = mode === 'night' ? 1 : 0;
   let lastUpdate = performance.now();
@@ -193,7 +193,7 @@ export function createLighting({ scene, renderer, sun, hemi, skyUniforms, enviro
       spotlights.clear();
       lamps = street.lamps;
       lampFocus.setScalar(Infinity);
-      fixtures = streetLighting(street, quality.memoryOptimized ? 3 : 6);
+      fixtures = streetLighting(street, 6);
       scene.add(fixtures.group);
       refreshMaterials(street);
       button.hidden = false;
@@ -216,8 +216,7 @@ export function createLighting({ scene, renderer, sun, hemi, skyUniforms, enviro
       tint(sun.color,'key'); sun.intensity = mix('keyIntensity');
       // Re-blur the cached shadow map once when crossing between day/night,
       // rather than redrawing the entire town on every transition frame.
-      const shadowProfile = n < 0.5 ? DAY : NIGHT_SCENE;
-      const shadowRadius = shadowProfile[quality.memoryOptimized ? 'shadowRadiusMobile' : 'shadowRadius'];
+      const { shadowRadius } = n < 0.5 ? DAY : NIGHT_SCENE;
       if (sun.shadow.radius !== shadowRadius) {
         sun.shadow.radius = shadowRadius;
         renderer.shadowMap.needsUpdate = true;

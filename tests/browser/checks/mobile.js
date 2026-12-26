@@ -132,10 +132,9 @@ export async function checkMobileGeometry() {
 }
 
 export function checkMobileScene(w) {
-  assert(w.quality.name === 'mobile', 'Phone did not select mobile quality');
-  assert(w.gtao === null && w.bokeh === null && w.bloom === null, 'Phone allocated expensive effect passes');
-  assert(w.renderer.getPixelRatio() <= 1.75 && w.sun.shadow.mapSize.x === 1024, 'Phone buffer budget exceeded');
-  assert(w.composer.passes.length === 3, 'Unexpected phone rendering passes');
+  assert(w.quality.memoryOptimized, 'Phone did not select the memory limit');
+  assert(w.renderer.getPixelRatio() <= 1.75 && w.sun.shadow.mapSize.x === 2048, 'Phone buffer budget exceeded');
+  assert(w.composer.passes.length === 5 && w.composer.passes.includes(w.bokeh) && w.composer.passes.includes(w.bloom), 'Phone does not draw the same passes as a laptop');
   const result = stats(w.street.group);
   assert(result.bytes < 190000000, `Phone geometry budget exceeded: ${result.bytes}`);
   assert(w.street.group.userData.mobileBake.sharedParts > 1000, 'Live building parts were not shared');

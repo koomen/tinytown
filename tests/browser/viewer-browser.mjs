@@ -363,29 +363,29 @@ try {
   console.log('PASS mobile progress advances across phases without resetting');
   await checkLighting(phone, waitFor, {mobile:true});
   await phone.send('Emulation.setDeviceMetricsOverride', {width: 844, height: 390, deviceScaleFactor: 3, mobile: true, screenWidth: 844, screenHeight: 390});
-  await waitFor(() => phone.evaluate('window.__town.renderer.domElement.width === 1477 && window.__town.composer.renderTarget1.width === 1477'), 'phone rotation resizes buffers');
+  await waitFor(() => phone.evaluate('(w => { const width = Math.floor(844 * w.pixelRatio); return w.renderer.domElement.width === width && Math.floor(w.composer.renderTarget1.width) === width; })(window.__town)'), 'phone rotation resizes buffers');
   await phone.evaluate('window.__town.renderer.forceContextLoss()');
   await waitFor(() => phone.evaluate('!!document.querySelector(".render-error") && window.__town.renderLoop.sleeping'), 'context loss pauses with recovery UI');
   await phone.evaluate('window.__town.renderer.forceContextRestore()');
   await waitFor(() => phone.evaluate('!document.querySelector(".render-error") && !window.__town.renderLoop.sleeping && !window.__town.renderer.getContext().isContextLost()'), 'graphics context recovers');
   await phone.go();
   await waitFor(() => phone.evaluate('!!window.__town && !document.getElementById("loading")'), 'phone reload');
-  assert.equal(await phone.evaluate('window.__town.quality.name'), 'mobile');
+  assert.equal(await phone.evaluate('window.__town.quality.memoryOptimized'), true);
   console.log('PASS phone rotation, WebGL context recovery and reload');
   await phone.close();
 
   const resolutionPhone = await page(390, 844);
   await resolutionPhone.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 2 });
-  for (const [resolution, ratio] of [['', 1.75], ['desktop', 1.75], ['0.5', 0.5], ['0.25', 0.25]]) {
+  for (const [resolution, ratio] of [['1.75', 1.75], ['0.5', 0.5], ['0.25', 0.25]]) {
     await resolutionPhone.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 3, mobile: true, screenWidth: 390, screenHeight: 844 });
-    await resolutionPhone.go(resolution ? `/?resolution=${resolution}` : '/');
+    await resolutionPhone.go(`/?resolution=${resolution}`);
     await waitFor(() => resolutionPhone.evaluate('!!window.__town'), `phone resolution ${resolution}`);
     const inspect = () => resolutionPhone.evaluate(`(() => {
       const w = window.__town, canvas = w.renderer.domElement;
       return { ratio: w.renderer.getPixelRatio(), width: canvas.width, height: canvas.height,
         targetWidth: Math.floor(w.composer.renderTarget1.width), targetHeight: Math.floor(w.composer.renderTarget1.height),
-        profile: w.quality.name, mobileGeometry: !!w.street.group.userData.mobileBake,
-        expensiveEffects: !!(w.gtao || w.bokeh || w.bloom), shadow: w.sun.shadow.mapSize.x,
+        mobileGeometry: !!w.street.group.userData.mobileBake,
+        effects: !!(w.bokeh && w.bloom), shadow: w.sun.shadow.mapSize.x,
         scaling: getComputedStyle(canvas).imageRendering };
     })()`);
     const check = (state, width, height) => {
@@ -394,10 +394,9 @@ try {
       assert.equal(state.height, Math.floor(height * ratio));
       assert.equal(state.targetWidth, state.width);
       assert.equal(state.targetHeight, state.height);
-      assert.equal(state.profile, 'mobile');
       assert.equal(state.mobileGeometry, true);
-      assert.equal(state.expensiveEffects, false);
-      assert.equal(state.shadow, 1024);
+      assert.equal(state.effects, true);
+      assert.equal(state.shadow, 2048);
       assert.equal(state.scaling, ratio < 1 ? 'pixelated' : 'auto');
     };
     check(await inspect(), 390, 844);
@@ -406,11 +405,11 @@ try {
     check(await inspect(), 844, 390);
   }
   await resolutionPhone.close();
-  console.log('PASS sharp and pixelated phone resolutions preserve mobile budgets and resize all buffers');
+  console.log('PASS sharp and pixelated phone resolutions keep every effect and resize all buffers');
 
   fault = 'surface';
   const fallback = await page(800, 600);
-  await fallback.go('/?quality=mobile');
+  await fallback.go('/?memory=low');
   await waitFor(() => fallback.evaluate('!!window.__town'), 'corrupt surface falls back to generation');
   assert.equal(await fallback.evaluate('window.__town.street.precomputedSurfaces'), false);
   await fallback.close();
