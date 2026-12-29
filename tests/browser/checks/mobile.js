@@ -133,7 +133,7 @@ export async function checkMobileGeometry() {
 
 export function checkMobileScene(w) {
   assert(w.quality.memoryOptimized, 'Phone did not select the memory limit');
-  assert(w.renderer.getPixelRatio() <= 1.75 && w.sun.shadow.mapSize.x === 2048, 'Phone buffer budget exceeded');
+  assert(w.renderer.getPixelRatio() <= 2 && w.sun.shadow.mapSize.x === 2048, 'Phone buffer budget exceeded');
   assert(w.composer.passes.length === 5 && w.composer.passes.includes(w.bokeh) && w.composer.passes.includes(w.bloom), 'Phone does not draw the same passes as a laptop');
   const result = stats(w.street.group);
   assert(result.bytes < 190000000, `Phone geometry budget exceeded: ${result.bytes}`);

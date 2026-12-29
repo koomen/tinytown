@@ -12,6 +12,10 @@
       }
       document.documentElement.dataset.time = time === 'night' ? 'night' : 'day';
       document.querySelector('meta[name="theme-color"]').content = time === 'night' ? '#19253b' : '#d7eaf5';
+      // A requested resolution: this link's, or the one last picked here.
+      let resolution = new URLSearchParams(location.search).get('resolution');
+      if (!(resolution > 0)) try { resolution = localStorage.getItem('town-resolution'); } catch {}
+      if (resolution > 0) document.documentElement.dataset.resolution = resolution;
     }
   </script>
   <title>avon.town</title>
@@ -42,146 +46,146 @@
       "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
-        "./src/adaptive-resolution.js": "./src/adaptive-resolution.js?v=8bf2ca893c33e8f3",
-        "./src/alumni-hall-balcony.js": "./src/alumni-hall-balcony.js?v=8bf2ca893c33e8f3",
-        "./src/amphitheater-backstage.js": "./src/amphitheater-backstage.js?v=8bf2ca893c33e8f3",
-        "./src/amphitheater-garden-grade.js": "./src/amphitheater-garden-grade.js?v=8bf2ca893c33e8f3",
-        "./src/amphitheater-garden.js": "./src/amphitheater-garden.js?v=8bf2ca893c33e8f3",
-        "./src/amphitheater-grade.js": "./src/amphitheater-grade.js?v=8bf2ca893c33e8f3",
-        "./src/amphitheater-layout.js": "./src/amphitheater-layout.js?v=8bf2ca893c33e8f3",
-        "./src/amphitheater-roof.js": "./src/amphitheater-roof.js?v=8bf2ca893c33e8f3",
-        "./src/amphitheater-stage.js": "./src/amphitheater-stage.js?v=8bf2ca893c33e8f3",
-        "./src/amphitheater.js": "./src/amphitheater.js?v=8bf2ca893c33e8f3",
-        "./src/andriaccios-sign.js": "./src/andriaccios-sign.js?v=8bf2ca893c33e8f3",
-        "./src/assembly.js": "./src/assembly.js?v=8bf2ca893c33e8f3",
-        "./src/athenaeum-front.js": "./src/athenaeum-front.js?v=8bf2ca893c33e8f3",
-        "./src/athenaeum-grade.js": "./src/athenaeum-grade.js?v=8bf2ca893c33e8f3",
-        "./src/avon-emblem.js": "./src/avon-emblem.js?v=8bf2ca893c33e8f3",
-        "./src/awning.js": "./src/awning.js?v=8bf2ca893c33e8f3",
-        "./src/bake.js": "./src/bake.js?v=8bf2ca893c33e8f3",
-        "./src/barrel-roof.js": "./src/barrel-roof.js?v=8bf2ca893c33e8f3",
-        "./src/baseball-layout.js": "./src/baseball-layout.js?v=8bf2ca893c33e8f3",
-        "./src/baseball.js": "./src/baseball.js?v=8bf2ca893c33e8f3",
-        "./src/basketball-court.js": "./src/basketball-court.js?v=8bf2ca893c33e8f3",
-        "./src/basketball-hoop.js": "./src/basketball-hoop.js?v=8bf2ca893c33e8f3",
-        "./src/batch.js": "./src/batch.js?v=8bf2ca893c33e8f3",
-        "./src/bell-tower.js": "./src/bell-tower.js?v=8bf2ca893c33e8f3",
-        "./src/blueprint.js": "./src/blueprint.js?v=8bf2ca893c33e8f3",
-        "./src/boats.js": "./src/boats.js?v=8bf2ca893c33e8f3",
-        "./src/bootstrap.js": "./src/bootstrap.js?v=8bf2ca893c33e8f3",
-        "./src/borders.js": "./src/borders.js?v=8bf2ca893c33e8f3",
-        "./src/bridge-grade.js": "./src/bridge-grade.js?v=8bf2ca893c33e8f3",
-        "./src/bridge-stonework.js": "./src/bridge-stonework.js?v=8bf2ca893c33e8f3",
-        "./src/bridge-wing.js": "./src/bridge-wing.js?v=8bf2ca893c33e8f3",
-        "./src/bridge.js": "./src/bridge.js?v=8bf2ca893c33e8f3",
-        "./src/camera-depth.js": "./src/camera-depth.js?v=8bf2ca893c33e8f3",
-        "./src/classical.js": "./src/classical.js?v=8bf2ca893c33e8f3",
-        "./src/colors.js": "./src/colors.js?v=8bf2ca893c33e8f3",
-        "./src/composite-grade.js": "./src/composite-grade.js?v=8bf2ca893c33e8f3",
-        "./src/composites.js": "./src/composites.js?v=8bf2ca893c33e8f3",
-        "./src/context-recovery.js": "./src/context-recovery.js?v=8bf2ca893c33e8f3",
-        "./src/corn-lod.js": "./src/corn-lod.js?v=8bf2ca893c33e8f3",
-        "./src/corn-sprites.js": "./src/corn-sprites.js?v=8bf2ca893c33e8f3",
-        "./src/cornfield-layout.js": "./src/cornfield-layout.js?v=8bf2ca893c33e8f3",
-        "./src/cornfield.js": "./src/cornfield.js?v=8bf2ca893c33e8f3",
-        "./src/cropland.js": "./src/cropland.js?v=8bf2ca893c33e8f3",
-        "./src/crossfade.js": "./src/crossfade.js?v=8bf2ca893c33e8f3",
-        "./src/diorama-outline.js": "./src/diorama-outline.js?v=8bf2ca893c33e8f3",
-        "./src/far-geometry.js": "./src/far-geometry.js?v=8bf2ca893c33e8f3",
-        "./src/flag.js": "./src/flag.js?v=8bf2ca893c33e8f3",
-        "./src/football-field.js": "./src/football-field.js?v=8bf2ca893c33e8f3",
-        "./src/foundation-support.js": "./src/foundation-support.js?v=8bf2ca893c33e8f3",
-        "./src/fountain-fish.js": "./src/fountain-fish.js?v=8bf2ca893c33e8f3",
-        "./src/fountain-relief.js": "./src/fountain-relief.js?v=8bf2ca893c33e8f3",
-        "./src/fountain.js": "./src/fountain.js?v=8bf2ca893c33e8f3",
-        "./src/garden-planting.js": "./src/garden-planting.js?v=8bf2ca893c33e8f3",
-        "./src/gate-barrier.js": "./src/gate-barrier.js?v=8bf2ca893c33e8f3",
-        "./src/hultquist-center.js": "./src/hultquist-center.js?v=8bf2ca893c33e8f3",
-        "./src/isocontrols.js": "./src/isocontrols.js?v=8bf2ca893c33e8f3",
-        "./src/keyboard-tribute.js": "./src/keyboard-tribute.js?v=8bf2ca893c33e8f3",
-        "./src/kit.js": "./src/kit.js?v=8bf2ca893c33e8f3",
-        "./src/lake-grade.js": "./src/lake-grade.js?v=8bf2ca893c33e8f3",
-        "./src/landmark-drape.js": "./src/landmark-drape.js?v=8bf2ca893c33e8f3",
-        "./src/landmark-frame.js": "./src/landmark-frame.js?v=8bf2ca893c33e8f3",
-        "./src/landmark-ribbon.js": "./src/landmark-ribbon.js?v=8bf2ca893c33e8f3",
-        "./src/landmarks.js": "./src/landmarks.js?v=8bf2ca893c33e8f3",
-        "./src/lenna-hall.js": "./src/lenna-hall.js?v=8bf2ca893c33e8f3",
-        "./src/lettering.js": "./src/lettering.js?v=8bf2ca893c33e8f3",
-        "./src/lighting.js": "./src/lighting.js?v=8bf2ca893c33e8f3",
-        "./src/loading-progress.js": "./src/loading-progress.js?v=8bf2ca893c33e8f3",
-        "./src/look.js": "./src/look.js?v=8bf2ca893c33e8f3",
-        "./src/main-gate.js": "./src/main-gate.js?v=8bf2ca893c33e8f3",
-        "./src/main.js": "./src/main.js?v=8bf2ca893c33e8f3",
-        "./src/mapped-parking.js": "./src/mapped-parking.js?v=8bf2ca893c33e8f3",
-        "./src/massing.js": "./src/massing.js?v=8bf2ca893c33e8f3",
-        "./src/materials.js": "./src/materials.js?v=8bf2ca893c33e8f3",
-        "./src/night-rooms.js": "./src/night-rooms.js?v=8bf2ca893c33e8f3",
-        "./src/noise.js": "./src/noise.js?v=8bf2ca893c33e8f3",
-        "./src/norton-hall.js": "./src/norton-hall.js?v=8bf2ca893c33e8f3",
-        "./src/ornamental-paving.js": "./src/ornamental-paving.js?v=8bf2ca893c33e8f3",
-        "./src/palette.js": "./src/palette.js?v=8bf2ca893c33e8f3",
-        "./src/park-sign.js": "./src/park-sign.js?v=8bf2ca893c33e8f3",
-        "./src/parking-markings.js": "./src/parking-markings.js?v=8bf2ca893c33e8f3",
-        "./src/parking.js": "./src/parking.js?v=8bf2ca893c33e8f3",
-        "./src/pavement.js": "./src/pavement.js?v=8bf2ca893c33e8f3",
-        "./src/pavilion.js": "./src/pavilion.js?v=8bf2ca893c33e8f3",
-        "./src/perimeter-layout.js": "./src/perimeter-layout.js?v=8bf2ca893c33e8f3",
-        "./src/perimeter.js": "./src/perimeter.js?v=8bf2ca893c33e8f3",
-        "./src/pier-building.js": "./src/pier-building.js?v=8bf2ca893c33e8f3",
-        "./src/playground-frame.js": "./src/playground-frame.js?v=8bf2ca893c33e8f3",
-        "./src/playground.js": "./src/playground.js?v=8bf2ca893c33e8f3",
-        "./src/plaza.js": "./src/plaza.js?v=8bf2ca893c33e8f3",
-        "./src/polygon-distance.js": "./src/polygon-distance.js?v=8bf2ca893c33e8f3",
-        "./src/quality.js": "./src/quality.js?v=8bf2ca893c33e8f3",
-        "./src/quicklees-signs.js": "./src/quicklees-signs.js?v=8bf2ca893c33e8f3",
-        "./src/railways.js": "./src/railways.js?v=8bf2ca893c33e8f3",
-        "./src/render-loop.js": "./src/render-loop.js?v=8bf2ca893c33e8f3",
-        "./src/rng.js": "./src/rng.js?v=8bf2ca893c33e8f3",
-        "./src/road-water-bridges.js": "./src/road-water-bridges.js?v=8bf2ca893c33e8f3",
-        "./src/road-water-crossings.js": "./src/road-water-crossings.js?v=8bf2ca893c33e8f3",
-        "./src/roof-union.js": "./src/roof-union.js?v=8bf2ca893c33e8f3",
-        "./src/school-entrance.js": "./src/school-entrance.js?v=8bf2ca893c33e8f3",
-        "./src/school-playground.js": "./src/school-playground.js?v=8bf2ca893c33e8f3",
-        "./src/shared-depth-bokeh.js": "./src/shared-depth-bokeh.js?v=8bf2ca893c33e8f3",
-        "./src/site-data.js": "./src/site-data.js?v=8bf2ca893c33e8f3",
-        "./src/site.js": "./src/site.js?v=8bf2ca893c33e8f3",
-        "./src/smith-wilkes-hall.js": "./src/smith-wilkes-hall.js?v=8bf2ca893c33e8f3",
-        "./src/soundscape.js": "./src/soundscape.js?v=8bf2ca893c33e8f3",
-        "./src/stadium-bleachers.js": "./src/stadium-bleachers.js?v=8bf2ca893c33e8f3",
-        "./src/stream-debug.js": "./src/stream-debug.js?v=8bf2ca893c33e8f3",
-        "./src/stream-format.js": "./src/stream-format.js?v=8bf2ca893c33e8f3",
-        "./src/stream-loader.js": "./src/stream-loader.js?v=8bf2ca893c33e8f3",
-        "./src/stream-policy.js": "./src/stream-policy.js?v=8bf2ca893c33e8f3",
-        "./src/stream-worker.js": "./src/stream-worker.js?v=8bf2ca893c33e8f3",
-        "./src/streaming.js": "./src/streaming.js?v=8bf2ca893c33e8f3",
-        "./src/street-grade.js": "./src/street-grade.js?v=8bf2ca893c33e8f3",
-        "./src/surface-assets.js": "./src/surface-assets.js?v=8bf2ca893c33e8f3",
-        "./src/surface-lod.js": "./src/surface-lod.js?v=8bf2ca893c33e8f3",
-        "./src/temple-pavilion.js": "./src/temple-pavilion.js?v=8bf2ca893c33e8f3",
-        "./src/tennis-court.js": "./src/tennis-court.js?v=8bf2ca893c33e8f3",
-        "./src/terrain-grid.js": "./src/terrain-grid.js?v=8bf2ca893c33e8f3",
-        "./src/terrain-paint.js": "./src/terrain-paint.js?v=8bf2ca893c33e8f3",
-        "./src/tree-lod.js": "./src/tree-lod.js?v=8bf2ca893c33e8f3",
-        "./src/vegetation.js": "./src/vegetation.js?v=8bf2ca893c33e8f3",
-        "./src/vinyl-fence.js": "./src/vinyl-fence.js?v=8bf2ca893c33e8f3",
-        "./src/wall-union.js": "./src/wall-union.js?v=8bf2ca893c33e8f3",
-        "./src/watercourse.js": "./src/watercourse.js?v=8bf2ca893c33e8f3"
+        "./src/adaptive-resolution.js": "./src/adaptive-resolution.js?v=e506b90994de096b",
+        "./src/alumni-hall-balcony.js": "./src/alumni-hall-balcony.js?v=e506b90994de096b",
+        "./src/amphitheater-backstage.js": "./src/amphitheater-backstage.js?v=e506b90994de096b",
+        "./src/amphitheater-garden-grade.js": "./src/amphitheater-garden-grade.js?v=e506b90994de096b",
+        "./src/amphitheater-garden.js": "./src/amphitheater-garden.js?v=e506b90994de096b",
+        "./src/amphitheater-grade.js": "./src/amphitheater-grade.js?v=e506b90994de096b",
+        "./src/amphitheater-layout.js": "./src/amphitheater-layout.js?v=e506b90994de096b",
+        "./src/amphitheater-roof.js": "./src/amphitheater-roof.js?v=e506b90994de096b",
+        "./src/amphitheater-stage.js": "./src/amphitheater-stage.js?v=e506b90994de096b",
+        "./src/amphitheater.js": "./src/amphitheater.js?v=e506b90994de096b",
+        "./src/andriaccios-sign.js": "./src/andriaccios-sign.js?v=e506b90994de096b",
+        "./src/assembly.js": "./src/assembly.js?v=e506b90994de096b",
+        "./src/athenaeum-front.js": "./src/athenaeum-front.js?v=e506b90994de096b",
+        "./src/athenaeum-grade.js": "./src/athenaeum-grade.js?v=e506b90994de096b",
+        "./src/avon-emblem.js": "./src/avon-emblem.js?v=e506b90994de096b",
+        "./src/awning.js": "./src/awning.js?v=e506b90994de096b",
+        "./src/bake.js": "./src/bake.js?v=e506b90994de096b",
+        "./src/barrel-roof.js": "./src/barrel-roof.js?v=e506b90994de096b",
+        "./src/baseball-layout.js": "./src/baseball-layout.js?v=e506b90994de096b",
+        "./src/baseball.js": "./src/baseball.js?v=e506b90994de096b",
+        "./src/basketball-court.js": "./src/basketball-court.js?v=e506b90994de096b",
+        "./src/basketball-hoop.js": "./src/basketball-hoop.js?v=e506b90994de096b",
+        "./src/batch.js": "./src/batch.js?v=e506b90994de096b",
+        "./src/bell-tower.js": "./src/bell-tower.js?v=e506b90994de096b",
+        "./src/blueprint.js": "./src/blueprint.js?v=e506b90994de096b",
+        "./src/boats.js": "./src/boats.js?v=e506b90994de096b",
+        "./src/bootstrap.js": "./src/bootstrap.js?v=e506b90994de096b",
+        "./src/borders.js": "./src/borders.js?v=e506b90994de096b",
+        "./src/bridge-grade.js": "./src/bridge-grade.js?v=e506b90994de096b",
+        "./src/bridge-stonework.js": "./src/bridge-stonework.js?v=e506b90994de096b",
+        "./src/bridge-wing.js": "./src/bridge-wing.js?v=e506b90994de096b",
+        "./src/bridge.js": "./src/bridge.js?v=e506b90994de096b",
+        "./src/camera-depth.js": "./src/camera-depth.js?v=e506b90994de096b",
+        "./src/classical.js": "./src/classical.js?v=e506b90994de096b",
+        "./src/colors.js": "./src/colors.js?v=e506b90994de096b",
+        "./src/composite-grade.js": "./src/composite-grade.js?v=e506b90994de096b",
+        "./src/composites.js": "./src/composites.js?v=e506b90994de096b",
+        "./src/context-recovery.js": "./src/context-recovery.js?v=e506b90994de096b",
+        "./src/corn-lod.js": "./src/corn-lod.js?v=e506b90994de096b",
+        "./src/corn-sprites.js": "./src/corn-sprites.js?v=e506b90994de096b",
+        "./src/cornfield-layout.js": "./src/cornfield-layout.js?v=e506b90994de096b",
+        "./src/cornfield.js": "./src/cornfield.js?v=e506b90994de096b",
+        "./src/cropland.js": "./src/cropland.js?v=e506b90994de096b",
+        "./src/crossfade.js": "./src/crossfade.js?v=e506b90994de096b",
+        "./src/diorama-outline.js": "./src/diorama-outline.js?v=e506b90994de096b",
+        "./src/far-geometry.js": "./src/far-geometry.js?v=e506b90994de096b",
+        "./src/flag.js": "./src/flag.js?v=e506b90994de096b",
+        "./src/football-field.js": "./src/football-field.js?v=e506b90994de096b",
+        "./src/foundation-support.js": "./src/foundation-support.js?v=e506b90994de096b",
+        "./src/fountain-fish.js": "./src/fountain-fish.js?v=e506b90994de096b",
+        "./src/fountain-relief.js": "./src/fountain-relief.js?v=e506b90994de096b",
+        "./src/fountain.js": "./src/fountain.js?v=e506b90994de096b",
+        "./src/garden-planting.js": "./src/garden-planting.js?v=e506b90994de096b",
+        "./src/gate-barrier.js": "./src/gate-barrier.js?v=e506b90994de096b",
+        "./src/hultquist-center.js": "./src/hultquist-center.js?v=e506b90994de096b",
+        "./src/isocontrols.js": "./src/isocontrols.js?v=e506b90994de096b",
+        "./src/keyboard-tribute.js": "./src/keyboard-tribute.js?v=e506b90994de096b",
+        "./src/kit.js": "./src/kit.js?v=e506b90994de096b",
+        "./src/lake-grade.js": "./src/lake-grade.js?v=e506b90994de096b",
+        "./src/landmark-drape.js": "./src/landmark-drape.js?v=e506b90994de096b",
+        "./src/landmark-frame.js": "./src/landmark-frame.js?v=e506b90994de096b",
+        "./src/landmark-ribbon.js": "./src/landmark-ribbon.js?v=e506b90994de096b",
+        "./src/landmarks.js": "./src/landmarks.js?v=e506b90994de096b",
+        "./src/lenna-hall.js": "./src/lenna-hall.js?v=e506b90994de096b",
+        "./src/lettering.js": "./src/lettering.js?v=e506b90994de096b",
+        "./src/lighting.js": "./src/lighting.js?v=e506b90994de096b",
+        "./src/loading-progress.js": "./src/loading-progress.js?v=e506b90994de096b",
+        "./src/look.js": "./src/look.js?v=e506b90994de096b",
+        "./src/main-gate.js": "./src/main-gate.js?v=e506b90994de096b",
+        "./src/main.js": "./src/main.js?v=e506b90994de096b",
+        "./src/mapped-parking.js": "./src/mapped-parking.js?v=e506b90994de096b",
+        "./src/massing.js": "./src/massing.js?v=e506b90994de096b",
+        "./src/materials.js": "./src/materials.js?v=e506b90994de096b",
+        "./src/night-rooms.js": "./src/night-rooms.js?v=e506b90994de096b",
+        "./src/noise.js": "./src/noise.js?v=e506b90994de096b",
+        "./src/norton-hall.js": "./src/norton-hall.js?v=e506b90994de096b",
+        "./src/ornamental-paving.js": "./src/ornamental-paving.js?v=e506b90994de096b",
+        "./src/palette.js": "./src/palette.js?v=e506b90994de096b",
+        "./src/park-sign.js": "./src/park-sign.js?v=e506b90994de096b",
+        "./src/parking-markings.js": "./src/parking-markings.js?v=e506b90994de096b",
+        "./src/parking.js": "./src/parking.js?v=e506b90994de096b",
+        "./src/pavement.js": "./src/pavement.js?v=e506b90994de096b",
+        "./src/pavilion.js": "./src/pavilion.js?v=e506b90994de096b",
+        "./src/perimeter-layout.js": "./src/perimeter-layout.js?v=e506b90994de096b",
+        "./src/perimeter.js": "./src/perimeter.js?v=e506b90994de096b",
+        "./src/pier-building.js": "./src/pier-building.js?v=e506b90994de096b",
+        "./src/playground-frame.js": "./src/playground-frame.js?v=e506b90994de096b",
+        "./src/playground.js": "./src/playground.js?v=e506b90994de096b",
+        "./src/plaza.js": "./src/plaza.js?v=e506b90994de096b",
+        "./src/polygon-distance.js": "./src/polygon-distance.js?v=e506b90994de096b",
+        "./src/quality.js": "./src/quality.js?v=e506b90994de096b",
+        "./src/quicklees-signs.js": "./src/quicklees-signs.js?v=e506b90994de096b",
+        "./src/railways.js": "./src/railways.js?v=e506b90994de096b",
+        "./src/render-loop.js": "./src/render-loop.js?v=e506b90994de096b",
+        "./src/rng.js": "./src/rng.js?v=e506b90994de096b",
+        "./src/road-water-bridges.js": "./src/road-water-bridges.js?v=e506b90994de096b",
+        "./src/road-water-crossings.js": "./src/road-water-crossings.js?v=e506b90994de096b",
+        "./src/roof-union.js": "./src/roof-union.js?v=e506b90994de096b",
+        "./src/school-entrance.js": "./src/school-entrance.js?v=e506b90994de096b",
+        "./src/school-playground.js": "./src/school-playground.js?v=e506b90994de096b",
+        "./src/shared-depth-bokeh.js": "./src/shared-depth-bokeh.js?v=e506b90994de096b",
+        "./src/site-data.js": "./src/site-data.js?v=e506b90994de096b",
+        "./src/site.js": "./src/site.js?v=e506b90994de096b",
+        "./src/smith-wilkes-hall.js": "./src/smith-wilkes-hall.js?v=e506b90994de096b",
+        "./src/soundscape.js": "./src/soundscape.js?v=e506b90994de096b",
+        "./src/stadium-bleachers.js": "./src/stadium-bleachers.js?v=e506b90994de096b",
+        "./src/stream-debug.js": "./src/stream-debug.js?v=e506b90994de096b",
+        "./src/stream-format.js": "./src/stream-format.js?v=e506b90994de096b",
+        "./src/stream-loader.js": "./src/stream-loader.js?v=e506b90994de096b",
+        "./src/stream-policy.js": "./src/stream-policy.js?v=e506b90994de096b",
+        "./src/stream-worker.js": "./src/stream-worker.js?v=e506b90994de096b",
+        "./src/streaming.js": "./src/streaming.js?v=e506b90994de096b",
+        "./src/street-grade.js": "./src/street-grade.js?v=e506b90994de096b",
+        "./src/surface-assets.js": "./src/surface-assets.js?v=e506b90994de096b",
+        "./src/surface-lod.js": "./src/surface-lod.js?v=e506b90994de096b",
+        "./src/temple-pavilion.js": "./src/temple-pavilion.js?v=e506b90994de096b",
+        "./src/tennis-court.js": "./src/tennis-court.js?v=e506b90994de096b",
+        "./src/terrain-grid.js": "./src/terrain-grid.js?v=e506b90994de096b",
+        "./src/terrain-paint.js": "./src/terrain-paint.js?v=e506b90994de096b",
+        "./src/tree-lod.js": "./src/tree-lod.js?v=e506b90994de096b",
+        "./src/vegetation.js": "./src/vegetation.js?v=e506b90994de096b",
+        "./src/vinyl-fence.js": "./src/vinyl-fence.js?v=e506b90994de096b",
+        "./src/wall-union.js": "./src/wall-union.js?v=e506b90994de096b",
+        "./src/watercourse.js": "./src/watercourse.js?v=e506b90994de096b"
       }
     }
   </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js" />
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.core.js" />
-  <link rel="modulepreload" href="./src/main.js?v=8bf2ca893c33e8f3" />
+  <link rel="modulepreload" href="./src/main.js?v=e506b90994de096b" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet" />
   <!-- Keep the viewer's module graph in the initial document load. The early
        data entry overlaps map/texture transfer with Three.js downloads; the
        deferred error handler is installed before either module executes. -->
-  <script defer src="./src/bootstrap.js?v=8bf2ca893c33e8f3"></script>
-  <script type="module" src="./src/site-data.js?v=8bf2ca893c33e8f3" data-startup></script>
-  <script type="module" src="./src/main.js?v=8bf2ca893c33e8f3" data-startup></script>
+  <script defer src="./src/bootstrap.js?v=e506b90994de096b"></script>
+  <script type="module" src="./src/site-data.js?v=e506b90994de096b" data-startup></script>
+  <script type="module" src="./src/main.js?v=e506b90994de096b" data-startup></script>
   <style>
     html, body {
       margin: 0;
@@ -332,21 +336,31 @@
       right: max(24px, env(safe-area-inset-right)); z-index: 1;
       display: flex; gap: 8px;
     }
-    #toggles button {
+    #toggles > * {
       display: flex; align-items: center; gap: 9px; box-sizing: border-box;
       min-height: 44px; padding: 0 17px;
       border: 1px solid rgba(127, 99, 65, 0.2); border-radius: 999px;
       background: rgba(255, 250, 239, 0.88); color: #614a32;
       box-shadow: 0 3px 16px rgba(69, 50, 26, 0.08);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      font: 800 12px "Nunito", system-ui, sans-serif; letter-spacing: 0.02em;
-      cursor: pointer; transition: background 0.3s, color 0.3s, box-shadow 0.2s;
-      -webkit-tap-highlight-color: transparent;
+      transition: background 0.3s, color 0.3s, box-shadow 0.2s;
     }
-    #toggles button[hidden] { display: none; }
-    #toggles button:hover { box-shadow: 0 3px 20px rgba(69, 50, 26, 0.18); }
+    #toggles button {
+      font: 800 12px "Nunito", system-ui, sans-serif; letter-spacing: 0.02em;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    #toggles > [hidden] { display: none; }
+    #toggles > :hover { box-shadow: 0 3px 20px rgba(69, 50, 26, 0.18); }
     #toggles button:focus-visible { outline: 2px solid #a77844; outline-offset: 4px; }
     #toggles svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    #toggles #resolution { gap: 0; padding: 0 3px; }
+    #resolution button {   /* full-height targets; only the inside is tinted */
+      box-sizing: border-box; width: 38px; height: 42px; padding: 4px 1px; border: 0; border-radius: 999px;
+      background: transparent content-box; color: inherit; opacity: 0.62; transition: opacity 0.2s;
+    }
+    #resolution button:hover { opacity: 1; }
+    #resolution button[aria-pressed="true"] { background-color: rgba(167, 120, 68, 0.2); opacity: 1; }
+    #resolution button:focus-visible { outline-offset: -3px; }
     #time-toggle .moon { display: none; }
     #time-toggle { min-width: 98px; }
     #sound-toggle { width: 44px; justify-content: center; }
@@ -363,11 +377,12 @@
       border-color: rgba(210, 219, 245, 0.2);
       box-shadow: 0 6px 28px #10182d30;
     }
-    [data-time="night"] #toggles button {
+    [data-time="night"] #toggles > * {
       color: #f4d8a5; border-color: rgba(210, 219, 245, 0.2);
       background: rgba(28, 39, 62, 0.88); box-shadow: 0 3px 20px #10182d30;
     }
     [data-time="night"] #toggles button:focus-visible { outline-color: #f4d8a5; }
+    [data-time="night"] #resolution button[aria-pressed="true"] { background-color: rgba(244, 216, 165, 0.2); }
     [data-time="night"] #time-toggle .sun { display: none; }
     [data-time="night"] #time-toggle .moon { display: block; }
     [data-time="night"] #place {
@@ -384,21 +399,55 @@
       #place { max-width: 100vw; box-sizing: border-box; padding-right: 24px; }
       #place .name { font-size: 38px; overflow-wrap: break-word; }
     }
-    @media (prefers-reduced-motion: reduce) { #toggles button { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { #toggles > *, #toggles button { transition: none; } }
   </style>
 </head>
 <body>
   <div id="app"></div>
   <div id="toggles">
+    <div id="resolution" role="group" aria-label="Resolution">
+      <button type="button" value="0.5" aria-pressed="false" title="Half resolution: fastest">0.5x</button>
+      <button type="button" value="1" aria-pressed="false" title="Standard resolution">1x</button>
+      <button type="button" value="2" aria-pressed="false" title="Double resolution: sharpest">2x</button>
+    </div>
     <button id="sound-toggle" type="button" aria-label="Sound" aria-pressed="false" title="Turn sound on" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.4V5.6L7.4 9.5H4Z"/><path class="waves" d="M15.4 9.2a4 4 0 0 1 0 5.6M18 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="m16 9.8 4.4 4.4m0-4.4L16 14.2"/></svg>
     </button>
-    <button id="time-toggle" type="button" aria-label="Night scene" aria-pressed="false" title="Switch to nighttime" hidden>
+    <button id="time-toggle" type="button" aria-label="Night scene" aria-pressed="false" title="Switch to nighttime">
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.1A8.8 8.8 0 0 1 9.9 3.5a8.8 8.8 0 1 0 10.6 10.6Z"/><path d="M17.5 3v4m-2-2h4"/></svg>
       <span>Day</span>
     </button>
   </div>
+  <script>
+    // The controls are here, right, and usable from the first paint, long before
+    // the viewer's modules arrive. Each module then replaces its `onclick`.
+    { const root = document.documentElement, sound = document.getElementById('sound-toggle'),
+        time = document.getElementById('time-toggle'), resolution = document.getElementById('resolution');
+      const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+      const link = (key, value) => { const url = new URL(location.href); url.searchParams.set(key, value); history.replaceState(null, '', url); };
+      const show = () => {
+        const night = root.dataset.time === 'night';
+        time.setAttribute('aria-pressed', String(night));
+        time.title = night ? 'Switch to daytime' : 'Switch to nighttime';
+        time.querySelector('span').textContent = night ? 'Night' : 'Day';
+        document.querySelector('meta[name="theme-color"]').content = night ? '#19253b' : '#d7eaf5';
+        const ratio = Math.min(2, Number(root.dataset.resolution)) || (devicePixelRatio > 1.25 ? 2 : 1);   // as src/quality.js
+        for (const b of resolution.children) b.setAttribute('aria-pressed', String(Number(b.value) === ratio));
+      };
+      time.onclick = () => { const next = root.dataset.time = root.dataset.time === 'night' ? 'day' : 'night'; save('town-time', next); link('time', next); show(); };
+      resolution.onclick = ({ target }) => {
+        if (!target.value) return;
+        root.dataset.resolution = target.value; save('town-resolution', target.value);
+        if (new URLSearchParams(location.search).has('resolution')) link('resolution', target.value);
+        show();
+      };
+      // Only a place with recordings has a sound button; an early press is kept.
+      sound.hidden = !document.querySelector('meta[name="town-sounds"]');
+      sound.onclick = () => { sound.dataset.wanted = sound.dataset.wanted ? '' : 'on'; };
+      show();
+    }
+  </script>
   <div id="place" hidden>
     <h1 class="name"></h1>
     <p class="region"></p>

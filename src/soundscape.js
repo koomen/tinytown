@@ -122,6 +122,7 @@ export function createSoundscape({ directory, revision, button, groundHeight, ni
   }
   function tick() {
     if (!view || !doc || ctx.state !== 'running') return;
+    if (!voices.length) voices = expandVoices(doc, groundHeight);   // the ground is there once there is a view
     const now = ctx.currentTime, dark = night(), { ears, forward, up } = view, listener = ctx.listener;
     place(listener, POSITION, 'setPosition', [ears.x, ears.y, ears.z], now);
     place(listener, FACING, 'setOrientation', [...forward, ...up], now);
@@ -150,7 +151,7 @@ export function createSoundscape({ directory, revision, button, groundHeight, ni
     ctx.resume().catch(() => {});
     timer ||= setInterval(tick, 100);
     loading ||= fetch(url('sounds.json')).then(r => { if (!r.ok) throw new Error(`sounds.json: ${r.status}`); return r.json(); })
-      .then(data => { doc = data; voices = expandVoices(doc, groundHeight); }).catch(error => { loading = null; console.warn('Sound unavailable:', error.message); });
+      .then(data => { doc = data; }).catch(error => { loading = null; console.warn('Sound unavailable:', error.message); });
     await loading;
     if (!doc) { set(false); return; }
     if (!on) return;
@@ -168,12 +169,13 @@ export function createSoundscape({ directory, revision, button, groundHeight, ni
     return on ? start() : stop();
   }
   // Every visit starts silent; only the button turns sound on.
-  button.addEventListener('click', () => set(!sounding()));
+  button.onclick = () => set(!sounding());
   document.addEventListener('visibilitychange', () => {
     if (!ctx || !on) return;
     if (document.hidden) { clearInterval(timer); timer = 0; ctx.suspend(); } else start();
   });
   sync(); button.hidden = false;
+  if (button.dataset.wanted) set(true);   // pressed before this module arrived
 
   return {
     set, tick,

@@ -2,7 +2,7 @@
 // Only motion is measured: an idle view is held to 30 frames a second on
 // purpose. Slow outliers (a street arriving, a shadow redraw) are dropped, and
 // the resolution never climbs back within a visit, so it cannot see-saw.
-export const RESOLUTION_STEPS = [1.25, 1];
+export const RESOLUTION_STEPS = [1];
 
 export function adaptiveResolution({ pixelRatio, apply, steps = RESOLUTION_STEPS, slowMs = 21, frames = 30, outliers = 6, settle = 10 }) {
   let current = pixelRatio, samples = [], skip = settle;

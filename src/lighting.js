@@ -171,7 +171,7 @@ export function createLighting({ scene, renderer, sun, hemi, skyUniforms, enviro
     syncButton();
     wake();
   }
-  button.addEventListener('click', () => setMode(mode === 'day' ? 'night' : 'day'));
+  button.onclick = () => setMode(mode === 'day' ? 'night' : 'day');   // takes over from the document's own
   syncButton();
   function refreshMaterials(street) {
     const materials = new Set();
@@ -196,7 +196,6 @@ export function createLighting({ scene, renderer, sun, hemi, skyUniforms, enviro
       fixtures = streetLighting(street, 6);
       scene.add(fixtures.group);
       refreshMaterials(street);
-      button.hidden = false;
     },
     update(dt, camera, focus) {
       // Camera/smoke motion uses a capped frame delta. A UI fade should still

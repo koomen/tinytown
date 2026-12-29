@@ -184,20 +184,20 @@ class DeployTargets(unittest.TestCase):
                 self.assertFalse((destination / f'data/{site}/{excluded}').exists(), excluded)
 
     def test_a_site_with_sounds_publishes_them_and_says_so(self):
-        self.assertNotIn('town-sounds', preview_document('/lakeside', self.root))
+        self.assertNotIn('<meta name="town-sounds"', preview_document('/lakeside', self.root))
         self.write('data/lakeside/sounds/sounds.json', json.dumps({'clips': {'gull': {'file': 'gull.mp3'}}, 'voices': []}))
         self.write('data/lakeside/sounds/gull.mp3', b'gull')
         self.write('data/lakeside/sounds/unused.wav', b'working copy')
         document = preview_document('/lakeside', self.root)
         revision = re.search(r'<meta name="town-sounds" content="([0-9a-f]{12})" />', document).group(1)
-        self.assertNotIn('town-sounds', preview_document('/compact', self.root))
+        self.assertNotIn('<meta name="town-sounds"', preview_document('/compact', self.root))
         destination = build('lakeside', self.root, check=False, bake_assets=False)
         sounds = destination / 'data/lakeside/sounds'
         self.assertEqual(sorted(p.name for p in sounds.iterdir()), ['gull.mp3', 'sounds.json'])
         self.assertEqual((sounds / 'gull.mp3').read_bytes(), b'gull')
         self.assertIn(revision, (destination / 'index.html').read_text())
         self.write('data/draft/sounds/sounds.json', json.dumps({'clips': {}, 'voices': []}))
-        self.assertIn('name="town-sounds"', preview_document('/?site=draft', self.root))
+        self.assertIn('<meta name="town-sounds"', preview_document('/?site=draft', self.root))
         self.write('data/lakeside/sounds/gull.mp3', b'another gull')
         self.assertNotIn(revision, preview_document('/lakeside', self.root))
         self.write('data/lakeside/sounds/sounds.json', json.dumps({'clips': {'gull': {'file': '../site.json'}}}))

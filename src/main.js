@@ -22,7 +22,7 @@ import { takeSurfaceAsset } from './site-data.js';
 import { loadingProgress } from './loading-progress.js';
 import { GRAIN } from './kit.js';
 import { params, siteName, siteRequest, streamEnabled, streamDirectory } from './site-data.js';
-import { renderQuality } from './quality.js';
+import { renderQuality, resolutionControl } from './quality.js';
 import { installContextRecovery } from './context-recovery.js';
 import { createLighting, DAY, NIGHT, NIGHT_SCENE } from './lighting.js';
 import { applyLook, LOOK } from './look.js';
@@ -34,19 +34,16 @@ const container = document.getElementById('app');
 
 const MOBILE = window.matchMedia('(hover: none) and (pointer: coarse)').matches || Math.min(screen.width, screen.height) < 500;
 const quality = renderQuality({ mobile: MOBILE, devicePixelRatio: window.devicePixelRatio,
-  memory: params.get('memory'), resolution: params.get('resolution') });
+  memory: params.get('memory'), resolution: document.documentElement.dataset.resolution });
 // The scene is drawn into the composer's buffers, so canvas antialiasing would
 // only cost memory.
 const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
-const pixelRatio = quality.pixelRatio;
 if (MOBILE) { // the caption assumes a mouse and keyboard otherwise
   const how = document.querySelector('#place .how');
   if (how) how.innerHTML = '<b>drag</b> to pull the ground · <b>pinch</b> to zoom · <b>twist</b> to turn';
 }
-renderer.setPixelRatio(pixelRatio);
+renderer.setPixelRatio(quality.pixelRatio);
 renderer.setSize(window.innerWidth, window.innerHeight);
-// Keep low-resolution samples crisp when the canvas is enlarged by CSS.
-if (quality.pixelated) renderer.domElement.style.imageRendering = 'pixelated';
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.VSMShadowMap;
 // Cache shadows between changes to geometry, lighting, or the covered region.
@@ -234,7 +231,7 @@ function updateSunShadow(distance) {
 // --- Post-processing --------------------------------------------------------
 
 const composer = new EffectComposer(renderer, depthBuffer(1, 1));
-composer.setPixelRatio(pixelRatio);
+composer.setPixelRatio(quality.pixelRatio);
 composer.setSize(window.innerWidth, window.innerHeight);
 
 composer.addPass(new RenderPass(scene, camera));
@@ -283,6 +280,34 @@ const vignette = new ShaderPass({
 composer.addPass(vignette);
 const lighting = createLighting({ scene, renderer, sun, hemi, skyUniforms, environments,
   vignette, bloom, wake: wakeRendering });
+
+// Resizing clears the canvas, so a new resolution waits for the next frame.
+let nextRatio = null, slowdown = null;
+const resolutionButtons = resolutionControl(document.getElementById('resolution'), ratio => {
+  nextRatio = ratio; slowdown = null;   // the visitor's choice stands
+  wakeRendering();
+});
+function setResolution(ratio) {
+  if (ratio !== renderer.getPixelRatio()) { renderer.setPixelRatio(ratio); composer.setPixelRatio(ratio); }
+  // Keep low-resolution samples crisp when the canvas is enlarged by CSS.
+  renderer.domElement.style.imageRendering = ratio < 1 ? 'pixelated' : '';
+  resolutionButtons.show(ratio);
+}
+setResolution(quality.pixelRatio);
+if (quality.adaptive) slowdown = adaptiveResolution({ pixelRatio: quality.pixelRatio, apply: setResolution });
+
+// A place with recordings of its own (data/<site>/sounds) says so in its
+// document; nothing is fetched for them until the visitor turns sound on.
+let soundscape = null;
+const soundRevision = document.querySelector('meta[name="town-sounds"]')?.content;
+if (soundRevision) {
+  const button = document.getElementById('sound-toggle');
+  import('./soundscape.js').then(({ createSoundscape }) => {
+    soundscape = createSoundscape({ directory: `./data/${encodeURIComponent(siteName)}/sounds`, revision: soundRevision,
+      button, groundHeight: groundAt, night: () => NIGHT.value, limit: quality.memoryOptimized ? 8 : 14 });
+    if (street) soundscape.look(camera, controls.target);
+  }).catch(error => { button.hidden = true; console.warn('Sound unavailable:', error.message); });
+}
 installContextRecovery(renderer.domElement, {
   pause() { graphicsLost = true; renderLoop?.setVisible(false); },
   resume() {
@@ -637,14 +662,11 @@ function lookAtBuilding(id, side = 'front', dist = 45, height = 8) {
 }
 if (params.has('focus')) lookAtBuilding(params.get('focus'), params.get('side') || 'front', +params.get('dist') || 45, +params.get('height') || 8);
 
-const resolution = quality.adaptive ? adaptiveResolution({ pixelRatio, apply(ratio) {
-  renderer.setPixelRatio(ratio);
-  composer.setPixelRatio(ratio);
-} }) : null;
-let animationTime = 0, startupFinished = false, soundscape = null;
+let animationTime = 0, startupFinished = false;
 function render(dt = 0, pace = null) {
   if (graphicsLost) return;
-  if (pace && startupFinished) resolution?.frame(pace.elapsed, pace.moving);
+  if (nextRatio !== null) { setResolution(nextRatio); nextRatio = null; }
+  if (pace && startupFinished) slowdown?.frame(pace.elapsed, pace.moving);
   animationTime += dt;
   panWithKeys(dt);
   controls.update();
@@ -707,15 +729,6 @@ await nextFrame();
 progress(1);
 startupFinished = true;
 loadingDone();
-
-// A place with recordings of its own (data/<site>/sounds) says so in its
-// document; nothing is fetched for them until the visitor turns sound on.
-const soundRevision = document.querySelector('meta[name="town-sounds"]')?.content;
-if (soundRevision) import('./soundscape.js').then(({ createSoundscape }) => {
-  soundscape = createSoundscape({ directory: `./data/${encodeURIComponent(siteName)}/sounds`, revision: soundRevision,
-    button: document.getElementById('sound-toggle'), groundHeight: groundAt, night: () => NIGHT.value, limit: quality.memoryOptimized ? 8 : 14 });
-  soundscape.look(camera, controls.target);
-}, error => console.warn('Sound unavailable:', error.message));
 
 // Handy for poking at the scene from the console
 window.__town = { scene, camera, motion, renderer, composer, controls, sun, hemi, bokeh, bloom, vignette, lighting, look: LOOK, grain: GRAIN, quality, get pixelRatio() { return renderer.getPixelRatio(); }, renderLoop, build, frameCamera, lookAtBuilding, get siteData() { return siteData; }, get street() { return street; }, get streaming() { return streaming; }, get soundscape() { return soundscape; }, timing };

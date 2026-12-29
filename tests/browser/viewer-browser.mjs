@@ -376,7 +376,7 @@ try {
 
   const resolutionPhone = await page(390, 844);
   await resolutionPhone.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 2 });
-  for (const [resolution, ratio] of [['1.75', 1.75], ['0.5', 0.5], ['0.25', 0.25]]) {
+  for (const [resolution, ratio] of [['1.75', 1.75], ['2', 2], ['0.5', 0.5], ['0.25', 0.25]]) {
     await resolutionPhone.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 3, mobile: true, screenWidth: 390, screenHeight: 844 });
     await resolutionPhone.go(`/?resolution=${resolution}`);
     await waitFor(() => resolutionPhone.evaluate('!!window.__town'), `phone resolution ${resolution}`);

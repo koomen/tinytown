@@ -95,6 +95,15 @@ never, hotels along the ground floor, chapels and halls all or nothing. The
 choice is a fixed roll on the building id. It is stored in the whole-number part
 of each pane's UV, so near, far and unbaked windows agree.
 
+### Controls
+
+**0.5x / 1x / 2x**, the speaker and **Day / Night** stand together at the top
+right from the first paint. A script beside their markup in `index.html` gives
+each its true state and handles presses until the viewer's modules arrive;
+`resolutionControl` (`src/quality.js`), `createSoundscape` and `createLighting`
+then take over by replacing `onclick`. Resolution and time of day are remembered
+between visits.
+
 ### Sound
 
 A site with `data/<site>/sounds/sounds.json` gets a speaker button beside
@@ -192,7 +201,7 @@ All parameters are read from `location.search` (`src/site-data.js`,
 | --- | --- | --- |
 | `site` | site name | which `data/<site>/site.json` to load; a route document pins it with `<meta name="town-site">` |
 | `time` | `day`, `night` | opening scene; overrides the saved preference |
-| `resolution` | a number 0.25–2 | canvas pixels per CSS pixel (default: the screen's own, at most 1.75, lowered on a slow device); below 1 uses crisp pixelated scaling |
+| `resolution` | a number 0.25–2 | canvas pixels per CSS pixel, over the choice saved by the **0.5x / 1x / 2x** buttons (default: 2 on a dense screen, otherwise 1, lowered on a slow device); below 1 uses crisp pixelated scaling |
 | `memory` | `low`, `full` | try the phone or laptop limit on loaded detail on any device |
 | `stream` | `0`, `1` | `0` uses the in-browser generator; `1` streams an unpublished site and opens the Streaming demo panel |
 | `tiles` | `1` | open with sector outlines visible (green loaded, amber pending, grey base) |
@@ -217,10 +226,10 @@ parameter except `site`, which the path already fixes.
   tabs pause immediately. Call `window.__town.renderLoop.wake()` after changing
   a visual setting from the console.
 - A slow device drops its canvas resolution by itself: when frames while the
-  camera moves average more than 21 ms, `src/adaptive-resolution.js` steps from
-  1.75 to 1.25 and then 1 canvas pixel per CSS pixel, for the rest of the visit.
-  An explicit `?resolution=` turns this off. `window.__town.pixelRatio` shows
-  the resolution in use.
+  camera moves average more than 21 ms, `src/adaptive-resolution.js` drops from
+  2 canvas pixels per CSS pixel to 1, for the rest of the visit. Picking a
+  resolution, with the buttons or `?resolution=`, turns this off. The pressed
+  button and `window.__town.pixelRatio` show the resolution in use.
 - Every device draws the same picture: one set of effects, a 2048-pixel shadow
   map and the same lights. There is no ambient occlusion: it took a
   quarter to a half of each frame for a slight darkening in corners. Phones and tablets differ only

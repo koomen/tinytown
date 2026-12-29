@@ -5,11 +5,11 @@ import { renderQuality } from '../../src/quality.js';
 import { createRenderLoop } from '../../src/render-loop.js';
 
 const drive = (meter, ms, n = 200, moving = true) => { for (let i = 0; i < n; i++) meter.frame(typeof ms === 'function' ? ms(i) : ms, moving); };
-const meter = (pixelRatio = 1.75) => { const seen = []; return { seen, m: adaptiveResolution({ pixelRatio, apply: r => seen.push(r) }) }; };
+const meter = (pixelRatio = 2) => { const seen = []; return { seen, m: adaptiveResolution({ pixelRatio, apply: r => seen.push(r) }) }; };
 
 test('a slow machine steps down to one pixel per point and stops there', () => {
   const { seen, m } = meter(); drive(m, 33);
-  assert.deepEqual(seen, [1.25, 1]); assert.equal(m.pixelRatio, 1);
+  assert.deepEqual(seen, [1]); assert.equal(m.pixelRatio, 1);
 });
 
 test('a smooth, idle or briefly interrupted view keeps its resolution', () => {
@@ -20,15 +20,17 @@ test('a smooth, idle or briefly interrupted view keeps its resolution', () => {
 });
 
 test('it stops falling once frames are quick enough', () => {
-  const { seen, m } = meter(); drive(m, () => m.pixelRatio > 1.3 ? 30 : 17, 400);
-  assert.deepEqual(seen, [1.25]);
+  const seen = [], m = adaptiveResolution({ pixelRatio: 2, steps: [1.5, 1], apply: r => seen.push(r) });
+  drive(m, () => m.pixelRatio > 1.6 ? 30 : 17, 400);
+  assert.deepEqual(seen, [1.5]);
 });
 
-test('every device gets the same picture and only an explicit resolution is left alone', () => {
+test('every device gets the same picture and only a picked resolution is left alone', () => {
   const laptop = renderQuality({ devicePixelRatio: 2 }), phone = renderQuality({ devicePixelRatio: 3, mobile: true });
-  assert.deepEqual(laptop, { pixelRatio: 1.75, adaptive: true, pixelated: false, memoryOptimized: false });
+  assert.deepEqual(laptop, { pixelRatio: 2, adaptive: true, memoryOptimized: false });
   assert.deepEqual(phone, { ...laptop, memoryOptimized: true });
   assert.equal(renderQuality({ devicePixelRatio: 1 }).pixelRatio, 1);
+  assert.equal(renderQuality({ devicePixelRatio: 1.1 }).pixelRatio, 1, 'browser zoom on an ordinary screen');
   assert.equal(renderQuality({ devicePixelRatio: 2, memory: 'low' }).memoryOptimized, true);
   assert.equal(renderQuality({ devicePixelRatio: 3, mobile: true, memory: 'full' }).memoryOptimized, false);
   for (const [resolution, pixelRatio] of [['1.5', 1.5], ['9', 2], ['0.1', .25]]) {
