@@ -35,7 +35,7 @@ await withBrowser(root,async page=>{
   await page.go('/avon');
   await ready();
   assert.equal(await page.evaluate('!!__town.streaming && __town.quality.memoryOptimized'),true,'plain URL streams on phones');
-  assert.equal(await page.evaluate('__town.renderer.getPixelRatio()'),2,'phones default to desktop pixel density');
+  assert.equal(await page.evaluate('__town.renderer.getPixelRatio()'),1,'phones default to one canvas pixel per point');
   assert.equal(await page.evaluate('getComputedStyle(__town.renderer.domElement).imageRendering'),'auto');
   assert.equal(await page.evaluate('!!document.getElementById("stream-debug")'),false,'default view has no demo panel');
   const opening=await checkBudget();

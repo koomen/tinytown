@@ -101,7 +101,8 @@ of each pane's UV, so near, far and unbaked windows agree.
 right from the first paint. A script beside their markup in `index.html` gives
 each its true state and handles presses until the viewer's modules arrive;
 `resolutionControl` (`src/quality.js`), `createSoundscape` and `createLighting`
-then take over by replacing `onclick`. Resolution and time of day are remembered
+then take over by replacing `onclick`. The resolution shows only the current
+choice until a mouse, a tap or keyboard focus opens it. Resolution and time of day are remembered
 between visits.
 
 ### Sound
@@ -201,7 +202,7 @@ All parameters are read from `location.search` (`src/site-data.js`,
 | --- | --- | --- |
 | `site` | site name | which `data/<site>/site.json` to load; a route document pins it with `<meta name="town-site">` |
 | `time` | `day`, `night` | opening scene; overrides the saved preference |
-| `resolution` | a number 0.25–2 | canvas pixels per CSS pixel, over the choice saved by the **0.5x / 1x / 2x** buttons (default: 2 on a dense screen, otherwise 1, lowered on a slow device); below 1 uses crisp pixelated scaling |
+| `resolution` | a number 0.25–2 | canvas pixels per CSS pixel, over the choice saved by the **0.5x / 1x / 2x** buttons (default: 1); below 1 uses crisp pixelated scaling |
 | `memory` | `low`, `full` | try the phone or laptop limit on loaded detail on any device |
 | `stream` | `0`, `1` | `0` uses the in-browser generator; `1` streams an unpublished site and opens the Streaming demo panel |
 | `tiles` | `1` | open with sector outlines visible (green loaded, amber pending, grey base) |
@@ -225,11 +226,9 @@ parameter except `site`, which the path already fixes.
   five seconds without input it pauses entirely (smoke and grain hold). Hidden
   tabs pause immediately. Call `window.__town.renderLoop.wake()` after changing
   a visual setting from the console.
-- A slow device drops its canvas resolution by itself: when frames while the
-  camera moves average more than 21 ms, `src/adaptive-resolution.js` drops from
-  2 canvas pixels per CSS pixel to 1, for the rest of the visit. Picking a
-  resolution, with the buttons or `?resolution=`, turns this off. The pressed
-  button and `window.__town.pixelRatio` show the resolution in use.
+- Every screen starts at 1 canvas pixel per CSS pixel, a quarter of the work of
+  2 on a dense one. The visitor can pick 0.5x or 2x; `window.__town.pixelRatio`
+  shows the resolution in use.
 - Every device draws the same picture: one set of effects, a 2048-pixel shadow
   map and the same lights. There is no ambient occlusion: it took a
   quarter to a half of each frame for a slight darkening in corners. Phones and tablets differ only

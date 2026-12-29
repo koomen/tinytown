@@ -14,7 +14,6 @@ import { viewNearPlane } from './camera-depth.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { SharedDepthBokehPass, depthBuffer } from './shared-depth-bokeh.js';
-import { adaptiveResolution } from './adaptive-resolution.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
@@ -33,8 +32,7 @@ const timing = { moduleStart: Math.round(T0) };
 const container = document.getElementById('app');
 
 const MOBILE = window.matchMedia('(hover: none) and (pointer: coarse)').matches || Math.min(screen.width, screen.height) < 500;
-const quality = renderQuality({ mobile: MOBILE, devicePixelRatio: window.devicePixelRatio,
-  memory: params.get('memory'), resolution: document.documentElement.dataset.resolution });
+const quality = renderQuality({ mobile: MOBILE, memory: params.get('memory'), resolution: document.documentElement.dataset.resolution });
 // The scene is drawn into the composer's buffers, so canvas antialiasing would
 // only cost memory.
 const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
@@ -282,9 +280,9 @@ const lighting = createLighting({ scene, renderer, sun, hemi, skyUniforms, envir
   vignette, bloom, wake: wakeRendering });
 
 // Resizing clears the canvas, so a new resolution waits for the next frame.
-let nextRatio = null, slowdown = null;
+let nextRatio = null;
 const resolutionButtons = resolutionControl(document.getElementById('resolution'), ratio => {
-  nextRatio = ratio; slowdown = null;   // the visitor's choice stands
+  nextRatio = ratio;
   wakeRendering();
 });
 function setResolution(ratio) {
@@ -294,7 +292,6 @@ function setResolution(ratio) {
   resolutionButtons.show(ratio);
 }
 setResolution(quality.pixelRatio);
-if (quality.adaptive) slowdown = adaptiveResolution({ pixelRatio: quality.pixelRatio, apply: setResolution });
 
 // A place with recordings of its own (data/<site>/sounds) says so in its
 // document; nothing is fetched for them until the visitor turns sound on.
@@ -662,11 +659,10 @@ function lookAtBuilding(id, side = 'front', dist = 45, height = 8) {
 }
 if (params.has('focus')) lookAtBuilding(params.get('focus'), params.get('side') || 'front', +params.get('dist') || 45, +params.get('height') || 8);
 
-let animationTime = 0, startupFinished = false;
-function render(dt = 0, pace = null) {
+let animationTime = 0;
+function render(dt = 0) {
   if (graphicsLost) return;
   if (nextRatio !== null) { setResolution(nextRatio); nextRatio = null; }
-  if (pace && startupFinished) slowdown?.frame(pace.elapsed, pace.moving);
   animationTime += dt;
   panWithKeys(dt);
   controls.update();
@@ -727,7 +723,6 @@ progress(0.96, 'lighting the scene');
 await nextFrame();
 { const tr = performance.now(); render(); timing.firstRender = Math.round(performance.now() - tr); timing.total = Math.round(performance.now()); }
 progress(1);
-startupFinished = true;
 loadingDone();
 
 // Handy for poking at the scene from the console
